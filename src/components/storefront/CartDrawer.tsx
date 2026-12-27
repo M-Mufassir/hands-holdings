@@ -10,7 +10,6 @@ import {
   Trash2,
   Truck,
   Store,
-  Tag,
   MessageCircle,
   ArrowRight,
   Sparkles,
@@ -35,18 +34,12 @@ export function CartDrawer() {
     removeFromCart,
     cartSubtotal,
     siteContent,
-    appliedPromoCode,
-    applyPromoCode,
-    removePromoCode,
-    getPromoDiscount,
     createOrder,
     clearCart,
   } = useStore();
 
   const [deliveryMethod, setDeliveryMethod] = useState<"delivery" | "pickup">("delivery");
   const [district, setDistrict] = useState<string>("Negombo / Gampaha");
-  const [promoInput, setPromoInput] = useState("");
-  const [promoError, setPromoError] = useState("");
 
   if (!cartOpen) return null;
 
@@ -55,32 +48,24 @@ export function CartDrawer() {
       const product = products.find((p) => p.id === item.productId);
       return product ? { ...item, product } : null;
     })
-    .filter(Boolean) as { productId: string; quantity: number; product: (typeof products)[number] }[];
+    .filter(Boolean) as {
+    productId: string;
+    quantity: number;
+    product: (typeof products)[number];
+  }[];
 
-  const rawDeliveryFee = calculateDeliveryFee(
+  const finalDeliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
     cartSubtotal,
     siteContent.deliveryRates
   );
-  const { discount, freeDelivery } = getPromoDiscount(cartSubtotal, rawDeliveryFee);
-  const finalDeliveryFee = freeDelivery ? 0 : rawDeliveryFee;
-  const grandTotal = Math.max(0, cartSubtotal - discount + finalDeliveryFee);
+  const grandTotal = cartSubtotal + finalDeliveryFee;
 
   const freeThreshold = siteContent.deliveryRates.freeThreshold;
   const amountToFree = Math.max(0, freeThreshold - cartSubtotal);
-  const freeProgress = freeThreshold > 0 ? Math.min(100, (cartSubtotal / freeThreshold) * 100) : 100;
-
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = applyPromoCode(promoInput);
-    if (!res.ok) {
-      setPromoError(res.message);
-    } else {
-      setPromoError("");
-      setPromoInput("");
-    }
-  };
+  const freeProgress =
+    freeThreshold > 0 ? Math.min(100, (cartSubtotal / freeThreshold) * 100) : 100;
 
   const handleWhatsAppCartOrder = () => {
     if (cartDetails.length === 0) return;
@@ -106,8 +91,7 @@ export function CartDrawer() {
         quantity: c.quantity,
       })),
       subtotalLKR: cartSubtotal,
-      discountLKR: discount,
-      promoCode: appliedPromoCode || undefined,
+      discountLKR: 0,
       deliveryFeeLKR: finalDeliveryFee,
       totalLKR: grandTotal,
     });
@@ -182,7 +166,7 @@ export function CartDrawer() {
         )}
 
         {/* Cart Items */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-4">
           {cartDetails.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 mb-4">
@@ -192,7 +176,8 @@ export function CartDrawer() {
                 Your cart is empty
               </h3>
               <p className="mt-1.5 max-w-xs text-sm text-slate-500">
-                Browse LED &amp; solar lighting, welding equipment, Arduino kits, SHARP ACs, and 5,000+ genuine spare parts.
+                Browse LED &amp; solar lighting, welding equipment, Arduino kits, SHARP ACs, and
+                5,000+ genuine spare parts.
               </p>
               <Link
                 href="/shop"
@@ -204,11 +189,11 @@ export function CartDrawer() {
               </Link>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {cartDetails.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="flex gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs"
+                  className="flex gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs"
                 >
                   <Link
                     href={`/shop/${product.slug}`}
@@ -218,7 +203,7 @@ export function CartDrawer() {
                     <img
                       src={product.images[0]}
                       alt={product.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain p-1"
                     />
                   </Link>
                   <div className="flex flex-1 flex-col justify-between min-w-0">
@@ -226,7 +211,7 @@ export function CartDrawer() {
                       <Link
                         href={`/shop/${product.slug}`}
                         onClick={() => setCartOpen(false)}
-                        className="text-sm font-semibold text-[#0d1117] line-clamp-2 hover:text-[#d4181f] transition leading-snug"
+                        className="text-xs sm:text-sm font-semibold text-[#0d1117] line-clamp-2 hover:text-[#d4181f] transition leading-snug"
                       >
                         {product.name}
                       </Link>
@@ -317,53 +302,13 @@ export function CartDrawer() {
                   {estimateDeliveryETA(district, deliveryMethod)}
                 </p>
               </div>
-
-              {/* Promo Code */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-                {appliedPromoCode ? (
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
-                      <Tag className="h-3.5 w-3.5" />
-                      <span>
-                        Code <strong className="font-mono">{appliedPromoCode}</strong> active
-                      </span>
-                    </div>
-                    <button
-                      onClick={removePromoCode}
-                      className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleApplyPromo} className="flex gap-2">
-                    <input
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => {
-                        setPromoInput(e.target.value);
-                        setPromoError("");
-                      }}
-                      placeholder="Promo code (e.g. XMAS2026)"
-                      className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono uppercase placeholder:normal-case placeholder:font-sans focus:border-[#0d1117] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
-                    >
-                      Apply
-                    </button>
-                  </form>
-                )}
-                {promoError && <p className="mt-1.5 text-[11px] text-red-600">{promoError}</p>}
-              </div>
             </div>
           )}
         </div>
 
         {/* Footer totals & checkout buttons */}
         {cartDetails.length > 0 && (
-          <div className="border-t border-slate-200 bg-white p-5 space-y-3">
+          <div className="border-t border-slate-200 bg-white p-4 sm:p-5 space-y-3">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
@@ -371,15 +316,11 @@ export function CartDrawer() {
                   {formatLKR(cartSubtotal)}
                 </span>
               </div>
-              {discount > 0 && (
-                <div className="flex justify-between text-emerald-700">
-                  <span>Discount ({appliedPromoCode})</span>
-                  <span className="font-mono font-semibold">-{formatLKR(discount)}</span>
-                </div>
-              )}
               <div className="flex justify-between text-slate-600">
                 <span>
-                  {deliveryMethod === "pickup" ? "Negombo Store Pickup" : `Delivery (${district.split(" / ")[0]})`}
+                  {deliveryMethod === "pickup"
+                    ? "Negombo Store Pickup"
+                    : `Delivery (${district.split(" / ")[0]})`}
                 </span>
                 <span className="font-mono font-medium text-[#0d1117]">
                   {finalDeliveryFee === 0 ? (

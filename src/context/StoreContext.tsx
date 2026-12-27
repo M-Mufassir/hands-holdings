@@ -36,7 +36,7 @@ import {
 } from "@/lib/seed-data";
 import { slugify } from "@/lib/utils";
 
-const STORAGE_KEY = "hands_holding_platform_v2";
+const STORAGE_KEY = "hands_holding_platform_v3";
 
 interface PersistedState {
   categories: Category[];
@@ -331,18 +331,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         (o) => o.active && o.code.trim().toUpperCase() === normalized
       );
       if (!offer) {
-        // Also check Christmas popup code dynamically
-        if (
-          state.christmasPopup.enabled &&
-          state.christmasPopup.promoCode.trim().toUpperCase() === normalized
-        ) {
-          setAppliedPromoCode(normalized);
-          showToast(`Christmas offer ${normalized} applied!`);
-          return {
-            ok: true,
-            message: `${state.christmasPopup.discountPercent}% Christmas discount applied!`,
-          };
-        }
         return { ok: false, message: "Invalid or expired promo code." };
       }
       setAppliedPromoCode(normalized);
@@ -387,18 +375,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           };
         }
       }
-      if (
-        state.christmasPopup.enabled &&
-        state.christmasPopup.promoCode.trim().toUpperCase() === code
-      ) {
-        return {
-          discount: Math.round((subtotal * state.christmasPopup.discountPercent) / 100),
-          freeDelivery: false,
-        };
-      }
       return { discount: 0, freeDelivery: false };
     },
-    [appliedPromoCode, state.offers, state.christmasPopup]
+    [appliedPromoCode, state.offers]
   );
 
   const createOrder = useCallback(

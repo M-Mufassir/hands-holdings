@@ -12,7 +12,6 @@ import {
   MessageCircle,
   ArrowLeft,
   ShieldCheck,
-  Tag,
   LayoutDashboard,
   ShoppingBag,
 } from "lucide-react";
@@ -33,10 +32,6 @@ export default function CheckoutPage() {
     products,
     cartSubtotal,
     siteContent,
-    appliedPromoCode,
-    applyPromoCode,
-    removePromoCode,
-    getPromoDiscount,
     createOrder,
     clearCart,
   } = useStore();
@@ -52,9 +47,6 @@ export default function CheckoutPage() {
   const [deliveryNotes, setDeliveryNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("COD");
   const [bankRef, setBankRef] = useState("");
-
-  const [promoInput, setPromoInput] = useState("");
-  const [promoMsg, setPromoMsg] = useState("");
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
 
   const cartDetails = cart
@@ -64,22 +56,13 @@ export default function CheckoutPage() {
     })
     .filter(Boolean) as { productId: string; quantity: number; product: (typeof products)[number] }[];
 
-  const rawDeliveryFee = calculateDeliveryFee(
+  const finalDeliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
     cartSubtotal,
     siteContent.deliveryRates
   );
-  const { discount, freeDelivery } = getPromoDiscount(cartSubtotal, rawDeliveryFee);
-  const finalDeliveryFee = freeDelivery ? 0 : rawDeliveryFee;
-  const grandTotal = Math.max(0, cartSubtotal - discount + finalDeliveryFee);
-
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = applyPromoCode(promoInput);
-    setPromoMsg(res.message);
-    if (res.ok) setPromoInput("");
-  };
+  const grandTotal = cartSubtotal + finalDeliveryFee;
 
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,8 +106,7 @@ export default function CheckoutPage() {
         quantity: c.quantity,
       })),
       subtotalLKR: cartSubtotal,
-      discountLKR: discount,
-      promoCode: appliedPromoCode || undefined,
+      discountLKR: 0,
       deliveryFeeLKR: finalDeliveryFee,
       totalLKR: grandTotal,
     });
@@ -547,43 +529,6 @@ export default function CheckoutPage() {
               ))}
             </div>
 
-            {/* Promo code */}
-            <div className="border-t border-slate-100 pt-4">
-              {appliedPromoCode ? (
-                <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs">
-                  <span className="flex items-center gap-1.5 font-bold text-emerald-800">
-                    <Tag className="h-3.5 w-3.5" />
-                    Code <span className="font-mono">{appliedPromoCode}</span> applied
-                  </span>
-                  <button
-                    type="button"
-                    onClick={removePromoCode}
-                    className="font-bold text-red-600 hover:underline cursor-pointer"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ) : (
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={promoInput}
-                    onChange={(e) => setPromoInput(e.target.value)}
-                    placeholder="Voucher code (e.g. XMAS2026)"
-                    className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono uppercase placeholder:normal-case placeholder:font-sans"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleApplyPromo}
-                    className="rounded-xl bg-[#0d1117] px-4 py-2 text-xs font-bold text-white cursor-pointer"
-                  >
-                    Apply
-                  </button>
-                </div>
-              )}
-              {promoMsg && <p className="mt-1.5 text-[11px] text-slate-500">{promoMsg}</p>}
-            </div>
-
             {/* Totals */}
             <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
               <div className="flex justify-between text-slate-600">
@@ -592,12 +537,6 @@ export default function CheckoutPage() {
                   {formatLKR(cartSubtotal)}
                 </span>
               </div>
-              {discount > 0 && (
-                <div className="flex justify-between text-emerald-700">
-                  <span>Voucher Discount ({appliedPromoCode})</span>
-                  <span className="font-mono font-bold">-{formatLKR(discount)}</span>
-                </div>
-              )}
               <div className="flex justify-between text-slate-600">
                 <span>Delivery Fee</span>
                 <span className="font-mono font-semibold text-[#0d1117]">

@@ -56,6 +56,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   } = useStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [waWidgetOpen, setWaWidgetOpen] = useState(false);
@@ -79,32 +80,34 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
     e.preventDefault();
     if (!searchQuery.trim()) return;
     setSearchFocused(false);
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
     router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
   };
 
   const totalAdminAlerts = unreadOrdersCount + unreadInquiriesCount;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f9fb] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#f8f9fb] pb-16 md:pb-0 overflow-x-clip">
       {/* Editable Announcement Bar */}
       {siteContent.announcementEnabled && (
         <div className="relative bg-gradient-to-r from-[#0c3b2e] via-[#0d1117] to-[#5e0c10] text-white">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center sm:justify-between gap-2 px-4 py-2 text-xs">
-            <div className="flex items-center gap-2 text-center sm:text-left">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 py-2 text-[11px] sm:text-xs">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#f5d073]" />
-              <span className="font-medium text-white/95">
+              <span className="font-medium text-white/95 truncate">
                 {siteContent.announcementText}
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0">
               {christmasPopup.enabled && (
                 <button
                   type="button"
                   onClick={() => setChristmasModalOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#e8c56b]/20 hover:bg-[#e8c56b]/30 border border-[#e8c56b]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#f8df9b] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#e8c56b]/20 hover:bg-[#e8c56b]/30 border border-[#e8c56b]/40 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#f8df9b] transition cursor-pointer"
                 >
                   <Gift className="h-3 w-3" />
-                  <span>{siteContent.announcementCta || "View Christmas Offer"}</span>
+                  <span>{siteContent.announcementCta || "Offers"}</span>
                 </button>
               )}
               <span className="hidden lg:inline-flex items-center gap-1.5 text-white/75">
@@ -118,90 +121,25 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Main Sticky Header */}
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/92 backdrop-blur-xl">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
+      {/* Main Sticky Header — Balanced Spacing Across Mobile, Laptop & Wide Desktop */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/94 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+          <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
             {/* Logo */}
             <Link href="/" className="shrink-0">
               <HandsHoldingLogo variant="light" />
             </Link>
 
-            {/* Instant Global Search (Desktop) */}
-            <div className="relative hidden lg:block flex-1 max-w-md mx-2">
-              <form onSubmit={handleSearchSubmit} className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search LED lights, SHARP AC, Arduino, spot welder, SKU..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
-                />
-              </form>
-
-              {searchFocused && searchQuery.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl z-50">
-                  {searchResults.length > 0 ? (
-                    <div className="divide-y divide-slate-100">
-                      {searchResults.map((p) => (
-                        <Link
-                          key={p.id}
-                          href={`/shop/${p.slug}`}
-                          onClick={() => setSearchQuery("")}
-                          className="flex items-center gap-3 p-3 hover:bg-slate-50 transition"
-                        >
-                          <img
-                            src={p.images[0]}
-                            alt={p.name}
-                            className="h-11 w-11 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="text-sm font-semibold text-[#0d1117] truncate">
-                              {p.name}
-                            </div>
-                            <div className="text-[11px] font-mono text-slate-400">
-                              {p.sku} • {p.brand}
-                            </div>
-                          </div>
-                          <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
-                            {formatLKR(p.priceLKR)}
-                          </div>
-                        </Link>
-                      ))}
-                      <button
-                        type="button"
-                        onMouseDown={handleSearchSubmit}
-                        className="flex w-full items-center justify-center gap-1.5 bg-slate-50 py-2.5 text-xs font-bold text-[#0d1117] hover:bg-slate-100 cursor-pointer"
-                      >
-                        <span>View all results for &ldquo;{searchQuery}&rdquo;</span>
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="p-5 text-center text-xs text-slate-500">
-                      No matching products found. Try searching &ldquo;LED&rdquo;, &ldquo;AC&rdquo;,
-                      &ldquo;Arduino&rdquo;, or &ldquo;Welder&rdquo;.
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
             {/* Desktop Nav */}
-            <nav className="hidden xl:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) => {
                 const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                    className={`rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition whitespace-nowrap ${
                       active
                         ? "bg-red-50 text-[#d4181f]"
                         : "text-slate-700 hover:bg-slate-100 hover:text-[#0d1117]"
@@ -214,18 +152,85 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </nav>
 
             {/* Right Utility Controls */}
-            <div className="flex items-center gap-2">
-              {christmasPopup.enabled && (
-                <button
-                  type="button"
-                  onClick={() => setChristmasModalOpen(true)}
-                  title="Christmas Special Offer"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
-                >
-                  <Gift className="h-3.5 w-3.5 text-[#d4181f]" />
-                  <span className="hidden md:inline">Xmas Offer</span>
-                </button>
-              )}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {/* Wide-Desktop Search Bar (only when plenty of width so it never squishes) */}
+              <div className="relative hidden 2xl:block w-60">
+                <form onSubmit={handleSearchSubmit} className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onFocus={() => setSearchFocused(true)}
+                    onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search products, SKU..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                  />
+                </form>
+
+                {searchFocused && searchQuery.trim().length > 0 && (
+                  <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl z-50">
+                    {searchResults.length > 0 ? (
+                      <div className="divide-y divide-slate-100">
+                        {searchResults.map((p) => (
+                          <Link
+                            key={p.id}
+                            href={`/shop/${p.slug}`}
+                            onClick={() => setSearchQuery("")}
+                            className="flex items-center gap-3 p-3 hover:bg-slate-50 transition"
+                          >
+                            <img
+                              src={p.images[0]}
+                              alt={p.name}
+                              className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-semibold text-[#0d1117] truncate">
+                                {p.name}
+                              </div>
+                              <div className="text-[10px] font-mono text-slate-400">
+                                {p.sku} • {p.brand}
+                              </div>
+                            </div>
+                            <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
+                              {formatLKR(p.priceLKR)}
+                            </div>
+                          </Link>
+                        ))}
+                        <button
+                          type="button"
+                          onMouseDown={handleSearchSubmit}
+                          className="flex w-full items-center justify-center gap-1.5 bg-slate-50 py-2.5 text-xs font-bold text-[#0d1117] hover:bg-slate-100 cursor-pointer"
+                        >
+                          <span>All results for &ldquo;{searchQuery}&rdquo;</span>
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="p-4 text-center text-xs text-slate-500">
+                        No matching products found.
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Clean Search Trigger for Mobile / Tablet / Laptop (<= 2xl) */}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen((v) => !v);
+                  setMobileMenuOpen(false);
+                }}
+                className={`2xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${
+                  searchOpen
+                    ? "border-[#0d1117] bg-[#0d1117] text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                }`}
+                aria-label="Search catalog"
+              >
+                {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+              </button>
 
               <Link
                 href="/admin"
@@ -244,7 +249,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
-                className="relative inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+                className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
                 aria-label="Open shopping cart"
               >
                 <ShoppingBag className="h-4 w-4" />
@@ -256,8 +261,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen((o) => !o)}
-                className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                onClick={() => {
+                  setMobileMenuOpen((o) => !o);
+                  setSearchOpen(false);
+                }}
+                className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
                 aria-label="Toggle navigation menu"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -266,26 +274,75 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Tablet/Mobile Slide-down Nav */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
-            <form onSubmit={handleSearchSubmit} className="relative mb-3 lg:hidden">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products, brands, SKU..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm focus:border-[#0d1117] focus:bg-white focus:outline-none"
-              />
-            </form>
+        {/* Expandable Clean Search Bar (Mobile / Tablet / Laptop) */}
+        {searchOpen && (
+          <div className="2xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
+            <div className="mx-auto max-w-2xl relative">
+              <form onSubmit={handleSearchSubmit} className="flex gap-2">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    autoFocus
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search LED lights, SHARP AC, Arduino, spot welder, SKU..."
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-xl bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+                >
+                  Search
+                </button>
+              </form>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              {searchQuery.trim().length > 0 && (
+                <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+                  {searchResults.length > 0 ? (
+                    searchResults.map((p) => (
+                      <Link
+                        key={p.id}
+                        href={`/shop/${p.slug}`}
+                        onClick={() => {
+                          setSearchQuery("");
+                          setSearchOpen(false);
+                        }}
+                        className="flex items-center gap-3 p-2.5 hover:bg-slate-50"
+                      >
+                        <img
+                          src={p.images[0]}
+                          alt={p.name}
+                          className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-bold text-[#0d1117] truncate">{p.name}</div>
+                          <div className="font-mono text-[10px] text-slate-400">{p.sku}</div>
+                        </div>
+                        <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
+                          {formatLKR(p.priceLKR)}
+                        </div>
+                      </Link>
+                    ))
+                  ) : (
+                    <div className="p-3 text-center text-xs text-slate-500">
+                      No matching products found.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Mobile / Tablet Slide-down Nav */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {NAV_LINKS.map((item) => {
                 const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
@@ -318,59 +375,57 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Modern Architectural Footer */}
-      <footer className="mt-16 bg-[#0d1117] text-slate-300 border-t border-slate-800">
-        {/* Top Trust & Regional Presence Bar */}
+      <footer className="mt-14 sm:mt-16 bg-[#0d1117] text-slate-300 border-t border-slate-800">
         <div className="border-b border-white/10">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 sm:px-6 py-8">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4181f]/15 text-[#f87171]">
-                <ShieldCheck className="h-5 w-5" />
+          <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 py-7 sm:py-8">
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4181f]/15 text-[#f87171]">
+                <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Your Safety Our Priority</h4>
-                <p className="mt-0.5 text-xs text-slate-400">
-                  Genuine warranties &amp; safety-certified engineering standards.
+                <h4 className="text-xs sm:text-sm font-bold text-white">Your Safety Our Priority</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
+                  Genuine warranties &amp; certified engineering.
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-                <MessageCircle className="h-5 w-5" />
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Instant WhatsApp Orders</h4>
-                <p className="mt-0.5 text-xs text-slate-400">
-                  Direct SKU orders &amp; technical support on 072 204 2204.
+                <h4 className="text-xs sm:text-sm font-bold text-white">WhatsApp Orders</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
+                  Direct SKU orders on 072 204 2204.
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
-                <Globe2 className="h-5 w-5" />
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                <Globe2 className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Sri Lanka · Maldives · U.A.E</h4>
-                <p className="mt-0.5 text-xs text-slate-400">
-                  Regional elevator, escalator &amp; HVAC commercial engineering.
+                <h4 className="text-xs sm:text-sm font-bold text-white">LK · Maldives · U.A.E</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
+                  Regional elevator, escalator &amp; HVAC projects.
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
-                <MapPin className="h-5 w-5" />
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Negombo Flagship Hub</h4>
-                <p className="mt-0.5 text-xs text-slate-400">
-                  156/A, Mirigama Road, Deen Junction — Pickup &amp; Island Delivery.
+                <h4 className="text-xs sm:text-sm font-bold text-white">Negombo HQ</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
+                  156/A, Mirigama Rd, Deen Junction.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Main Footer Columns */}
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 px-4 sm:px-6 py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-4 sm:px-6 py-10 sm:py-12">
           <div className="space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400">
@@ -433,7 +488,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </li>
               <li>
                 <Link href="/offers" className="text-[#f8df9b] hover:underline">
-                  Christmas &amp; Seasonal Offers
+                  Special Seasonal Offers
                 </Link>
               </li>
             </ul>
@@ -491,7 +546,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <div className="font-mono text-xs space-y-0.5">
                   <div>Hotline / WA: +94 72 204 2204</div>
                   <div>Landline: {siteContent.secondaryPhone}</div>
-                  <div>Service Desk: {siteContent.servicePhone} / {siteContent.altMobile}</div>
+                  <div>
+                    Service Desk: {siteContent.servicePhone} / {siteContent.altMobile}
+                  </div>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -506,14 +563,13 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Payments */}
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-5 text-xs text-slate-500">
             <div>
               © {new Date().getFullYear()} {siteContent.storeName} (Pvt) Ltd. All rights reserved.
               www.handsholding.lk
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               {["Cash on Delivery", "Bank Transfer", "PayHere Ready", "WhatsApp Express"].map(
                 (badge) => (
                   <span
@@ -529,8 +585,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Direct Concierge Widget */}
-      <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5">
+      {/* Floating WhatsApp Direct Concierge Widget (hidden on small mobile where bottom nav has WhatsApp) */}
+      <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
         {waWidgetOpen && (
           <div className="animate-fade-scale w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="bg-[#0c3b2e] px-4 py-3.5 text-white flex items-center justify-between">
@@ -583,18 +639,16 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setWaWidgetOpen((v) => !v)}
-          className="group flex items-center gap-2 rounded-full bg-[#16a34a] hover:bg-[#15803d] pl-4 pr-4 py-3 text-white shadow-xl shadow-emerald-900/25 transition hover:scale-105 cursor-pointer"
+          className="group flex items-center gap-2 rounded-full bg-[#16a34a] hover:bg-[#15803d] px-4 py-3 text-white shadow-xl shadow-emerald-900/25 transition hover:scale-105 cursor-pointer"
           aria-label="WhatsApp Direct Chat"
         >
           <MessageCircle className="h-5 w-5" />
-          <span className="hidden sm:inline text-xs font-bold tracking-wide">
-            WhatsApp Us
-          </span>
+          <span className="text-xs font-bold tracking-wide">WhatsApp Us</span>
         </button>
       </div>
 
       {/* Mobile Bottom Navigation Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 backdrop-blur-lg md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
         <Link
           href="/"
           className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
@@ -614,6 +668,15 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <span>Shop</span>
         </Link>
         <Link
+          href="/offers"
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
+            pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
+          }`}
+        >
+          <Gift className="h-4 w-4 mb-0.5" />
+          <span>Offers</span>
+        </Link>
+        <Link
           href="/services"
           className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
             pathname.startsWith("/services") ? "text-[#d4181f]" : "text-slate-500"
@@ -622,21 +685,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <Wrench className="h-4 w-4 mb-0.5" />
           <span>Services</span>
         </Link>
-        <button
-          type="button"
-          onClick={() => setCartOpen(true)}
-          className="relative flex flex-col items-center justify-center py-2 text-[10px] font-semibold text-slate-600 cursor-pointer"
-        >
-          <div className="relative">
-            <ShoppingBag className="h-4 w-4 mb-0.5" />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#d4181f] px-1 text-[9px] font-bold text-white">
-                {cartCount}
-              </span>
-            )}
-          </div>
-          <span>Cart</span>
-        </button>
         <a
           href={buildWhatsAppUrl(
             siteContent.whatsappNumber,
@@ -644,7 +692,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2 text-[10px] font-semibold text-emerald-700"
+          className="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-emerald-700"
         >
           <MessageCircle className="h-4 w-4 mb-0.5" />
           <span>WhatsApp</span>

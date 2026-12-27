@@ -142,18 +142,16 @@ export interface ServiceInquiry {
 
 export interface ChristmasPopupConfig {
   enabled: boolean;
+  showOverlayText: boolean;
   badgeText: string;
   title: string;
   highlightText: string;
   subtitle: string;
-  promoCode: string;
-  discountPercent: number;
   ctaText: string;
   ctaLink: string;
   endDate: string;
-  theme: "emerald_gold" | "crimson_festive" | "midnight_luxury";
+  showCountdown: boolean;
   bannerImage: string;
-  featuredPerks: string[];
 }
 
 export interface OfferDeal {
@@ -209,6 +207,7 @@ export interface SiteContent {
   heroSubtitle: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
+  heroVideo: string;
   heroImage: string;
   shopIntroTitle: string;
   shopIntroBody: string;

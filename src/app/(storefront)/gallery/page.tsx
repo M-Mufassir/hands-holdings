@@ -62,32 +62,35 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
         {items.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSelectedIndex(idx)}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-left shadow-xs transition hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+            className="group relative flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white text-left shadow-xs transition sm:hover:-translate-y-1 hover:shadow-xl cursor-pointer"
           >
-            <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-900">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-slate-900">
               <img
                 src={item.image}
                 alt={item.title}
+                loading="lazy"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition">
+              <div className="absolute top-3 right-3 hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition">
                 <Maximize2 className="h-4 w-4" />
               </div>
-              <span className="absolute left-3 bottom-3 rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+              <span className="absolute left-2 bottom-2 sm:left-3 sm:bottom-3 rounded-md sm:rounded-lg bg-black/70 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                 {item.category}
               </span>
             </div>
-            <div className="p-5">
-              <h3 className="font-display text-base font-bold text-[#0d1117] group-hover:text-[#d4181f] transition">
+            <div className="p-3 sm:p-5">
+              <h3 className="font-display text-xs sm:text-base font-bold text-[#0d1117] group-hover:text-[#d4181f] transition line-clamp-2">
                 {item.title}
               </h3>
-              <p className="mt-1.5 text-xs text-slate-500 leading-relaxed">{item.caption}</p>
+              <p className="mt-1 hidden sm:block text-xs text-slate-500 leading-relaxed">
+                {item.caption}
+              </p>
             </div>
           </button>
         ))}

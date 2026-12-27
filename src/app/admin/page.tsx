@@ -25,7 +25,6 @@ export default function AdminOverviewPage() {
     products,
     inquiries,
     christmasPopup,
-    offers,
     categories,
     unreadOrdersCount,
     unreadInquiriesCount,
@@ -40,6 +39,7 @@ export default function AdminOverviewPage() {
     const whatsappOrders = orders.filter((o) => o.source === "whatsapp").length;
     const lowStock = products.filter((p) => p.stock <= 10).length;
     const activeProducts = products.filter((p) => p.status === "active").length;
+    const offerProductsCount = products.filter((p) => p.christmasDeal).length;
     const newLeads = inquiries.filter((i) => i.status === "new").length;
     return {
       totalRevenue,
@@ -47,6 +47,7 @@ export default function AdminOverviewPage() {
       whatsappOrders,
       lowStock,
       activeProducts,
+      offerProductsCount,
       newLeads,
     };
   }, [orders, products, inquiries]);
@@ -132,7 +133,7 @@ export default function AdminOverviewPage() {
         >
           <Sparkles className="h-3.5 w-3.5" />
           <span>
-            Christmas Popup: {christmasPopup.enabled ? `LIVE (${christmasPopup.promoCode})` : "Paused"}
+            Offer Popup: {christmasPopup.enabled ? `LIVE (${stats.offerProductsCount} deals)` : "Paused"}
           </span>
         </Link>
         {stats.lowStock > 0 && (
@@ -194,7 +195,7 @@ export default function AdminOverviewPage() {
             <span className="text-sm font-normal text-[#616161]">/ {products.length}</span>
           </div>
           <div className="mt-1.5 text-[11px] text-[#616161]">
-            {offers.filter((o) => o.active).length} active promo codes running
+            {stats.offerProductsCount} products featured on Offers page
           </div>
         </div>
 

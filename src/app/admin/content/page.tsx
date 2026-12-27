@@ -12,11 +12,12 @@ import {
   Megaphone,
   Camera,
   ExternalLink,
+  Upload,
+  Film,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { GalleryItem, PromoBanner } from "@/lib/types";
-import { HeroBannerShowcase } from "@/components/storefront/HeroBannerShowcase";
 
 export default function AdminContentPage() {
   const {
@@ -56,7 +57,7 @@ export default function AdminContentPage() {
     ctaText: "Explore Now",
     ctaLink: "/shop",
     image: "/images/banners/electrical-new-arrivals.webp",
-    position: "hero",
+    position: "mid_page",
   });
 
   const [newGallery, setNewGallery] = useState<{
@@ -71,7 +72,6 @@ export default function AdminContentPage() {
     image: "/images/banners/hands-holding-flagship.webp",
   });
 
-  const heroBanners = banners.filter((b) => b.position === "hero");
   const midBanners = banners.filter((b) => b.position === "mid_page");
 
   const handleSaveHero = (e: React.FormEvent) => {
@@ -79,11 +79,36 @@ export default function AdminContentPage() {
     updateSiteContent(contentForm);
   };
 
+  const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setNewBanner((prev) => ({ ...prev, image: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setNewGallery((prev) => ({ ...prev, image: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleAddBanner = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBanner.title.trim()) return;
     addBanner({
       ...newBanner,
+      position: "mid_page",
       active: true,
     });
     setNewBanner({
@@ -93,7 +118,7 @@ export default function AdminContentPage() {
       ctaText: "Explore Now",
       ctaLink: "/shop",
       image: "/images/banners/electrical-new-arrivals.webp",
-      position: "hero",
+      position: "mid_page",
     });
   };
 
@@ -115,11 +140,11 @@ export default function AdminContentPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Storefront Content, Hero &amp; Banners
+            Storefront Content, Video Hero &amp; Banners
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Manage the interactive Hero Banner Showcase, announcement bar, promo banners, and
-            gallery.
+            Customize the background video hero headings, announcement bar, promotional banners, and
+            gallery photos.
           </p>
         </div>
         <Link
@@ -135,8 +160,8 @@ export default function AdminContentPage() {
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-[#dcdcdc] pb-3">
         {[
-          { k: "hero", label: "Hero Copy & Announcement", icon: LayoutTemplate },
-          { k: "banners", label: `Hero & Promo Banners (${banners.length})`, icon: Megaphone },
+          { k: "hero", label: "Hero Video & Announcement", icon: LayoutTemplate },
+          { k: "banners", label: `Promo Banners (${midBanners.length})`, icon: Megaphone },
           { k: "gallery", label: `Gallery Manager (${gallery.length})`, icon: Camera },
         ].map((t) => (
           <button
@@ -155,7 +180,7 @@ export default function AdminContentPage() {
         ))}
       </div>
 
-      {/* TAB 1: HERO COPY & LIVE BANNER CAROUSEL PREVIEW */}
+      {/* TAB 1: HERO VIDEO & ANNOUNCEMENT */}
       {tab === "hero" && (
         <form onSubmit={handleSaveHero} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-6 space-y-5">
@@ -207,11 +232,21 @@ export default function AdminContentPage() {
               </div>
             </div>
 
-            {/* Hero Copy */}
+            {/* Hero Copy & Video Source */}
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
-              <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
-                Home Hero Copy &amp; Buttons
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+                <Film className="h-4 w-4 text-[#d4181f]" />
+                <span>Home Hero Video &amp; Bottom Headings</span>
               </h2>
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Background Video Path / URL</label>
+                <input
+                  type="text"
+                  value={contentForm.heroVideo || "/videos/hero-bg.mp4"}
+                  onChange={(e) => setContentForm({ ...contentForm, heroVideo: e.target.value })}
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                />
+              </div>
               <div>
                 <label className="text-xs font-bold text-[#303030]">Top Location Badge</label>
                 <input
@@ -310,25 +345,45 @@ export default function AdminContentPage() {
             </div>
           </div>
 
-          {/* Right: Live Hero Banner Carousel Preview */}
+          {/* Right: Live Background Video Hero Preview */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-                  <Eye className="h-4 w-4 text-[#d4181f]" />
-                  <span>Live Hero Banner Showcase Preview</span>
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setTab("banners")}
-                  className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
-                >
-                  Edit Carousel Slides →
-                </button>
-              </div>
+            <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 sticky top-20">
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+                <Eye className="h-4 w-4 text-[#d4181f]" />
+                <span>Live Hero Video Canvas Preview</span>
+              </h2>
 
-              <div className="rounded-2xl bg-[#0d1117] p-4 border border-slate-800">
-                <HeroBannerShowcase slides={heroBanners} />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#090c11] text-white border border-slate-800 flex flex-col justify-end">
+                <video
+                  src={contentForm.heroVideo || "/videos/hero-bg.mp4"}
+                  poster="/videos/hero-poster.webp"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-[#090c11]/70 to-[#090c11]/20" />
+                <div className="relative z-10 p-5 space-y-2">
+                  <span className="inline-block rounded-full bg-black/45 border border-white/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-200">
+                    {contentForm.heroBadge}
+                  </span>
+                  <div className="font-display text-xl font-extrabold leading-tight">
+                    {contentForm.heroTitle}{" "}
+                    <span className="text-red-400">{contentForm.heroHighlight}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-300 line-clamp-2">
+                    {contentForm.heroSubtitle}
+                  </p>
+                  <div className="flex gap-2 pt-1">
+                    <span className="rounded-lg bg-[#d4181f] px-3 py-1.5 text-[11px] font-bold text-white">
+                      {contentForm.heroPrimaryCta}
+                    </span>
+                    <span className="rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white">
+                      {contentForm.heroSecondaryCta}
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <button
@@ -343,122 +398,54 @@ export default function AdminContentPage() {
         </form>
       )}
 
-      {/* TAB 2: HERO & PROMOTIONAL BANNERS */}
+      {/* TAB 2: PROMOTIONAL BANNERS */}
       {tab === "banners" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 space-y-6">
-            {/* Hero Showcase Slides */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
-                  Hero Showcase Carousel Slides ({heroBanners.length})
-                </h2>
-                <span className="text-[11px] font-semibold text-[#616161]">
-                  Displayed in the Home Hero banner previewer
-                </span>
-              </div>
-              {heroBanners.map((ban) => (
-                <div
-                  key={ban.id}
-                  className="flex flex-col sm:flex-row gap-4 rounded-xl border border-[#e3e3e3] bg-white p-3.5 shadow-2xs"
-                >
-                  <img
-                    src={ban.image}
-                    alt={ban.title}
-                    className="h-24 w-full sm:w-36 rounded-lg object-cover bg-slate-100 shrink-0"
-                  />
-                  <div className="flex-1 space-y-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#d4181f]">
-                        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-white">HERO</span>
-                        <span className="truncate">{ban.tag}</span>
-                      </span>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => updateBanner(ban.id, { active: !ban.active })}
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
-                            ban.active
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-slate-200 text-slate-600"
-                          }`}
-                        >
-                          {ban.active ? "Active" : "Hidden"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => deleteBanner(ban.id)}
-                          className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <h3 className="font-display text-sm font-bold text-[#1a1a1a]">{ban.title}</h3>
-                    <p className="text-xs text-[#616161] line-clamp-1">{ban.subtitle}</p>
-                    <div className="text-[11px] font-mono text-slate-400">
-                      CTA: &ldquo;{ban.ctaText}&rdquo; → {ban.ctaLink}
+          <div className="lg:col-span-7 space-y-3">
+            {midBanners.map((ban) => (
+              <div
+                key={ban.id}
+                className="flex flex-col sm:flex-row gap-4 rounded-xl border border-[#e3e3e3] bg-white p-3.5 shadow-2xs"
+              >
+                <img
+                  src={ban.image}
+                  alt={ban.title}
+                  className="h-24 w-full sm:w-36 rounded-lg object-cover bg-slate-100 shrink-0"
+                />
+                <div className="flex-1 space-y-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4181f]">
+                      {ban.tag}
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => updateBanner(ban.id, { active: !ban.active })}
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
+                          ban.active
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-slate-200 text-slate-600"
+                        }`}
+                      >
+                        {ban.active ? "Active" : "Hidden"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteBanner(ban.id)}
+                        className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mid-page Banners */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
-                  Mid-Page Promotional Banners ({midBanners.length})
-                </h2>
-                <span className="text-[11px] font-semibold text-[#616161]">
-                  Displayed below Engineering section
-                </span>
-              </div>
-              {midBanners.map((ban) => (
-                <div
-                  key={ban.id}
-                  className="flex flex-col sm:flex-row gap-4 rounded-xl border border-[#e3e3e3] bg-white p-3.5 shadow-2xs"
-                >
-                  <img
-                    src={ban.image}
-                    alt={ban.title}
-                    className="h-24 w-full sm:w-36 rounded-lg object-cover bg-slate-100 shrink-0"
-                  />
-                  <div className="flex-1 space-y-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4181f]">
-                        {ban.tag}
-                      </span>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => updateBanner(ban.id, { active: !ban.active })}
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
-                            ban.active
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-slate-200 text-slate-600"
-                          }`}
-                        >
-                          {ban.active ? "Active" : "Hidden"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => deleteBanner(ban.id)}
-                          className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <h3 className="font-display text-sm font-bold text-[#1a1a1a]">{ban.title}</h3>
-                    <p className="text-xs text-[#616161] line-clamp-1">{ban.subtitle}</p>
-                    <div className="text-[11px] font-mono text-slate-400">
-                      CTA: &ldquo;{ban.ctaText}&rdquo; → {ban.ctaLink}
-                    </div>
+                  <h3 className="font-display text-sm font-bold text-[#1a1a1a]">{ban.title}</h3>
+                  <p className="text-xs text-[#616161] line-clamp-1">{ban.subtitle}</p>
+                  <div className="text-[11px] font-mono text-slate-400">
+                    CTA: &ldquo;{ban.ctaText}&rdquo; → {ban.ctaLink}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
 
           <form
@@ -467,34 +454,16 @@ export default function AdminContentPage() {
           >
             <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
               <Plus className="h-4 w-4 text-[#d4181f]" />
-              <span>Add New Storefront Banner</span>
+              <span>Upload / Add Promotional Banner</span>
             </h2>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Placement</label>
-                <select
-                  value={newBanner.position}
-                  onChange={(e) =>
-                    setNewBanner({
-                      ...newBanner,
-                      position: e.target.value as PromoBanner["position"],
-                    })
-                  }
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-bold"
-                >
-                  <option value="hero">Hero Carousel Slide</option>
-                  <option value="mid_page">Mid-Page Promo Card</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Tagline Label</label>
-                <input
-                  type="text"
-                  value={newBanner.tag}
-                  onChange={(e) => setNewBanner({ ...newBanner, tag: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-                />
-              </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Tagline Label</label>
+              <input
+                type="text"
+                value={newBanner.tag}
+                onChange={(e) => setNewBanner({ ...newBanner, tag: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
             </div>
             <div>
               <label className="text-xs font-bold text-[#303030]">Banner Title *</label>
@@ -534,18 +503,30 @@ export default function AdminContentPage() {
                   className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
                 >
                   <option value="/shop">Shop Catalog</option>
-                  <option value="/offers">Offers &amp; Deals</option>
+                  <option value="/offers">Special Offers</option>
                   <option value="/services">Engineering Services</option>
                   <option value="/contact">Contact Showroom</option>
                 </select>
               </div>
             </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Banner Artwork</label>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#303030]">Banner Image</label>
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                  <Upload className="h-3 w-3" />
+                  <span>Upload File</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleBannerUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
               <select
                 value={newBanner.image}
                 onChange={(e) => setNewBanner({ ...newBanner, image: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                className="w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
               >
                 {ADMIN_IMAGE_LIBRARY.map((i) => (
                   <option key={i.url} value={i.url}>
@@ -553,7 +534,7 @@ export default function AdminContentPage() {
                   </option>
                 ))}
               </select>
-              <div className="mt-2 overflow-hidden rounded-lg border border-slate-200 bg-slate-900 h-28 flex items-center justify-center">
+              <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-900 h-28 flex items-center justify-center">
                 <img
                   src={newBanner.image}
                   alt="Selected banner"
@@ -649,12 +630,24 @@ export default function AdminContentPage() {
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Select Image</label>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#303030]">Select or Upload Image</label>
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                  <Upload className="h-3 w-3" />
+                  <span>Upload</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleGalleryUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
               <select
                 value={newGallery.image}
                 onChange={(e) => setNewGallery({ ...newGallery, image: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                className="w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
               >
                 {ADMIN_IMAGE_LIBRARY.map((i) => (
                   <option key={i.url} value={i.url}>

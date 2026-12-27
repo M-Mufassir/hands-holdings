@@ -247,37 +247,68 @@ function ShopCatalogContent() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10">
-      {/* Page Hero Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-[#0d1117] p-7 sm:p-10 text-white mb-8">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#d4181f]/25 blur-[90px]" />
-        <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 py-5 sm:py-10">
+      {/* Blended Sleek Shop Header — Compact on Mobile so Products Appear Immediately */}
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0d1117] p-5 sm:p-10 text-white mb-5 sm:mb-8">
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src="/images/banners/hands-holding-flagship.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute right-0 top-0 h-full w-full sm:w-2/3 object-cover opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1117] via-[#0d1117]/90 to-[#0d1117]/40" />
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#d4181f]/20 blur-[90px]" />
+        </div>
+        <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-400">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-red-400">
               Hands Holding Retail &amp; Wholesale Store
             </span>
-            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold">
+            <h1 className="mt-1 sm:mt-2 font-display text-2xl sm:text-4xl font-extrabold">
               Electronics, Lighting, AC &amp; Spare Parts
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              All prices in Sri Lankan Rupees (LKR). Order online for island-wide delivery, instant
-              WhatsApp dispatch, or 30-minute Negombo Deen Junction showroom pickup.
+            <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm text-slate-300">
+              All prices in LKR. Island-wide courier delivery, instant WhatsApp orders, or
+              30-minute Negombo showroom pickup.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 font-mono text-xs font-bold">
-              {filteredProducts.length} Products Shown
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[11px] sm:text-xs font-bold backdrop-blur-md">
+              {filteredProducts.length} Products
             </span>
           </div>
         </div>
       </div>
 
+      {/* Inline Mobile Search Bar */}
+      <div className="lg:hidden relative mb-3.5">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search LED, SHARP AC, Arduino, welder, SKU..."
+          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm shadow-2xs focus:border-[#0d1117] focus:outline-none"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            aria-label="Clear search"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
       {/* Category Quick Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-4">
+      <div className="flex items-center gap-2 overflow-x-auto pb-3 sm:pb-4 mb-3 sm:mb-4">
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
-          className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+          className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
             selectedCategory === "all"
               ? "bg-[#0d1117] text-white"
               : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
@@ -290,7 +321,7 @@ function ShopCatalogContent() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat.slug)}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+            className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === cat.slug
                 ? "bg-[#d4181f] text-white"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
@@ -389,7 +420,7 @@ function ShopCatalogContent() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-5">
               {filteredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} layout="grid" />
               ))}

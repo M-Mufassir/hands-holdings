@@ -56,10 +56,10 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
   if (layout === "list") {
     return (
-      <div className="group flex flex-col sm:flex-row gap-5 rounded-2xl border border-slate-200/90 bg-white p-4 transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5">
+      <div className="group flex flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:p-4 transition-all hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5">
         <Link
           href={`/shop/${product.slug}`}
-          className="relative h-48 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl bg-slate-50 border border-slate-100"
+          className="relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl bg-slate-50 border border-slate-100"
         >
           <img
             src={product.images[0]}
@@ -88,22 +88,22 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             </div>
             <Link
               href={`/shop/${product.slug}`}
-              className="mt-1.5 block font-display text-lg font-bold text-[#0d1117] hover:text-[#d4181f] transition"
+              className="mt-1.5 block font-display text-base sm:text-lg font-bold text-[#0d1117] hover:text-[#d4181f] transition"
             >
               {product.name}
             </Link>
-            <p className="mt-1.5 text-sm text-slate-600 line-clamp-2">
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 line-clamp-2">
               {product.shortDescription}
             </p>
-            <div className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               <span>{product.warranty}</span>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
             <div className="flex items-baseline gap-2.5">
-              <span className="font-mono text-xl font-extrabold text-[#0d1117]">
+              <span className="font-mono text-lg sm:text-xl font-extrabold text-[#0d1117]">
                 {formatLKR(product.priceLKR)}
               </span>
               {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
@@ -146,89 +146,89 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   }
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/8">
-      {/* Image Box */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-50 border-b border-slate-100">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 sm:hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/8">
+      {/* Image Box — Square on mobile for clean 2-col symmetry, 4:3 on tablet+ */}
+      <div className="relative aspect-square sm:aspect-[4/3] overflow-hidden bg-slate-50 border-b border-slate-100">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]}
             alt={product.name}
-            className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            className="h-full w-full object-contain p-2 sm:p-3 transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 
         {/* Badges */}
-        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {product.badge && (
-            <span
-              className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm ${
-                product.badge.toLowerCase().includes("christmas")
-                  ? "bg-gradient-to-r from-[#0c3b2e] to-[#166534] border border-[#e8c56b]/40"
-                  : product.badge.toLowerCase().includes("new")
-                  ? "bg-[#d4181f]"
-                  : "bg-[#0d1117]"
-              }`}
-            >
-              {product.badge}
-            </span>
-          )}
-        </div>
+        {product.badge && (
+          <span
+            className={`absolute left-2 top-2 sm:left-3 sm:top-3 inline-flex items-center rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white shadow-sm max-w-[70%] truncate ${
+              product.badge.toLowerCase().includes("christmas") ||
+              product.badge.toLowerCase().includes("offer")
+                ? "bg-gradient-to-r from-[#0c3b2e] to-[#166534] border border-[#e8c56b]/40"
+                : product.badge.toLowerCase().includes("new")
+                ? "bg-[#d4181f]"
+                : "bg-[#0d1117]"
+            }`}
+          >
+            {product.badge}
+          </span>
+        )}
 
         {discountPct > 0 && (
-          <span className="absolute right-3 top-3 rounded-lg bg-[#d4181f] px-2 py-0.5 font-mono text-[11px] font-bold text-white shadow-sm">
+          <span className="absolute right-2 top-2 sm:right-3 sm:top-3 rounded-md sm:rounded-lg bg-[#d4181f] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold text-white shadow-sm">
             -{discountPct}%
           </span>
         )}
 
-        {/* Quick View Hover Button */}
+        {/* Quick View Button */}
         <button
           type="button"
           onClick={() => setQuickViewProduct(product)}
-          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-slate-700 shadow-md border border-slate-200/80 opacity-95 sm:opacity-0 sm:translate-y-2 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0d1117] hover:text-white cursor-pointer"
+          className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-lg sm:rounded-xl bg-white/95 text-slate-700 shadow-md border border-slate-200/80 opacity-95 sm:opacity-0 sm:translate-y-2 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0d1117] hover:text-white cursor-pointer"
           aria-label="Quick view product"
           title="Quick View & Express Order"
         >
-          <Eye className="h-4 w-4" />
+          <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         </button>
       </div>
 
       {/* Details */}
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2 text-[11px]">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
           <span className="font-bold uppercase tracking-wider text-[#d4181f] truncate">
             {product.brand}
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-slate-600 shrink-0">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+          <span className="inline-flex items-center gap-0.5 font-semibold text-slate-600 shrink-0">
+            <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
             {product.rating.toFixed(1)}
           </span>
         </div>
 
         <Link
           href={`/shop/${product.slug}`}
-          className="mt-1.5 font-display text-[15px] font-bold text-[#0d1117] leading-snug line-clamp-2 hover:text-[#d4181f] transition"
+          className="mt-1 sm:mt-1.5 font-display text-[13px] sm:text-[15px] font-bold text-[#0d1117] leading-snug line-clamp-2 hover:text-[#d4181f] transition"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1.5 text-xs text-slate-500 line-clamp-2 leading-relaxed flex-1">
+        <p className="mt-1 hidden sm:line-clamp-2 text-xs text-slate-500 leading-relaxed flex-1">
           {product.shortDescription}
         </p>
 
         {/* Price + Stock */}
-        <div className="mt-3.5 flex items-end justify-between gap-2">
-          <div>
-            <div className="font-mono text-lg font-extrabold text-[#0d1117] leading-none">
+        <div className="mt-auto pt-2.5 sm:pt-3.5 flex flex-wrap items-end justify-between gap-1">
+          <div className="min-w-0">
+            <div className="font-mono text-sm sm:text-lg font-extrabold text-[#0d1117] leading-none">
               {formatLKR(product.priceLKR)}
             </div>
             {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
-              <div className="mt-0.5 font-mono text-xs text-slate-400 line-through">
+              <div className="mt-0.5 font-mono text-[10px] sm:text-xs text-slate-400 line-through">
                 {formatLKR(product.compareAtLKR)}
               </div>
             )}
           </div>
           <span
-            className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+            className={`hidden sm:inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
               product.stock > 5
                 ? "bg-emerald-50 text-emerald-700"
                 : product.stock > 0
@@ -236,27 +236,33 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
                 : "bg-slate-100 text-slate-600"
             }`}
           >
-            {product.stock > 5 ? "In Stock" : product.stock > 0 ? `Only ${product.stock}` : "Pre-Order"}
+            {product.stock > 5
+              ? "In Stock"
+              : product.stock > 0
+              ? `Only ${product.stock}`
+              : "Pre-Order"}
           </span>
         </div>
 
-        {/* Action Row */}
-        <div className="mt-3.5 grid grid-cols-[1fr_auto] gap-2 pt-3 border-t border-slate-100">
+        {/* Action Row — Thumb-friendly on mobile */}
+        <div className="mt-2.5 sm:mt-3.5 grid grid-cols-[1fr_auto] gap-1.5 sm:gap-2 pt-2.5 sm:pt-3 border-t border-slate-100">
           <button
             type="button"
             onClick={() => addToCart(product.id, 1, true)}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+            className="flex items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-2 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white transition cursor-pointer"
           >
-            <ShoppingCart className="h-3.5 w-3.5" />
-            <span>Add to Cart</span>
+            <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+            <span className="sm:hidden">Add</span>
+            <span className="hidden sm:inline">Add to Cart</span>
           </button>
           <button
             type="button"
             onClick={handleWhatsAppClick}
             title="Instant WhatsApp Direct Order"
-            className="flex items-center justify-center gap-1 rounded-xl bg-[#16a34a]/10 hover:bg-[#16a34a] text-[#15803d] hover:text-white border border-[#16a34a]/25 px-3 py-2.5 text-xs font-bold transition cursor-pointer"
+            aria-label="Order via WhatsApp"
+            className="flex items-center justify-center rounded-lg sm:rounded-xl bg-[#16a34a]/10 hover:bg-[#16a34a] text-[#15803d] hover:text-white border border-[#16a34a]/25 px-2.5 sm:px-3 py-2 sm:py-2.5 transition cursor-pointer"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
       </div>

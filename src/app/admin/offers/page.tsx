@@ -1,99 +1,87 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Sparkles,
   Save,
-  Plus,
-  Trash2,
   Gift,
-  Tag,
   Eye,
   Power,
   ExternalLink,
+  Upload,
+  Search,
+  Check,
+  Image as ImageIcon,
+  Type,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ChristmasOfferCard } from "@/components/storefront/ChristmasOfferPopup";
-import { ChristmasPopupConfig, OfferDeal } from "@/lib/types";
-import { formatLKR } from "@/lib/utils";
+import { ChristmasPopupConfig } from "@/lib/types";
+import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
+import { formatLKR, getDiscountPercent } from "@/lib/utils";
 
 export default function AdminOffersPage() {
   const {
     hydrated,
     christmasPopup,
     updateChristmasPopup,
-    offers,
-    addOffer,
-    updateOffer,
-    deleteOffer,
+    products,
+    updateProduct,
     siteContent,
     setChristmasModalOpen,
   } = useStore();
 
   const [popupDraft, setPopupDraft] = useState<ChristmasPopupConfig>(christmasPopup);
-  const [perksText, setPerksText] = useState(christmasPopup.featuredPerks.join("\n"));
+  const [showLibrary, setShowLibrary] = useState(false);
+  const [productSearch, setProductSearch] = useState("");
+  const [filterSelectedOnly, setFilterSelectedOnly] = useState(false);
 
   useEffect(() => {
     if (hydrated) {
       setPopupDraft(christmasPopup);
-      setPerksText(christmasPopup.featuredPerks.join("\n"));
     }
   }, [hydrated, christmasPopup]);
 
-  const [newOffer, setNewOffer] = useState({
-    title: "",
-    subtitle: "",
-    code: "",
-    discountType: "percentage" as OfferDeal["discountType"],
-    discountValue: 10,
-    minOrderLKR: 3000,
-    badge: "LIMITED DEAL",
-    validUntil: "Jan 31, 2027",
-    accentColor: "crimson" as OfferDeal["accentColor"],
-  });
+  const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setPopupDraft((prev) => ({ ...prev, bannerImage: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleSavePopup = (e: React.FormEvent) => {
     e.preventDefault();
-    const perks = perksText
-      .split("\n")
-      .map((l) => l.trim())
-      .filter(Boolean);
-    updateChristmasPopup({
-      ...popupDraft,
-      promoCode: popupDraft.promoCode.trim().toUpperCase(),
-      featuredPerks: perks,
-    });
+    updateChristmasPopup(popupDraft);
   };
 
-  const handleAddOffer = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newOffer.title.trim() || !newOffer.code.trim()) return;
-    addOffer({
-      ...newOffer,
-      code: newOffer.code.trim().toUpperCase(),
-      active: true,
-    });
-    setNewOffer({
-      title: "",
-      subtitle: "",
-      code: "",
-      discountType: "percentage",
-      discountValue: 10,
-      minOrderLKR: 3000,
-      badge: "LIMITED DEAL",
-      validUntil: "Jan 31, 2027",
-      accentColor: "crimson",
-    });
-  };
+  const selectedCount = useMemo(
+    () => products.filter((p) => p.christmasDeal).length,
+    [products]
+  );
 
-  const livePreviewConfig: ChristmasPopupConfig = {
-    ...popupDraft,
-    featuredPerks: perksText
-      .split("\n")
-      .map((l) => l.trim())
-      .filter(Boolean),
-  };
+  const filteredProducts = useMemo(() => {
+    const q = productSearch.trim().toLowerCase();
+    return products.filter((p) => {
+      if (filterSelectedOnly && !p.christmasDeal) return false;
+      if (
+        q &&
+        !(
+          p.name.toLowerCase().includes(q) ||
+          p.sku.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q)
+        )
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [products, productSearch, filterSelectedOnly]);
 
   return (
     <div className="space-y-8">
@@ -101,26 +89,24 @@ export default function AdminOffersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Christmas Popup Studio &amp; Discounts
+            Offers Banner, Popup &amp; Featured Deals
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Design your seasonal Christmas popup banner with live preview and manage active
-            checkout voucher codes.
+            Upload a full promotional offer banner, customize optional text overlays, and choose
+            which products appear on the Offers page.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/offers"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a]"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>View Offers Page</span>
-          </Link>
-        </div>
+        <Link
+          href="/offers"
+          target="_blank"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a] self-start"
+        >
+          <ExternalLink className="h-3.5 w-3.5" />
+          <span>View Live Offers Page</span>
+        </Link>
       </div>
 
-      {/* SECTION 1: CHRISTMAS POPUP STUDIO */}
+      {/* SECTION 1: FULL OFFER BANNER & POPUP STUDIO */}
       <div className="rounded-2xl border border-[#e3e3e3] bg-white p-5 sm:p-6 shadow-2xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ebebeb] pb-4">
           <div className="flex items-center gap-2.5">
@@ -129,11 +115,10 @@ export default function AdminOffersPage() {
             </div>
             <div>
               <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
-                Christmas Offer Popup Banner
+                Full Offer Banner &amp; Popup Uploader
               </h2>
               <p className="text-xs text-[#616161]">
-                Automatically greets storefront shoppers once per session &amp; accessible via the
-                header gift button.
+                Controls both the storefront entry Popup Banner and the top banner on /offers.
               </p>
             </div>
           </div>
@@ -152,160 +137,213 @@ export default function AdminOffersPage() {
             }`}
           >
             <Power className="h-3.5 w-3.5" />
-            <span>{popupDraft.enabled ? "Popup LIVE on Storefront" : "Popup Paused"}</span>
+            <span>{popupDraft.enabled ? "Popup Active" : "Popup Paused"}</span>
           </button>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-          {/* Form Controls */}
-          <form onSubmit={handleSavePopup} className="xl:col-span-5 space-y-3.5">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Visual Theme</label>
-                <select
-                  value={popupDraft.theme}
-                  onChange={(e) =>
-                    setPopupDraft({
-                      ...popupDraft,
-                      theme: e.target.value as ChristmasPopupConfig["theme"],
-                    })
-                  }
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-semibold"
+          {/* Controls */}
+          <form onSubmit={handleSavePopup} className="xl:col-span-5 space-y-4">
+            {/* Banner Upload Box */}
+            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#1a1a1a] flex items-center gap-1.5">
+                  <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+                  <span>Upload Full Offer Banner</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowLibrary((v) => !v)}
+                  className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
                 >
-                  <option value="emerald_gold">Emerald Forest &amp; Gold</option>
-                  <option value="crimson_festive">Royal Crimson Holiday</option>
-                  <option value="midnight_luxury">Midnight Navy &amp; Gold</option>
-                </select>
+                  {showLibrary ? "Hide Store Library" : "Pick from Library"}
+                </button>
               </div>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Top Badge</label>
-                <input
-                  type="text"
-                  value={popupDraft.badgeText}
-                  onChange={(e) => setPopupDraft({ ...popupDraft, badgeText: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-                />
-              </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Main Title</label>
-                <input
-                  type="text"
-                  value={popupDraft.title}
-                  onChange={(e) => setPopupDraft({ ...popupDraft, title: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-                />
+              <div className="flex flex-wrap gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2.5 text-xs font-bold text-white cursor-pointer transition">
+                  <Upload className="h-4 w-4" />
+                  <span>Upload Banner Image (JPG / PNG / WebP)</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleBannerUpload}
+                    className="hidden"
+                  />
+                </label>
               </div>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Discount Callout</label>
-                <input
-                  type="text"
-                  value={popupDraft.highlightText}
-                  onChange={(e) => setPopupDraft({ ...popupDraft, highlightText: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs font-bold"
-                />
-              </div>
-            </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Voucher Code</label>
-                <input
-                  type="text"
-                  value={popupDraft.promoCode}
-                  onChange={(e) => setPopupDraft({ ...popupDraft, promoCode: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs uppercase font-bold"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Extra % Off</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={75}
-                  value={popupDraft.discountPercent}
-                  onChange={(e) =>
-                    setPopupDraft({ ...popupDraft, discountPercent: Number(e.target.value) })
-                  }
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">CTA Button</label>
-                <input
-                  type="text"
-                  value={popupDraft.ctaText}
-                  onChange={(e) => setPopupDraft({ ...popupDraft, ctaText: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Subtitle Message</label>
-              <textarea
-                rows={2}
-                value={popupDraft.subtitle}
-                onChange={(e) => setPopupDraft({ ...popupDraft, subtitle: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-[#303030]">
-                Holiday Perks (one bullet per line)
-              </label>
-              <textarea
-                rows={3}
-                value={perksText}
-                onChange={(e) => setPerksText(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Countdown End Timestamp</label>
               <input
                 type="text"
-                value={popupDraft.endDate}
-                onChange={(e) => setPopupDraft({ ...popupDraft, endDate: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                value={popupDraft.bannerImage}
+                onChange={(e) => setPopupDraft({ ...popupDraft, bannerImage: e.target.value })}
+                placeholder="Or paste banner image path / URL..."
+                className="w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 font-mono text-[11px]"
+              />
+
+              {showLibrary && (
+                <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2">
+                  {ADMIN_IMAGE_LIBRARY.map((img) => (
+                    <button
+                      key={img.url}
+                      type="button"
+                      onClick={() => {
+                        setPopupDraft({ ...popupDraft, bannerImage: img.url });
+                        setShowLibrary(false);
+                      }}
+                      className={`relative aspect-video overflow-hidden rounded-md border-2 bg-slate-900 cursor-pointer ${
+                        popupDraft.bannerImage === img.url
+                          ? "border-[#d4181f]"
+                          : "border-slate-200"
+                      }`}
+                      title={img.label}
+                    >
+                      <img src={img.url} alt={img.label} className="h-full w-full object-cover" />
+                      {popupDraft.bannerImage === img.url && (
+                        <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Banner Display Mode Toggle */}
+            <div className="rounded-xl border border-[#e3e3e3] bg-[#fafafa] p-3.5 space-y-2.5">
+              <label className="flex items-center justify-between gap-3 cursor-pointer">
+                <span className="flex items-center gap-2 text-xs font-bold text-[#1a1a1a]">
+                  <Type className="h-4 w-4 text-[#d4181f]" />
+                  <span>Show Heading &amp; Text Overlay on Banner</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={popupDraft.showOverlayText}
+                  onChange={(e) =>
+                    setPopupDraft({ ...popupDraft, showOverlayText: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-[#1a1a1a]"
+                />
+              </label>
+              <p className="text-[11px] text-[#616161]">
+                Turn <strong>OFF</strong> if your uploaded banner already has all promotional text
+                designed on the image. Turn <strong>ON</strong> to add editable headings below.
+              </p>
+            </div>
+
+            {/* Optional Text Overlay Fields */}
+            {popupDraft.showOverlayText && (
+              <div className="space-y-3 rounded-xl border border-[#e3e3e3] p-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-[#303030]">Top Badge</label>
+                    <input
+                      type="text"
+                      value={popupDraft.badgeText}
+                      onChange={(e) => setPopupDraft({ ...popupDraft, badgeText: e.target.value })}
+                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-[#303030]">Discount Highlight</label>
+                    <input
+                      type="text"
+                      value={popupDraft.highlightText}
+                      onChange={(e) =>
+                        setPopupDraft({ ...popupDraft, highlightText: e.target.value })
+                      }
+                      placeholder="e.g. UP TO 25% OFF"
+                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs font-bold"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-[#303030]">Main Heading</label>
+                  <input
+                    type="text"
+                    value={popupDraft.title}
+                    onChange={(e) => setPopupDraft({ ...popupDraft, title: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-[#303030]">Short Description</label>
+                  <textarea
+                    rows={2}
+                    value={popupDraft.subtitle}
+                    onChange={(e) => setPopupDraft({ ...popupDraft, subtitle: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <label className="flex items-center gap-2 text-xs font-bold text-[#303030] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={popupDraft.showCountdown}
+                      onChange={(e) =>
+                        setPopupDraft({ ...popupDraft, showCountdown: e.target.checked })
+                      }
+                      className="h-4 w-4 accent-[#1a1a1a]"
+                    />
+                    <span>Show Countdown Timer</span>
+                  </label>
+                  {popupDraft.showCountdown && (
+                    <input
+                      type="text"
+                      value={popupDraft.endDate}
+                      onChange={(e) => setPopupDraft({ ...popupDraft, endDate: e.target.value })}
+                      className="w-44 rounded-lg border border-[#d4d4d4] px-2.5 py-1 font-mono text-[11px]"
+                    />
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Action Button Label</label>
+              <input
+                type="text"
+                value={popupDraft.ctaText}
+                onChange={(e) => setPopupDraft({ ...popupDraft, ctaText: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="submit"
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-3 text-xs font-bold text-white transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
-                <span>Save &amp; Publish Popup</span>
+                <span>Save &amp; Publish Banner</span>
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  updateChristmasPopup(livePreviewConfig);
+                  updateChristmasPopup(popupDraft);
                   setChristmasModalOpen(true);
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#d4d4d4] bg-white hover:bg-slate-50 px-4 py-3 text-xs font-bold text-[#1a1a1a] cursor-pointer"
               >
                 <Eye className="h-4 w-4" />
-                <span>Launch Modal</span>
+                <span>Test Popup</span>
               </button>
             </div>
           </form>
 
-          {/* Live Real-Time Interactive Preview */}
+          {/* Live Interactive Preview */}
           <div className="xl:col-span-7">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#616161]">
               <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
-              <span>Real-Time Storefront Popup Preview</span>
+              <span>Real-Time Offer Banner &amp; Popup Preview</span>
             </div>
             <div className="rounded-2xl bg-[#11151c] p-4 sm:p-6 flex justify-center border border-slate-800">
               <ChristmasOfferCard
-                config={livePreviewConfig}
+                config={popupDraft}
                 whatsappNumber={siteContent.whatsappNumber}
                 isPreview={true}
               />
@@ -314,201 +352,149 @@ export default function AdminOffersPage() {
         </div>
       </div>
 
-      {/* SECTION 2: COUPONS & DISCOUNTS MANAGER */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-2xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
-          <div className="border-b border-[#ebebeb] px-5 py-4 flex items-center justify-between">
-            <h2 className="font-display text-base font-bold text-[#1a1a1a]">
-              Active Discount Codes ({offers.length})
+      {/* SECTION 2: SELECT PRODUCTS TO DISPLAY ON OFFERS PAGE */}
+      <div className="rounded-2xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
+        <div className="border-b border-[#ebebeb] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
+              Select Offer Products ({selectedCount} Selected)
             </h2>
-            <span className="text-xs text-[#616161]">Works live in Cart &amp; Checkout</span>
+            <p className="text-xs text-[#616161] mt-0.5">
+              Toggle products below to instantly display or hide them on the storefront{" "}
+              <strong>/offers</strong> page and adjust their special offer prices inline.
+            </p>
           </div>
-          <div className="divide-y divide-[#f1f2f4]">
-            {offers.map((offer) => (
-              <div
-                key={offer.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 hover:bg-[#fafafa]"
-              >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] px-2.5 py-0.5 font-mono text-xs font-bold text-[#f8df9b]">
-                      <Tag className="h-3 w-3" />
-                      {offer.code}
-                    </span>
-                    <span className="text-xs font-bold text-[#1a1a1a]">{offer.title}</span>
-                  </div>
-                  <p className="text-xs text-[#616161]">{offer.subtitle}</p>
-                  <div className="text-[11px] font-mono text-slate-400">
-                    {offer.discountType === "percentage"
-                      ? `${offer.discountValue}% OFF`
-                      : offer.discountType === "fixed"
-                      ? `${formatLKR(offer.discountValue)} OFF`
-                      : "FREE DELIVERY"}{" "}
-                    • Min {formatLKR(offer.minOrderLKR)} • Until {offer.validUntil}
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => updateOffer(offer.id, { active: !offer.active })}
-                    className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase cursor-pointer ${
-                      offer.active
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-slate-200 text-slate-600"
-                    }`}
-                  >
-                    {offer.active ? "Active" : "Paused"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteOffer(offer.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterSelectedOnly((v) => !v)}
+              className={`rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                filterSelectedOnly
+                  ? "bg-emerald-900 text-[#f8df9b]"
+                  : "border border-[#d4d4d4] bg-white text-[#303030] hover:bg-slate-50"
+              }`}
+            >
+              {filterSelectedOnly ? `Showing Selected (${selectedCount})` : "Show Selected Only"}
+            </button>
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={productSearch}
+                onChange={(e) => setProductSearch(e.target.value)}
+                placeholder="Search products to add..."
+                className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-2 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Create New Voucher */}
-        <form
-          onSubmit={handleAddOffer}
-          className="lg:col-span-5 rounded-2xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit shadow-2xs"
-        >
-          <h2 className="font-display text-base font-bold text-[#1a1a1a] flex items-center gap-2">
-            <Plus className="h-4 w-4 text-[#d4181f]" />
-            <span>Create Discount Code</span>
-          </h2>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Code *</label>
-              <input
-                required
-                type="text"
-                value={newOffer.code}
-                onChange={(e) => setNewOffer({ ...newOffer, code: e.target.value })}
-                placeholder="NEWYEAR20"
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs uppercase font-bold"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Badge</label>
-              <input
-                type="text"
-                value={newOffer.badge}
-                onChange={(e) => setNewOffer({ ...newOffer, badge: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-[#303030]">Offer Title *</label>
-            <input
-              required
-              type="text"
-              value={newOffer.title}
-              onChange={(e) => setNewOffer({ ...newOffer, title: e.target.value })}
-              placeholder="e.g. New Year Robotics Flash Deal"
-              className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-[#303030]">Subtitle</label>
-            <input
-              type="text"
-              value={newOffer.subtitle}
-              onChange={(e) => setNewOffer({ ...newOffer, subtitle: e.target.value })}
-              placeholder="Short details for customers..."
-              className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-            />
-          </div>
-
-          <div className="grid grid-cols-3 gap-2.5">
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Type</label>
-              <select
-                value={newOffer.discountType}
-                onChange={(e) =>
-                  setNewOffer({
-                    ...newOffer,
-                    discountType: e.target.value as OfferDeal["discountType"],
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2 py-2 text-xs"
-              >
-                <option value="percentage">% Off</option>
-                <option value="fixed">Fixed LKR</option>
-                <option value="free_delivery">Free Shipping</option>
-              </select>
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Value</label>
-              <input
-                type="number"
-                min={0}
-                value={newOffer.discountValue}
-                onChange={(e) =>
-                  setNewOffer({ ...newOffer, discountValue: Number(e.target.value) })
-                }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-xs"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Min LKR</label>
-              <input
-                type="number"
-                min={0}
-                value={newOffer.minOrderLKR}
-                onChange={(e) =>
-                  setNewOffer({ ...newOffer, minOrderLKR: Number(e.target.value) })
-                }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-xs"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Valid Until</label>
-              <input
-                type="text"
-                value={newOffer.validUntil}
-                onChange={(e) => setNewOffer({ ...newOffer, validUntil: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Card Accent</label>
-              <select
-                value={newOffer.accentColor}
-                onChange={(e) =>
-                  setNewOffer({
-                    ...newOffer,
-                    accentColor: e.target.value as OfferDeal["accentColor"],
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
-              >
-                <option value="emerald">Emerald Festive</option>
-                <option value="crimson">Brand Crimson</option>
-                <option value="obsidian">Obsidian Dark</option>
-                <option value="amber">Warm Gold</option>
-              </select>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-3 text-xs font-bold text-white transition cursor-pointer"
-          >
-            Publish Discount Code
-          </button>
-        </form>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+                <th className="py-3 px-4">Show on Offers</th>
+                <th className="py-3 px-4">Product</th>
+                <th className="py-3 px-4">Offer Price (LKR)</th>
+                <th className="py-3 px-4">Original Price (LKR)</th>
+                <th className="py-3 px-4">Savings</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#f1f2f4] text-xs">
+              {filteredProducts.map((p) => {
+                const disc = getDiscountPercent(p.priceLKR, p.compareAtLKR);
+                return (
+                  <tr
+                    key={p.id}
+                    className={`transition ${
+                      p.christmasDeal ? "bg-emerald-50/40" : "hover:bg-[#fafafa]"
+                    }`}
+                  >
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateProduct(p.id, {
+                            christmasDeal: !p.christmasDeal,
+                            badge: !p.christmasDeal
+                              ? "Special Offer"
+                              : p.badge === "Special Offer" || p.badge === "Christmas Deal"
+                              ? ""
+                              : p.badge,
+                          })
+                        }
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                          p.christmasDeal
+                            ? "bg-emerald-700 text-white shadow-xs"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        }`}
+                      >
+                        {p.christmasDeal ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            <span>On Offer</span>
+                          </>
+                        ) : (
+                          <span>Add to Offers</span>
+                        )}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3 min-w-[220px]">
+                        <img
+                          src={p.images[0]}
+                          alt={p.name}
+                          className="h-11 w-11 rounded-lg border border-slate-200 bg-white object-contain p-1 shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <div className="font-bold text-[#1a1a1a] line-clamp-1">{p.name}</div>
+                          <div className="font-mono text-[11px] text-[#616161]">
+                            {p.sku} • {p.brand}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <input
+                        type="number"
+                        min={0}
+                        value={p.priceLKR}
+                        onChange={(e) =>
+                          updateProduct(p.id, { priceLKR: Math.max(0, Number(e.target.value)) })
+                        }
+                        className="w-28 rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-[#1a1a1a]"
+                      />
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <input
+                        type="number"
+                        min={0}
+                        value={p.compareAtLKR || 0}
+                        onChange={(e) => {
+                          const val = Math.max(0, Number(e.target.value));
+                          updateProduct(p.id, {
+                            compareAtLKR: val > p.priceLKR ? val : undefined,
+                          });
+                        }}
+                        className="w-28 rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 font-mono text-xs text-slate-600"
+                      />
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {disc > 0 ? (
+                        <span className="rounded-md bg-red-50 border border-red-200 px-2 py-1 font-mono text-[11px] font-bold text-[#d4181f]">
+                          -{disc}% ({formatLKR((p.compareAtLKR || 0) - p.priceLKR)})
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-slate-400">Regular price</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

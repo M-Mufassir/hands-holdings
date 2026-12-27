@@ -166,7 +166,7 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 py-5 sm:py-10">
       {/* Breadcrumbs */}
       <nav className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 mb-6">
         <Link href="/" className="hover:text-[#0d1117]">
@@ -501,11 +501,11 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Related Products */}
-      <section className="mt-16 pt-12 border-t border-slate-200">
-        <h2 className="font-display text-2xl font-extrabold text-[#0d1117] mb-6">
+      <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-200">
+        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0d1117] mb-5 sm:mb-6">
           Customers Also Ordered
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {related.map((item) => (
             <ProductCard key={item.id} product={item} />
           ))}

@@ -705,23 +705,17 @@ export const INITIAL_PRODUCTS: Product[] = [
 
 export const INITIAL_CHRISTMAS_POPUP: ChristmasPopupConfig = {
   enabled: true,
+  showOverlayText: true,
   badgeText: "CHRISTMAS & YEAR-END MEGA SALE",
   title: "Unwrap Festive Savings",
   highlightText: "UP TO 25% OFF",
   subtitle:
-    "Celebrate the season with exclusive holiday deals on AKRA Solar Lighting, SHARP Air Conditioners, Pro Welding Tools & School Robotics Kits — plus FREE Negombo delivery!",
-  promoCode: "XMAS2026",
-  discountPercent: 15,
-  ctaText: "Shop Christmas Deals",
+    "Exclusive holiday deals on AKRA Solar Lighting, SHARP Air Conditioners, Pro Welding Tools & School Robotics Kits — plus Same-Day Negombo Delivery.",
+  ctaText: "Explore Special Offers",
   ctaLink: "/offers",
   endDate: "2026-12-31T23:59:59+05:30",
-  theme: "emerald_gold",
+  showCountdown: true,
   bannerImage: "/images/banners/christmas-holiday-offer.webp",
-  featuredPerks: [
-    "Extra 15% OFF sitewide with code XMAS2026",
-    "Same-Day Delivery in Negombo & Island-Wide Courier",
-    "Free AC Health Checkup with every SHARP AC purchase",
-  ],
 };
 
 export const INITIAL_OFFERS: OfferDeal[] = [
@@ -1212,8 +1206,8 @@ export const INITIAL_INQUIRIES: ServiceInquiry[] = [
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementEnabled: true,
   announcementText:
-    "Christmas & Year-End Sale: Up to 25% OFF Lighting, Tools & AC Units • Use code XMAS2026 for extra 15% OFF",
-  announcementCta: "Claim Holiday Offer",
+    "Christmas & Year-End Mega Sale: Up to 25% OFF Lighting, Tools, Robotics & AC Units • Island-Wide Delivery",
+  announcementCta: "View Offers",
   announcementLink: "/offers",
   heroBadge: "Negombo Flagship Store • Sri Lanka · Maldives · U.A.E",
   heroTitle: "Precision Electronics &",
@@ -1222,6 +1216,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
     "From AKRA LED lighting, Arduino robotics, welding equipment, and 5,000+ genuine spare parts to turnkey elevators, escalators, and HVAC engineering — trusted under one roof.",
   heroPrimaryCta: "Shop Electronics",
   heroSecondaryCta: "Engineering Services",
+  heroVideo: "/videos/hero-bg.mp4",
   heroImage: "/images/banners/hands-holding-flagship.webp",
   shopIntroTitle: "Built for Technicians, Contractors, Students & Modern Homes",
   shopIntroBody:

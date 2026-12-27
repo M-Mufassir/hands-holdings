@@ -39,7 +39,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const storeNav = [
     { label: "Banners & Content", href: "/admin/content", icon: ImageIcon },
-    { label: "Offers & Xmas Popup", href: "/admin/offers", icon: Percent },
+    { label: "Offers & Popup Banner", href: "/admin/offers", icon: Percent },
   ];
 
   const handleAdminSearch = (e: React.FormEvent) => {

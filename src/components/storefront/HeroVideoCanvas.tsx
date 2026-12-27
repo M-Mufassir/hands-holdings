@@ -1,0 +1,106 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+
+interface HeroVideoCanvasProps {
+  customVideoUrl?: string;
+  posterUrl?: string;
+  paused?: boolean;
+}
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+export function HeroVideoCanvas({
+  customVideoUrl,
+  posterUrl = "/videos/hero-poster.webp",
+  paused = false,
+}: HeroVideoCanvasProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const [mode, setMode] = useState<"pending" | "desktop" | "mobile" | "poster_only">("pending");
+
+  const isDefaultHero = !customVideoUrl || customVideoUrl === "/videos/hero-bg.mp4";
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+    const saveData = Boolean(conn?.saveData);
+
+    if (prefersReducedMotion || saveData) {
+      setMode("poster_only");
+      return;
+    }
+
+    const isSmallOrSlow =
+      window.innerWidth < 768 ||
+      conn?.effectiveType === "2g" ||
+      conn?.effectiveType === "slow-2g" ||
+      conn?.effectiveType === "3g";
+
+    setMode(isSmallOrSlow ? "mobile" : "desktop");
+  }, []);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || mode === "pending" || mode === "poster_only") return;
+    if (paused) {
+      v.pause();
+    } else {
+      v.play().catch(() => {});
+    }
+  }, [paused, mode]);
+
+  return (
+    <div className="absolute inset-0 h-full w-full overflow-hidden bg-[#090c11]">
+      {/* Layer 1: Exact Frame-1 WebP Poster (~35 KB) — Paints Instantly at 0ms (Zero Flash!) */}
+      <img
+        src={posterUrl}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
+      />
+
+      {/* Layer 2: Adaptive Progressive Video (VP9 WebM primary + Faststart H.264 MP4 fallback) */}
+      {mode !== "pending" && mode !== "poster_only" && (
+        <video
+          key={`${mode}-${customVideoUrl || "default"}`}
+          ref={videoRef}
+          poster={posterUrl}
+          autoPlay={!paused}
+          loop
+          muted
+          playsInline
+          preload="auto"
+          onLoadedData={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.01] transition-opacity duration-500 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {isDefaultHero ? (
+            mode === "mobile" ? (
+              <>
+                <source src="/videos/hero-bg-mobile.webm" type="video/webm" />
+                <source src="/videos/hero-bg-mobile.mp4" type="video/mp4" />
+              </>
+            ) : (
+              <>
+                <source src="/videos/hero-bg.webm" type="video/webm" />
+                <source src="/videos/hero-bg.mp4" type="video/mp4" />
+              </>
+            )
+          ) : (
+            <source src={customVideoUrl} type="video/mp4" />
+          )}
+        </video>
+      )}
+    </div>
+  );
+}
