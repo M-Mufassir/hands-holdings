@@ -188,8 +188,8 @@ export default function ServicesPage() {
       </section>
 
       {/* Regional Footprint Strip */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 px-4 sm:px-6">
+      <section className="bg-techno-stripes-light border-b border-slate-300/85 py-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-3 gap-4 px-4 sm:px-6">
           {[
             {
               country: "Sri Lanka (Headquarters)",
@@ -207,11 +207,11 @@ export default function ServicesPage() {
               scope: "Commercial vertical transport spare parts, technical consulting & B2B project sourcing.",
             },
           ].map((reg) => (
-            <div key={reg.country} className="py-6 md:px-6 first:md:pl-0 last:md:pr-0">
+            <div key={reg.country} className="techno-card rounded-2xl p-5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
                 {reg.country}
               </div>
-              <div className="mt-1 font-display text-base font-bold text-[#0d1117]">{reg.hub}</div>
+              <div className="mt-1 font-display text-base font-bold text-[#0a0e16]">{reg.hub}</div>
               <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{reg.scope}</p>
             </div>
           ))}
@@ -229,11 +229,11 @@ export default function ServicesPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {SOLUTIONS.map((sol) => (
             <div
               key={sol.key}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-[#d4181f]/40 hover:shadow-lg"
+              className="techno-card flex flex-col justify-between rounded-2xl p-6 sm:hover:-translate-y-1"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -270,7 +270,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Air Conditioning & Refrigeration Service Spotlight */}
-      <section id="ac-service" className="bg-white border-y border-slate-200 py-16">
+      <section id="ac-service" className="bg-techno-stripes-light border-y border-slate-300/85 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
@@ -399,7 +399,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="techno-card rounded-3xl p-6 sm:p-8">
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">

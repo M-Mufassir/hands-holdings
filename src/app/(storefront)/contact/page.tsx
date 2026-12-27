@@ -59,17 +59,17 @@ export default function ContactPage() {
       </div>
 
       {/* Contact Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#d4181f]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="techno-card rounded-2xl p-5 space-y-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
             <MapPin className="h-5 w-5" />
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Showroom Address</h3>
           <p className="text-xs text-slate-600 leading-relaxed">{siteContent.address}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+        <div className="techno-card rounded-2xl p-5 space-y-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700">
             <Phone className="h-5 w-5" />
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Direct Hotlines</h3>
@@ -81,8 +81,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
+        <div className="techno-card rounded-2xl p-5 space-y-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 border border-slate-300 text-slate-900">
             <Mail className="h-5 w-5" />
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Email &amp; Web</h3>
@@ -96,8 +96,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+        <div className="techno-card rounded-2xl p-5 space-y-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 border border-amber-200 text-amber-800">
             <Clock className="h-5 w-5" />
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Opening Hours</h3>
@@ -119,7 +119,7 @@ export default function ContactPage() {
 
       {/* Form + Negombo Map */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-6 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+        <div className="techno-card lg:col-span-6 rounded-3xl p-6 sm:p-8">
           <h2 className="font-display text-xl font-extrabold text-[#0d1117] mb-1">
             Send a Direct Message
           </h2>
@@ -237,7 +237,7 @@ export default function ContactPage() {
 
         {/* Map Embed + Showroom Visual */}
         <div className="lg:col-span-6 space-y-5">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
+          <div className="techno-card overflow-hidden rounded-3xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
               <div>
                 <div className="text-xs font-bold text-[#0d1117]">

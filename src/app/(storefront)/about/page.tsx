@@ -97,28 +97,28 @@ export default function AboutPage() {
       </section>
 
       {/* Metrics */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 py-8 sm:py-10">
+      <section className="bg-techno-stripes-light border-b border-slate-300/85 py-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
             { num: "3 Nations", label: "Operations in Sri Lanka, Maldives & U.A.E" },
             { num: "25 Districts", label: "Island-Wide Express Courier Coverage" },
             { num: "24/7", label: "Elevator & AC Technical Support Response" },
           ].map((m) => (
-            <div key={m.label} className="text-center lg:text-left">
-              <div className="font-display text-2xl sm:text-4xl font-extrabold text-[#0d1117]">
+            <div key={m.label} className="techno-card rounded-2xl p-4 sm:p-5 text-center lg:text-left">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0a0e16]">
                 {m.num}
               </div>
-              <div className="mt-1 text-xs sm:text-sm font-medium text-slate-500">{m.label}</div>
+              <div className="mt-1 text-xs sm:text-sm font-medium text-slate-600">{m.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* Dual Business Pillars */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 space-y-4">
+          <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#d4181f]">
               <Cpu className="h-6 w-6" />
             </div>
@@ -145,7 +145,7 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 space-y-4">
+          <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d1117] text-white">
               <Building2 className="h-6 w-6" />
             </div>
@@ -194,7 +194,7 @@ export default function AboutPage() {
               desc: "Our counter and WhatsApp engineers help you pick the exact transistor, cable gauge, or BTU capacity before you spend a rupee.",
             },
           ].map((v) => (
-            <div key={v.title} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <div key={v.title} className="techno-card rounded-2xl p-5 sm:p-6">
               <v.icon className="h-6 w-6 text-[#d4181f] mb-3" />
               <h3 className="font-display text-base font-bold text-[#0d1117]">{v.title}</h3>
               <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{v.desc}</p>
@@ -203,7 +203,7 @@ export default function AboutPage() {
         </div>
 
         {/* Trusted Partner Brands */}
-        <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 text-center">
+        <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-center">
           <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-5">
             Brands Stocked &amp; Supported by {siteContent.storeName}
           </div>

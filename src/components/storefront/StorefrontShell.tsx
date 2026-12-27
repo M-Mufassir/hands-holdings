@@ -88,10 +88,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const totalAdminAlerts = unreadOrdersCount + unreadInquiriesCount;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f9fb] pb-16 md:pb-0 overflow-x-clip">
+    <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
       {/* Editable Announcement Bar */}
       {siteContent.announcementEnabled && (
-        <div className="relative bg-gradient-to-r from-[#0c3b2e] via-[#0d1117] to-[#5e0c10] text-white">
+        <div className="relative bg-gradient-to-r from-[#090d14] via-[#131b29] to-[#4a0b10] text-white border-b border-white/10">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 py-2 text-[11px] sm:text-xs">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#f5d073]" />
@@ -121,8 +121,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Main Sticky Header — Balanced Spacing Across Mobile, Laptop & Wide Desktop */}
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/94 backdrop-blur-xl">
+      {/* Main Sticky Header — Sleek Metallic Frosted Techno Bar */}
+      <header className="sticky top-0 z-50 border-b border-slate-300/85 bg-[#f7f9fc]/92 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
             {/* Logo */}
@@ -374,8 +374,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
-      {/* Modern Architectural Footer */}
-      <footer className="mt-14 sm:mt-16 bg-[#0d1117] text-slate-300 border-t border-slate-800">
+      {/* Modern Architectural Techno Footer */}
+      <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/60">
         <div className="border-b border-white/10">
           <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 py-7 sm:py-8">
             <div className="flex items-start gap-2.5 sm:gap-3">

@@ -7,9 +7,9 @@
 
   --color-brand-crimson: #d4181f;
   --color-brand-crimson-dark: #b11218;
-  --color-brand-obsidian: #0d1117;
-  --color-brand-slate: #161d29;
-  --color-surface-canvas: #f8f9fb;
+  --color-brand-obsidian: #0a0e16;
+  --color-brand-slate: #131b29;
+  --color-surface-canvas: #e9eef5;
   --color-admin-canvas: #f1f2f4;
 }
 
@@ -21,7 +21,7 @@
   }
 
   body {
-    background-color: #f8f9fb;
+    background-color: #e9eef5;
     color: #0d1117;
     font-family: var(--font-sans);
   }
@@ -29,6 +29,125 @@
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+}
+
+/* === TECHNO CANVAS & STRIPE BACKGROUND EFFECTS === */
+
+/* Light engineered blueprint grid + diagonal subtle metallic sheen */
+.bg-techno-canvas {
+  background-color: #e9eef5;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(212, 24, 31, 0.06), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(15, 23, 42, 0.07), transparent 38%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Precision diagonal stripe band (light cool steel) */
+.bg-techno-stripes-light {
+  background-color: #e2e8f2;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(15, 23, 42, 0.032) 0px,
+      rgba(15, 23, 42, 0.032) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    radial-gradient(circle at 80% 0%, rgba(212, 24, 31, 0.07), transparent 45%),
+    linear-gradient(180deg, #e7edf6 0%, #dde5f0 100%);
+}
+
+/* Deep carbon dark techno surface with subtle circuit grid + diagonal stripes */
+.bg-techno-dark {
+  background-color: #090d14;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(212, 24, 31, 0.16), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.10), transparent 42%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, auto, 44px 44px, 44px 44px;
+}
+
+/* === COLOR-SHADED OUTLINED TECHNO CARDS === */
+
+/* Light mode card with clear metallic shading & crisp visible outline */
+.techno-card {
+  background: linear-gradient(165deg, #ffffff 0%, #f6f9fd 60%, #edf2f9 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.58);
+  box-shadow:
+    0 4px 16px -4px rgba(15, 23, 42, 0.09),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.techno-card:hover {
+  border-color: rgba(212, 24, 31, 0.58);
+  box-shadow:
+    0 16px 34px -12px rgba(15, 23, 42, 0.18),
+    0 4px 14px -4px rgba(212, 24, 31, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Dark mode glass/carbon card with bright hairline outline */
+.techno-card-dark {
+  background: linear-gradient(165deg, rgba(22, 30, 46, 0.92) 0%, rgba(12, 17, 27, 0.96) 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.26);
+  box-shadow:
+    0 12px 30px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.techno-card-dark:hover {
+  border-color: rgba(212, 24, 31, 0.65);
+  box-shadow:
+    0 18px 36px -10px rgba(0, 0, 0, 0.7),
+    0 0 24px -6px rgba(212, 24, 31, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle product stage radial & grid backdrop inside cards */
+.product-stage-bg {
+  background-color: #eef3f9;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(226, 234, 245, 0.7) 75%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+/* Horizontal techno ticker marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @keyframes floatSlow {
@@ -113,9 +232,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #94a3b8;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #64748b;
 }

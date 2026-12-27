@@ -68,7 +68,7 @@ export default function GalleryPage() {
             key={item.id}
             type="button"
             onClick={() => setSelectedIndex(idx)}
-            className="group relative flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white text-left shadow-xs transition sm:hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+            className="techno-card group relative flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl text-left sm:hover:-translate-y-1 cursor-pointer"
           >
             <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden bg-slate-900">
               <img

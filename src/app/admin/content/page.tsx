@@ -363,7 +363,7 @@ export default function AdminContentPage() {
                   playsInline
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090c11] via-[#090c11]/70 to-[#090c11]/20" />
+                <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#080b10]/95 via-[#080b10]/45 to-transparent" />
                 <div className="relative z-10 p-5 space-y-2">
                   <span className="inline-block rounded-full bg-black/45 border border-white/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-200">
                     {contentForm.heroBadge}

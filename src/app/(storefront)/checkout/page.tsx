@@ -245,7 +245,7 @@ export default function CheckoutPage() {
         {/* Left: Customer, Delivery, Payment */}
         <div className="lg:col-span-7 space-y-6">
           {/* 1. Customer Information */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+          <div className="techno-card rounded-2xl p-6 space-y-4">
             <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
                 1
@@ -293,7 +293,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* 2. Delivery / Pickup */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+          <div className="techno-card rounded-2xl p-6 space-y-4">
             <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
                 2
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* 3. Payment Method */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+          <div className="techno-card rounded-2xl p-6 space-y-4">
             <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
                 3
@@ -500,7 +500,7 @@ export default function CheckoutPage() {
 
         {/* Right: Sticky Summary */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs">
+          <div className="techno-card sticky top-24 rounded-2xl p-6 space-y-5">
             <h2 className="font-display text-lg font-bold text-[#0d1117]">Order Summary</h2>
 
             <div className="space-y-3 max-h-72 overflow-y-auto pr-1">

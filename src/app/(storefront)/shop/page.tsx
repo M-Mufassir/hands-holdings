@@ -249,7 +249,7 @@ function ShopCatalogContent() {
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-6 py-5 sm:py-10">
       {/* Blended Sleek Shop Header — Compact on Mobile so Products Appear Immediately */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0d1117] p-5 sm:p-10 text-white mb-5 sm:mb-8">
+      <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-slate-700/80 p-5 sm:p-10 text-white mb-5 sm:mb-7 shadow-xl">
         <div className="pointer-events-none absolute inset-0">
           <img
             src="/images/banners/hands-holding-flagship.webp"
@@ -335,7 +335,7 @@ function ShopCatalogContent() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-24 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+          <div className="techno-card sticky top-24 rounded-2xl p-5">
             {FilterPanel}
           </div>
         </aside>
@@ -343,7 +343,7 @@ function ShopCatalogContent() {
         {/* Main Products Grid */}
         <div className="lg:col-span-9">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 mb-5">
+          <div className="techno-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5 mb-5">
             <div className="flex items-center gap-2">
               <button
                 type="button"

@@ -40,7 +40,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#f8f9fb] text-[#0d1117] antialiased selection:bg-[#d4181f]/15 selection:text-[#d4181f]">
+      <body className="min-h-screen bg-[#e9eef5] text-[#0d1117] antialiased selection:bg-[#d4181f]/15 selection:text-[#d4181f]">
         <StoreProvider>
           {children}
           <GlobalToast />

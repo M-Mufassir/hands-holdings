@@ -195,7 +195,7 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* Gallery */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="techno-card product-stage-bg relative aspect-square overflow-hidden rounded-3xl p-6">
             <img
               src={product.images[activeImage] || product.images[0]}
               alt={product.name}
@@ -288,7 +288,7 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Delivery & Quantity Arrangement Box */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
+          <div className="techno-card rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Arrange Quantity &amp; Delivery
@@ -478,8 +478,8 @@ export default function ProductDetailPage() {
 
           {/* Technical Specifications */}
           {product.specs.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-              <div className="border-b border-slate-100 bg-slate-50 px-5 py-3.5 font-display text-sm font-bold text-[#0d1117]">
+            <div className="techno-card rounded-2xl overflow-hidden">
+              <div className="border-b border-slate-300/70 bg-slate-200/60 px-5 py-3.5 font-display text-sm font-bold text-[#0a0e16]">
                 Technical Specifications
               </div>
               <div className="divide-y divide-slate-100">
