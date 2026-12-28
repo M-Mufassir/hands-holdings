@@ -12,7 +12,6 @@ import {
   MapPin,
   MessageCircle,
   Sparkles,
-  LayoutDashboard,
   Gift,
   ChevronRight,
   Clock,
@@ -51,8 +50,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
     setCartOpen,
     christmasPopup,
     setChristmasModalOpen,
-    unreadOrdersCount,
-    unreadInquiriesCount,
   } = useStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -84,8 +81,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
     setMobileMenuOpen(false);
     router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
   };
-
-  const totalAdminAlerts = unreadOrdersCount + unreadInquiriesCount;
 
   return (
     <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
@@ -232,20 +227,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
               </button>
 
-              <Link
-                href="/admin"
-                className="relative hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition"
-                title="Store Admin Portal"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5 text-slate-600" />
-                <span>Admin</span>
-                {totalAdminAlerts > 0 && (
-                  <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#d4181f] px-1 text-[10px] font-bold text-white">
-                    {totalAdminAlerts}
-                  </span>
-                )}
-              </Link>
-
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
@@ -358,14 +339,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 );
               })}
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-1.5 rounded-xl bg-[#0d1117] px-3.5 py-2.5 text-sm font-semibold text-white"
-              >
-                <LayoutDashboard className="h-4 w-4" />
-                <span>Admin Portal</span>
-              </Link>
             </div>
           </div>
         )}
@@ -446,13 +419,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>WhatsApp Hotline</span>
               </a>
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5" />
-                <span>Admin Panel</span>
-              </Link>
             </div>
           </div>
 

@@ -140,6 +140,13 @@ dist
 !.yarn/sdks
 !.yarn/versions
 
+# SQLite local database & runtime uploads
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+uploads/
+
 # Vite files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

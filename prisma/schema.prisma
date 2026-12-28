@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         String   @default("SUPER_ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id          String  @id
+  name        String
+  slug        String  @unique
+  description String
+  shortTag    String
+  image       String
+  featured    Boolean @default(true)
+  sortOrder   Int     @default(0)
+}
+
+model Product {
+  id               String   @id
+  sku              String   @unique
+  name             String
+  slug             String   @unique
+  categorySlug     String
+  brand            String
+  priceLKR         Int
+  compareAtLKR     Int?
+  stock            Int      @default(0)
+  status           String   @default("active")
+  availability     String   @default("in_stock")
+  badge            String   @default("")
+  featured         Boolean  @default(false)
+  christmasDeal    Boolean  @default(false)
+  warranty         String   @default("1 Year Warranty")
+  shortDescription String
+  description      String
+  imagesJson       String   @default("[]")
+  specsJson        String   @default("[]")
+  rating           Float    @default(4.8)
+  reviewCount      Int      @default(12)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Order {
+  id             String      @id
+  orderNumber    String      @unique
+  source         String      @default("storefront")
+  customerName   String
+  phone          String
+  email          String?
+  address        String
+  city           String
+  district       String
+  deliveryMethod String      @default("delivery")
+  deliveryDate   String?
+  deliveryNotes  String?
+  courier        String?
+  trackingNumber String?
+  paymentMethod  String      @default("COD")
+  paymentStatus  String      @default("pending")
+  orderStatus    String      @default("pending")
+  subtotalLKR    Int
+  discountLKR    Int         @default(0)
+  promoCode      String?
+  deliveryFeeLKR Int         @default(0)
+  totalLKR       Int
+  isReadByAdmin  Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  sku       String
+  name      String
+  image     String
+  priceLKR  Int
+  quantity  Int
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model ServiceInquiry {
+  id               String   @id
+  ticketNumber     String   @unique
+  companyName      String
+  contactPerson    String
+  phone            String
+  email            String
+  region           String   @default("Sri Lanka")
+  serviceType      String
+  requestType      String
+  projectLocation  String
+  floorsOrCapacity String?
+  details          String
+  status           String   @default("new")
+  assignedTeam     String?
+  adminNotes       String?
+  isReadByAdmin    Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model PromoBanner {
+  id        String   @id
+  tag       String
+  title     String
+  subtitle  String
+  ctaText   String
+  ctaLink   String
+  image     String
+  active    Boolean  @default(true)
+  position  String   @default("mid_page")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id        String   @id
+  title     String
+  category  String
+  caption   String
+  image     String
+  createdAt DateTime @default(now())
+}
+
+model OfferPopupConfig {
+  id              String   @id @default("default")
+  enabled         Boolean  @default(true)
+  showOverlayText Boolean  @default(true)
+  badgeText       String
+  title           String
+  highlightText   String
+  subtitle        String
+  ctaText         String
+  ctaLink         String
+  endDate         String
+  showCountdown   Boolean  @default(true)
+  bannerImage     String
+  updatedAt       DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                  String   @id @default("default")
+  announcementEnabled Boolean  @default(true)
+  announcementText    String
+  announcementCta     String
+  announcementLink    String
+  heroBadge           String
+  heroTitle           String
+  heroHighlight       String
+  heroSubtitle        String
+  heroPrimaryCta      String
+  heroSecondaryCta    String
+  heroVideo           String   @default("/videos/hero-bg.mp4")
+  heroImage           String
+  shopIntroTitle      String
+  shopIntroBody       String
+  storeName           String
+  tagline             String
+  whatsappNumber      String
+  secondaryPhone      String
+  servicePhone        String
+  altMobile           String
+  email               String
+  address             String
+  openingHours        String
+  deliveryRatesJson   String
+  bankDetailsJson     String
+  updatedAt           DateTime @updatedAt
+}

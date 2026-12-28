@@ -31,10 +31,14 @@ export default function AdminContentPage() {
     gallery,
     addGalleryItem,
     deleteGalleryItem,
+    uploadMedia,
   } = useStore();
 
   const [tab, setTab] = useState<"hero" | "banners" | "gallery">("hero");
   const [contentForm, setContentForm] = useState(siteContent);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [uploadingBanner, setUploadingBanner] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
 
   useEffect(() => {
     if (hydrated) {
@@ -79,28 +83,40 @@ export default function AdminContentPage() {
     updateSiteContent(contentForm);
   };
 
-  const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setNewBanner((prev) => ({ ...prev, image: reader.result as string }));
-      }
-    };
-    reader.readAsDataURL(file);
+    setUploadingVideo(true);
+    const res = await uploadMedia(file, "videos");
+    if (res?.url) {
+      setContentForm((prev) => ({ ...prev, heroVideo: res.url }));
+    }
+    setUploadingVideo(false);
+    e.target.value = "";
   };
 
-  const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleBannerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setNewGallery((prev) => ({ ...prev, image: reader.result as string }));
-      }
-    };
-    reader.readAsDataURL(file);
+    setUploadingBanner(true);
+    const res = await uploadMedia(file, "banners");
+    if (res?.url) {
+      setNewBanner((prev) => ({ ...prev, image: res.url }));
+    }
+    setUploadingBanner(false);
+    e.target.value = "";
+  };
+
+  const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingGallery(true);
+    const res = await uploadMedia(file, "gallery");
+    if (res?.url) {
+      setNewGallery((prev) => ({ ...prev, image: res.url }));
+    }
+    setUploadingGallery(false);
+    e.target.value = "";
   };
 
   const handleAddBanner = (e: React.FormEvent) => {
@@ -238,13 +254,28 @@ export default function AdminContentPage() {
                 <Film className="h-4 w-4 text-[#d4181f]" />
                 <span>Home Hero Video &amp; Bottom Headings</span>
               </h2>
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Background Video Path / URL</label>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-bold text-[#303030]">
+                    Background Video Path / Upload (Auto-Optimized Faststart MP4)
+                  </label>
+                  <label className="inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] hover:bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer transition">
+                    <Upload className="h-3 w-3" />
+                    <span>{uploadingVideo ? "Optimizing Video..." : "Upload Video"}</span>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      disabled={uploadingVideo}
+                      onChange={handleVideoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
                 <input
                   type="text"
                   value={contentForm.heroVideo || "/videos/hero-bg.mp4"}
                   onChange={(e) => setContentForm({ ...contentForm, heroVideo: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                  className="w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
                 />
               </div>
               <div>
@@ -514,10 +545,11 @@ export default function AdminContentPage() {
                 <label className="text-xs font-bold text-[#303030]">Banner Image</label>
                 <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
                   <Upload className="h-3 w-3" />
-                  <span>Upload File</span>
+                  <span>{uploadingBanner ? "Optimizing..." : "Upload WebP"}</span>
                   <input
                     type="file"
                     accept="image/*"
+                    disabled={uploadingBanner}
                     onChange={handleBannerUpload}
                     className="hidden"
                   />
@@ -635,10 +667,11 @@ export default function AdminContentPage() {
                 <label className="text-xs font-bold text-[#303030]">Select or Upload Image</label>
                 <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
                   <Upload className="h-3 w-3" />
-                  <span>Upload</span>
+                  <span>{uploadingGallery ? "Optimizing..." : "Upload WebP"}</span>
                   <input
                     type="file"
                     accept="image/*"
+                    disabled={uploadingGallery}
                     onChange={handleGalleryUpload}
                     className="hidden"
                   />

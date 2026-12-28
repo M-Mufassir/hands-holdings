@@ -210,13 +210,6 @@ export function QuickViewModal() {
                   >
                     Continue Shopping
                   </button>
-                  <Link
-                    href="/admin/orders"
-                    onClick={resetAndClose}
-                    className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                  >
-                    Track in Admin Orders
-                  </Link>
                 </div>
               </div>
             ) : (

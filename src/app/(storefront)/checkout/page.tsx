@@ -12,7 +12,6 @@ import {
   MessageCircle,
   ArrowLeft,
   ShieldCheck,
-  LayoutDashboard,
   ShoppingBag,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -134,9 +133,8 @@ export default function CheckoutPage() {
             Thank You, {placedOrder.customerName}!
           </h1>
           <p className="mt-2 text-sm text-slate-600 max-w-lg mx-auto">
-            Your order has been received and automatically logged into the Hands Holding Dispatch
-            &amp; Admin Dashboard. Our Negombo team will reach out on{" "}
-            <strong className="font-mono text-[#0d1117]">{placedOrder.phone}</strong> to finalize
+            Your order has been received by Hands Holding Dispatch. Our Negombo team will reach out
+            on <strong className="font-mono text-[#0d1117]">{placedOrder.phone}</strong> to finalize
             delivery.
           </p>
 
@@ -188,13 +186,6 @@ export default function CheckoutPage() {
               <MessageCircle className="h-4 w-4" />
               <span>Send Receipt on WhatsApp</span>
             </a>
-            <Link
-              href="/admin/orders"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3.5 text-sm font-bold text-[#0d1117] transition"
-            >
-              <LayoutDashboard className="h-4 w-4" />
-              <span>View Live in Admin Panel</span>
-            </Link>
             <Link
               href="/shop"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-5 py-3.5 text-sm font-bold text-white transition"
@@ -562,7 +553,7 @@ export default function CheckoutPage() {
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Instant Admin Dispatch Sync • Genuine Hands Holding Warranty</span>
+              <span>Fast Negombo Dispatch • Genuine Hands Holding Warranty</span>
             </div>
           </div>
         </div>

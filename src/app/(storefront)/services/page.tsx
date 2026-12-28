@@ -16,7 +16,6 @@ import {
   Phone,
   ShieldCheck,
   Clock,
-  LayoutDashboard,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { RequestType, ServiceInquiry, ServiceType } from "@/lib/types";
@@ -360,9 +359,9 @@ export default function ServicesPage() {
               Request a Technical Quotation or Urgent Repair
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Submit your project or maintenance details below. Your request is automatically logged
-              into the Hands Holding Engineering Admin Panel with a tracking ticket, and you can
-              fast-track it directly via WhatsApp.
+              Submit your project or maintenance details below. Your request is logged with a
+              dedicated tracking ticket by our Engineering Desk, and you can fast-track it directly
+              via WhatsApp.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -414,8 +413,8 @@ export default function ServicesPage() {
                   <p className="text-sm text-slate-600 max-w-md mx-auto">
                     Thank you, <strong>{submitted.contactPerson}</strong>. Our engineering
                     coordinators have received your{" "}
-                    <strong>{submitted.serviceType.replace(/_/g, " ")}</strong> inquiry in the
-                    Admin Portal.
+                    <strong>{submitted.serviceType.replace(/_/g, " ")}</strong> inquiry and will
+                    respond promptly.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center pt-3">
                     <a
@@ -430,13 +429,6 @@ export default function ServicesPage() {
                       <MessageCircle className="h-4 w-4" />
                       <span>Fast-Track on WhatsApp</span>
                     </a>
-                    <Link
-                      href="/admin/inquiries"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-[#0d1117] hover:bg-slate-50"
-                    >
-                      <LayoutDashboard className="h-4 w-4" />
-                      <span>View Lead in Admin</span>
-                    </Link>
                     <button
                       type="button"
                       onClick={() => {

@@ -124,7 +124,7 @@ export default function ContactPage() {
             Send a Direct Message
           </h2>
           <p className="text-xs text-slate-500 mb-6">
-            Your message routes instantly into the Hands Holding Admin inbox.
+            Send your inquiry directly to our Negombo sales &amp; technical support desk.
           </p>
 
           {sentTicket ? (

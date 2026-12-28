@@ -30,10 +30,12 @@ export default function AdminOffersPage() {
     updateProduct,
     siteContent,
     setChristmasModalOpen,
+    uploadMedia,
   } = useStore();
 
   const [popupDraft, setPopupDraft] = useState<ChristmasPopupConfig>(christmasPopup);
   const [showLibrary, setShowLibrary] = useState(false);
+  const [uploadingBanner, setUploadingBanner] = useState(false);
   const [productSearch, setProductSearch] = useState("");
   const [filterSelectedOnly, setFilterSelectedOnly] = useState(false);
 
@@ -43,16 +45,16 @@ export default function AdminOffersPage() {
     }
   }, [hydrated, christmasPopup]);
 
-  const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleBannerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setPopupDraft((prev) => ({ ...prev, bannerImage: reader.result as string }));
-      }
-    };
-    reader.readAsDataURL(file);
+    setUploadingBanner(true);
+    const res = await uploadMedia(file, "banners");
+    if (res?.url) {
+      setPopupDraft((prev) => ({ ...prev, bannerImage: res.url }));
+    }
+    setUploadingBanner(false);
+    e.target.value = "";
   };
 
   const handleSavePopup = (e: React.FormEvent) => {
@@ -163,10 +165,15 @@ export default function AdminOffersPage() {
               <div className="flex flex-wrap gap-2">
                 <label className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2.5 text-xs font-bold text-white cursor-pointer transition">
                   <Upload className="h-4 w-4" />
-                  <span>Upload Banner Image (JPG / PNG / WebP)</span>
+                  <span>
+                    {uploadingBanner
+                      ? "Compressing to WebP & Uploading..."
+                      : "Upload Banner Image (Auto-Optimized WebP)"}
+                  </span>
                   <input
                     type="file"
                     accept="image/*"
+                    disabled={uploadingBanner}
                     onChange={handleBannerUpload}
                     className="hidden"
                   />

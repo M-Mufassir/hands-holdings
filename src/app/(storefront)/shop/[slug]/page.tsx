@@ -381,12 +381,8 @@ export default function ProductDetailPage() {
                     Order Request Logged: <span className="font-mono">{submittedOrderRef}</span>
                   </div>
                   <p>
-                    Your order has been routed straight to our Negombo dispatch dashboard. You can
-                    also track or manage it in the{" "}
-                    <Link href="/admin/orders" className="underline font-bold">
-                      Admin Orders Panel
-                    </Link>
-                    .
+                    Your order has been received by our Negombo dispatch team. We will contact you
+                    shortly to confirm delivery timing.
                   </p>
                 </div>
               </div>

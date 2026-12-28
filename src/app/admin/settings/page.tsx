@@ -1,12 +1,30 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Save, RotateCcw, Phone, Truck, Building, Store } from "lucide-react";
+import {
+  Save,
+  Phone,
+  Truck,
+  Building,
+  Store,
+  ShieldCheck,
+  KeyRound,
+  AlertCircle,
+  CheckCircle2,
+} from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 
 export default function AdminSettingsPage() {
-  const { hydrated, siteContent, updateSiteContent, resetStoreData } = useStore();
+  const { hydrated, siteContent, updateSiteContent, showToast } = useStore();
   const [form, setForm] = useState(siteContent);
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwdStatus, setPwdStatus] = useState<{ type: "error" | "success"; msg: string } | null>(
+    null
+  );
+  const [changingPwd, setChangingPwd] = useState(false);
 
   useEffect(() => {
     if (hydrated) {
@@ -19,18 +37,57 @@ export default function AdminSettingsPage() {
     updateSiteContent(form);
   };
 
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwdStatus(null);
+    if (newPassword.length < 6) {
+      setPwdStatus({ type: "error", msg: "New password must be at least 6 characters." });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwdStatus({ type: "error", msg: "New password and confirmation do not match." });
+      return;
+    }
+    setChangingPwd(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string; message?: string };
+      if (!res.ok) {
+        setPwdStatus({ type: "error", msg: data.error || "Failed to update password." });
+      } else {
+        setPwdStatus({
+          type: "success",
+          msg: data.message || "Admin password updated in SQLite.",
+        });
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirmPassword("");
+        showToast("Admin password updated securely!");
+      }
+    } catch {
+      setPwdStatus({ type: "error", msg: "Network error updating password." });
+    } finally {
+      setChangingPwd(false);
+    }
+  };
+
   return (
     <div className="max-w-4xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-          Store Settings &amp; Essentials
+          Store Settings &amp; Admin Security
         </h1>
         <p className="text-xs sm:text-sm text-[#616161]">
-          Manage business contact numbers, WhatsApp checkout destination, delivery fee rules, and
-          bank transfer details.
+          Manage business contact numbers, WhatsApp checkout destination, delivery fees, bank
+          transfer details, and your Admin password.
         </p>
       </div>
 
+      {/* Store Settings Form */}
       <form onSubmit={handleSave} className="space-y-5">
         {/* Store Identity */}
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
@@ -274,25 +331,101 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        {/* Action Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => {
-              resetStoreData();
-            }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white hover:bg-red-50 px-4 py-2.5 text-xs font-bold text-red-700 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Restore Factory Catalog &amp; Content</span>
-          </button>
-
+        <div className="flex justify-end">
           <button
             type="submit"
             className="inline-flex items-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-3 text-xs font-bold text-white shadow-sm transition cursor-pointer"
           >
             <Save className="h-4 w-4" />
-            <span>Save All Settings</span>
+            <span>Save Store Settings to Database</span>
+          </button>
+        </div>
+      </form>
+
+      {/* Admin Security — Change Password (Authenticated Admin Only!) */}
+      <form
+        onSubmit={handleChangePassword}
+        className="rounded-xl border border-[#e3e3e3] bg-white p-5 sm:p-6 space-y-4 shadow-2xs"
+      >
+        <div className="flex items-start justify-between gap-3 border-b border-[#ebebeb] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1a1a1a] text-white">
+              <KeyRound className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+                Admin Account Security — Reset Password
+              </h2>
+              <p className="text-xs text-[#616161]">
+                Passwords are stored with salted scrypt hashes in SQLite. Only a signed-in Admin
+                (or developer server CLI) can update credentials.
+              </p>
+            </div>
+          </div>
+          <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+        </div>
+
+        {pwdStatus && (
+          <div
+            className={`flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+              pwdStatus.type === "error"
+                ? "border-red-200 bg-red-50 text-red-800"
+                : "border-emerald-200 bg-emerald-50 text-emerald-800"
+            }`}
+          >
+            {pwdStatus.type === "error" ? (
+              <AlertCircle className="h-4 w-4 shrink-0" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            )}
+            <span>{pwdStatus.msg}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="text-xs font-bold text-[#303030]">Current Password *</label>
+            <input
+              required
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-bold text-[#303030]">New Password *</label>
+            <input
+              required
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="Min 6 characters"
+              className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-bold text-[#303030]">Confirm New Password *</label>
+            <input
+              required
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter new password"
+              className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={changingPwd}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 px-5 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+          >
+            <KeyRound className="h-3.5 w-3.5" />
+            <span>{changingPwd ? "Updating..." : "Update Admin Password"}</span>
           </button>
         </div>
       </form>
