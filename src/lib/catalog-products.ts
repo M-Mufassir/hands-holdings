@@ -38,7 +38,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Digital 3-pin temperature (0–50°C) & relative humidity (20–90% RH) sensor PCB module.",
     description: "Reliable calibrated digital signal output sensor widely used in Sri Lankan school STEM weather stations, greenhouse controllers, and Arduino/ESP32 IoT monitoring systems. Built-in pull-up resistor on PCB for direct 3.3V–5V interfacing.",
-    image: "/images/products/catalog/01302-dht11-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01302-dht11-sensor.webp",
     specs: [
       { label: "Item Code", value: "01302" },
       { label: "Operating Voltage", value: "3.3V – 5V DC" },
@@ -59,7 +59,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 75,
     shortDescription: "High-accuracy wide-range (-40 to +80°C, 0–100% RH) digital sensor module for precision IoT.",
     description: "Upgrade from DHT11 with higher precision and full 0–100% relative humidity measurement. Ideal for incubators, server room monitoring, cold storage, and university IoT prototypes.",
-    image: "/images/products/catalog/01478-dht22-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01478-dht22-sensor.webp",
     specs: [
       { label: "Item Code", value: "01478" },
       { label: "Operating Voltage", value: "3.3V – 5.5V DC" },
@@ -79,7 +79,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 140,
     shortDescription: "Analog trace water level and leak detector board for tank automation & rain alarms.",
     description: "Cost-effective exposed-trace PCB sensor that outputs an analog voltage proportional to water depth. Simple 3-pin (+, -, S) connection to any Arduino, ESP32, or PIC ADC input.",
-    image: "/images/products/catalog/01256-water-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01256-water-sensor.webp",
     specs: [
       { label: "Item Code", value: "01256" },
       { label: "Operating Voltage", value: "3V – 5V DC" },
@@ -99,7 +99,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 65,
     shortDescription: "High-sensitivity methane (CH4) and natural gas leak detector module with AO/DO outputs.",
     description: "Designed for kitchen gas safety alarms, biogas monitoring, and industrial leak prototypes. Features an onboard LM393 comparator with sensitivity potentiometer plus both analog and digital outputs.",
-    image: "/images/products/catalog/01211-gas-mq4.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530844/hands-holding/seed/products/catalog/01211-gas-mq4.webp",
     specs: [
       { label: "Item Code", value: "01211" },
       { label: "Target Gas", value: "Methane (CH4), Natural Gas, CNG" },
@@ -120,7 +120,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 72,
     shortDescription: "Detects NH3, NOx, benzene, smoke & CO2 air quality variations for smart environmental projects.",
     description: "Versatile air quality monitoring sensor module with adjustable threshold potentiometer and LED status indicator. Ideal for smart home air purifiers and environmental STEM exhibitions.",
-    image: "/images/products/catalog/01551-gas-mq135.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01551-gas-mq135.webp",
     specs: [
       { label: "Item Code", value: "01551" },
       { label: "Detectable Gases", value: "NH3, NOx, Alcohol, Benzene, Smoke, CO2" },
@@ -140,7 +140,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 130,
     shortDescription: "Complete smart agriculture moisture probe + LM393 comparator board with jumper leads.",
     description: "Build automated plant watering systems and smart greenhouse irrigation controllers effortlessly. Includes corrosion-resistant fork probe, comparator module with adjustable threshold pot, and connecting wires.",
-    image: "/images/products/catalog/01198-soil-moisture.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530836/hands-holding/seed/products/catalog/01198-soil-moisture.webp",
     specs: [
       { label: "Item Code", value: "01198" },
       { label: "Operating Voltage", value: "3.3V – 5V DC" },
@@ -163,7 +163,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Non-contact 2cm to 400cm ultrasonic sonar ranging module (3mm accuracy) for obstacle robots.",
     description: "The industry-standard distance sensor for obstacle-avoiding robots, smart dustbins, water tank level monitors, and parking assist systems. Clean 4-pin VCC/Trig/Echo/GND interface.",
-    image: "/images/products/catalog/01199-ultrasonic-hcsr04.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530836/hands-holding/seed/products/catalog/01199-ultrasonic-hcsr04.webp",
     specs: [
       { label: "Item Code", value: "01199" },
       { label: "Measuring Range", value: "2 cm – 400 cm (3mm Resolution)" },
@@ -183,7 +183,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 110,
     shortDescription: "Passive infrared human motion detector with Fresnel dome, time delay & sensitivity trimpots.",
     description: "Automatically detects human body movement up to 7 meters within a 120° cone. Dual onboard potentiometers tune trigger sensitivity and hold time for intruder alarms and automatic lighting.",
-    image: "/images/products/catalog/01212-pir-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530844/hands-holding/seed/products/catalog/01212-pir-sensor.webp",
     specs: [
       { label: "Item Code", value: "01212" },
       { label: "Operating Voltage", value: "4.5V – 20V DC" },
@@ -204,7 +204,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 48,
     shortDescription: "Flush-mount 220V AC 360° infrared motion sensor switch for automatic corridor & veranda lighting.",
     description: "Save electricity automatically in corridors, staircases, washrooms, and porches. Connects directly to 220V AC lighting circuits and activates LED bulbs the moment human movement is detected.",
-    image: "/images/products/catalog/00972-ac-motion-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530834/hands-holding/seed/products/catalog/00972-ac-motion-sensor.webp",
     specs: [
       { label: "Item Code", value: "00972" },
       { label: "Input Voltage", value: "110V – 240V AC (50/60Hz)" },
@@ -230,7 +230,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Special Offer",
     shortDescription: "Complete compartmentalized case of 37 essential sensors & modules for Arduino, ESP32 & Raspberry Pi.",
     description: "All 37 foundational modules packed neatly inside a durable organizer box — including Joystick, Relay, Flame, Sound, Hall Magnetic, DHT11, RGB LED, Laser, Buzzer, Rotary Encoder, IR Receiver/Emitter, Tilt, Heartbeat, and Tracking sensors.",
-    image: "/images/products/catalog/01555-37in1-sensor-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01555-37in1-sensor-kit.webp",
     specs: [
       { label: "Item Code", value: "01555" },
       { label: "Contents", value: "37 Individual Pre-Mounted Sensor Modules" },
@@ -254,7 +254,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Special Offer",
     shortDescription: "All-in-one STEM box: Arduino UNO R3, 830 breadboard, LCD 1602, RFID, Servo, Stepper, Joystick, Keypad & Relay.",
     description: "Hands Holding's flagship education kit for Sri Lankan O/L, A/L & university engineering students. Contains an Arduino UNO R3 with USB cable, 830-point breadboard, 1602 LCD, RFID RC522, SG90 Servo, 28BYJ-48 stepper + ULN2003 driver, 4x4 keypad, IR remote, DHT11, 7-segment displays, LEDs, resistors, jumper bundle, and organizer case.",
-    image: "/images/products/catalog/01224-arduino-starter-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp",
     specs: [
       { label: "Item Code", value: "01224" },
       { label: "Main Board", value: "Arduino UNO R3 + USB Cable + 9V Snap" },
@@ -276,7 +276,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 95,
     shortDescription: "760nm–1100nm IR flame spectrum detector module with LM393 comparator & sensitivity trimpot.",
     description: "Detects open flames and fire light sources from up to 80cm within a 60° detection angle. Essential for firefighting competition robots and automatic fire alarm prototypes.",
-    image: "/images/products/catalog/01217-flame-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01217-flame-sensor.webp",
     specs: [
       { label: "Item Code", value: "01217" },
       { label: "Wavelength", value: "760 nm – 1100 nm Infrared" },
@@ -296,7 +296,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 88,
     shortDescription: "Nickel-plated rain sensing plate + LM393 comparator PCB for automatic clotheslines & wipers.",
     description: "Popular Sri Lankan school project module for automatic roof covers, retractable clotheslines, and weather telemetry stations. Provides both analog rain intensity and clean digital switching.",
-    image: "/images/products/catalog/01197-raindrop-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530836/hands-holding/seed/products/catalog/01197-raindrop-sensor.webp",
     specs: [
       { label: "Item Code", value: "01197" },
       { label: "Sensing Board", value: "50mm × 40mm Anti-Oxidation Nickel Plate" },
@@ -316,7 +316,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 160,
     shortDescription: "Single-channel touch-sensitive switch IC module replacing mechanical pushbuttons.",
     description: "Clean modern touch input that works even through thin acrylic, glass, or plastic panels. Low power consumption with onboard indicator LED and 3-pin VCC/GND/SIG header.",
-    image: "/images/products/catalog/01259-touch-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01259-touch-sensor.webp",
     specs: [
       { label: "Item Code", value: "01259" },
       { label: "Controller IC", value: "TTP223 Capacitive Touch" },
@@ -336,7 +336,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 115,
     shortDescription: "PS2-style dual 10kΩ potentiometer analog thumbstick with Z-axis click switch.",
     description: "Smooth spring-return two-axis analog control for RC rovers, robotic arms, pan-tilt camera gimbals, and DIY game controllers.",
-    image: "/images/products/catalog/01280-joystick-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01280-joystick-module.webp",
     specs: [
       { label: "Item Code", value: "01280" },
       { label: "Axes", value: "X-Axis Analog, Y-Axis Analog, Z Push Switch" },
@@ -356,7 +356,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 92,
     shortDescription: "5V/3.3V logic-level shifted SPI MicroSD/TF card socket for data loggers and audio playback.",
     description: "Built-in 3.3V regulator and level-conversion IC let you connect MicroSD cards safely to both 5V Arduino boards and 3.3V ESP32 controllers for sensor data logging.",
-    image: "/images/products/catalog/01619-microsd-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01619-microsd-module.webp",
     specs: [
       { label: "Item Code", value: "01619" },
       { label: "Interface", value: "Standard SPI (CS, SCK, MOSI, MISO)" },
@@ -376,7 +376,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 175,
     shortDescription: "Active IR emitter/receiver pair with LM393 comparator for line-follower & obstacle robot cars.",
     description: "Detects nearby objects or black/white floor lines cleanly from 2cm to 30cm (adjustable via blue trimpot). Works reliably at 3.3V–5V with active-low digital output.",
-    image: "/images/products/catalog/01214-ir-obstacle-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530844/hands-holding/seed/products/catalog/01214-ir-obstacle-sensor.webp",
     specs: [
       { label: "Item Code", value: "01214" },
       { label: "Detection Distance", value: "2 cm – 30 cm Adjustable" },
@@ -396,7 +396,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 64,
     shortDescription: "Stepless rotary potentiometer PWM speed governor for DC motors, fans & LED dimming.",
     description: "Compact screw-terminal DC motor PWM speed controller featuring high-efficiency MOSFET switching, onboard fuse protection, and smooth 0–100% rotary speed knob.",
-    image: "/images/products/catalog/01199-hw618-pwm-controller.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530836/hands-holding/seed/products/catalog/01199-hw618-pwm-controller.webp",
     specs: [
       { label: "Item Code", value: "01199" },
       { label: "Model", value: "HW-618 PWM Speed Controller" },
@@ -416,7 +416,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 135,
     shortDescription: "Ambient brightness & day/night photoresistor sensor board with adjustable trigger threshold.",
     description: "Perfect for automatic street lights, smart blinds, and solar trackers. Outputs a crisp digital switching signal when ambient light crosses your set threshold.",
-    image: "/images/products/catalog/01203-ldr-light-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01203-ldr-light-sensor.webp",
     specs: [
       { label: "Item Code", value: "01203" },
       { label: "Sensor Element", value: "5mm GL5528 Photoresistor (LDR)" },
@@ -438,7 +438,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "Complete MFRC522 contactless RFID kit including reader PCB, blank white S50 card, blue keyfob & headers.",
     description: "Build smart door locks, student attendance scanners, and automated access gates in minutes. Operates at 13.56MHz over SPI with full Arduino & ESP32 library support.",
-    image: "/images/products/catalog/01257-rfid-rc522.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01257-rfid-rc522.webp",
     specs: [
       { label: "Item Code", value: "01257" },
       { label: "Frequency", value: "13.56 MHz (MIFARE S50/S70)" },
@@ -458,7 +458,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 105,
     shortDescription: "Electret microphone acoustic detector PCB for clap-switches and noise-level monitors.",
     description: "Detects claps, voice spikes, and ambient sound waves cleanly. Onboard sensitivity trimmer adjusts trigger loudness for DIY clap-activated lights and sound-reactive LEDs.",
-    image: "/images/products/catalog/01228-sound-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01228-sound-sensor.webp",
     specs: [
       { label: "Item Code", value: "01228" },
       { label: "Microphone", value: "High-Sensitivity Condenser Electret Mic" },
@@ -480,7 +480,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 74,
     shortDescription: "Compact 5V stereo Bluetooth audio decoder PCB for upgrading speakers & amplifiers.",
     description: "Convert any wired stereo speaker, car amplifier, or home theater into a wireless Bluetooth speaker. Compact PCB footprint with onboard antenna and clean stereo line output.",
-    image: "/images/products/catalog/01204-3010-bluetooth.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01204-3010-bluetooth.webp",
     specs: [
       { label: "Item Code", value: "01204" },
       { label: "Function", value: "Stereo Wireless Bluetooth Audio Receiver" },
@@ -501,7 +501,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 68,
     shortDescription: "6-pin programmable Master/Slave UART Bluetooth module with AT-command mode button.",
     description: "Control robots, home appliances, and Arduino projects straight from your Android phone via serial Bluetooth. Supports both Master and Slave configurations via AT commands.",
-    image: "/images/products/catalog/01206-hc05-bluetooth.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530838/hands-holding/seed/products/catalog/01206-hc05-bluetooth.webp",
     specs: [
       { label: "Item Code", value: "01206" },
       { label: "Modes", value: "Configurable Master & Slave (AT Button)" },
@@ -521,7 +521,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 56,
     shortDescription: "Simple 4-pin plug-and-play Bluetooth UART receiver for mobile-controlled robotics.",
     description: "Streamlined 4-pin (VCC, GND, TXD, RXD) slave-mode Bluetooth bridge that pairs directly with smartphones and laptops for instant wireless Arduino serial communication.",
-    image: "/images/products/catalog/01205-hc06-bluetooth.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530838/hands-holding/seed/products/catalog/01205-hc06-bluetooth.webp",
     specs: [
       { label: "Item Code", value: "01205" },
       { label: "Mode", value: "Dedicated Slave UART Serial" },
@@ -544,7 +544,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Popular ESP-12E Wi-Fi microcontroller board with onboard USB-serial programmer for smart IoT.",
     description: "Programmed directly via Arduino IDE or MicroPython, the NodeMCU ESP8266 gives your smart-home switches, weather dashboards, and Blynk/MQTT apps built-in 2.4GHz Wi-Fi at unbeatable value.",
-    image: "/images/products/catalog/01407-esp8266-wifi.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01407-esp8266-wifi.webp",
     specs: [
       { label: "Item Code", value: "01407" },
       { label: "Chipset", value: "ESP8266 ESP-12E (80MHz, 4MB Flash)" },
@@ -567,7 +567,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "New Arrival",
     shortDescription: "Ultra-compact RISC-V 160MHz ESP32-C3 board with USB Type-C, Wi-Fi & Bluetooth 5.0 LE.",
     description: "Thumb-sized powerhouse engineered for wearables, mini IoT nodes, and space-constrained enclosures. Features 32-bit RISC-V core, onboard ceramic Wi-Fi/BLE antenna, and native USB Type-C.",
-    image: "/images/products/catalog/01337-esp32-c3-supermini.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01337-esp32-c3-supermini.webp",
     specs: [
       { label: "Item Code", value: "01337" },
       { label: "Processor", value: "ESP32-C3 32-bit RISC-V @ 160MHz" },
@@ -590,7 +590,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "New Arrival",
     shortDescription: "Dual-core 240MHz AI/IoT flagship ESP32-S3 board with dual USB Type-C ports & RGB LED.",
     description: "Next-generation Espressif ESP32-S3 board built for Edge AI, voice recognition, LVGL touch displays, and high-speed IoT dashboards. Dual USB-C ports give simultaneous native USB-OTG and hardware UART debugging.",
-    image: "/images/products/catalog/01404-esp32-s3-dual-typec.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01404-esp32-s3-dual-typec.webp",
     specs: [
       { label: "Item Code", value: "01404" },
       { label: "Processor", value: "Dual-Core Xtensa LX7 @ 240MHz (AI Vector)" },
@@ -610,7 +610,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 220,
     shortDescription: "18650 3.7V Li-ion constant-current charger board with DW01A dual battery protection IC.",
     description: "Safely charge single-cell 3.7V 18650 and LiPo packs via standard Micro-USB. Built-in overcharge, over-discharge, and overcurrent protection keeps battery projects safe.",
-    image: "/images/products/catalog/01346-tp4056-micro.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01346-tp4056-micro.webp",
     specs: [
       { label: "Item Code", value: "01346" },
       { label: "Input Port", value: "Micro USB (5V DC)" },
@@ -630,7 +630,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 210,
     shortDescription: "Modern USB Type-C 18650 3.7V Li-ion charger PCB with dual battery protection.",
     description: "Upgrade your portable power banks, Bluetooth speakers, and robotics battery packs to reversible USB Type-C charging with built-in charge status LEDs and protection circuitry.",
-    image: "/images/products/catalog/01342-tp4056-typec.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01342-tp4056-typec.webp",
     specs: [
       { label: "Item Code", value: "01342" },
       { label: "Input Port", value: "USB Type-C (5V DC)" },
@@ -650,7 +650,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 115,
     shortDescription: "Classic Mini-USB 5V 1A single-cell Li-ion battery charging PCB with red/blue indicator LEDs.",
     description: "Compact, dependable TP4056 charger board with rugged Mini-USB port and solder pads for 5V input and battery terminals.",
-    image: "/images/products/catalog/01341-tp4056-miniusb.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01341-tp4056-miniusb.webp",
     specs: [
       { label: "Item Code", value: "01341" },
       { label: "Input Port", value: "Mini USB (5V DC)" },
@@ -672,7 +672,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 145,
     shortDescription: "Adjustable 3A step-down regulator (3.2V–40V IN to 1.25V–35V OUT) with precision trimmer.",
     description: "Efficient switching buck converter for powering 5V Arduino/Raspberry Pi boards or LEDs directly from 12V/24V batteries and solar panels without wasting heat.",
-    image: "/images/products/catalog/01201-lm2596-buck.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01201-lm2596-buck.webp",
     specs: [
       { label: "Item Code", value: "01201" },
       { label: "Input / Output", value: "3.2V–40V IN → 1.25V–35V OUT" },
@@ -692,7 +692,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 130,
     shortDescription: "Compact high-efficiency boost regulator stepping 2V–24V up to 28V DC at 2A max.",
     description: "Easily step up a single 3.7V lithium battery to 5V, 9V, or 12V for portable routers, sensors, motors, and emergency backup circuits.",
-    image: "/images/products/catalog/01481-mt3608-boost.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01481-mt3608-boost.webp",
     specs: [
       { label: "Item Code", value: "01481" },
       { label: "Input Voltage", value: "2V – 24V DC" },
@@ -712,7 +712,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 86,
     shortDescription: "Battery-backed calendar & clock module tracking seconds, minutes, hours, date & year.",
     description: "Keeps accurate time even when your Arduino or school bell timer loses main power, backed by an onboard CR2032 coin battery holder.",
-    image: "/images/products/catalog/01229-ds1302-rtc.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01229-ds1302-rtc.webp",
     specs: [
       { label: "Item Code", value: "01229" },
       { label: "Chipset", value: "DS1302 Trickle-Charge Timekeeping Chip" },
@@ -732,7 +732,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 82,
     shortDescription: "Compact screw-terminal L293D H-bridge breakout driving 2 bidirectional DC motors or 1 stepper.",
     description: "Clean, breadboard-friendly L293D motor driver module with screw terminals for fast motor wiring on mini robot cars and school automation projects.",
-    image: "/images/products/catalog/01567-l293d-mini-driver.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01567-l293d-mini-driver.webp",
     specs: [
       { label: "Item Code", value: "01567" },
       { label: "Driver IC", value: "L293D Quadruple Half-H Driver" },
@@ -753,7 +753,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 62,
     shortDescription: "Plug-in Arduino UNO/Mega shield controlling up to 4 DC motors, 2 steppers & 2 servos simultaneously.",
     description: "Stack directly onto Arduino UNO or Mega 2560 with zero breadboard clutter. Dual L293D drivers + 74HC595 shift register power 4WD robotic rovers effortlessly.",
-    image: "/images/products/catalog/01207-hw130-l293d-shield.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530838/hands-holding/seed/products/catalog/01207-hw130-l293d-shield.webp",
     specs: [
       { label: "Item Code", value: "01207" },
       { label: "Motor Capacity", value: "Up to 4 DC Motors / 2 Steppers / 2 Servos" },
@@ -776,7 +776,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Heavy-duty heatsinked 2A dual-channel motor driver with onboard 5V regulator for robot cars.",
     description: "The go-to high-torque motor controller for 2WD/4WD smart cars and NEMA-17 stepper builds. Handles up to 35V motor power and provides a regulated 5V output to power your Arduino.",
-    image: "/images/products/catalog/01208-l298n-motor-driver.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530838/hands-holding/seed/products/catalog/01208-l298n-motor-driver.webp",
     specs: [
       { label: "Item Code", value: "01208" },
       { label: "Driver Chip", value: "ST L298N Dual Full-Bridge + Aluminum Heatsink" },
@@ -796,7 +796,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 125,
     shortDescription: "PCF8574 I2C backpack reducing LCD wiring from 16 pins down to just 4 wires (VCC, GND, SDA, SCL).",
     description: "Free up precious GPIO pins on your Arduino or ESP32. Features an onboard blue contrast potentiometer, backlight jumper, and selectable I2C address pads.",
-    image: "/images/products/catalog/01609-i2c-lcd-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01609-i2c-lcd-module.webp",
     specs: [
       { label: "Item Code", value: "01609" },
       { label: "IC Controller", value: "PCF8574T I2C Expander" },
@@ -816,7 +816,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 54,
     shortDescription: "Filterless digital I2S audio DAC + 3.2W Class-D speaker amp for ESP32 & Raspberry Pi voice bots.",
     description: "Takes pure digital I2S audio directly from ESP32 or Raspberry Pi and drives a 4Ω–8Ω speaker cleanly without noisy analog DACs. Ideal for ESP32 AI voice assistants and talking clocks.",
-    image: "/images/products/catalog/01336-max98357a-i2s-amp.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01336-max98357a-i2s-amp.webp",
     specs: [
       { label: "Item Code", value: "01336" },
       { label: "Chipset", value: "MAX98357A I2S Class-D Amplifier" },
@@ -836,7 +836,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 150,
     shortDescription: "Transistor-driven 3-pin buzzer PCB module for audible alerts, alarms & robotics melodies.",
     description: "Protected by an onboard S8550 driver transistor so you can trigger clear alert tones safely from any 3.3V or 5V microcontroller pin without overloading GPIO current.",
-    image: "/images/products/catalog/01202-buzzer-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01202-buzzer-module.webp",
     specs: [
       { label: "Item Code", value: "01202" },
       { label: "Operating Voltage", value: "3.3V – 5V DC" },
@@ -858,7 +858,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 36,
     shortDescription: "Ultra-high-voltage Tesla pulse coil step-up igniter module for science lab demonstrations.",
     description: "Epoxy-encapsulated high-voltage pulse transformer module powered by a 3.7V lithium battery or 6V supply. Produces crisp high-voltage arcs for physics experiments and gas igniters (use with safety precautions).",
-    image: "/images/products/catalog/01306-1000kv-hv-generator.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01306-1000kv-hv-generator.webp",
     specs: [
       { label: "Item Code", value: "01306" },
       { label: "Input Voltage", value: "3V – 6V DC (2A–5A)" },
@@ -878,7 +878,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 44,
     shortDescription: "Compact DC 3–6V high-voltage step-up arc generator for electronic ignition & physics demos.",
     description: "Generates high-voltage pulses up to 10–20mm discharge gap from a single 3.7V 18650 cell. Sealed cylindrical casing with color-coded input and high-voltage silicone leads.",
-    image: "/images/products/catalog/01305-400kv-hv-generator.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01305-400kv-hv-generator.webp",
     specs: [
       { label: "Item Code", value: "01305" },
       { label: "Input Voltage", value: "3V – 6V DC" },
@@ -898,7 +898,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 300,
     shortDescription: "Standard 2.54mm pitch single-row 40-pin female PCB socket strip for removable modules.",
     description: "Mount Arduino Nano, ESP32, and sensor modules onto perfboards or custom PCBs cleanly without permanent soldering. Easily cuttable to custom pin lengths.",
-    image: "/images/products/catalog/01561-40pin-header-female.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01561-40pin-header-female.webp",
     specs: [
       { label: "Item Code", value: "01561" },
       { label: "Pitch", value: "2.54 mm (0.1 inch Standard)" },
@@ -918,7 +918,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 52,
     shortDescription: "5V 108kHz ultrasonic atomization driver PCB + microporous mist disc + cotton wick holder.",
     description: "Complete DIY mist maker kit for mini desktop humidifiers, plant terrariums, and science fair cloud demos. Plugs directly into any 5V USB power source with push-button control.",
-    image: "/images/products/catalog/01224-air-humidifier-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-air-humidifier-module.webp",
     specs: [
       { label: "Item Code", value: "01224" },
       { label: "Input Power", value: "5V DC Micro-USB (2W)" },
@@ -939,7 +939,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "20cm rainbow 40-wire Dupont ribbon jumper set for solderless breadboards & sensors.",
     description: "Essential prototyping cables with standard 2.54mm molded connectors. Easily peel off individual wires or keep grouped ribbons for neat Arduino, ESP32, and Raspberry Pi wiring.",
-    image: "/images/products/catalog/01227-jumper-wires-set.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01227-jumper-wires-set.webp",
     specs: [
       { label: "Item Code", value: "01227" },
       { label: "Length", value: "20 cm Rainbow Ribbon" },
@@ -959,7 +959,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 350,
     shortDescription: "Breakaway 2.54mm 40-pin single-row male header strip for Arduino shields & custom PCBs.",
     description: "Cleanly snap to any exact pin count needed for sensor boards, OLEDs, and custom perfboard builds.",
-    image: "/images/products/catalog/01560-40pin-header-male.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01560-40pin-header-male.webp",
     specs: [
       { label: "Item Code", value: "01560" },
       { label: "Pitch", value: "2.54 mm Breakaway Single Row" },
@@ -978,7 +978,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 130,
     shortDescription: "Large 830-point prototyping board with dual positive/negative power rails & adhesive backing.",
     description: "Spacious full-length prototyping breadboard with 630 IC tie-points and 200 power-distribution points. Built-in side dovetails let you lock multiple boards together seamlessly.",
-    image: "/images/products/catalog/01193-breadboard-830-big.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01193-breadboard-830-big.webp",
     specs: [
       { label: "Item Code", value: "01193" },
       { label: "Tie Points", value: "830 Points (630 Terminal + 200 Power Rails)" },
@@ -998,7 +998,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 145,
     shortDescription: "Compact 400-point solderless prototyping board with dual side power rails for robot chassis.",
     description: "Lightweight half-size breadboard that mounts cleanly on 2WD/4WD robot car decks and mini Arduino Nano/ESP32 prototypes.",
-    image: "/images/products/catalog/01194-breadboard-400-small.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01194-breadboard-400-small.webp",
     specs: [
       { label: "Item Code", value: "01194" },
       { label: "Tie Points", value: "400 Points (300 Terminal + 100 Power Rails)" },
@@ -1018,7 +1018,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 52,
     shortDescription: "Aluminum-shell USB SWD/SWIM firmware downloader & debugger for STM32 & STM8 microcontrollers.",
     description: "Essential engineering tool for flashing Blue Pill (STM32F103), STM32F4, and STM8 MCUs using STM32CubeProgrammer, Keil, or PlatformIO. Includes 4-pin female Dupont cable.",
-    image: "/images/products/catalog/01264-stlink-v2-downloader.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01264-stlink-v2-downloader.webp",
     specs: [
       { label: "Item Code", value: "01264" },
       { label: "Protocols", value: "SWD (STM32) & SWIM (STM8)" },
@@ -1043,7 +1043,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Razor-sharp self-illuminating SSD1306 128×64 OLED mini screen with ultra-low power draw.",
     description: "Crystal-clear high-contrast graphics and text display requiring zero backlight. Perfect for smartwatches, ESP32 Wi-Fi meters, battery monitors, and compact Arduino instruments.",
-    image: "/images/products/catalog/01200-oled-096-display.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01200-oled-096-display.webp",
     specs: [
       { label: "Item Code", value: "01200" },
       { label: "Resolution", value: "128 × 64 Pixels (0.96 inch)" },
@@ -1063,7 +1063,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 112,
     shortDescription: "Classic 16-column × 2-row HD44780 alphanumeric LCD with bright blue LED backlight & white text.",
     description: "Widely supported in every Arduino tutorial and school exhibition project for displaying sensor readings, countdown timers, and keypad menus. Pair with our 01609/01221 I2C adapter for 4-wire hookup.",
-    image: "/images/products/catalog/01210-1602-blue-lcd.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530840/hands-holding/seed/products/catalog/01210-1602-blue-lcd.webp",
     specs: [
       { label: "Item Code", value: "01210" },
       { label: "Display Format", value: "16 Characters × 2 Lines" },
@@ -1083,7 +1083,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 105,
     shortDescription: "Solder-on 4-wire I2C serial backpack for 1602 & 2004 LCDs with onboard contrast trimpot.",
     description: "Simplifies LCD projects immediately — solder directly to the back of any 1602 or 2004 LCD and drive it using only SDA and SCL pins.",
-    image: "/images/products/catalog/01221-1602-lcd-adapter.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530845/hands-holding/seed/products/catalog/01221-1602-lcd-adapter.webp",
     specs: [
       { label: "Item Code", value: "01221" },
       { label: "Interface", value: "4-Wire I2C (GND, VCC, SDA, SCL)" },
@@ -1103,7 +1103,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 34,
     shortDescription: "240×320 65K full-color resistive touch screen shield with onboard MicroSD slot for UNO & Mega.",
     description: "Plugs straight into Arduino UNO or Mega 2560 to create rich graphical touch dashboards, digital oscilloscopes, and smart home control panels.",
-    image: "/images/products/catalog/01620-24-tft-lcd.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01620-24-tft-lcd.webp",
     specs: [
       { label: "Item Code", value: "01620" },
       { label: "Screen Size", value: "2.4 Inch Diagonal (240 × 320 RGB)" },
@@ -1124,7 +1124,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 45,
     shortDescription: "Cascadable 4-module 8×32 scrolling red LED message board driven by 3 SPI pins.",
     description: "Build Wi-Fi scrolling notice boards, digital desk clocks, and shop ticker displays with bright red LED dot matrices and easy Arduino/ESP32 Parola libraries.",
-    image: "/images/products/catalog/01226-max7219-4in1-matrix.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01226-max7219-4in1-matrix.webp",
     specs: [
       { label: "Item Code", value: "01226" },
       { label: "Resolution", value: "8 × 32 Pixels (4 Cascaded MAX7219 Units)" },
@@ -1144,7 +1144,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 72,
     shortDescription: "Single modular 8×8 red LED matrix driven by MAX7219 IC with input/output daisy-chain headers.",
     description: "Display custom icons, robot eyes, animations, or chain multiple modules horizontally using just 3 digital control pins.",
-    image: "/images/products/catalog/01225-max7219-8x8-matrix.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01225-max7219-8x8-matrix.webp",
     specs: [
       { label: "Item Code", value: "01225" },
       { label: "Matrix", value: "8 × 8 Red LED Dots (32mm × 32mm)" },
@@ -1163,7 +1163,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 50,
     shortDescription: "High-SNR 24-bit digital I2S MEMS microphone module for ESP32 voice AI & sound telemetry.",
     description: "Studio-clean digital MEMS microphone with flat frequency response and zero analog interference — ideal companion to our MAX98357A amp for ESP32 voice assistants.",
-    image: "/images/products/catalog/01338-inmp441-v829-mic.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01338-inmp441-v829-mic.webp",
     specs: [
       { label: "Item Code", value: "01338" },
       { label: "Sensor", value: "INMP441 Omnidirectional Digital MEMS" },
@@ -1187,7 +1187,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "54 Digital I/O pins, 16 Analog inputs & 256KB Flash for 3D printers, CNC & complex robotics.",
     description: "When UNO pins aren't enough, the Arduino Mega 2560 R3 gives you 54 digital I/Os (15 PWM), 16 analog pins, and 4 hardware UART serial ports for multi-sensor automation and RAMPS 3D printers.",
-    image: "/images/products/catalog/01215-arduino-mega-2560.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530844/hands-holding/seed/products/catalog/01215-arduino-mega-2560.webp",
     specs: [
       { label: "Item Code", value: "01215" },
       { label: "Microcontroller", value: "ATmega2560 (16 MHz)" },
@@ -1209,7 +1209,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "Breadboard-plug-in ATmega328P microcontroller board with full UNO compatibility in tiny size.",
     description: "Full Arduino UNO processing power shrunk to fit straight onto a solderless breadboard or compact drone/robot chassis. Features 8 analog inputs and onboard USB programming.",
-    image: "/images/products/catalog/01219-arduino-nano-v3.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530845/hands-holding/seed/products/catalog/01219-arduino-nano-v3.webp",
     specs: [
       { label: "Item Code", value: "01219" },
       { label: "Microcontroller", value: "ATmega328P @ 16 MHz" },
@@ -1233,7 +1233,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Classic removable-IC DIP ATmega328P Arduino UNO R3 board for education, labs & shields.",
     description: "The #1 trusted microcontroller board for Sri Lankan students and makers. Features a socketed DIP-28 ATmega328P chip (replaceable if damaged), 14 digital I/Os, 6 analog inputs, and full shield compatibility.",
-    image: "/images/products/catalog/01209-arduino-uno-r3-dip.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
     specs: [
       { label: "Item Code", value: "01209" },
       { label: "Microcontroller", value: "Socketed ATmega328P DIP-28 (16MHz)" },
@@ -1254,7 +1254,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 58,
     shortDescription: "Micro-SIM cellular module for sending SMS alerts, voice calls & GPRS GPS tracking.",
     description: "Add Sri Lankan mobile network SMS & GPRS telemetry to vehicle trackers, farm security alarms, and remote water pump controllers. Works with Dialog, Mobitel, Hutch & Airtel SIM cards (requires 3.7V–4.2V 2A power).",
-    image: "/images/products/catalog/01218-sim800l-gsm.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01218-sim800l-gsm.webp",
     specs: [
       { label: "Item Code", value: "01218" },
       { label: "Bands", value: "Quad-Band GSM 850/900/1800/1900MHz" },
@@ -1275,7 +1275,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 125,
     shortDescription: "Budget-friendly surface-mount ATmega328P UNO R3 board with extra solderable I/O breakout pads.",
     description: "Identical pinout and software compatibility to standard Arduino UNO R3 at a student-friendly price, featuring CH340G USB-serial interface and secondary header pads.",
-    image: "/images/products/catalog/00362-arduino-uno-smd.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530834/hands-holding/seed/products/catalog/00362-arduino-uno-smd.webp",
     specs: [
       { label: "Item Code", value: "00362" },
       { label: "Microcontroller", value: "ATmega328P SMD (16 MHz)" },
@@ -1295,7 +1295,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 72,
     shortDescription: "Featherweight minimalist ATmega328P controller for permanent embedded & battery installations.",
     description: "Stripped of bulky USB connectors for minimal weight and ultra-low standby power in RC aircraft, wearables, and sealed sensor nodes. Programmed via FTDI/USB-TTL adapter.",
-    image: "/images/products/catalog/01220-arduino-pro-mini.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530845/hands-holding/seed/products/catalog/01220-arduino-pro-mini.webp",
     specs: [
       { label: "Item Code", value: "01220" },
       { label: "Microcontroller", value: "ATmega328P (5V / 16MHz)" },
@@ -1320,7 +1320,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Pro Bench Tool",
     shortDescription: "500°C heat-proof anti-static silicone workbench repair pad with magnetic screw compartments.",
     description: "Protect your repair desk from hot-air stations and soldering irons up to 500°C. Built-in magnetized zones, numbered screw trays, ruler scale, and covered parts compartments keep mobile & PCB repairs spotless.",
-    image: "/images/products/catalog/01615-silicone-soldering-mat.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01615-silicone-soldering-mat.webp",
     specs: [
       { label: "Item Code", value: "01615" },
       { label: "Heat Resistance", value: "Up to 500°C Flame-Retardant Silicone" },
@@ -1341,7 +1341,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 34,
     shortDescription: "Submersible 24V ultrasonic pond & fountain fogger with color-changing LEDs and AC adapter.",
     description: "Instantly creates dramatic thick cool mist for indoor fountains, koi ponds, aquascapes, mushroom farms, and stage setups. Supplied complete with 24V DC power adapter.",
-    image: "/images/products/catalog/01615m-ultrasonic-mist-maker.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01615m-ultrasonic-mist-maker.webp",
     specs: [
       { label: "Item Code", value: "01615-M" },
       { label: "Power Supply", value: "24V DC Wall Adapter Included (220V AC)" },
@@ -1362,7 +1362,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 38,
     shortDescription: "Heavy-base adjustable sliding clamp jig for locking mobile motherboards & BGA PCBs while soldering.",
     description: "Keep both hands steady while desoldering micro-ICs, charging ports, and SMD chips. Precision threaded lead screw locks boards firmly without warping under hot air.",
-    image: "/images/products/catalog/01614-pcb-holder-fixture.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01614-pcb-holder-fixture.webp",
     specs: [
       { label: "Item Code", value: "01614" },
       { label: "Construction", value: "Heavy Stainless Steel Plate + Grooved Clamps" },
@@ -1383,7 +1383,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 22,
     shortDescription: "Hardened carbide-tipped 0–25mm machinist micrometer with 0.01mm accuracy, ratchet stop & box.",
     description: "Essential precision measuring gauge for checking winding wire gauge (SWG), PCB copper thickness, motor shafts, and machined parts down to 0.01mm. Supplied in a fitted hard protective case with calibration spanner.",
-    image: "/images/products/catalog/00911-micrometer-25mm.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/00911-micrometer-25mm.webp",
     specs: [
       { label: "Item Code", value: "00911" },
       { label: "Measuring Range", value: "0 – 25 mm" },
@@ -1406,7 +1406,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 46,
     shortDescription: "Auto 12V/24V 10A PWM solar battery regulator with backlit LCD, load timer & dual 5V USB ports.",
     description: "Protects 12V or 24V lead-acid & gel solar batteries from overcharging and deep discharge while displaying live battery voltage, solar charge current, and load status.",
-    image: "/images/products/catalog/01606-10a-solar-controller.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01606-10a-solar-controller.webp",
     specs: [
       { label: "Item Code", value: "01606" },
       { label: "Rated Current", value: "10A PWM (12V / 24V Auto-Detect)" },
@@ -1427,7 +1427,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 42,
     shortDescription: "Mid-size 20A 12V/24V auto PWM solar regulator with programmable dusk-to-dawn load control.",
     description: "Handles up to 260W (12V) or 520W (24V) solar panel arrays with crisp LCD telemetry, dual USB charging ports, and full 3-stage PWM battery care.",
-    image: "/images/products/catalog/01617-20a-solar-controller.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01617-20a-solar-controller.webp",
     specs: [
       { label: "Item Code", value: "01617" },
       { label: "Rated Current", value: "20A PWM (12V / 24V Auto)" },
@@ -1451,7 +1451,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Heavy-duty 30A 12V/24V PWM solar regulator for off-grid homes, boats & backup inverters.",
     description: "High-capacity 30A solar controller managing up to 390W (12V) or 780W (24V) solar arrays with adjustable float voltage, load timer, and dual 5V USB ports.",
-    image: "/images/products/catalog/01618-30a-solar-controller.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01618-30a-solar-controller.webp",
     specs: [
       { label: "Item Code", value: "01618" },
       { label: "Rated Current", value: "30A PWM (12V / 24V Auto)" },
@@ -1472,7 +1472,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 44,
     shortDescription: "Quiet, long-life 12V DC brushless amphibious pump for fountains, hydroponics & cooling loops.",
     description: "Energy-efficient brushless magnetic-drive pump usable both submerged and inline. Runs directly from 12V batteries or solar panels with low noise and zero carbon brushes to wear out.",
-    image: "/images/products/catalog/01557-12v-solar-water-pump.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01557-12v-solar-water-pump.webp",
     specs: [
       { label: "Item Code", value: "01557" },
       { label: "Voltage", value: "12V DC Brushless Motor" },
@@ -1492,7 +1492,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 120,
     shortDescription: "Ultra-compact white micro pump (80–120 L/H) for Arduino smart plant irrigation & fire-bot projects.",
     description: "Pair with our 01198 Soil Moisture Sensor and 01216 Relay Module to build an automatic plant watering system or miniature table fountain in minutes.",
-    image: "/images/products/catalog/00896-3v-mini-water-pump.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530833/hands-holding/seed/products/catalog/00896-3v-mini-water-pump.webp",
     specs: [
       { label: "Item Code", value: "00896" },
       { label: "Operating Voltage", value: "3V – 6V DC (130–220mA)" },
@@ -1514,7 +1514,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "Self-priming 12V high-pressure sprayer & transfer pump for agriculture, misting & car wash rigs.",
     description: "Heavy-duty TAIYOU 12V diaphragm pump delivering strong discharge pressure for agricultural backpack sprayers, solar farm irrigation, RV water systems, and portable vehicle washers.",
-    image: "/images/products/catalog/01198p-12v-diaphragm-pump.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530836/hands-holding/seed/products/catalog/01198p-12v-diaphragm-pump.webp",
     specs: [
       { label: "Item Code", value: "01198-P" },
       { label: "Voltage", value: "12V DC High-Torque Diaphragm" },
@@ -1534,7 +1534,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 130,
     shortDescription: "Pocket-sized 3V epoxy-laminated solar cell for school STEM cars & light-powered circuits.",
     description: "Durable PCB-backed mini solar module with solder pads on rear for school solar-car competitions, garden lights, and renewable energy science models.",
-    image: "/images/products/catalog/01558-solar-panel-3v.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01558-solar-panel-3v.webp",
     specs: [
       { label: "Item Code", value: "01558" },
       { label: "Rated Output", value: "3V DC (~100mA)" },
@@ -1553,7 +1553,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 98,
     shortDescription: "Weather-sealed 5V polycrystalline mini panel ideal for TP4056 solar battery charging projects.",
     description: "Directly feeds 5V solar lanterns, IoT weather stations, and TP4056 Li-ion chargers under Sri Lankan sunlight.",
-    image: "/images/products/catalog/01559-solar-panel-5v.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01559-solar-panel-5v.webp",
     specs: [
       { label: "Item Code", value: "01559" },
       { label: "Rated Output", value: "5V DC (~200mA / 1W Class)" },
@@ -1572,7 +1572,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 76,
     shortDescription: "Larger 110×110mm 6V/1.5W polycrystalline solar panel for outdoor IoT & solar charging kits.",
     description: "Higher current output panel ideal for powering outdoor ESP32/Arduino field sensors, rechargeable camping lanterns, and school renewable energy prototypes.",
-    image: "/images/products/catalog/01553-solar-panel-cnc-110.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01553-solar-panel-cnc-110.webp",
     specs: [
       { label: "Item Code", value: "01553" },
       { label: "Dimensions", value: "110 mm × 110 mm" },
@@ -1593,7 +1593,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 110,
     shortDescription: "Ultra-thin self-adhesive 16-key (0–9, A–D, *, #) keypad with 8-pin Dupont connector.",
     description: "Create PIN-code door locks, security alarm panels, and calculators effortlessly with peel-and-stick membrane mounting and standard Arduino Keypad library support.",
-    image: "/images/products/catalog/01224-4x4-matrix-keypad.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-4x4-matrix-keypad.webp",
     specs: [
       { label: "Item Code", value: "01224" },
       { label: "Layout", value: "4×4 Matrix (16 Keys: 0–9, A–D, *, #)" },
@@ -1612,7 +1612,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 92,
     shortDescription: "Loud 95dB continuous-tone electronic alarm sounder operating from 3V up to 24V DC.",
     description: "Piercing attention-grabbing alarm sounder with mounting ears and pre-stripped red/black wire leads. Ideal for industrial panels, security alarms, and reverse warning horns.",
-    image: "/images/products/catalog/01263-sfm27-alarm-buzzer.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01263-sfm27-alarm-buzzer.webp",
     specs: [
       { label: "Item Code", value: "01263" },
       { label: "Voltage Range", value: "3V – 24V DC (Rated 12V)" },
@@ -1631,7 +1631,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 96,
     shortDescription: "17-key slim NEC infrared remote + VS1838B 38kHz IR receiver module & jumper cable.",
     description: "Add instant wireless remote control to robots, LED mood lamps, fan speed controllers, and home automation setups up to 8 meters away.",
-    image: "/images/products/catalog/01257-ir-remote-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530847/hands-holding/seed/products/catalog/01257-ir-remote-kit.webp",
     specs: [
       { label: "Item Code", value: "01257" },
       { label: "Carrier Frequency", value: "38 kHz NEC Infrared Protocol" },
@@ -1651,7 +1651,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 48,
     shortDescription: "Plug-and-play USB-to-NRF24L01+ wireless transceiver dongle for PC-to-Arduino telemetry.",
     description: "Connect your PC or laptop straight into a 2.4GHz NRF24L01 wireless sensor network via standard virtual COM serial port using simple AT commands.",
-    image: "/images/products/catalog/01505-nrf24l01-usb-adapter.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01505-nrf24l01-usb-adapter.webp",
     specs: [
       { label: "Item Code", value: "01505" },
       { label: "Interface", value: "USB Virtual Serial Port (CH340T)" },
@@ -1670,7 +1670,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 140,
     shortDescription: "5mm common-cathode RGB LED module with onboard current-limiting resistors for PWM color mixing.",
     description: "Generate millions of custom status colors from three PWM pins without needing external breadboard resistors.",
-    image: "/images/products/catalog/01213-rgb-led-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01213-rgb-led-module.webp",
     specs: [
       { label: "Item Code", value: "01213" },
       { label: "Pins", value: "4-Pin (R, G, B, GND Common Cathode)" },
@@ -1689,7 +1689,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 280,
     shortDescription: "Compact 12mm through-hole 5V buzzer that sounds immediately when DC power is applied.",
     description: "Simple 2-pin polarized piezo sounder for breadboards, PCB prototypes, UPS alarms, and Arduino indicator tones.",
-    image: "/images/products/catalog/000255-thd-mini-buzzer.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530834/hands-holding/seed/products/catalog/000255-thd-mini-buzzer.webp",
     specs: [
       { label: "Item Code", value: "000255" },
       { label: "Voltage", value: "5V DC Active Internal Oscillator" },
@@ -1709,7 +1709,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "Opto-isolated single 10A/250V AC relay switch for controlling lights, fans & pumps from Arduino.",
     description: "Safely switch 230V AC household bulbs, water pumps, or 12V solenoids directly from Arduino, ESP32, or Raspberry Pi with optical isolation and status LEDs.",
-    image: "/images/products/catalog/01216-1ch-relay-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530844/hands-holding/seed/products/catalog/01216-1ch-relay-module.webp",
     specs: [
       { label: "Item Code", value: "01216" },
       { label: "Coil / Trigger", value: "5V DC (High/Low Selectable Jumper)" },
@@ -1729,7 +1729,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 120,
     shortDescription: "Dual-channel opto-isolated 10A AC/DC relay module for smart switches & dual-load automation.",
     description: "Independently control two high-power AC or DC loads from a single compact board with screw terminals (NO/COM/NC) and individual relay LEDs.",
-    image: "/images/products/catalog/01299-2ch-relay-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01299-2ch-relay-module.webp",
     specs: [
       { label: "Item Code", value: "01299" },
       { label: "Channels", value: "2 Independent Relays (5V Coil)" },
@@ -1750,7 +1750,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "4-way opto-isolated 10A smart home relay board for multi-room lighting & IoT panels.",
     description: "Switch up to four 230V AC appliances, fans, or greenhouse solenoid valves from one NodeMCU ESP8266, ESP32, or Arduino controller.",
-    image: "/images/products/catalog/01549-4ch-relay-module.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01549-4ch-relay-module.webp",
     specs: [
       { label: "Item Code", value: "01549" },
       { label: "Channels", value: "4 Independent Relays (5V DC)" },
@@ -1771,7 +1771,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 190,
     shortDescription: "1:48 high-torque 200 RPM dual-shaft yellow geared DC motor for 2WD & 4WD Arduino smart cars.",
     description: "The standard robotics drive motor compatible with our 01192 65mm yellow robot wheels and L298N / L293D motor drivers.",
-    image: "/images/products/catalog/01195-bo-yellow-gear-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01195-bo-yellow-gear-motor.webp",
     specs: [
       { label: "Item Code", value: "01195" },
       { label: "Voltage", value: "3V – 6V DC (~200 RPM @ 6V)" },
@@ -1790,7 +1790,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 210,
     shortDescription: "High-grip treaded 65mm rubber wheel that presses directly onto BO yellow gear motor shafts.",
     description: "Durable molded plastic rim with soft grippy rubber tire engineered for indoor tile, concrete, and line-following competition tracks.",
-    image: "/images/products/catalog/01192-robot-yellow-wheel.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01192-robot-yellow-wheel.webp",
     specs: [
       { label: "Item Code", value: "01192" },
       { label: "Outer Diameter", value: "65 mm × 26 mm Tire Width" },
@@ -1809,7 +1809,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 260,
     shortDescription: "Balanced 80mm ABS 4-vane propeller fitting standard 2mm hobby DC motor shafts.",
     description: "Snaps snugly onto R130, R140, and solar toy motors for school wind-turbine models, mini cooling fans, and air-boat projects.",
-    image: "/images/products/catalog/01506-toy-fan-blade-red.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01506-toy-fan-blade-red.webp",
     specs: [
       { label: "Item Code", value: "01506" },
       { label: "Shaft Bore", value: "2.0 mm Tight Press-Fit" },
@@ -1828,7 +1828,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 64,
     shortDescription: "Complete school science pack with solar panel, low-current DC motor, gears, axles & 4 wheels.",
     description: "Ready-to-assemble renewable energy toy car drive pack — great for Sri Lankan primary and secondary school science fair demonstrations.",
-    image: "/images/products/catalog/01627-solar-toy-motor-set.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/catalog/01627-solar-toy-motor-set.webp",
     specs: [
       { label: "Item Code", value: "01627" },
       { label: "Kit Includes", value: "Mini Solar Cell, Motor, Pulley/Gear, Axles & 4 Wheels" },
@@ -1846,7 +1846,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 90,
     shortDescription: "Beginner electric circuit kit featuring 130 DC motor, AA battery box, switch, leads & fan propeller.",
     description: "Safe introductory electricity experiment pack for young students learning basic switches, DC motors, and simple circuit loops.",
-    image: "/images/products/catalog/00044-toy-motor-fan-set.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530834/hands-holding/seed/products/catalog/00044-toy-motor-fan-set.webp",
     specs: [
       { label: "Item Code", value: "00044" },
       { label: "Kit Includes", value: "DC Motor, 2×AA Holder, Rocker Switch, Fan Blade & Wires" },
@@ -1864,7 +1864,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 240,
     shortDescription: "Classic flat-sided R130 3V–6V brushed DC hobby motor with 2mm shaft for DIY crafts & fans.",
     description: "Dependable miniature DC motor for battery-operated toys, mini fans, school science exhibits, and vibration mechanisms.",
-    image: "/images/products/catalog/000247-mini-130-dc-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530834/hands-holding/seed/products/catalog/000247-mini-130-dc-motor.webp",
     specs: [
       { label: "Item Code", value: "000247" },
       { label: "Voltage", value: "3V – 6V DC (~12,000 RPM No-Load)" },
@@ -1886,7 +1886,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Lightweight 9g PWM micro servo (1.8 kg·cm torque) with 3 servo horns & mounting screws.",
     description: "Smooth 0–180° angular positioning for smart dustbin lids, automated barrier gates, radar sweeps, mini robotic grippers, and RC aircraft.",
-    image: "/images/products/catalog/01196-sg90-micro-servo.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01196-sg90-micro-servo.webp",
     specs: [
       { label: "Item Code", value: "01196" },
       { label: "Torque", value: "1.8 kg·cm @ 4.8V DC" },
@@ -1908,7 +1908,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     featured: true,
     shortDescription: "Heavy-duty 10 kg·cm all-metal gear servo motor for 6-DOF robotic arms, bipeds & RC cars.",
     description: "Built with shock-resistant copper/metal internal gears and dual ball bearings to lift robotic arm joints and steer heavy RC vehicles reliably.",
-    image: "/images/products/catalog/01610-mg995-metal-servo.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01610-mg995-metal-servo.webp",
     specs: [
       { label: "Item Code", value: "01610" },
       { label: "Stall Torque", value: "9.4 kg·cm (4.8V) – 11 kg·cm (6V)" },
@@ -1928,7 +1928,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 88,
     shortDescription: "Precision 1:64 reduction unipolar 5V stepper motor with 5-pin JST plug for exact angular steps.",
     description: "Delivers exact step-by-step rotational control for automated curtains, pan-tilt camera mounts, clock mechanisms, and precision Arduino dispensers.",
-    image: "/images/products/catalog/01298-28byj48-stepper-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01298-28byj48-stepper-motor.webp",
     specs: [
       { label: "Item Code", value: "01298" },
       { label: "Voltage", value: "5V DC Unipolar (4-Phase)" },
@@ -1947,7 +1947,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 68,
     shortDescription: "Compact 28mm diameter high-RPM 380 brushed DC motor for mini drills, RC boats & power tools.",
     description: "Balanced metal-can RS-380 motor delivering high speed and steady torque for DIY rotary grinders, hairdryers, RC models, and small mechanical drives.",
-    image: "/images/products/catalog/01564-380-dc-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01564-380-dc-motor.webp",
     specs: [
       { label: "Item Code", value: "01564" },
       { label: "Voltage", value: "6V – 12V DC" },
@@ -1966,7 +1966,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 56,
     shortDescription: "Industrial 36mm RS-550 DC motor with internal cooling fan for cordless drills & kids ride-on cars.",
     description: "Popular replacement motor for 12V cordless power drills, electric screwdrivers, battlebots, and ride-on electric cars with strong torque and vented cooling.",
-    image: "/images/products/catalog/01563-550-dc-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530853/hands-holding/seed/products/catalog/01563-550-dc-motor.webp",
     specs: [
       { label: "Item Code", value: "01563" },
       { label: "Voltage", value: "12V DC High-Torque Brushed" },
@@ -1988,7 +1988,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     badge: "Best Seller",
     shortDescription: "Heavy-duty 5mm shaft ball-bearing 775 motor for DIY table saws, CNC spindles, lathes & drills.",
     description: "The king of maker workshop motors — equipped with front ball bearings, built-in cooling impeller, and pure copper windings for high-power 12V–24V DIY power tools and robotics.",
-    image: "/images/products/catalog/01562-775-dc-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530852/hands-holding/seed/products/catalog/01562-775-dc-motor.webp",
     specs: [
       { label: "Item Code", value: "01562" },
       { label: "Voltage", value: "12V – 24V DC (up to 12,000 RPM @ 24V)" },
@@ -2008,7 +2008,7 @@ const RAW_CATALOG: RawCatalogEntry[] = [
     stock: 95,
     shortDescription: "Smooth round-casing 21mm 3V–6V DC motor for miniature appliances, science projects & models.",
     description: "Round cylindrical metal housing motor running smoothly on 3V–6V batteries with low acoustic noise and standard 2mm output shaft.",
-    image: "/images/products/catalog/01717-rs140-6v-dc-motor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/catalog/01717-rs140-6v-dc-motor.webp",
     specs: [
       { label: "Item Code", value: "01717" },
       { label: "Voltage", value: "3V – 6V DC" },

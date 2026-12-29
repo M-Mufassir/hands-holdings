@@ -54,7 +54,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Elevators",
     badge: "MRL & Traction",
     icon: Building2,
-    image: "/images/services/commercial-elevators-escalators.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp",
     capacityStat: "4 – 24 Persons",
     standardStat: "EN-81 Certified",
     description:
@@ -73,7 +73,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Escalators",
     badge: "Heavy Traffic",
     icon: MoveUpRight,
-    image: "/images/services/commercial-elevators-escalators.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp",
     capacityStat: "Up to 9,000 / hr",
     standardStat: "VVVF Eco-Drive",
     description:
@@ -92,7 +92,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Travelators",
     badge: "0° – 12° Incline",
     icon: ArrowUpDown,
-    image: "/images/services/commercial-elevators-escalators.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp",
     capacityStat: "800–1,000mm Step",
     standardStat: "Trolley Lock Safe",
     description:
@@ -111,7 +111,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Dumbwaiters",
     badge: "50kg – 300kg",
     icon: Layers,
-    image: "/images/services/commercial-elevators-escalators.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp",
     capacityStat: "50 – 300 kg",
     standardStat: "SUS304 Food-Grade",
     description:
@@ -130,7 +130,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Car Parking",
     badge: "2 – 6 Level Stackers",
     icon: Car,
-    image: "/images/services/automated-car-parking.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/automated-car-parking.webp",
     capacityStat: "2x – 6x Capacity",
     standardStat: "Anti-Fall Locks",
     description:
@@ -149,7 +149,7 @@ const ELEVATOR_SOLUTIONS: SolutionItem[] = [
     shortTitle: "Hydraulics",
     badge: "500kg – 5,000kg",
     icon: Wrench,
-    image: "/images/services/automated-car-parking.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/automated-car-parking.webp",
     capacityStat: "0.5 – 5.0 Tons",
     standardStat: "Heavy Industrial",
     description:
@@ -323,8 +323,8 @@ function ServicesContent() {
           <img
             src={
               serviceMode === "ac"
-                ? "/images/services/ac-service-repair.webp"
-                : "/images/services/commercial-elevators-escalators.webp"
+                ? "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
+                : "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
             }
             alt={
               serviceMode === "ac"
@@ -486,7 +486,7 @@ function ServicesContent() {
               <div className="lg:col-span-5">
                 <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0a101b] border border-slate-300/70 shadow-lg">
                   <img
-                    src="/images/services/ac-service-repair.webp"
+                    src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
                     alt="Hands Holding Certified AC Service & Repair"
                     className="block w-full h-auto"
                   />

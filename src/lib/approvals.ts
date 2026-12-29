@@ -266,7 +266,7 @@ export async function applyApprovalRequest(
           subtitle: String(payload.subtitle || ""),
           ctaText: String(payload.ctaText || "Explore Now"),
           ctaLink: String(payload.ctaLink || "/shop"),
-          image: String(payload.image || "/images/banners/electrical-new-arrivals.webp"),
+          image: String(payload.image || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp"),
           active: payload.active !== undefined ? Boolean(payload.active) : true,
           position: String(payload.position || "mid_page"),
         },

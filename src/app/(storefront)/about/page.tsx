@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-y-0 right-0 w-full lg:w-[58%] overflow-hidden">
             <img
-              src="/images/services/commercial-elevators-escalators.webp"
+              src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
               alt="Hands Holding Engineering & Electronics Excellence"
               className="h-full w-full object-cover object-center opacity-35 lg:opacity-50"
             />
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/12 bg-[#0b0f16]/75 backdrop-blur-md shadow-2xl">
                 <div className="relative p-3 sm:p-4 pb-0">
                   <img
-                    src="/images/banners/hands-holding-flagship.webp"
+                    src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
                     alt="Hands Holding Flagship Electronics & Robotics"
                     className="w-full h-auto rounded-xl object-contain"
                   />

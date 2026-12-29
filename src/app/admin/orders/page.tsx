@@ -762,7 +762,7 @@ export default function AdminOrdersPage() {
                   {selectedOrder.items.map((item, idx) => (
                     <div key={`${item.productId}-${idx}`} className="flex items-center gap-3 py-2.5">
                       <img
-                        src={item.image || "/images/products/catalog/01209-arduino-uno-r3-dip.webp"}
+                        src={item.image || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp"}
                         alt={item.name}
                         className="h-11 w-11 rounded-lg border border-slate-200 object-contain p-1 bg-slate-50"
                       />

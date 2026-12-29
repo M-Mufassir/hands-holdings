@@ -24,7 +24,7 @@ export function HeroVideoCanvas({
   const [inView, setInView] = useState(true);
   const [mode, setMode] = useState<"pending" | "desktop" | "mobile" | "poster_only">("pending");
 
-  const isDefaultHero = !customVideoUrl || customVideoUrl === "/videos/hero-bg.mp4";
+  const isDefaultHero = !customVideoUrl || customVideoUrl === "https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4";
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -101,13 +101,13 @@ export function HeroVideoCanvas({
           {isDefaultHero ? (
             mode === "mobile" ? (
               <>
-                <source src="/videos/hero-bg-mobile.webm" type="video/webm" />
-                <source src="/videos/hero-bg-mobile.mp4" type="video/mp4" />
+                <source src="https://res.cloudinary.com/nvdnbtud/video/upload/v1798530862/hands-holding/seed/videos/hero-bg-mobile-webm.webm" type="video/webm" />
+                <source src="https://res.cloudinary.com/nvdnbtud/video/upload/v1798530861/hands-holding/seed/videos/hero-bg-mobile-mp4.mp4" type="video/mp4" />
               </>
             ) : (
               <>
-                <source src="/videos/hero-bg.webm" type="video/webm" />
-                <source src="/videos/hero-bg.mp4" type="video/mp4" />
+                <source src="https://res.cloudinary.com/nvdnbtud/video/upload/v1798530863/hands-holding/seed/videos/hero-bg-webm.webm" type="video/webm" />
+                <source src="https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4" type="video/mp4" />
               </>
             )
           ) : (

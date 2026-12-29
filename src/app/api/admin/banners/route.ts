@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
       subtitle: String(body.subtitle || ""),
       ctaText: String(body.ctaText || "Explore Now"),
       ctaLink: String(body.ctaLink || "/shop"),
-      image: String(body.image || "/images/banners/electrical-new-arrivals.webp"),
+      image: String(body.image || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp"),
       active: body.active !== undefined ? Boolean(body.active) : true,
       position: String(body.position || "mid_page"),
     };

@@ -94,7 +94,7 @@ export default function AdminContentPage() {
     subtitle: "",
     ctaText: "Explore Now",
     ctaLink: "/shop",
-    image: "/images/banners/electrical-new-arrivals.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
     position: "mid_page",
   });
 
@@ -107,7 +107,7 @@ export default function AdminContentPage() {
     title: "",
     category: "Showroom & Arrivals",
     caption: "",
-    image: "/images/banners/hands-holding-flagship.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
   });
 
   const midBanners = banners.filter((b) => b.position === "mid_page");
@@ -229,7 +229,7 @@ export default function AdminContentPage() {
       subtitle: "",
       ctaText: "Explore Now",
       ctaLink: "/shop",
-      image: "/images/banners/electrical-new-arrivals.webp",
+      image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
       position: "mid_page",
     });
   };
@@ -242,7 +242,7 @@ export default function AdminContentPage() {
       title: "",
       category: "Showroom & Arrivals",
       caption: "",
-      image: "/images/banners/hands-holding-flagship.webp",
+      image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
     });
   };
 
@@ -387,7 +387,7 @@ export default function AdminContentPage() {
                 </div>
                 <input
                   type="text"
-                  value={contentForm.heroVideo || "/videos/hero-bg.mp4"}
+                  value={contentForm.heroVideo || "https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4"}
                   onChange={(e) => setContentForm({ ...contentForm, heroVideo: e.target.value })}
                   className="w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
                 />
@@ -498,7 +498,7 @@ export default function AdminContentPage() {
 
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#090c11] text-white border border-slate-800 flex flex-col justify-end">
                 <video
-                  src={contentForm.heroVideo || "/videos/hero-bg.mp4"}
+                  src={contentForm.heroVideo || "https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4"}
                   poster="/videos/hero-poster.webp"
                   autoPlay
                   loop

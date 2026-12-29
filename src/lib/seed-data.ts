@@ -54,7 +54,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Arduino UNO R3 DIP/SMD, Mega 2560, Nano, Pro Mini, NodeMCU ESP8266, ESP32-S3/C3, SIM800L GSM & Starter Kits.",
     shortTag: "Official Codes",
-    image: "/images/products/catalog/01209-arduino-uno-r3-dip.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
     featured: true,
   },
   {
@@ -64,7 +64,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "DHT11/22, Ultrasonic HC-SR04, PIR, MQ Gas, RFID RC522, Relays, Bluetooth, L298N Drivers, Buck/Boost & TP4056.",
     shortTag: "35+ Modules",
-    image: "/images/products/catalog/01302-dht11-sensor.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01302-dht11-sensor.webp",
     featured: true,
   },
   {
@@ -74,7 +74,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "0.96\" OLED, 1602 LCD, 2.4\" Color TFT Touch, MAX7219 Dot Matrix, I2S Mic/Amp, Keypads, IR Remotes & Buzzers.",
     shortTag: "OLED & LCD",
-    image: "/images/products/catalog/01200-oled-096-display.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530837/hands-holding/seed/products/catalog/01200-oled-096-display.webp",
     featured: true,
   },
   {
@@ -84,7 +84,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "SG90 & MG995 Metal Servos, 28BYJ-48 Stepper, BO Gear Motors, Robot Wheels, and 130 / 380 / 550 / 775 DC Motors.",
     shortTag: "Robotics Drive",
-    image: "/images/products/catalog/01196-sg90-micro-servo.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01196-sg90-micro-servo.webp",
     featured: true,
   },
   {
@@ -94,7 +94,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "10A/20A/30A PWM LCD Solar Charge Controllers, Mini Solar Panels, 12V Diaphragm & Submersible DC Water Pumps.",
     shortTag: "Solar & DC",
-    image: "/images/products/catalog/01618-30a-solar-controller.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01618-30a-solar-controller.webp",
     featured: true,
   },
   {
@@ -104,7 +104,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "8000W & DOCREATE Spot Welders, Silicone Soldering Mat, PCB Clamps, Micrometers, Breadboards, Wires & Strippers.",
     shortTag: "Pro Bench",
-    image: "/images/products/tools/pulse-spot-welder-8000w.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp",
     featured: true,
   },
   {
@@ -114,7 +114,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Energy-saving AKRA & BIXTON LED bulbs and AKRA 50W remote-controlled solar ceiling fixtures with 2-year warranty.",
     shortTag: "2-Yr Warranty",
-    image: "/images/products/lighting/akra-50w-solar-ceiling-light.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
     featured: true,
   },
   {
@@ -124,7 +124,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "SHARP 12,000 BTU Split Air Conditioners, AKKO STAR 56\" ceiling fans & PIPESTATION Turbo MAP+ HVAC brazing torches.",
     shortTag: "Install Ready",
-    image: "/images/products/cooling/sharp-12000-btu-split-ac.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp",
     featured: true,
   },
 ];
@@ -152,8 +152,8 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
     description:
       "Experience rapid, whisper-quiet tropical cooling with the SHARP 12,000 BTU Split Air Conditioner supplied directly by Hands Holding Negombo. Includes indoor & outdoor units, pre-flared copper piping, drain hose, digital remote, and standard installation kit. Certified HVAC installation available.",
     images: [
-      "/images/products/cooling/sharp-12000-btu-split-ac.webp",
-      "/images/services/ac-service-repair.webp",
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp",
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp",
     ],
     specs: [
       { label: "Item Code", value: "AC-12000" },
@@ -186,7 +186,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Zero electricity bill 50W high-lumen solar ceiling fixture with intelligent dusk-to-dawn control and remote.",
     description:
       "Built for Sri Lankan homes, verandas, garages, and power-cut backup, the AKRA 50W Solar Ceiling Light runs completely off-grid with zero AC cabling required. Includes polycrystalline solar panel, mounting bracket, light sensor, and wireless remote.",
-    images: ["/images/products/lighting/akra-50w-solar-ceiling-light.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp"],
     specs: [
       { label: "Item Code", value: "SL-50W" },
       { label: "Power Output", value: "50W High-Brightness LED" },
@@ -218,7 +218,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "1400mm wide sweep 56-inch ceiling fan with durable copper-wound 75W motor and 5-speed capacitor regulator.",
     description:
       "Designed for cooler living spaces and lower electricity bills, the AKKO STAR AK86484 ceiling fan delivers 300 RPM airflow across large rooms with a 30cm down rod and wall-mounted 5-speed capacitor regulator.",
-    images: ["/images/products/cooling/akko-star-56-ceiling-fan.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/akko-star-56-ceiling-fan.webp"],
     specs: [
       { label: "Item Code", value: "FN-86484" },
       { label: "Blade Sweep", value: "56 Inch / 1400 mm" },
@@ -250,7 +250,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Industrial-grade 8000W dual-pulse battery pack spot welder with foot pedal, digital readout & nickel strip.",
     description:
       "Purpose-built for 18650 lithium-ion battery pack assembly, power-wall fabrication, and industrial workshops. Features adjustable power levels (1–9 dial), real-time voltage LED display, dual heavy-gauge copper pens, foot pedal, and starter nickel strip.",
-    images: ["/images/products/tools/pulse-spot-welder-8000w.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp"],
     specs: [
       { label: "Item Code", value: "WL-8000" },
       { label: "Max Output Power", value: "8000W Smart Dual-Pulse" },
@@ -281,7 +281,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Compact one-hand dual-pulse spot welder with 90 adjustable gear levels, auto/manual modes & USB-C charging.",
     description:
       "Weld battery packs anywhere without bulky bench equipment. Integrates copper-tip electrodes directly into an ergonomic body with temperature protection and 90 precision power gears.",
-    images: ["/images/products/tools/docreate-handheld-spot-welder.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/docreate-handheld-spot-welder.webp"],
     specs: [
       { label: "Item Code", value: "WL-DOC90" },
       { label: "Power Gears", value: "90 Fine-Adjustable Levels" },
@@ -312,7 +312,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Cordless 1100mAh precision soldering iron with OLED temperature display, 3 tips, stand & carry case.",
     description:
       "Ideal for field technicians, PCB repair, and Arduino makers. Heats up rapidly with digital temperature control, packs into a travel case, and includes 3 tips, desktop bracket, and USB cable.",
-    images: ["/images/products/tools/digital-soldering-iron-5134.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/digital-soldering-iron-5134.webp"],
     specs: [
       { label: "Item Code", value: "TL-5134" },
       { label: "Battery", value: "1100mAh Rechargeable via USB" },
@@ -343,7 +343,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "High-heat Propane/Propene/DME 453g cylinder paired with heavy-duty brass HVAC brazing torch head.",
     description:
       "Engineered for AC copper pipe brazing, HVAC servicing, refrigeration repairs, and heavy plumbing. Reaches hotter flame temperatures faster than standard propane cylinders.",
-    images: ["/images/products/cooling/pipestation-turbo-map-torch.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/pipestation-turbo-map-torch.webp"],
     specs: [
       { label: "Item Code", value: "HV-453" },
       { label: "Net Weight", value: "453g Pressurized Cylinder" },
@@ -374,7 +374,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Trusted BIXTON flicker-free LED lamps starting at Rs. 620 (7W) — full 3W to 20W lineup stocked in Negombo.",
     description:
       "Bright, flicker-free, energy-efficient lighting for homes, offices, and showrooms. Full BIXTON range stocked at Hands Holding Negombo with 2-year replacement warranty.",
-    images: ["/images/products/lighting/bixton-led-bulbs-series.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/bixton-led-bulbs-series.webp"],
     specs: [
       { label: "Item Code", value: "LD-BIX20" },
       { label: "Base Options", value: "B22 Pin & E27 Screw" },
@@ -405,7 +405,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Value 3-bulb home lighting set (9W + 12W + 15W B22) with high luminous efficacy and surge protection.",
     description:
       "Engineered for Sri Lankan voltage fluctuations with low power draw, instant full brightness, and 25,000-hour lifespan.",
-    images: ["/images/products/lighting/akra-led-bulbs-pack.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"],
     specs: [
       { label: "Item Code", value: "LD-AKR12" },
       { label: "Combo Wattages", value: "9W + 12W + 15W B22 Base" },
@@ -436,7 +436,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
       "Precision AWG 18–8 wire stripping, clean cutting, bolt shearing & terminal crimping with ergonomic safety lock.",
     description:
       "Built 3X stronger for electricians, panel builders, and technicians. Strips insulated copper conductors cleanly without nicking strands and locks securely for tool-belt storage.",
-    images: ["/images/products/tools/absbiy-ns451-wire-stripper.webp"],
+    images: ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/absbiy-ns451-wire-stripper.webp"],
     specs: [
       { label: "Item Code", value: "TL-451" },
       { label: "Wire Range", value: "AWG 18 to AWG 8" },
@@ -466,7 +466,7 @@ export const INITIAL_CHRISTMAS_POPUP: ChristmasPopupConfig = {
   ctaLink: "/offers",
   endDate: "2027-03-31T23:59:59+05:30",
   showCountdown: true,
-  bannerImage: "/images/banners/christmas-holiday-offer.webp",
+  bannerImage: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp",
 };
 
 export const INITIAL_OFFERS: OfferDeal[] = [];
@@ -480,7 +480,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "100+ verified Arduino boards, sensors, solar controllers, soldering tools & wholesale supply at 156/A Mirigama Road, Negombo.",
     ctaText: "Browse Store",
     ctaLink: "/shop",
-    image: "/images/banners/hands-holding-flagship.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
     active: true,
     position: "hero",
   },
@@ -492,7 +492,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "LED lighting, modular switches & sockets, copper cables, MCB breakers, fan motors & genuine electrical spare parts.",
     ctaText: "Shop New Arrivals",
     ctaLink: "/shop?category=led-solar-lighting",
-    image: "/images/banners/electrical-new-arrivals.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
     active: true,
     position: "hero",
   },
@@ -504,7 +504,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Includes indoor & outdoor unit, copper pipe, drain pipe, digital remote & installation kit with certified HVAC support.",
     ctaText: "View AC Offer",
     ctaLink: "/shop/sharp-12000-btu-split-air-conditioner",
-    image: "/images/products/cooling/sharp-12000-btu-split-ac.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp",
     active: true,
     position: "hero",
   },
@@ -516,7 +516,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Zero AC cables, dusk-to-dawn intelligent sensor, long-lasting battery & solar panel included — Rs. 11,850.",
     ctaText: "Shop Solar Lighting",
     ctaLink: "/shop/akra-50w-solar-ceiling-light",
-    image: "/images/products/lighting/akra-50w-solar-ceiling-light.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
     active: true,
     position: "hero",
   },
@@ -528,7 +528,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Every module indexed with official Hands Holding Item Codes for fast student, maker & wholesale fulfillment.",
     ctaText: "Explore Arduino Catalog",
     ctaLink: "/shop?category=arduino-boards",
-    image: "/images/products/catalog/01224-arduino-starter-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp",
     active: true,
     position: "hero",
   },
@@ -540,7 +540,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Rapid-response residential and commercial air conditioning technicians across Negombo, Colombo & island-wide.",
     ctaText: "Book AC Service",
     ctaLink: "/services#ac-service",
-    image: "/images/services/ac-service-repair.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp",
     active: true,
     position: "hero",
   },
@@ -552,7 +552,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Arduino & ESP32 boards, 96+ coded robotics modules, solar controllers, welding tools & LED lighting ready for dispatch.",
     ctaText: "Browse New Arrivals",
     ctaLink: "/shop",
-    image: "/images/banners/electrical-new-arrivals.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
     active: true,
     position: "mid_page",
   },
@@ -564,7 +564,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
       "Fast residential & commercial AC cleaning, repairs, genuine spare parts, and upgrades across Negombo, Colombo & island-wide.",
     ctaText: "Book AC Service",
     ctaLink: "/services#quote",
-    image: "/images/services/ac-service-repair.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp",
     active: true,
     position: "mid_page",
   },
@@ -577,7 +577,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Showroom & Arrivals",
     caption:
       "Electronic components, Arduino & robotics, precision tools & wholesale supply at 156/A Mirigama Road, Negombo.",
-    image: "/images/banners/hands-holding-flagship.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
   },
   {
     id: "gal-2",
@@ -585,7 +585,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Showroom & Arrivals",
     caption:
       "Switches, MCB breakers, fan motors, LED floodlights, copper wiring cables & transformers in stock.",
-    image: "/images/banners/electrical-new-arrivals.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
   },
   {
     id: "gal-3",
@@ -593,7 +593,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Engineering & AC",
     caption:
       "Architectural vertical transportation engineered and maintained by our Negombo engineering team across Sri Lanka.",
-    image: "/images/services/commercial-elevators-escalators.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp",
   },
   {
     id: "gal-4",
@@ -601,28 +601,28 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Engineering & AC",
     caption:
       "Space-multiplying multi-level hydraulic car parking lifts and industrial lifting platforms.",
-    image: "/images/services/automated-car-parking.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/automated-car-parking.webp",
   },
   {
     id: "gal-5",
     title: "SHARP 12,000 BTU Split AC Systems",
     category: "Lighting & Cooling",
     caption: "Complete cooling packages with copper pipe kits and certified installation support.",
-    image: "/images/products/cooling/sharp-12000-btu-split-ac.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp",
   },
   {
     id: "gal-6",
     title: "AKRA 50W Solar Ceiling Lighting",
     category: "Lighting & Cooling",
     caption: "Green-energy off-grid LED lighting with wireless remote control and 2-year warranty.",
-    image: "/images/products/lighting/akra-50w-solar-ceiling-light.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
   },
   {
     id: "gal-7",
     title: "8000W Industrial Spot Welding",
     category: "Tools & Robotics",
     caption: "High-power pulse battery welding stations & portable soldering gear for technicians.",
-    image: "/images/products/tools/pulse-spot-welder-8000w.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp",
   },
   {
     id: "gal-8",
@@ -630,7 +630,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Tools & Robotics",
     caption:
       "Empowering Sri Lankan students with authentic Arduino boards, sensors, LCDs & motor kits.",
-    image: "/images/products/catalog/01224-arduino-starter-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp",
   },
   {
     id: "gal-9",
@@ -638,7 +638,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Engineering & AC",
     caption:
       "Hands Holding technicians delivering thorough preventive servicing, repairs & upgrades.",
-    image: "/images/services/ac-service-repair.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp",
   },
   {
     id: "gal-10",
@@ -646,7 +646,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Lighting & Cooling",
     caption:
       "Complete commercial & residential LED lineup from 3W to 20W and decorative filament lamps.",
-    image: "/images/products/lighting/bixton-led-bulbs-series.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/bixton-led-bulbs-series.webp",
   },
   {
     id: "gal-11",
@@ -654,7 +654,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Tools & Robotics",
     caption:
       "Every sensor module individually item-coded for rapid identification and island-wide dispatch.",
-    image: "/images/products/catalog/01555-37in1-sensor-kit.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01555-37in1-sensor-kit.webp",
   },
   {
     id: "gal-12",
@@ -662,7 +662,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     category: "Lighting & Cooling",
     caption:
       "Powerful 1400mm airflow ceiling fans with durable copper motors and 5-speed capacitor regulators.",
-    image: "/images/products/cooling/akko-star-56-ceiling-fan.webp",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/akko-star-56-ceiling-fan.webp",
   },
 ];
 
@@ -691,7 +691,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "SL-50W",
         sku: "HH-SOL-50W",
         name: "AKRA 50W Solar Ceiling Light with Panel & Wireless Remote",
-        image: "/images/products/lighting/akra-50w-solar-ceiling-light.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
         priceLKR: 11850,
         quantity: 2,
       },
@@ -700,7 +700,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "TL-451",
         sku: "HH-TL-NS451",
         name: "ABSBIY NS-451 Industrial 3X Multi-Function Wire Stripper & Crimper",
-        image: "/images/products/tools/absbiy-ns451-wire-stripper.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/absbiy-ns451-wire-stripper.webp",
         priceLKR: 2950,
         quantity: 1,
       },
@@ -736,7 +736,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "01224",
         sku: "HH-01224-KIT",
         name: "Complete Arduino UNO Starter Kit Box",
-        image: "/images/products/catalog/01224-arduino-starter-kit.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp",
         priceLKR: 7950,
         quantity: 2,
       },
@@ -745,7 +745,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "01404",
         sku: "HH-01404",
         name: "ESP32-S3 Dual USB Type-C Development Board",
-        image: "/images/products/catalog/01404-esp32-s3-dual-typec.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01404-esp32-s3-dual-typec.webp",
         priceLKR: 2150,
         quantity: 1,
       },
@@ -754,7 +754,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "01302",
         sku: "HH-01302",
         name: "DHT11 Humidity & Temperature Sensor Module",
-        image: "/images/products/catalog/01302-dht11-sensor.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530849/hands-holding/seed/products/catalog/01302-dht11-sensor.webp",
         priceLKR: 250,
         quantity: 4,
       },
@@ -787,7 +787,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "AC-12000",
         sku: "HH-AC-12000",
         name: "SHARP 12,000 BTU Split Air Conditioner Complete Package",
-        image: "/images/products/cooling/sharp-12000-btu-split-ac.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp",
         priceLKR: 189500,
         quantity: 1,
       },
@@ -796,7 +796,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "HV-453",
         sku: "HH-HVC-MAP453",
         name: "PIPESTATION Turbo MAP+ Gas Cylinder (453g) with Brass Torch Head",
-        image: "/images/products/cooling/pipestation-turbo-map-torch.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/pipestation-turbo-map-torch.webp",
         priceLKR: 9850,
         quantity: 2,
       },
@@ -830,7 +830,7 @@ export const INITIAL_ORDERS: Order[] = [
         itemCode: "WL-8000",
         sku: "HH-WLD-8000W",
         name: "8000W High-Power Pulse Spot Welding Machine with Foot Pedal",
-        image: "/images/products/tools/pulse-spot-welder-8000w.webp",
+        image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp",
         priceLKR: 24500,
         quantity: 1,
       },
@@ -919,8 +919,8 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
     "Shop 100+ item-coded Arduino & ESP32 boards, robotics sensors, solar controllers, welding tools, AKRA LED lighting, and SHARP air conditioners online from Negombo with island-wide courier delivery.",
   heroPrimaryCta: "Shop Electronics",
   heroSecondaryCta: "AC & Lift Services",
-  heroVideo: "/videos/hero-bg.mp4",
-  heroImage: "/images/banners/hands-holding-flagship.webp",
+  heroVideo: "https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4",
+  heroImage: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
   logoUrl: "",
   shopIntroTitle: "Built for Technicians, Contractors, Students & Modern Homes",
   shopIntroBody:
@@ -952,26 +952,26 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
 };
 
 export const ADMIN_IMAGE_LIBRARY = [
-  { label: "Banner: Hands Holding Flagship", url: "/images/banners/hands-holding-flagship.webp" },
-  { label: "Banner: Electrical New Arrivals", url: "/images/banners/electrical-new-arrivals.webp" },
-  { label: "Banner: Special Promotional Offer", url: "/images/banners/christmas-holiday-offer.webp" },
-  { label: "Service: AC Service & Repair", url: "/images/services/ac-service-repair.webp" },
-  { label: "Service: Commercial Elevators & Escalators", url: "/images/services/commercial-elevators-escalators.webp" },
-  { label: "Service: Automated Car Parking", url: "/images/services/automated-car-parking.webp" },
-  { label: "Lighting: AKRA 50W Solar Ceiling Light", url: "/images/products/lighting/akra-50w-solar-ceiling-light.webp" },
-  { label: "Lighting: BIXTON LED Bulbs Series", url: "/images/products/lighting/bixton-led-bulbs-series.webp" },
-  { label: "Lighting: AKRA LED Bulbs 9W-15W", url: "/images/products/lighting/akra-led-bulbs-pack.webp" },
-  { label: "Cooling: SHARP 12000 BTU Split AC", url: "/images/products/cooling/sharp-12000-btu-split-ac.webp" },
-  { label: "Cooling: AKKO STAR 56\" Ceiling Fan", url: "/images/products/cooling/akko-star-56-ceiling-fan.webp" },
-  { label: "Cooling: PIPESTATION Turbo MAP+ Torch", url: "/images/products/cooling/pipestation-turbo-map-torch.webp" },
-  { label: "Tools: 8000W Spot Welding Machine", url: "/images/products/tools/pulse-spot-welder-8000w.webp" },
-  { label: "Tools: DOCREATE Handheld Spot Welder", url: "/images/products/tools/docreate-handheld-spot-welder.webp" },
-  { label: "Tools: Digital Soldering Iron Kit 5134", url: "/images/products/tools/digital-soldering-iron-5134.webp" },
-  { label: "Tools: ABSBIY NS-451 Wire Stripper", url: "/images/products/tools/absbiy-ns451-wire-stripper.webp" },
-  { label: "Catalog [01209]: Arduino UNO R3 DIP", url: "/images/products/catalog/01209-arduino-uno-r3-dip.webp" },
-  { label: "Catalog [01404]: ESP32-S3 Dual Type-C", url: "/images/products/catalog/01404-esp32-s3-dual-typec.webp" },
-  { label: "Catalog [01555]: 37-in-1 Sensor Kit Box", url: "/images/products/catalog/01555-37in1-sensor-kit.webp" },
-  { label: "Catalog [01224]: Arduino Starter Kit Box", url: "/images/products/catalog/01224-arduino-starter-kit.webp" },
-  { label: "Catalog [01618]: 30A Solar Controller", url: "/images/products/catalog/01618-30a-solar-controller.webp" },
-  { label: "Catalog [01615]: Silicone Soldering Mat", url: "/images/products/catalog/01615-silicone-soldering-mat.webp" },
+  { label: "Banner: Hands Holding Flagship", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp" },
+  { label: "Banner: Electrical New Arrivals", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp" },
+  { label: "Banner: Special Promotional Offer", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp" },
+  { label: "Service: AC Service & Repair", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp" },
+  { label: "Service: Commercial Elevators & Escalators", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp" },
+  { label: "Service: Automated Car Parking", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/automated-car-parking.webp" },
+  { label: "Lighting: AKRA 50W Solar Ceiling Light", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp" },
+  { label: "Lighting: BIXTON LED Bulbs Series", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/bixton-led-bulbs-series.webp" },
+  { label: "Lighting: AKRA LED Bulbs 9W-15W", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp" },
+  { label: "Cooling: SHARP 12000 BTU Split AC", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/cooling/sharp-12000-btu-split-ac.webp" },
+  { label: "Cooling: AKKO STAR 56\" Ceiling Fan", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/akko-star-56-ceiling-fan.webp" },
+  { label: "Cooling: PIPESTATION Turbo MAP+ Torch", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/hands-holding/seed/products/cooling/pipestation-turbo-map-torch.webp" },
+  { label: "Tools: 8000W Spot Welding Machine", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp" },
+  { label: "Tools: DOCREATE Handheld Spot Welder", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/docreate-handheld-spot-welder.webp" },
+  { label: "Tools: Digital Soldering Iron Kit 5134", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/digital-soldering-iron-5134.webp" },
+  { label: "Tools: ABSBIY NS-451 Wire Stripper", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/absbiy-ns451-wire-stripper.webp" },
+  { label: "Catalog [01209]: Arduino UNO R3 DIP", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp" },
+  { label: "Catalog [01404]: ESP32-S3 Dual Type-C", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530850/hands-holding/seed/products/catalog/01404-esp32-s3-dual-typec.webp" },
+  { label: "Catalog [01555]: 37-in-1 Sensor Kit Box", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530851/hands-holding/seed/products/catalog/01555-37in1-sensor-kit.webp" },
+  { label: "Catalog [01224]: Arduino Starter Kit Box", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp" },
+  { label: "Catalog [01618]: 30A Solar Controller", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01618-30a-solar-controller.webp" },
+  { label: "Catalog [01615]: Silicone Soldering Mat", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01615-silicone-soldering-mat.webp" },
 ];

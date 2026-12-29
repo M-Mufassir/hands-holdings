@@ -257,7 +257,7 @@ function ShopCatalogContent() {
       <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-slate-700/80 p-5 sm:p-10 text-white mb-5 sm:mb-7 shadow-xl">
         <div className="pointer-events-none absolute inset-0">
           <img
-            src="/images/banners/hands-holding-flagship.webp"
+            src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
             alt=""
             aria-hidden="true"
             className="absolute right-0 top-0 h-full w-full sm:w-2/3 object-cover opacity-20"

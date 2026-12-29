@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       ctaLink: String(body.ctaLink || "/offers"),
       endDate: String(body.endDate || ""),
       showCountdown: body.showCountdown !== undefined ? Boolean(body.showCountdown) : true,
-      bannerImage: String(body.bannerImage || "/images/banners/christmas-holiday-offer.webp"),
+      bannerImage: String(body.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"),
       productIds: Array.isArray(body.productIds) ? body.productIds.map(String) : [],
     };
 

@@ -72,7 +72,7 @@ export default function OffersPage() {
           // Pure Full Banner Mode (for custom uploaded designed flyer/poster)
           <div className="relative bg-[#0a0d12]">
             <img
-              src={christmasPopup.bannerImage || "/images/banners/christmas-holiday-offer.webp"}
+              src={christmasPopup.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
               alt={christmasPopup.title || "Special Offers Banner"}
               className="w-full max-h-[520px] object-contain mx-auto"
             />
@@ -81,7 +81,7 @@ export default function OffersPage() {
           // Blended Full Banner with Heading, Discount Highlight & CTA
           <div className="relative min-h-[260px] sm:min-h-[340px] flex items-end">
             <img
-              src={christmasPopup.bannerImage || "/images/banners/christmas-holiday-offer.webp"}
+              src={christmasPopup.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
               alt={christmasPopup.title || "Special Offers Banner"}
               className="absolute inset-0 h-full w-full object-cover"
             />

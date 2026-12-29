@@ -645,7 +645,7 @@ export default function HomePage() {
             {/* Right Clean Blended Service Visual */}
             <div className="relative lg:col-span-6 min-h-[250px] sm:min-h-[320px] bg-white overflow-hidden">
               <img
-                src="/images/services/ac-service-repair.webp"
+                src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
                 alt="Hands Holding Certified AC Service & Repair Negombo"
                 loading="lazy"
                 className="h-full w-full object-cover object-center"

@@ -67,7 +67,7 @@ function makeEmptyDraft(): CampaignDraft {
     ctaLink: "/offers",
     endDate: `${futureDate}T23:59:59`,
     showCountdown: true,
-    bannerImage: "/images/banners/christmas-holiday-offer.webp",
+    bannerImage: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp",
     productIds: [],
   };
 }
@@ -296,7 +296,7 @@ export default function AdminOffersPage() {
       ctaLink: draft.ctaLink || "/offers",
       endDate: draft.endDate,
       showCountdown: draft.showCountdown,
-      bannerImage: draft.bannerImage || "/images/banners/christmas-holiday-offer.webp",
+      bannerImage: draft.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp",
     }),
     [draft]
   );
@@ -550,7 +550,7 @@ export default function AdminOffersPage() {
                   {/* Thumbnail Header */}
                   <div className="relative h-36 bg-[#0d1117] overflow-hidden border-b border-slate-200">
                     <img
-                      src={c.bannerImage || "/images/banners/christmas-holiday-offer.webp"}
+                      src={c.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
                       alt={c.name}
                       className={`h-full w-full object-cover ${
                         isActive ? "opacity-90" : "opacity-65 grayscale-[30%]"

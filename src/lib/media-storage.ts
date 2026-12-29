@@ -236,6 +236,14 @@ export async function deleteStoredMedia(url: string | null | undefined): Promise
       if (m) {
         const resourceType = m[1];
         const publicId = decodeURIComponent(m[2]);
+        // Never destroy shared seeded banners/services/videos referenced by static storefront sections
+        if (
+          publicId.startsWith("hands-holding/seed/banners/") ||
+          publicId.startsWith("hands-holding/seed/services/") ||
+          publicId.startsWith("hands-holding/seed/videos/")
+        ) {
+          return;
+        }
         const timestamp = String(Math.floor(Date.now() / 1000));
         const signature = signCloudinaryParams(
           { invalidate: "true", public_id: publicId, timestamp },

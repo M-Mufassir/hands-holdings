@@ -37,7 +37,7 @@ const EMPTY_FORM = {
   warranty: "1 Year Official Warranty",
   shortDescription: "",
   description: "",
-  imageUrl: "/images/products/lighting/akra-led-bulbs-pack.webp",
+  imageUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp",
   specsText: "Warranty: 1 Year\nAvailability: Negombo Showroom & Island Delivery",
 };
 
@@ -101,7 +101,7 @@ function AdminProductsContent() {
       warranty: product.warranty,
       shortDescription: product.shortDescription,
       description: product.description,
-      imageUrl: product.images[0] || "/images/products/lighting/akra-led-bulbs-pack.webp",
+      imageUrl: product.images[0] || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp",
       specsText: product.specs.map((s) => `${s.label}: ${s.value}`).join("\n"),
     });
     setEditorOpen(true);
@@ -155,7 +155,7 @@ function AdminProductsContent() {
       warranty: form.warranty.trim() || "Genuine Hands Holding Warranty",
       shortDescription: form.shortDescription.trim() || form.name.trim(),
       description: form.description.trim() || form.shortDescription.trim() || form.name.trim(),
-      images: [form.imageUrl.trim() || "/images/products/lighting/akra-led-bulbs-pack.webp"],
+      images: [form.imageUrl.trim() || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"],
       specs,
       rating: 4.8,
       reviewCount: 14,
@@ -667,7 +667,7 @@ function AdminProductsContent() {
                       type="text"
                       value={form.imageUrl}
                       onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                      placeholder="/images/products/lighting/..."
+                      placeholder="https://res.cloudinary.com/..."
                       className="flex-1 rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs font-mono"
                     />
                     <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-[#fafafa] hover:bg-slate-100 px-3 py-2 text-xs font-bold cursor-pointer shrink-0">
@@ -718,7 +718,7 @@ function AdminProductsContent() {
                   <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div className="relative aspect-[4/3] bg-slate-50 border-b border-slate-100">
                       <img
-                        src={form.imageUrl || "/images/products/lighting/akra-led-bulbs-pack.webp"}
+                        src={form.imageUrl || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"}
                         alt="Preview"
                         className="h-full w-full object-contain p-3"
                       />

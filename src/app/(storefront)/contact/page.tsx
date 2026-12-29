@@ -271,7 +271,7 @@ export default function ContactPage() {
 
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950">
             <img
-              src="/images/banners/hands-holding-flagship.webp"
+              src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
               alt="Hands Holding Negombo Official Banner"
               className="w-full h-auto object-cover"
             />

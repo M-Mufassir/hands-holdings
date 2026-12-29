@@ -75,7 +75,7 @@ export function ChristmasOfferCard({
 
         <div className="relative bg-[#0a0d12] flex items-center justify-center">
           <img
-            src={config.bannerImage || "/images/banners/christmas-holiday-offer.webp"}
+            src={config.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
             alt={config.title || "Special Offer Banner"}
             className="w-full max-h-[68vh] object-contain"
           />
@@ -121,7 +121,7 @@ export function ChristmasOfferCard({
       {/* Background Banner Image with Smooth Bottom-Heavy Blend */}
       <div className="absolute inset-0">
         <img
-          src={config.bannerImage || "/images/banners/christmas-holiday-offer.webp"}
+          src={config.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
           alt={config.title || "Special Offer Banner"}
           className="h-full w-full object-cover"
         />

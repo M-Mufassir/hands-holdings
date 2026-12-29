@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
         imagesJson: JSON.stringify(
           Array.isArray(body.images) && body.images.length > 0
             ? body.images
-            : ["/images/products/lighting/akra-led-bulbs-pack.webp"]
+            : ["https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"]
         ),
         specsJson: JSON.stringify(Array.isArray(body.specs) ? body.specs : []),
         rating: Number(body.rating) || 4.8,

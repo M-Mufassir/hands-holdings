@@ -235,7 +235,7 @@ model OfferCampaign {
   ctaLink         String    @default("/offers")
   endDate         String    @default("")
   showCountdown   Boolean   @default(true)
-  bannerImage     String    @default("/images/banners/christmas-holiday-offer.webp")
+  bannerImage     String    @default("https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp")
   productIdsJson  String    @default("[]")
   lastUsedAt      DateTime?
   createdAt       DateTime  @default(now())
@@ -254,7 +254,7 @@ model SiteSettings {
   heroSubtitle          String
   heroPrimaryCta        String
   heroSecondaryCta      String
-  heroVideo             String   @default("/videos/hero-bg.mp4")
+  heroVideo             String   @default("https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4")
   heroImage             String
   logoUrl               String   @default("")
   shopIntroTitle        String
