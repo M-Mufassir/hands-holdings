@@ -694,25 +694,25 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
               <div className="space-y-2 text-xs">
                 <a
-                  href="mailto:techtitude.labs@gmail.com"
+                  href="mailto:info@techtitudelabs.com"
                   className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] px-3.5 py-2.5 transition"
                 >
                   <span className="flex items-center gap-2.5 text-slate-200">
                     <Mail className="h-4 w-4 text-sky-400 shrink-0" />
-                    <span className="font-mono">techtitude.labs@gmail.com</span>
+                    <span className="font-mono">info@techtitudelabs.com</span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
                 </a>
 
                 <a
-                  href="https://wa.me/94774233426?text=Hello%20Techtitude%20Labs!%20I%20saw%20your%20work%20on%20Hands%20Holding%20and%20would%20like%20to%20discuss%20a%20project."
+                  href="https://wa.me/94740747677?text=Hello%20TechTitude%20Labs!%20I%20saw%20your%20work%20on%20Hands%20Holding%20and%20would%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 hover:bg-emerald-500/20 px-3.5 py-2.5 transition"
                 >
                   <span className="flex items-center gap-2.5 text-emerald-200">
                     <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
-                    <span className="font-mono font-bold">+94 77 423 3426 (WhatsApp)</span>
+                    <span className="font-mono font-bold">+94 74 074 7677 (WhatsApp)</span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-emerald-300" />
                 </a>
@@ -723,7 +723,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 >
                   <span className="flex items-center gap-2.5 text-slate-200">
                     <Phone className="h-4 w-4 text-indigo-400 shrink-0" />
-                    <span className="font-mono">+94 74 074 7677</span>
+                    <span className="font-mono">+94 74 074 7677 (Call)</span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
                 </a>
