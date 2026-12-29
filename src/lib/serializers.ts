@@ -10,6 +10,7 @@ import type {
   PromoBanner as PrismaBanner,
   GalleryItem as PrismaGallery,
   OfferPopupConfig as PrismaPopup,
+  OfferCampaign as PrismaOfferCampaign,
   SiteSettings as PrismaSettings,
   ApprovalRequest as PrismaApproval,
 } from "@prisma/client";
@@ -24,6 +25,8 @@ import type {
   InquiryStatus,
   Invoice,
   MarqueeBrand,
+  OfferCampaign,
+  OfferCampaignStatus,
   OfferPopupConfig,
   Order,
   OrderStatus,
@@ -262,6 +265,30 @@ export function serializePopup(p: PrismaPopup): OfferPopupConfig {
     endDate: p.endDate,
     showCountdown: p.showCountdown,
     bannerImage: p.bannerImage,
+  };
+}
+
+export function serializeOfferCampaign(c: PrismaOfferCampaign): OfferCampaign {
+  const status: OfferCampaignStatus =
+    c.status === "active" || c.status === "draft" ? c.status : "paused";
+  return {
+    id: c.id,
+    name: c.name,
+    status,
+    showOverlayText: c.showOverlayText,
+    badgeText: c.badgeText,
+    title: c.title,
+    highlightText: c.highlightText,
+    subtitle: c.subtitle,
+    ctaText: c.ctaText,
+    ctaLink: c.ctaLink,
+    endDate: c.endDate,
+    showCountdown: c.showCountdown,
+    bannerImage: c.bannerImage,
+    productIds: safeParseJson<string[]>(c.productIdsJson, []),
+    lastUsedAt: c.lastUsedAt ? c.lastUsedAt.toISOString() : undefined,
+    createdAt: c.createdAt.toISOString(),
+    updatedAt: c.updatedAt.toISOString(),
   };
 }
 

@@ -8,6 +8,14 @@ import {
   serializeSiteSettings,
 } from "./serializers";
 import { recalculateCustomerMetrics } from "./customer-service";
+import {
+  activateOfferCampaignLive,
+  createOfferCampaignLive,
+  deleteOfferCampaignLive,
+  OfferCampaignInput,
+  pauseOfferCampaignLive,
+  updateOfferCampaignLive,
+} from "./offer-service";
 import { INITIAL_CHRISTMAS_POPUP, INITIAL_SITE_CONTENT } from "./seed-data";
 import type { ApprovalActionType, ApprovalRequest } from "./types";
 
@@ -105,6 +113,61 @@ export async function applyApprovalRequest(
       }
       const updated = await prisma.product.update({ where: { id: productId }, data });
       appliedResult = { product: serializeProduct(updated) };
+      break;
+    }
+
+    case "OFFER_CAMPAIGN_CREATE": {
+      const synced = await createOfferCampaignLive(payload as unknown as OfferCampaignInput);
+      appliedResult = {
+        offerCampaigns: synced.offerCampaigns,
+        christmasPopup: synced.christmasPopup,
+        products: synced.products,
+      };
+      break;
+    }
+
+    case "OFFER_CAMPAIGN_UPDATE": {
+      const campaignId = String(payload.campaignId || "");
+      const patch = (payload.patch || {}) as OfferCampaignInput;
+      const synced = await updateOfferCampaignLive(campaignId, patch);
+      appliedResult = {
+        offerCampaigns: synced.offerCampaigns,
+        christmasPopup: synced.christmasPopup,
+        products: synced.products,
+      };
+      break;
+    }
+
+    case "OFFER_CAMPAIGN_ACTIVATE": {
+      const campaignId = String(payload.campaignId || "");
+      const synced = await activateOfferCampaignLive(campaignId);
+      appliedResult = {
+        offerCampaigns: synced.offerCampaigns,
+        christmasPopup: synced.christmasPopup,
+        products: synced.products,
+      };
+      break;
+    }
+
+    case "OFFER_CAMPAIGN_PAUSE": {
+      const campaignId = payload.campaignId ? String(payload.campaignId) : undefined;
+      const synced = await pauseOfferCampaignLive(campaignId);
+      appliedResult = {
+        offerCampaigns: synced.offerCampaigns,
+        christmasPopup: synced.christmasPopup,
+        products: synced.products,
+      };
+      break;
+    }
+
+    case "OFFER_CAMPAIGN_DELETE": {
+      const campaignId = String(payload.campaignId || "");
+      const synced = await deleteOfferCampaignLive(campaignId);
+      appliedResult = {
+        offerCampaigns: synced.offerCampaigns,
+        christmasPopup: synced.christmasPopup,
+        products: synced.products,
+      };
       break;
     }
 

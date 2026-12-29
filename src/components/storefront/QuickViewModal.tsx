@@ -33,6 +33,7 @@ export function QuickViewModal() {
     setQuickViewProduct,
     addToCart,
     siteContent,
+    christmasPopup,
     submitOrder,
   } = useStore();
 
@@ -50,6 +51,11 @@ export function QuickViewModal() {
   if (!quickViewProduct) return null;
 
   const product = quickViewProduct;
+  const offersLive = Boolean(christmasPopup.enabled);
+  const rawBadge = product.badge || "";
+  const isOfferBadge =
+    rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
+  const visibleBadge = isOfferBadge ? (offersLive && product.christmasDeal ? rawBadge : "") : rawBadge;
   const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
   const subtotal = product.priceLKR * qty;
   const deliveryFee = calculateDeliveryFee(
@@ -173,9 +179,9 @@ export function QuickViewModal() {
                 alt={product.name}
                 className="h-full w-full object-contain p-3"
               />
-              {product.badge && (
+              {visibleBadge && (
                 <span className="absolute left-3 top-3 rounded-lg bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">
-                  {product.badge}
+                  {visibleBadge}
                 </span>
               )}
               {discountPct > 0 && (

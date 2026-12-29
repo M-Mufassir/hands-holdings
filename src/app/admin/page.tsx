@@ -37,6 +37,7 @@ export default function AdminOverviewPage() {
     inquiries,
     approvals,
     christmasPopup,
+    activeOfferCampaign,
     categories,
     unreadOrdersCount,
     unreadInquiriesCount,
@@ -199,7 +200,9 @@ export default function AdminOverviewPage() {
         >
           <Sparkles className="h-3.5 w-3.5" />
           <span>
-            Offer Popup: {christmasPopup.enabled ? `LIVE (${stats.offerProductsCount} deals)` : "Paused"}
+            {christmasPopup.enabled && activeOfferCampaign
+              ? `Offer LIVE: ${activeOfferCampaign.name} (${stats.offerProductsCount} deals)`
+              : "Offers: On Hold / Paused"}
           </span>
         </Link>
         {stats.lowStock > 0 && (

@@ -71,6 +71,21 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
   const orderPhoneDisplay = formatLocalPhone(orderWaNum, "072 202 2402");
   const servicePhoneDisplay = formatLocalPhone(serviceWaNum, "072 204 2204");
+  const offersLive = Boolean(christmasPopup.enabled);
+
+  const visibleNavLinks = useMemo(
+    () => (offersLive ? NAV_LINKS : NAV_LINKS.filter((item) => item.href !== "/offers")),
+    [offersLive]
+  );
+
+  const topBarMessage = useMemo(() => {
+    if (offersLive) return siteContent.announcementText;
+    const lower = (siteContent.announcementText || "").toLowerCase();
+    if (lower.includes("offer") || lower.includes("sale") || lower.includes("% off")) {
+      return "Hands Holding Negombo — Genuine Electronics, Arduino Robotics, Lighting & Island-Wide Delivery";
+    }
+    return siteContent.announcementText;
+  }, [offersLive, siteContent.announcementText]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -111,11 +126,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     <Sparkles className="h-3 w-3 text-amber-300" />
                   </span>
                   <span className="text-[11px] sm:text-xs font-bold tracking-wide text-white truncate">
-                    {siteContent.announcementText}
+                    {topBarMessage}
                   </span>
                 </div>
 
-                {christmasPopup.enabled && (
+                {offersLive && (
                   <button
                     type="button"
                     onClick={() => setChristmasModalOpen(true)}
@@ -183,7 +198,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-              {NAV_LINKS.map((item) => {
+              {visibleNavLinks.map((item) => {
                 const active =
                   item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
@@ -374,7 +389,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {NAV_LINKS.map((item) => {
+              {visibleNavLinks.map((item) => {
                 const active =
                   item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
@@ -518,11 +533,13 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                   ICs, Transistors &amp; Components
                 </Link>
               </li>
-              <li>
-                <Link href="/offers" className="text-[#f8df9b] hover:underline">
-                  Special Offers &amp; Deals
-                </Link>
-              </li>
+              {offersLive && (
+                <li>
+                  <Link href="/offers" className="text-[#f8df9b] hover:underline">
+                    Special Offers &amp; Deals
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -687,7 +704,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Mobile Bottom Navigation Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div
+        className={`fixed bottom-0 left-0 right-0 z-40 grid border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)] ${
+          offersLive ? "grid-cols-5" : "grid-cols-4"
+        }`}
+      >
         <Link
           href="/"
           className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
@@ -706,15 +727,17 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <Store className="h-4 w-4 mb-0.5" />
           <span>Shop</span>
         </Link>
-        <Link
-          href="/offers"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
-            pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
-          }`}
-        >
-          <Gift className="h-4 w-4 mb-0.5" />
-          <span>Offers</span>
-        </Link>
+        {offersLive && (
+          <Link
+            href="/offers"
+            className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
+              pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
+            }`}
+          >
+            <Gift className="h-4 w-4 mb-0.5" />
+            <span>Offers</span>
+          </Link>
+        )}
         <Link
           href="/services"
           className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${

@@ -222,6 +222,26 @@ model OfferPopupConfig {
   updatedAt       DateTime @updatedAt
 }
 
+model OfferCampaign {
+  id              String    @id @default(cuid())
+  name            String
+  status          String    @default("paused") // "active" | "paused" | "draft"
+  showOverlayText Boolean   @default(true)
+  badgeText       String    @default("LIMITED-TIME SPECIAL OFFERS")
+  title           String
+  highlightText   String    @default("")
+  subtitle        String    @default("")
+  ctaText         String    @default("Explore Special Offers")
+  ctaLink         String    @default("/offers")
+  endDate         String    @default("")
+  showCountdown   Boolean   @default(true)
+  bannerImage     String    @default("/images/banners/christmas-holiday-offer.webp")
+  productIdsJson  String    @default("[]")
+  lastUsedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
 model SiteSettings {
   id                    String   @id @default("default")
   announcementEnabled   Boolean  @default(true)

@@ -18,8 +18,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
-  const { addToCart, setQuickViewProduct, siteContent, createOrder } = useStore();
+  const { addToCart, setQuickViewProduct, siteContent, christmasPopup, createOrder } = useStore();
   const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
+  const offersLive = Boolean(christmasPopup.enabled);
+  const rawBadge = product.badge || "";
+  const isOfferBadge =
+    rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
+  const visibleBadge = isOfferBadge
+    ? offersLive && product.christmasDeal
+      ? rawBadge
+      : ""
+    : rawBadge || (offersLive && product.christmasDeal ? "Special Offer" : "");
 
   const handleWhatsAppClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -67,9 +76,9 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             alt={product.name}
             className="h-full w-full object-contain p-2.5 transition duration-500 group-hover:scale-105"
           />
-          {product.badge && (
+          {visibleBadge && (
             <span className="absolute left-2.5 top-2.5 rounded-md bg-[#d4181f] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
-              {product.badge}
+              {visibleBadge}
             </span>
           )}
         </Link>
@@ -167,18 +176,18 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         </Link>
 
         {/* Badges */}
-        {product.badge && (
+        {visibleBadge && (
           <span
             className={`absolute left-2 top-2 sm:left-3 sm:top-3 inline-flex items-center rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white shadow-md max-w-[68%] truncate ${
-              product.badge.toLowerCase().includes("christmas") ||
-              product.badge.toLowerCase().includes("offer")
+              visibleBadge.toLowerCase().includes("christmas") ||
+              visibleBadge.toLowerCase().includes("offer")
                 ? "bg-gradient-to-r from-[#0c3b2e] to-[#15803d] border border-[#e8c56b]/50"
-                : product.badge.toLowerCase().includes("new")
+                : visibleBadge.toLowerCase().includes("new")
                 ? "bg-[#d4181f]"
                 : "bg-[#0a0e16]"
             }`}
           >
-            {product.badge}
+            {visibleBadge}
           </span>
         )}
 

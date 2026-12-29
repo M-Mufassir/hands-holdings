@@ -222,6 +222,28 @@ export interface OfferPopupConfig {
 // Backward-compatible alias
 export type ChristmasPopupConfig = OfferPopupConfig;
 
+export type OfferCampaignStatus = "active" | "paused" | "draft";
+
+export interface OfferCampaign {
+  id: string;
+  name: string;
+  status: OfferCampaignStatus;
+  showOverlayText: boolean;
+  badgeText: string;
+  title: string;
+  highlightText: string;
+  subtitle: string;
+  ctaText: string;
+  ctaLink: string;
+  endDate: string;
+  showCountdown: boolean;
+  bannerImage: string;
+  productIds: string[];
+  lastUsedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface OfferDeal {
   id: string;
   title: string;
@@ -328,6 +350,11 @@ export interface SiteContent {
 export type ApprovalActionType =
   | "OFFER_POPUP"
   | "OFFER_PRODUCT"
+  | "OFFER_CAMPAIGN_CREATE"
+  | "OFFER_CAMPAIGN_UPDATE"
+  | "OFFER_CAMPAIGN_ACTIVATE"
+  | "OFFER_CAMPAIGN_PAUSE"
+  | "OFFER_CAMPAIGN_DELETE"
   | "LOGO_BRANDING"
   | "SITE_SETTINGS"
   | "HERO_CONTENT"

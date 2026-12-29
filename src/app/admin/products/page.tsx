@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Plus,
@@ -13,6 +14,7 @@ import {
   Sparkles,
   Star,
   Check,
+  ExternalLink,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
@@ -32,7 +34,6 @@ const EMPTY_FORM = {
   status: "active" as ProductStatus,
   badge: "New Arrival",
   featured: true,
-  christmasDeal: false,
   warranty: "1 Year Official Warranty",
   shortDescription: "",
   description: "",
@@ -46,6 +47,7 @@ function AdminProductsContent() {
   const {
     products,
     categories,
+    christmasPopup,
     addProduct,
     updateProduct,
     deleteProduct,
@@ -91,9 +93,11 @@ function AdminProductsContent() {
       compareAtLKR: product.compareAtLKR || 0,
       stock: product.stock,
       status: product.status,
-      badge: product.badge || "",
+      badge:
+        product.badge === "Special Offer" || product.badge === "Christmas Deal"
+          ? ""
+          : product.badge || "",
       featured: product.featured,
-      christmasDeal: product.christmasDeal,
       warranty: product.warranty,
       shortDescription: product.shortDescription,
       description: product.description,
@@ -148,7 +152,6 @@ function AdminProductsContent() {
           : ("in_stock" as const),
       badge: form.badge,
       featured: form.featured,
-      christmasDeal: form.christmasDeal,
       warranty: form.warranty.trim() || "Genuine Hands Holding Warranty",
       shortDescription: form.shortDescription.trim() || form.name.trim(),
       description: form.description.trim() || form.shortDescription.trim() || form.name.trim(),
@@ -161,7 +164,7 @@ function AdminProductsContent() {
     if (editingId) {
       updateProduct(editingId, payload);
     } else {
-      addProduct(payload);
+      addProduct({ ...payload, christmasDeal: false });
     }
     setEditorOpen(false);
   };
@@ -170,9 +173,7 @@ function AdminProductsContent() {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
       if (catFilter !== "all" && p.categorySlug !== catFilter) return false;
-      if (statusFilter === "christmas" && !p.christmasDeal) return false;
-      else if (statusFilter !== "all" && statusFilter !== "christmas" && p.status !== statusFilter)
-        return false;
+      if (statusFilter !== "all" && p.status !== statusFilter) return false;
       if (
         q &&
         !(
@@ -220,7 +221,6 @@ function AdminProductsContent() {
               { k: "all", l: `All (${products.length})` },
               { k: "active", l: "Active" },
               { k: "draft", l: "Draft" },
-              { k: "christmas", l: "Special Offers" },
             ].map((t) => (
               <button
                 key={t.k}
@@ -271,7 +271,6 @@ function AdminProductsContent() {
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4">Inventory</th>
                 <th className="py-3 px-4">Price (LKR)</th>
-                <th className="py-3 px-4">Special Offer</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -294,7 +293,19 @@ function AdminProductsContent() {
                           className="h-11 w-11 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1 shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="font-bold text-[#1a1a1a] line-clamp-1">{p.name}</div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-bold text-[#1a1a1a] line-clamp-1">{p.name}</span>
+                            {christmasPopup.enabled && p.christmasDeal && (
+                              <Link
+                                href="/admin/offers"
+                                title="Managed in Special Offers Manager"
+                                className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-900 hover:bg-emerald-200 transition"
+                              >
+                                <Sparkles className="h-2.5 w-2.5" />
+                                <span>Active Offer</span>
+                              </Link>
+                            )}
+                          </div>
                           <div className="font-mono text-[11px] text-[#616161]">
                             {p.sku} • {p.brand}
                           </div>
@@ -354,25 +365,6 @@ function AdminProductsContent() {
                           {formatLKR(p.compareAtLKR)}
                         </div>
                       )}
-                    </td>
-                    <td className="py-3 px-4">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateProduct(p.id, {
-                            christmasDeal: !p.christmasDeal,
-                            badge: !p.christmasDeal ? "Special Offer" : p.badge === "Special Offer" || p.badge === "Christmas Deal" ? "" : p.badge,
-                          })
-                        }
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
-                          p.christmasDeal
-                            ? "bg-emerald-900 text-[#f8df9b]"
-                            : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                        }`}
-                      >
-                        <Sparkles className="h-3 w-3" />
-                        <span>{p.christmasDeal ? "Deal ON" : "Off"}</span>
-                      </button>
                     </td>
                     <td className="py-3 px-4 text-[#4a4a4a] whitespace-nowrap">
                       {cat?.name || p.categorySlug}
@@ -589,7 +581,6 @@ function AdminProductsContent() {
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
                       >
                         <option value="">No Badge</option>
-                        <option value="Special Offer">Special Offer</option>
                         <option value="New Arrival">New Arrival</option>
                         <option value="Best Seller">Best Seller</option>
                         <option value="2 Year Warranty">2 Year Warranty</option>
@@ -620,7 +611,7 @@ function AdminProductsContent() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-5 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
                       <input
                         type="checkbox"
@@ -630,15 +621,15 @@ function AdminProductsContent() {
                       />
                       <span>Feature on Home Page</span>
                     </label>
-                    <label className="flex items-center gap-2 text-xs font-bold text-emerald-800 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={form.christmasDeal}
-                        onChange={(e) => setForm({ ...form, christmasDeal: e.target.checked })}
-                        className="h-4 w-4 accent-[#0c3b2e]"
-                      />
-                      <span>Include in Special Offers Page (Requires Super Admin Approval for Admins)</span>
-                    </label>
+                    <Link
+                      href="/admin/offers"
+                      onClick={() => setEditorOpen(false)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 hover:underline"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      <span>Manage Special Offers in Offer Campaigns</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
                   </div>
 
                   <div>

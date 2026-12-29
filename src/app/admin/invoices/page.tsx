@@ -26,9 +26,11 @@ import {
   RotateCcw,
   Crown,
   ShieldAlert,
+  Calculator,
 } from "lucide-react";
 import { useStore, InvoiceMutationInput } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { useTouchKeypad } from "@/components/admin/TouchKeypadOverlay";
 import { Invoice, InvoiceItem, PaymentMethod, PaymentStatus } from "@/lib/types";
 import {
   SRI_LANKA_DISTRICTS,
@@ -70,6 +72,11 @@ interface PriceOverrideModalState {
 function AdminInvoicesContent() {
   const searchParams = useSearchParams();
   const confirm = useConfirm();
+  const {
+    open: touchKeypadOpen,
+    setOpen: setTouchKeypadOpen,
+    textPadOpen: touchTextPadOpen,
+  } = useTouchKeypad();
   const {
     isSuperAdmin,
     invoices,
@@ -822,14 +829,22 @@ function AdminInvoicesContent() {
         </div>
       </div>
 
-      {/* FULL EDITABLE BILLING & INVOICE STUDIO MODAL */}
+      {/* FULL EDITABLE BILLING & INVOICE STUDIO MODAL (Shifts Smoothly Left When Tablet Touch Numpad Opens) */}
       {editorOpen && (
         <div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto"
+          className={`fixed inset-0 z-[110] flex bg-black/65 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto transition-all duration-300 ${
+            touchKeypadOpen
+              ? touchTextPadOpen
+                ? "items-start justify-start md:pl-3 md:pr-[340px] md:pb-[250px]"
+                : "items-center justify-start md:pl-3 md:pr-[340px]"
+              : "items-center justify-center"
+          }`}
           onClick={() => setEditorOpen(false)}
         >
           <div
-            className="animate-fade-scale my-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-[#f1f2f4] shadow-2xl border border-[#d4d4d4] max-h-[94vh] flex flex-col"
+            className={`animate-fade-scale my-auto w-full overflow-hidden rounded-2xl bg-[#f1f2f4] shadow-2xl border border-[#d4d4d4] max-h-[94vh] flex flex-col transition-all duration-300 ${
+              touchKeypadOpen ? "max-w-[1020px]" : "max-w-6xl"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -849,6 +864,19 @@ function AdminInvoicesContent() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTouchKeypadOpen((v) => !v)}
+                  className={`hidden md:inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
+                    touchKeypadOpen
+                      ? "border-[#d4181f] bg-red-50 text-[#d4181f]"
+                      : "border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 text-[#1a1a1a]"
+                  }`}
+                  title="Toggle Tablet POS Touch Numpad"
+                >
+                  <Calculator className="h-3.5 w-3.5" />
+                  <span>{touchKeypadOpen ? "Hide Pad" : "Touch Pad"}</span>
+                </button>
                 {editingId && (
                   <>
                     <a
@@ -1594,7 +1622,11 @@ function AdminInvoicesContent() {
       {/* PRICE OVERRIDE / SUPER ADMIN APPROVAL REQUEST MODAL */}
       {overrideModal && (
         <div
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]"
+          className={`fixed inset-0 z-[150] flex bg-black/65 p-4 backdrop-blur-[2px] transition-all duration-300 ${
+            touchKeypadOpen
+              ? "items-center justify-start md:pl-8 md:pr-[350px]"
+              : "items-center justify-center"
+          }`}
           onClick={() => setOverrideModal(null)}
         >
           <div

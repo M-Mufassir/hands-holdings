@@ -10,11 +10,13 @@ import {
   serializeGallery,
   serializeInquiry,
   serializeInvoice,
+  serializeOfferCampaign,
   serializeOrder,
   serializePopup,
   serializeProduct,
   serializeSiteSettings,
 } from "@/lib/serializers";
+import { ensureInitialOfferCampaign } from "@/lib/offer-service";
 import {
   INITIAL_BANNERS,
   INITIAL_CATEGORIES,
@@ -32,6 +34,8 @@ export async function GET() {
   }
 
   try {
+    await ensureInitialOfferCampaign();
+
     const [
       categories,
       products,
@@ -42,6 +46,7 @@ export async function GET() {
       banners,
       gallery,
       popup,
+      offerCampaigns,
       settings,
       approvals,
       adminUsers,
@@ -70,6 +75,9 @@ export async function GET() {
       prisma.promoBanner.findMany({ orderBy: { sortOrder: "asc" } }),
       prisma.galleryItem.findMany({ orderBy: { createdAt: "desc" } }),
       prisma.offerPopupConfig.findUnique({ where: { id: "default" } }),
+      prisma.offerCampaign.findMany({
+        orderBy: [{ lastUsedAt: "desc" }, { updatedAt: "desc" }],
+      }),
       prisma.siteSettings.findUnique({ where: { id: "default" } }),
       prisma.approvalRequest.findMany({ orderBy: { createdAt: "desc" } }),
       isSuperAdmin(session)
@@ -97,6 +105,7 @@ export async function GET() {
         banners: banners.length ? banners.map(serializeBanner) : INITIAL_BANNERS,
         gallery: gallery.length ? gallery.map(serializeGallery) : INITIAL_GALLERY,
         christmasPopup: popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP,
+        offerCampaigns: offerCampaigns.map(serializeOfferCampaign),
         siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
         approvals: approvals.map(serializeApproval),
         adminUsers: adminUsers.map((u) => ({

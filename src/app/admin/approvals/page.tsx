@@ -29,6 +29,11 @@ const ACTION_META: Record<
 > = {
   OFFER_POPUP: { label: "Offer Banner & Popup", color: "bg-emerald-100 text-emerald-900", icon: Percent },
   OFFER_PRODUCT: { label: "Offer Product Deal", color: "bg-red-100 text-red-900", icon: Percent },
+  OFFER_CAMPAIGN_CREATE: { label: "New Offer Campaign", color: "bg-emerald-100 text-emerald-900", icon: Percent },
+  OFFER_CAMPAIGN_UPDATE: { label: "Edit Offer Campaign", color: "bg-emerald-100 text-emerald-900", icon: Percent },
+  OFFER_CAMPAIGN_ACTIVATE: { label: "Activate Offer Live", color: "bg-green-100 text-green-900", icon: Sparkles },
+  OFFER_CAMPAIGN_PAUSE: { label: "Pause / Hold Offers", color: "bg-amber-100 text-amber-900", icon: Clock },
+  OFFER_CAMPAIGN_DELETE: { label: "Delete Offer Campaign", color: "bg-rose-100 text-rose-900", icon: Trash2 },
   LOGO_BRANDING: { label: "Brand Logo Change", color: "bg-purple-100 text-purple-900", icon: ImageIcon },
   SITE_SETTINGS: { label: "Main Site Settings", color: "bg-slate-200 text-slate-900", icon: Settings },
   HERO_CONTENT: { label: "Hero & Announcement", color: "bg-blue-100 text-blue-900", icon: FileText },

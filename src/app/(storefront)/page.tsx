@@ -55,27 +55,34 @@ export default function HomePage() {
     [products]
   );
 
+  const offersLive = Boolean(christmasPopup.enabled);
+
   const offerProducts = useMemo(
-    () => activeProducts.filter((p) => p.christmasDeal),
-    [activeProducts]
+    () => (offersLive ? activeProducts.filter((p) => p.christmasDeal) : []),
+    [activeProducts, offersLive]
   );
 
+  const effectiveProductTab =
+    productTab === "offers" && (!offersLive || offerProducts.length === 0)
+      ? "featured"
+      : productTab;
+
   const displayedProducts = useMemo(() => {
-    if (productTab === "offers") {
+    if (effectiveProductTab === "offers") {
       return offerProducts.slice(0, 8);
     }
-    if (productTab === "new") {
+    if (effectiveProductTab === "new") {
       return activeProducts
         .filter((p) => p.badge?.toLowerCase().includes("new"))
         .concat(activeProducts)
         .filter((v, idx, arr) => arr.findIndex((x) => x.id === v.id) === idx)
         .slice(0, 8);
     }
-    if (productTab === "bestsellers") {
+    if (effectiveProductTab === "bestsellers") {
       return [...activeProducts].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 8);
     }
     return activeProducts.filter((p) => p.featured).slice(0, 8);
-  }, [activeProducts, offerProducts, productTab]);
+  }, [activeProducts, offerProducts, effectiveProductTab]);
 
   const filteredGallery = useMemo(() => {
     const list =
@@ -354,7 +361,9 @@ export default function HomePage() {
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1">
               {[
                 { key: "featured", label: "Featured" },
-                { key: "offers", label: `Special Offers (${offerProducts.length})` },
+                ...(offersLive && offerProducts.length > 0
+                  ? [{ key: "offers", label: `Special Offers (${offerProducts.length})` }]
+                  : []),
                 { key: "new", label: "New Arrivals" },
                 { key: "bestsellers", label: "Best Sellers" },
               ].map((t) => (
@@ -363,7 +372,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setProductTab(t.key as typeof productTab)}
                   className={`shrink-0 rounded-xl border px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
-                    productTab === t.key
+                    effectiveProductTab === t.key
                       ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-md"
                       : "border-slate-300 bg-white/90 text-slate-700 hover:border-slate-400 hover:bg-white hover:text-[#0a0e16]"
                   }`}
@@ -392,7 +401,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SPECIAL OFFERS BANNER SPOTLIGHT (NO COUPONS — DIRECT OFFER BANNER & PRODUCTS) */}
+      {/* 5. SPECIAL OFFERS BANNER SPOTLIGHT (Hidden Globally When Offers Are Paused / On Hold) */}
+      {offersLive && (
       <section className="mx-auto max-w-7xl px-3 sm:px-6 py-8 sm:py-12">
         <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#e8c56b]/45 bg-[#0a1d17] text-white shadow-2xl">
           <img
@@ -473,6 +483,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 6. SHOP EXPLANATION & NEGOMBO SHOWROOM STORY */}
       <section className="mx-auto max-w-7xl px-3 sm:px-6 pb-9 sm:pb-12">

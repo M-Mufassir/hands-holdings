@@ -22,6 +22,7 @@ import {
   GalleryItem,
   Invoice,
   InvoiceItem,
+  OfferCampaign,
   OfferDeal,
   Order,
   OrderStatus,
@@ -135,6 +136,9 @@ interface StoreContextValue {
   customers: Customer[];
   inquiries: ServiceInquiry[];
   christmasPopup: ChristmasPopupConfig;
+  offerCampaigns: OfferCampaign[];
+  activeOfferCampaign: OfferCampaign | null;
+  lastUsedOfferCampaign: OfferCampaign | null;
   offers: OfferDeal[];
   banners: PromoBanner[];
   gallery: GalleryItem[];
@@ -220,9 +224,20 @@ interface StoreContextValue {
   deleteProduct: (id: string) => void;
   duplicateProduct: (id: string) => void;
 
-  // Admin Content, Popup, Banners, Gallery (RBAC-aware: ADMIN -> Approval Queue, SUPER_ADMIN -> Live)
+  // Admin Content, Popup, Offer Campaigns, Banners, Gallery (RBAC-aware: ADMIN -> Approval Queue, SUPER_ADMIN -> Live)
   updateSiteContent: (patch: Partial<SiteContent>) => Promise<void>;
   updateChristmasPopup: (patch: Partial<ChristmasPopupConfig>) => Promise<void>;
+  createOfferCampaign: (
+    input: Partial<Omit<OfferCampaign, "id" | "createdAt" | "updatedAt">> & { title: string }
+  ) => Promise<{ ok: boolean; pendingApproval?: boolean; campaign?: OfferCampaign }>;
+  updateOfferCampaign: (
+    id: string,
+    patch: Partial<Omit<OfferCampaign, "id" | "createdAt" | "updatedAt">>
+  ) => Promise<{ ok: boolean; pendingApproval?: boolean; campaign?: OfferCampaign }>;
+  activateOfferCampaign: (id: string) => Promise<{ ok: boolean; pendingApproval?: boolean }>;
+  pauseOfferCampaign: (id: string) => Promise<{ ok: boolean; pendingApproval?: boolean }>;
+  pauseAllOffers: () => Promise<{ ok: boolean; pendingApproval?: boolean }>;
+  deleteOfferCampaign: (id: string) => Promise<{ ok: boolean; pendingApproval?: boolean }>;
   addBanner: (banner: Omit<PromoBanner, "id">) => Promise<void>;
   updateBanner: (id: string, patch: Partial<PromoBanner>) => Promise<void>;
   deleteBanner: (id: string) => Promise<void>;
@@ -268,6 +283,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [inquiries, setInquiries] = useState<ServiceInquiry[]>([]);
   const [christmasPopup, setChristmasPopup] =
     useState<ChristmasPopupConfig>(INITIAL_CHRISTMAS_POPUP);
+  const [offerCampaigns, setOfferCampaigns] = useState<OfferCampaign[]>([]);
   const [offers] = useState<OfferDeal[]>(INITIAL_OFFERS);
   const [banners, setBanners] = useState<PromoBanner[]>(INITIAL_BANNERS);
   const [gallery, setGallery] = useState<GalleryItem[]>(INITIAL_GALLERY);
@@ -323,6 +339,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (Array.isArray(data.banners)) setBanners(data.banners);
       if (Array.isArray(data.gallery)) setGallery(data.gallery);
       if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
+      if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
       if (data.siteContent) setSiteContent(data.siteContent);
       storefrontLoadedRef.current = true;
     } catch {
@@ -351,6 +368,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (Array.isArray(data.banners)) setBanners(data.banners);
       if (Array.isArray(data.gallery)) setGallery(data.gallery);
       if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
+      if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
       if (data.siteContent) setSiteContent(data.siteContent);
       adminLoadedRef.current = true;
     } catch {
@@ -1156,6 +1174,205 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  // Offer Campaigns Lifecycle (Create, Update, Activate, Pause/Hold, Delete — RBAC-aware)
+  const applySyncedOfferPayload = useCallback(
+    (data: {
+      offerCampaigns?: OfferCampaign[];
+      christmasPopup?: ChristmasPopupConfig;
+      products?: Product[];
+    }) => {
+      if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
+      if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
+      if (Array.isArray(data.products)) setProducts(data.products);
+    },
+    []
+  );
+
+  const createOfferCampaign = useCallback(
+    async (
+      input: Partial<Omit<OfferCampaign, "id" | "createdAt" | "updatedAt">> & { title: string }
+    ): Promise<{ ok: boolean; pendingApproval?: boolean; campaign?: OfferCampaign }> => {
+      try {
+        const res = await fetch("/api/admin/offers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `New offer campaign sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok) {
+          applySyncedOfferPayload(data);
+          showToast(
+            data.campaign?.status === "active"
+              ? `Offer "${data.campaign.name}" created and published LIVE!`
+              : `Offer "${data.campaign?.name || input.title}" saved!`
+          );
+          return { ok: true, campaign: data.campaign };
+        }
+        showToast(data.error || "Failed to create offer campaign.", "error");
+        return { ok: false };
+      } catch {
+        showToast("Network error creating offer campaign.", "error");
+        return { ok: false };
+      }
+    },
+    [applySyncedOfferPayload, showToast]
+  );
+
+  const updateOfferCampaign = useCallback(
+    async (
+      id: string,
+      patch: Partial<Omit<OfferCampaign, "id" | "createdAt" | "updatedAt">>
+    ): Promise<{ ok: boolean; pendingApproval?: boolean; campaign?: OfferCampaign }> => {
+      try {
+        const res = await fetch(`/api/admin/offers/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `Offer campaign update sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok) {
+          applySyncedOfferPayload(data);
+          showToast("Offer campaign saved & synced across storefront!");
+          return { ok: true, campaign: data.campaign };
+        }
+        showToast(data.error || "Failed to update offer campaign.", "error");
+        return { ok: false };
+      } catch {
+        showToast("Network error updating offer campaign.", "error");
+        return { ok: false };
+      }
+    },
+    [applySyncedOfferPayload, showToast]
+  );
+
+  const activateOfferCampaign = useCallback(
+    async (id: string): Promise<{ ok: boolean; pendingApproval?: boolean }> => {
+      try {
+        const res = await fetch(`/api/admin/offers/${id}/activate`, { method: "POST" });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `Offer activation sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok) {
+          applySyncedOfferPayload(data);
+          showToast(`Offer "${data.campaign?.name || ""}" is now LIVE across the website!`);
+          return { ok: true };
+        }
+        showToast(data.error || "Failed to activate offer campaign.", "error");
+        return { ok: false };
+      } catch {
+        showToast("Network error activating offer campaign.", "error");
+        return { ok: false };
+      }
+    },
+    [applySyncedOfferPayload, showToast]
+  );
+
+  const pauseOfferCampaign = useCallback(
+    async (id: string): Promise<{ ok: boolean; pendingApproval?: boolean }> => {
+      try {
+        const res = await fetch(`/api/admin/offers/${id}/pause`, { method: "POST" });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `Offer pause request sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok) {
+          applySyncedOfferPayload(data);
+          showToast("Offer paused / on hold — hidden across the entire storefront.", "info");
+          return { ok: true };
+        }
+        showToast(data.error || "Failed to pause offer campaign.", "error");
+        return { ok: false };
+      } catch {
+        showToast("Network error pausing offer campaign.", "error");
+        return { ok: false };
+      }
+    },
+    [applySyncedOfferPayload, showToast]
+  );
+
+  const pauseAllOffers = useCallback(async (): Promise<{
+    ok: boolean;
+    pendingApproval?: boolean;
+  }> => {
+    try {
+      const res = await fetch("/api/admin/offers/pause-all", { method: "POST" });
+      const data = await res.json();
+      if (res.status === 202 && data.pendingApproval && data.approval) {
+        setApprovals((prev) => [data.approval, ...prev]);
+        showToast(
+          `Pause-all offers request sent for Super Admin Approval (${data.approval.requestNumber})`,
+          "info"
+        );
+        return { ok: true, pendingApproval: true };
+      }
+      if (res.ok) {
+        applySyncedOfferPayload(data);
+        showToast("All offers placed ON HOLD — storefront offers hidden globally.", "info");
+        return { ok: true };
+      }
+      showToast(data.error || "Failed to pause offers.", "error");
+      return { ok: false };
+    } catch {
+      showToast("Network error pausing offers.", "error");
+      return { ok: false };
+    }
+  }, [applySyncedOfferPayload, showToast]);
+
+  const deleteOfferCampaign = useCallback(
+    async (id: string): Promise<{ ok: boolean; pendingApproval?: boolean }> => {
+      try {
+        const res = await fetch(`/api/admin/offers/${id}`, { method: "DELETE" });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `Offer deletion sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok) {
+          applySyncedOfferPayload(data);
+          showToast("Offer campaign deleted.", "info");
+          return { ok: true };
+        }
+        showToast(data.error || "Failed to delete offer campaign.", "error");
+        return { ok: false };
+      } catch {
+        showToast("Network error deleting offer campaign.", "error");
+        return { ok: false };
+      }
+    },
+    [applySyncedOfferPayload, showToast]
+  );
+
   // Promo Banners (RBAC-aware)
   const addBanner = useCallback(
     async (banner: Omit<PromoBanner, "id">) => {
@@ -1289,6 +1506,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }
         if (data.siteContent) setSiteContent(data.siteContent);
         if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
+        if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
+        if (Array.isArray(data.products)) setProducts(data.products);
         if (data.product) {
           setProducts((prev) => prev.map((p) => (p.id === data.product.id ? data.product : p)));
         }
@@ -1416,6 +1635,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [approvals]
   );
 
+  const activeOfferCampaign = useMemo(
+    () => offerCampaigns.find((c) => c.status === "active") || null,
+    [offerCampaigns]
+  );
+
+  const lastUsedOfferCampaign = useMemo(() => {
+    const candidates = offerCampaigns
+      .filter((c) => c.status !== "active")
+      .sort((a, b) => {
+        const ta = new Date(a.lastUsedAt || a.updatedAt).getTime();
+        const tb = new Date(b.lastUsedAt || b.updatedAt).getTime();
+        return tb - ta;
+      });
+    return candidates[0] || null;
+  }, [offerCampaigns]);
+
   const value: StoreContextValue = {
     hydrated,
     adminUser,
@@ -1432,6 +1667,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     customers,
     inquiries,
     christmasPopup,
+    offerCampaigns,
+    activeOfferCampaign,
+    lastUsedOfferCampaign,
     offers,
     banners,
     gallery,
@@ -1480,6 +1718,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     duplicateProduct,
     updateSiteContent,
     updateChristmasPopup,
+    createOfferCampaign,
+    updateOfferCampaign,
+    activateOfferCampaign,
+    pauseOfferCampaign,
+    pauseAllOffers,
+    deleteOfferCampaign,
     addBanner,
     updateBanner,
     deleteBanner,

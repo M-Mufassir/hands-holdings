@@ -339,7 +339,7 @@ async function main() {
   }
   console.log(`  ✓ Seeded ${INITIAL_GALLERY.length} gallery items`);
 
-  // 9. Offer Popup Singleton
+  // 9. Offer Popup Singleton & Initial Offer Campaign
   await prisma.offerPopupConfig.upsert({
     where: { id: "default" },
     update: {
@@ -363,6 +363,35 @@ async function main() {
       bannerImage: INITIAL_CHRISTMAS_POPUP.bannerImage,
     },
   });
+
+  const existingCampaignCount = await prisma.offerCampaign.count();
+  if (existingCampaignCount === 0) {
+    const activePopup = await prisma.offerPopupConfig.findUnique({ where: { id: "default" } });
+    const dealProducts = await prisma.product.findMany({
+      where: { christmasDeal: true },
+      select: { id: true },
+    });
+    await prisma.offerCampaign.create({
+      data: {
+        id: "camp-default-offer",
+        name: activePopup?.title || INITIAL_CHRISTMAS_POPUP.title,
+        status: activePopup?.enabled === false ? "paused" : "active",
+        showOverlayText: activePopup?.showOverlayText ?? INITIAL_CHRISTMAS_POPUP.showOverlayText,
+        badgeText: activePopup?.badgeText || INITIAL_CHRISTMAS_POPUP.badgeText,
+        title: activePopup?.title || INITIAL_CHRISTMAS_POPUP.title,
+        highlightText: activePopup?.highlightText || INITIAL_CHRISTMAS_POPUP.highlightText,
+        subtitle: activePopup?.subtitle || INITIAL_CHRISTMAS_POPUP.subtitle,
+        ctaText: activePopup?.ctaText || INITIAL_CHRISTMAS_POPUP.ctaText,
+        ctaLink: activePopup?.ctaLink || INITIAL_CHRISTMAS_POPUP.ctaLink,
+        endDate: activePopup?.endDate || INITIAL_CHRISTMAS_POPUP.endDate,
+        showCountdown: activePopup?.showCountdown ?? INITIAL_CHRISTMAS_POPUP.showCountdown,
+        bannerImage: activePopup?.bannerImage || INITIAL_CHRISTMAS_POPUP.bannerImage,
+        productIdsJson: JSON.stringify(dealProducts.map((p) => p.id)),
+        lastUsedAt: new Date(),
+      },
+    });
+    console.log(`  ✓ Seeded initial OfferCampaign (${dealProducts.length} offer products)`);
+  }
 
   // 10. Site Settings Singleton (sync updated delivery rates with freeDeliveryEnabled: false)
   await prisma.siteSettings.upsert({

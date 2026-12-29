@@ -17,7 +17,8 @@ import { formatLKR } from "@/lib/utils";
 
 function ShopCatalogContent() {
   const searchParams = useSearchParams();
-  const { products, categories } = useStore();
+  const { products, categories, christmasPopup } = useStore();
+  const offersLive = Boolean(christmasPopup.enabled);
 
   const initialCategory = searchParams.get("category") || "all";
   const initialQuery = searchParams.get("q") || "";
@@ -62,7 +63,7 @@ function ShopCatalogContent() {
       if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
       if (p.priceLKR > maxPrice) return false;
       if (onlyInStock && p.stock <= 0) return false;
-      if (onlyChristmas && !p.christmasDeal) return false;
+      if (offersLive && onlyChristmas && !p.christmasDeal) return false;
       if (
         q &&
         !(
@@ -92,6 +93,7 @@ function ShopCatalogContent() {
     maxPrice,
     onlyInStock,
     onlyChristmas,
+    offersLive,
     searchQuery,
     sortBy,
   ]);
@@ -172,18 +174,20 @@ function ShopCatalogContent() {
 
       {/* Special Toggles */}
       <div className="space-y-2.5 border-t border-slate-200 pt-5">
-        <label className="flex items-center gap-2.5 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={onlyChristmas}
-            onChange={(e) => setOnlyChristmas(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#0c3b2e]"
-          />
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-            <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
-            Special Offers Only
-          </span>
-        </label>
+        {offersLive && (
+          <label className="flex items-center gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={onlyChristmas}
+              onChange={(e) => setOnlyChristmas(e.target.checked)}
+              className="h-4 w-4 rounded accent-[#0c3b2e]"
+            />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+              <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
+              Special Offers Only
+            </span>
+          </label>
+        )}
         <label className="flex items-center gap-2.5 cursor-pointer">
           <input
             type="checkbox"

@@ -29,6 +29,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { ChristmasOfferPopup } from "@/components/storefront/ChristmasOfferPopup";
+import { TouchKeypadOverlay, TouchKeypadProvider } from "@/components/admin/TouchKeypadOverlay";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -317,6 +318,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
+    <TouchKeypadProvider>
     <div className="min-h-screen flex flex-col bg-[#f1f2f4] text-[#1a1a1a]">
       {/* Top Obsidian Command Bar */}
       <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-3 bg-[#1a1a1a] px-3 sm:px-5 text-white border-b border-white/10">
@@ -444,6 +446,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
       <ChristmasOfferPopup autoOpen={false} />
+      <TouchKeypadOverlay />
     </div>
+    </TouchKeypadProvider>
   );
 }

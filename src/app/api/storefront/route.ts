@@ -36,13 +36,19 @@ export async function GET() {
       prisma.siteSettings.findUnique({ where: { id: "default" } }),
     ]);
 
+    const serializedPopup = popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP;
+    const offersEnabled = Boolean(serializedPopup.enabled);
+    const serializedProducts = (products.length ? products.map(serializeProduct) : INITIAL_PRODUCTS).map(
+      (prod) => (offersEnabled ? prod : { ...prod, christmasDeal: false })
+    );
+
     return NextResponse.json(
       {
         categories: categories.length ? categories.map(serializeCategory) : INITIAL_CATEGORIES,
-        products: products.length ? products.map(serializeProduct) : INITIAL_PRODUCTS,
+        products: serializedProducts,
         banners: banners.length ? banners.map(serializeBanner) : INITIAL_BANNERS,
         gallery: gallery.length ? gallery.map(serializeGallery) : INITIAL_GALLERY,
-        christmasPopup: popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP,
+        christmasPopup: serializedPopup,
         siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
       },
       {

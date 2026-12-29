@@ -1,5 +1,13 @@
+import dns from "dns";
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
+
+// Prevent Node 22 IPv6 dual-stack ETIMEDOUT delays when connecting to Turso over local IPv4 networks
+try {
+  dns.setDefaultResultOrder("ipv4first");
+} catch {
+  // ignore in non-Node runtimes
+}
 
 export function isTursoConfigured(): boolean {
   const url = process.env.TURSO_DATABASE_URL || "";

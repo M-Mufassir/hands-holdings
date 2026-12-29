@@ -33,7 +33,7 @@ import {
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
-  const { products, categories, addToCart, siteContent, submitOrder } = useStore();
+  const { products, categories, addToCart, siteContent, christmasPopup, submitOrder } = useStore();
 
   const product = useMemo(
     () => products.find((p) => p.slug === params.slug),
@@ -86,6 +86,11 @@ export default function ProductDetailPage() {
     )
     .slice(0, 4);
 
+  const offersLive = Boolean(christmasPopup.enabled);
+  const rawBadge = product.badge || "";
+  const isOfferBadge =
+    rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
+  const visibleBadge = isOfferBadge ? (offersLive && product.christmasDeal ? rawBadge : "") : rawBadge;
   const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
   const subtotal = product.priceLKR * qty;
   const deliveryFee = calculateDeliveryFee(
@@ -217,9 +222,9 @@ export default function ProductDetailPage() {
               alt={product.name}
               className="h-full w-full object-contain"
             />
-            {product.badge && (
+            {visibleBadge && (
               <span className="absolute left-5 top-5 rounded-xl bg-[#d4181f] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow">
-                {product.badge}
+                {visibleBadge}
               </span>
             )}
             {discountPct > 0 && (

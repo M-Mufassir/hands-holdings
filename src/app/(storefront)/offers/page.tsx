@@ -9,17 +9,60 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 
 export default function OffersPage() {
   const { products, christmasPopup, siteContent } = useStore();
+  const offersLive = Boolean(christmasPopup.enabled);
 
-  // Strictly show products selected by Admin for the Offers section
+  // Strictly show products selected by Admin ONLY while an Offer Campaign is LIVE
   const offerProducts = useMemo(
-    () => products.filter((p) => p.status === "active" && p.christmasDeal),
-    [products]
+    () => (offersLive ? products.filter((p) => p.status === "active" && p.christmasDeal) : []),
+    [products, offersLive]
   );
 
   const whatsappHref = buildWhatsAppUrl(
     siteContent.whatsappNumber,
-    `Hello Hands Holding! 👋 I'm browsing your Special Offers page and would like to inquire about your current deals.`
+    `Hello Hands Holding! 👋 I'm browsing your store and would like to inquire about your latest electronics prices & deals.`
   );
+
+  // When all offers are Paused / On Hold, hide banner and deals completely
+  if (!offersLive) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20">
+        <div className="techno-card rounded-3xl p-8 sm:p-14 text-center space-y-4">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 border border-slate-200 text-slate-400">
+            <Gift className="h-8 w-8" />
+          </div>
+          <span className="inline-block rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-slate-600">
+            Storefront Promotions
+          </span>
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
+            No Active Special Offers Right Now
+          </h1>
+          <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+            Our seasonal offer campaign is currently paused. Browse our full item-coded catalog for
+            competitive everyday showroom prices on Arduino, ESP32, LED lighting, tools &amp; SHARP
+            air conditioners.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition"
+            >
+              <span>Browse Complete Shop</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-6 py-3 text-xs sm:text-sm font-bold text-white transition"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Ask on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
