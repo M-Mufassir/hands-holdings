@@ -239,6 +239,12 @@ export async function applyApprovalRequest(
           payload.servicePhone !== undefined ? String(payload.servicePhone) : base.servicePhone,
         altMobile: payload.altMobile !== undefined ? String(payload.altMobile) : base.altMobile,
         email: payload.email !== undefined ? String(payload.email) : base.email,
+        salesEmail:
+          payload.salesEmail !== undefined ? String(payload.salesEmail) : base.salesEmail,
+        websiteUrl:
+          payload.websiteUrl !== undefined ? String(payload.websiteUrl) : base.websiteUrl,
+        footerAbout:
+          payload.footerAbout !== undefined ? String(payload.footerAbout) : base.footerAbout,
         address: payload.address !== undefined ? String(payload.address) : base.address,
         openingHours:
           payload.openingHours !== undefined ? String(payload.openingHours) : base.openingHours,
@@ -247,6 +253,9 @@ export async function applyApprovalRequest(
         brandMarqueeJson: JSON.stringify(
           Array.isArray(payload.brandMarquee) ? payload.brandMarquee : base.brandMarquee
         ),
+        socialLinksJson: JSON.stringify(payload.socialLinks || base.socialLinks),
+        invoiceConfigJson: JSON.stringify(payload.invoiceConfig || base.invoiceConfig),
+        mapCoordsJson: JSON.stringify(payload.mapCoords || base.mapCoords),
       };
       const saved = await prisma.siteSettings.upsert({
         where: { id: "default" },

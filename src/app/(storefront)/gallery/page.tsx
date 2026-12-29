@@ -619,8 +619,8 @@ export default function GalleryPage() {
               Visit Our Negombo Showroom or Explore Engineering Services
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              156/A, Mirigama Road, Deen Junction, Negombo — open 7 days a week for retail,
-              wholesale electronics, AC servicing, and technical consultations.
+              {siteContent.address} — open 7 days a week for retail, wholesale electronics, AC
+              servicing, and technical consultations.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 shrink-0">

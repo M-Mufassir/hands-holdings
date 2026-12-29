@@ -267,11 +267,17 @@ model SiteSettings {
   servicePhone          String
   altMobile             String
   email                 String
+  salesEmail            String   @default("sales@handsholding.lk")
+  websiteUrl            String   @default("www.handsholding.lk")
+  footerAbout           String   @default("")
   address               String
   openingHours          String
   deliveryRatesJson     String
   bankDetailsJson       String
   brandMarqueeJson      String   @default("[]")
+  socialLinksJson       String   @default("{}")
+  invoiceConfigJson     String   @default("{}")
+  mapCoordsJson         String   @default("{}")
   updatedAt             DateTime @updatedAt
 }
 

@@ -227,7 +227,7 @@ export function ChristmasOfferCard({
         </div>
 
         <p className="mt-4 text-center sm:text-left text-[11px] text-white/60">
-          Available online &amp; at Hands Holding Showroom — 156/A, Mirigama Road, Deen Junction,
+          Available online &amp; at Hands Holding Showroom — 156/1, Mirigama Road, Deen Junction,
           Negombo.
         </p>
       </div>

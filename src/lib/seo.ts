@@ -1,0 +1,210 @@
+import type { Metadata } from "next";
+import { INITIAL_SITE_CONTENT } from "./seed-data";
+
+export const SITE_DOMAIN = "www.handsholding.lk";
+export const SITE_URL = "https://www.handsholding.lk";
+export const DEFAULT_OG_IMAGE =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp";
+
+export const CORE_SEO_KEYWORDS: string[] = [
+  // Brand & Domain
+  "Hands Holding",
+  "Hands Holdings",
+  "Hands Holding Negombo",
+  "Hands Holding Sri Lanka",
+  "handsholding.lk",
+  "www.handsholding.lk",
+  // Electronics Shop & Negombo Local Intent
+  "electronic shop",
+  "electronics shop",
+  "electronic shop Sri Lanka",
+  "electronics shop Sri Lanka",
+  "negombo electronic",
+  "negombo electronics",
+  "negombo electronic shop",
+  "electronics store Negombo",
+  "electronic components Negombo",
+  "electronic components Sri Lanka",
+  "electronic spare parts Sri Lanka",
+  "Deen Junction Negombo",
+  "Mirigama Road Negombo electronics",
+  "online electronics shop Sri Lanka",
+  // Robotics, Arduino, ESP32 & Maker Intent
+  "robotic shop",
+  "robotics shop",
+  "robotic shop Sri Lanka",
+  "robotics shop Sri Lanka",
+  "robotics shop Negombo",
+  "Arduino Sri Lanka",
+  "Arduino Negombo",
+  "Arduino UNO R3 Sri Lanka",
+  "ESP32 Sri Lanka",
+  "microcontroller shop Sri Lanka",
+  "sensors and robotics modules Sri Lanka",
+  "RFID RC522 Sri Lanka",
+  "STEM robotics kits Sri Lanka",
+  "IoT modules Sri Lanka",
+  // Lighting, Solar, Welding & Cooling
+  "LED lighting Negombo",
+  "LED bulbs Sri Lanka",
+  "AKRA LED Sri Lanka",
+  "BIXTON LED bulbs",
+  "solar ceiling light Sri Lanka",
+  "solar controller Sri Lanka",
+  "spot welding machine Sri Lanka",
+  "DOCREATE spot welder",
+  "soldering iron kit Sri Lanka",
+  "SHARP air conditioner Negombo",
+  "AC repair Negombo",
+  "AC service Negombo",
+  "AC gas refill Negombo",
+  "elevator maintenance Sri Lanka",
+  "lift service Negombo",
+];
+
+export function buildPageMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  image?: string;
+}): Metadata {
+  const canonicalUrl = `${SITE_URL}${input.path === "/" ? "" : input.path}`;
+  const ogImage = input.image || DEFAULT_OG_IMAGE;
+
+  return {
+    title: input.title,
+    description: input.description,
+    keywords: input.keywords ? [...input.keywords, ...CORE_SEO_KEYWORDS.slice(0, 14)] : CORE_SEO_KEYWORDS,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_LK",
+      url: canonicalUrl,
+      siteName: "Hands Holding",
+      title: input.title,
+      description: input.description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: input.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: input.title,
+      description: input.description,
+      images: [ogImage],
+    },
+  };
+}
+
+export function buildLocalBusinessJsonLd() {
+  const site = INITIAL_SITE_CONTENT;
+  const sameAs = [
+    site.socialLinks.facebook.url,
+    site.socialLinks.instagram.url,
+    site.socialLinks.tiktok.url,
+  ].filter(Boolean);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Hands Holding",
+    alternateName: [
+      "Hands Holdings",
+      "Hands Holding Electronics",
+      "Hands Holding Negombo",
+      "Hands Holding Robotic & Electronic Shop",
+    ],
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/brand/hands-holding-logo-light.webp`,
+    image: DEFAULT_OG_IMAGE,
+    description:
+      "Hands Holding is Negombo's flagship electronics & robotics shop at 156/1 Mirigama Road, Deen Junction — supplying Arduino, ESP32, robotics sensors, solar controllers, LED lighting, spot welding machines, SHARP air conditioners, and certified AC & elevator services across Sri Lanka.",
+    email: site.salesEmail,
+    telephone: "+94-31-228-5288",
+    priceRange: "LKR",
+    currenciesAccepted: "LKR",
+    paymentAccepted: "Cash on Delivery (Negombo), Online Bank Transfer, Mobile Banking",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "156/1, Mirigama Road, Deen Junction",
+      addressLocality: "Negombo",
+      addressRegion: "Western Province",
+      postalCode: "11500",
+      addressCountry: "LK",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.mapCoords.lat,
+      longitude: site.mapCoords.lng,
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${site.mapCoords.lat},${site.mapCoords.lng}`,
+    areaServed: [
+      { "@type": "City", name: "Negombo" },
+      { "@type": "AdministrativeArea", name: "Gampaha District" },
+      { "@type": "AdministrativeArea", name: "Colombo" },
+      { "@type": "Country", name: "Sri Lanka" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:30",
+        closes: "19:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Sunday"],
+        opens: "09:30",
+        closes: "16:00",
+      },
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+94-31-228-5288",
+        contactType: "customer service",
+        areaServed: "LK",
+        availableLanguage: ["English", "Sinhala", "Tamil"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+94-72-204-2204",
+        contactType: "technical support",
+        areaServed: "LK",
+        availableLanguage: ["English", "Sinhala", "Tamil"],
+      },
+    ],
+    sameAs,
+  };
+}
+
+export function buildWebsiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: "Hands Holding — Electronics & Robotics Shop Negombo",
+    alternateName: "Hands Holdings",
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/shop?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+}

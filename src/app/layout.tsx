@@ -1,23 +1,75 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { GlobalToast } from "@/components/ui/GlobalToast";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
+import {
+  CORE_SEO_KEYWORDS,
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  buildLocalBusinessJsonLd,
+  buildWebsiteJsonLd,
+} from "@/lib/seo";
+
+export const viewport: Viewport = {
+  themeColor: "#090d14",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: "Hands Holding | Electronics, Arduino, Lighting & AC Services — Negombo, Sri Lanka",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Hands Holding | Electronics Shop, Robotics, Arduino, LED Lighting & AC Services — Negombo, Sri Lanka",
+    template: "%s | Hands Holding Negombo",
+  },
   description:
-    "Hands Holding (156/A Mirigama Road, Deen Junction, Negombo) — Sri Lanka's online electronics hub for item-coded Arduino & ESP32 modules, sensors, solar controllers, LED lighting, welding tools, SHARP ACs, and certified AC & elevator servicing.",
-  keywords: [
-    "Hands Holding",
-    "Negombo Electronics",
-    "Sri Lanka LED Lighting",
-    "Arduino Sri Lanka",
-    "Elevators Sri Lanka",
-    "Escalators",
-    "AC Service Negombo",
-    "Spot Welding Machine Sri Lanka",
-  ],
+    "Hands Holding (156/1 Mirigama Road, Deen Junction, Negombo) — Sri Lanka's trusted electronic shop & robotic shop for Arduino, ESP32, sensors, solar controllers, AKRA & BIXTON LED lighting, spot welders, SHARP air conditioners, and certified AC & elevator servicing.",
+  keywords: CORE_SEO_KEYWORDS,
+  authors: [{ name: "Hands Holding", url: SITE_URL }],
+  creator: "Hands Holding",
+  publisher: "Hands Holding",
+  category: "Electronics & Robotics Store",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_LK",
+    url: SITE_URL,
+    siteName: "Hands Holding",
+    title:
+      "Hands Holding — Negombo Electronic & Robotic Shop | Arduino, ESP32, Lighting & AC Services",
+    description:
+      "Shop 100+ item-coded Arduino & ESP32 boards, robotics modules, LED lighting, spot welding tools & SHARP ACs online from Hands Holding Negombo with island-wide Sri Lanka delivery.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Hands Holding — Electronics, Robotics, LED Lighting & AC Services Negombo, Sri Lanka",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hands Holding | Negombo Electronic & Robotic Shop — Sri Lanka",
+    description:
+      "Arduino, ESP32, robotics sensors, solar controllers, LED lighting, spot welders & certified AC servicing in Negombo with island-wide delivery.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -25,6 +77,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localBusinessJsonLd = buildLocalBusinessJsonLd();
+  const websiteJsonLd = buildWebsiteJsonLd();
+
   return (
     <html lang="en">
       <head>
@@ -39,6 +94,14 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="min-h-screen bg-[#e9eef5] text-[#0d1117] antialiased selection:bg-[#d4181f]/15 selection:text-[#d4181f]">

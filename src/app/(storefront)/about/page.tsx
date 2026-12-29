@@ -101,7 +101,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
-            { num: "Negombo HQ", label: "156/A, Mirigama Rd, Deen Junction" },
+            { num: "Negombo HQ", label: siteContent.address },
             { num: "25 Districts", label: "Island-Wide Express Courier Coverage" },
             { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines" },
           ].map((m) => (

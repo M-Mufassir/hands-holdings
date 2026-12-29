@@ -127,7 +127,7 @@ export default function CheckoutPage() {
       email: email.trim() || undefined,
       address:
         deliveryMethod === "pickup"
-          ? "Showroom Pickup — 156/A Mirigama Rd, Deen Junction, Negombo"
+          ? `Showroom Pickup — ${siteContent.address}`
           : address.trim(),
       city: deliveryMethod === "pickup" ? "Negombo" : city.trim() || district.split(" / ")[0],
       district,
@@ -467,7 +467,7 @@ export default function CheckoutPage() {
                 <div>
                   <div className="text-sm font-bold text-[#0d1117]">Negombo Store Pickup</div>
                   <div className="text-xs text-slate-500 mt-0.5">
-                    Rs. 0 • 156/A Mirigama Rd, Deen Junction
+                    Rs. 0 • {siteContent.address}
                   </div>
                 </div>
               </button>

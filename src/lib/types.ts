@@ -311,6 +311,44 @@ export interface DeliveryRates {
   freeDeliveryEnabled?: boolean;
 }
 
+export interface SocialChannel {
+  enabled: boolean;
+  label: string;
+  handle: string;
+  subtitle: string;
+  url: string;
+}
+
+export interface SocialLinksConfig {
+  heading: string;
+  subheading: string;
+  facebook: SocialChannel;
+  instagram: SocialChannel;
+  whatsapp: {
+    enabled: boolean;
+    label: string;
+    handle: string;
+    subtitle: string;
+  };
+  tiktok: SocialChannel;
+}
+
+export interface InvoiceTemplateConfig {
+  documentTitle: string;
+  taglineLine1: string;
+  taglineLine2: string;
+  defaultSalesPerson: string;
+  termsLine1: string;
+  termsLine2: string;
+  footerNote: string;
+}
+
+export interface MapCoordsConfig {
+  lat: number;
+  lng: number;
+  plusCode: string;
+}
+
 export interface SiteContent {
   announcementEnabled: boolean;
   announcementText: string;
@@ -335,6 +373,9 @@ export interface SiteContent {
   servicePhone: string;
   altMobile: string;
   email: string;
+  salesEmail: string;
+  websiteUrl: string;
+  footerAbout: string;
   address: string;
   openingHours: string;
   deliveryRates: DeliveryRates;
@@ -345,6 +386,9 @@ export interface SiteContent {
     accountNumber: string;
   };
   brandMarquee: MarqueeBrand[];
+  socialLinks: SocialLinksConfig;
+  invoiceConfig: InvoiceTemplateConfig;
+  mapCoords: MapCoordsConfig;
 }
 
 export type ApprovalActionType =

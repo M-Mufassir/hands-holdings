@@ -3,8 +3,11 @@
  * Usage: npm run db:push:turso
  */
 import "dotenv/config";
+import dns from "dns";
 import { execSync } from "child_process";
 import { createClient } from "@libsql/client";
+
+dns.setDefaultResultOrder("ipv4first");
 
 async function main() {
   const url = process.env.TURSO_DATABASE_URL;
@@ -55,6 +58,23 @@ async function main() {
   if (!hasOrigPrice) {
     await client.execute('ALTER TABLE "InvoiceItem" ADD COLUMN "originalPriceLKR" INTEGER');
     console.log('✓ Added missing column InvoiceItem.originalPriceLKR on Turso');
+  }
+
+  const settingsCols = await client.execute('PRAGMA table_info("SiteSettings")');
+  const existingSettingsColNames = new Set(settingsCols.rows.map((r) => String(r.name)));
+  const additiveSiteColumns: Array<[string, string]> = [
+    ["salesEmail", `TEXT NOT NULL DEFAULT 'sales@handsholding.lk'`],
+    ["websiteUrl", `TEXT NOT NULL DEFAULT 'www.handsholding.lk'`],
+    ["footerAbout", `TEXT NOT NULL DEFAULT ''`],
+    ["socialLinksJson", `TEXT NOT NULL DEFAULT '{}'`],
+    ["invoiceConfigJson", `TEXT NOT NULL DEFAULT '{}'`],
+    ["mapCoordsJson", `TEXT NOT NULL DEFAULT '{}'`],
+  ];
+  for (const [colName, colDef] of additiveSiteColumns) {
+    if (!existingSettingsColNames.has(colName)) {
+      await client.execute(`ALTER TABLE "SiteSettings" ADD COLUMN "${colName}" ${colDef}`);
+      console.log(`✓ Added missing column SiteSettings.${colName} on Turso`);
+    }
   }
 
   // Verify live tables on Turso

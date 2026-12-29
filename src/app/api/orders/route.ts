@@ -190,7 +190,7 @@ export async function POST(req: NextRequest) {
           customerEmail: order.email,
           customerAddress:
             deliveryMethod === "pickup"
-              ? "Negombo Showroom Pickup (156/A Mirigama Rd)"
+              ? "Negombo Showroom Pickup (156/1 Mirigama Rd)"
               : `${order.address}, ${order.city}`,
           district: order.district,
           deliveryMethod: order.deliveryMethod,

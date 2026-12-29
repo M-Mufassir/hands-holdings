@@ -437,11 +437,17 @@ async function main() {
       servicePhone: INITIAL_SITE_CONTENT.servicePhone,
       altMobile: INITIAL_SITE_CONTENT.altMobile,
       email: INITIAL_SITE_CONTENT.email,
+      salesEmail: INITIAL_SITE_CONTENT.salesEmail,
+      websiteUrl: INITIAL_SITE_CONTENT.websiteUrl,
+      footerAbout: INITIAL_SITE_CONTENT.footerAbout,
       address: INITIAL_SITE_CONTENT.address,
       openingHours: INITIAL_SITE_CONTENT.openingHours,
       deliveryRatesJson: JSON.stringify(INITIAL_SITE_CONTENT.deliveryRates),
       bankDetailsJson: JSON.stringify(INITIAL_SITE_CONTENT.bankDetails),
       brandMarqueeJson: JSON.stringify(INITIAL_BRAND_MARQUEE),
+      socialLinksJson: JSON.stringify(INITIAL_SITE_CONTENT.socialLinks),
+      invoiceConfigJson: JSON.stringify(INITIAL_SITE_CONTENT.invoiceConfig),
+      mapCoordsJson: JSON.stringify(INITIAL_SITE_CONTENT.mapCoords),
     },
   });
 

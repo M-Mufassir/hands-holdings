@@ -342,7 +342,7 @@ function ServicesContent() {
           <div className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
               <MapPin className="h-3.5 w-3.5 text-[#d4181f]" />
-              <span>Negombo HQ • 156/A, Mirigama Rd, Deen Junction</span>
+              <span>Negombo HQ • {siteContent.address}</span>
             </div>
 
             {/* Primary Toggle Switch: AC Services (Default) <-> Elevator Services */}
@@ -861,9 +861,7 @@ function ServicesContent() {
                   <div className="text-sm font-bold text-[#0d1117]">
                     Negombo Headquarters Dispatch
                   </div>
-                  <div className="text-xs text-slate-600 mt-0.5">
-                    156/A, Mirigama Road, Deen Junction, Negombo, Sri Lanka.
-                  </div>
+                  <div className="text-xs text-slate-600 mt-0.5">{siteContent.address}</div>
                 </div>
               </div>
 

@@ -49,6 +49,11 @@ interface ShowroomMap3DProps {
   servicePhone: string;
   hotlinePhone: string;
   openingHours: string;
+  coords?: {
+    lat: number;
+    lng: number;
+    plusCode: string;
+  };
 }
 
 const NEARBY_LANDMARKS = [
@@ -170,8 +175,7 @@ const DARK_TECHNO_STYLE: StyleSpecification = {
 };
 
 // Creates a tilted architectural 3D building footprint right at Hands Holding HQ
-function createShowroomBuildingGeoJSON() {
-  const { lng, lat } = SHOWROOM_COORDS;
+function createShowroomBuildingGeoJSON(lat: number, lng: number) {
   // ~18m x 12m building pad aligned roughly with Mirigama Road axis
   const dx = 0.000095;
   const dy = 0.000068;
@@ -198,7 +202,7 @@ function createShowroomBuildingGeoJSON() {
   };
 }
 
-function createShowroomHaloGeoJSON() {
+function createShowroomHaloGeoJSON(lat: number, lng: number) {
   return {
     type: "FeatureCollection" as const,
     features: [
@@ -207,7 +211,7 @@ function createShowroomHaloGeoJSON() {
         properties: {},
         geometry: {
           type: "Point" as const,
-          coordinates: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+          coordinates: [lng, lat],
         },
       },
     ],
@@ -297,7 +301,21 @@ export function ShowroomMap3D({
   servicePhone,
   hotlinePhone,
   openingHours,
+  coords,
 }: ShowroomMap3DProps) {
+  const liveLat =
+    coords && Number.isFinite(coords.lat) && coords.lat !== 0
+      ? coords.lat
+      : SHOWROOM_COORDS.lat;
+  const liveLng =
+    coords && Number.isFinite(coords.lng) && coords.lng !== 0
+      ? coords.lng
+      : SHOWROOM_COORDS.lng;
+  const livePlusCode = coords?.plusCode || SHOWROOM_COORDS.plusCode;
+  const livePinUrl = `https://www.google.com/maps/search/?api=1&query=${liveLat},${liveLng}`;
+  const liveDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${liveLat},${liveLng}&travelmode=driving`;
+  const liveEmbedUrl = `https://maps.google.com/maps?q=Hands+Holding,+Deen+junction,+Negombo+11500&ll=${liveLat},${liveLng}&z=18&output=embed`;
+
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -354,7 +372,7 @@ export function ShowroomMap3D({
       if (!map.getSource("hh-hq-halo")) {
         map.addSource("hh-hq-halo", {
           type: "geojson",
-          data: createShowroomHaloGeoJSON(),
+          data: createShowroomHaloGeoJSON(liveLat, liveLng),
         });
       }
       if (!map.getLayer("hh-hq-halo-outer")) {
@@ -386,7 +404,7 @@ export function ShowroomMap3D({
       if (!map.getSource("hh-hq-building")) {
         map.addSource("hh-hq-building", {
           type: "geojson",
-          data: createShowroomBuildingGeoJSON(),
+          data: createShowroomBuildingGeoJSON(liveLat, liveLng),
         });
       }
       if (!map.getLayer("hh-hq-building-3d")) {
@@ -405,7 +423,7 @@ export function ShowroomMap3D({
     } catch {
       // Ignore duplicate source/layer timing races during rapid style switches
     }
-  }, []);
+  }, [liveLat, liveLng]);
 
   // Initialize MapLibre WebGL 3D map
   useEffect(() => {
@@ -450,7 +468,7 @@ export function ShowroomMap3D({
       const map = new maplibregl.Map({
         container: mapContainerRef.current,
         style: initialStyle,
-        center: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+        center: [liveLng, liveLat],
         zoom: 15.2,
         pitch: 36,
         bearing: -42,
@@ -464,7 +482,7 @@ export function ShowroomMap3D({
       const markerEl = createBranded3DMarkerElement(() => {
         setCardExpanded((prev) => !prev);
         map.flyTo({
-          center: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+          center: [liveLng, liveLat],
           zoom: 17.8,
           pitch: 60,
           bearing: -24,
@@ -481,7 +499,7 @@ export function ShowroomMap3D({
         pitchAlignment: "viewport",
         rotationAlignment: "viewport",
       })
-        .setLngLat([SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat])
+        .setLngLat([liveLng, liveLat])
         .addTo(map);
 
       markerRef.current = marker;
@@ -505,7 +523,7 @@ export function ShowroomMap3D({
         if (cancelled) return;
         setMapReady(true);
         map.flyTo({
-          center: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+          center: [liveLng, liveLat],
           zoom: 17.6,
           pitch: 58,
           bearing: -24,
@@ -538,7 +556,7 @@ export function ShowroomMap3D({
     };
     // We only mount/unmount the MapLibre instance when toggling in/out of Google iframe mode
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode === "google"]);
+  }, [mode === "google", liveLat, liveLng]);
 
   // Smoothly switch MapLibre style when toggling between 3D Street, Satellite 3D, and Dark 3D
   useEffect(() => {
@@ -609,7 +627,7 @@ export function ShowroomMap3D({
     const map = mapRef.current;
     if (!map) return;
     map.flyTo({
-      center: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+      center: [liveLng, liveLat],
       zoom: 17.6,
       pitch: is3D ? 58 : 0,
       bearing: is3D ? -24 : 0,
@@ -623,8 +641,10 @@ export function ShowroomMap3D({
     if (mode === "google") setMode("3d-street");
     const map = mapRef.current;
     if (!map) return;
+    const targetLng = lm.id === "hq" ? liveLng : lm.lng;
+    const targetLat = lm.id === "hq" ? liveLat : lm.lat;
     map.flyTo({
-      center: [lm.lng, lm.lat],
+      center: [targetLng, targetLat],
       zoom: lm.zoom,
       pitch: is3D ? lm.pitch : 0,
       bearing: is3D ? lm.bearing : 0,
@@ -639,7 +659,7 @@ export function ShowroomMap3D({
       if (map.getPitch() < 35) {
         setIs3D(true);
         map.easeTo({
-          center: [SHOWROOM_COORDS.lng, SHOWROOM_COORDS.lat],
+          center: [liveLng, liveLat],
           zoom: 17.6,
           pitch: 58,
           duration: 650,
@@ -665,7 +685,7 @@ export function ShowroomMap3D({
   };
 
   const handleCopyGps = async () => {
-    const coordsStr = `${SHOWROOM_COORDS.lat.toFixed(6)}, ${SHOWROOM_COORDS.lng.toFixed(6)}`;
+    const coordsStr = `${liveLat.toFixed(6)}, ${liveLng.toFixed(6)}`;
     try {
       await navigator.clipboard.writeText(coordsStr);
       setCopiedGps(true);
@@ -697,7 +717,7 @@ export function ShowroomMap3D({
         <div className="relative h-full w-full">
           <iframe
             title="Hands Holding Negombo HQ — Verified Google Maps Location"
-            src={SHOWROOM_COORDS.googleMapsEmbedUrl}
+            src={liveEmbedUrl}
             className="h-full w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -802,10 +822,10 @@ export function ShowroomMap3D({
               <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2">
                 <div className="min-w-0">
                   <div className="text-[9px] font-bold uppercase tracking-widest text-[#ff9ca0]">
-                    Verified GPS • {SHOWROOM_COORDS.plusCode}
+                    Verified GPS • {livePlusCode}
                   </div>
                   <div className="font-mono text-[11px] font-bold text-white truncate">
-                    {SHOWROOM_COORDS.lat.toFixed(6)}° N, {SHOWROOM_COORDS.lng.toFixed(6)}° E
+                    {liveLat.toFixed(6)}° N, {liveLng.toFixed(6)}° E
                   </div>
                 </div>
                 <button
@@ -842,7 +862,7 @@ export function ShowroomMap3D({
               {/* Primary Google-Maps-Style Action Buttons */}
               <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <a
-                  href={SHOWROOM_COORDS.googleMapsDirectionsUrl}
+                  href={liveDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e6232a] hover:to-[#c8151c] px-3 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-red-950/40 transition"
@@ -853,7 +873,7 @@ export function ShowroomMap3D({
                 <a
                   href={buildWhatsAppUrl(
                     whatsappNumber,
-                    `Hello Hands Holding! I'm heading to your Deen Junction, Negombo showroom (${SHOWROOM_COORDS.plusCode}) and would like quick directions / stock confirmation.`
+                    `Hello Hands Holding! I'm heading to your Deen Junction, Negombo showroom (${livePlusCode}) and would like quick directions / stock confirmation.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -867,7 +887,7 @@ export function ShowroomMap3D({
               <div className="flex items-center justify-between pt-0.5 border-t border-white/10 text-[10px] text-slate-400">
                 <span>Service Desk: {servicePhone}</span>
                 <a
-                  href={SHOWROOM_COORDS.googleMapsPinUrl}
+                  href={livePinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-bold text-[#ff9ca0] hover:text-white transition"

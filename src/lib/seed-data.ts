@@ -906,13 +906,61 @@ export const INITIAL_INQUIRIES: ServiceInquiry[] = [
   },
 ];
 
+export const INITIAL_SOCIAL_LINKS = {
+  heading: "Connect With Hands Holding",
+  subheading: "Follow new arrivals, robotics demos, flash drops & direct WhatsApp support",
+  facebook: {
+    enabled: true,
+    label: "Facebook",
+    handle: "@handsholding.lk",
+    subtitle: "New Arrivals & Showroom Updates",
+    url: "https://www.facebook.com/handsholding.lk",
+  },
+  instagram: {
+    enabled: true,
+    label: "Instagram",
+    handle: "@handsholding.lk",
+    subtitle: "Product Reels & Builds",
+    url: "https://www.instagram.com/handsholding.lk",
+  },
+  whatsapp: {
+    enabled: true,
+    label: "WhatsApp",
+    handle: "Direct Orders Desk",
+    subtitle: "Tap to Order Instantly",
+  },
+  tiktok: {
+    enabled: true,
+    label: "TikTok",
+    handle: "@handsholding.lk",
+    subtitle: "Quick Demos & DIY Tech",
+    url: "https://www.tiktok.com/@handsholding.lk",
+  },
+};
+
+export const INITIAL_INVOICE_CONFIG = {
+  documentTitle: "INVOICE",
+  taglineLine1: "All Kind of Electronics & Electrical Lighting Accessories,",
+  taglineLine2: "Authorized to Provide Installation, Maintenance of Air Conditioners.",
+  defaultSalesPerson: "Hands Holding Desk",
+  termsLine1: "Goods sold are tested prior to dispatch. Keep this invoice for warranty claims.",
+  termsLine2: "Cash on Delivery available in Negombo area only. Bank transfers verified by Negombo HQ.",
+  footerNote: "Thank you for choosing Hands Holding.",
+};
+
+export const INITIAL_MAP_COORDS = {
+  lat: 7.2171623,
+  lng: 79.8534039,
+  plusCode: "6V83+V9 Negombo",
+};
+
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementEnabled: true,
   announcementText:
     "Mega Electronics Sale: Arduino, ESP32, Sensors, Lighting, Tools & AC Units • Island-Wide Delivery (COD in Negombo)",
   announcementCta: "View Offers",
   announcementLink: "/offers",
-  heroBadge: "Negombo Flagship Store • 156/A, Mirigama Rd, Deen Junction",
+  heroBadge: "Negombo Flagship Store • 156/1, Mirigama Rd, Deen Junction",
   heroTitle: "Precision Electronics,",
   heroHighlight: "Robotics & Cooling Hub",
   heroSubtitle:
@@ -924,7 +972,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   logoUrl: "",
   shopIntroTitle: "Built for Technicians, Contractors, Students & Modern Homes",
   shopIntroBody:
-    "Located at 156/A, Mirigama Road, Deen Junction, Negombo, Hands Holding is Sri Lanka's trusted online & showroom electronics destination — supplying item-coded Arduino & ESP32 modules, sensors, solar controllers, welding tools, LED lighting, and SHARP air conditioners with island-wide courier delivery, Negombo COD, direct WhatsApp ordering, and 30-minute showroom pickup.",
+    "Located at 156/1, Mirigama Road, Deen Junction, Negombo, Hands Holding is Sri Lanka's trusted online & showroom electronics destination — supplying item-coded Arduino & ESP32 modules, sensors, solar controllers, welding tools, LED lighting, and SHARP air conditioners with island-wide courier delivery, Negombo COD, direct WhatsApp ordering, and 30-minute showroom pickup.",
   storeName: "Hands Holding",
   tagline: "Your Safety Our Priority",
   whatsappNumber: "94722022402",
@@ -932,8 +980,12 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   secondaryPhone: "031 22 85288",
   servicePhone: "072 204 2204",
   altMobile: "072 202 2402",
-  email: "info@handsholding.lk",
-  address: "156/A, Mirigama Road, Deen Junction, Negombo, Sri Lanka",
+  email: "sales@handsholding.lk",
+  salesEmail: "sales@handsholding.lk",
+  websiteUrl: "www.handsholding.lk",
+  footerAbout:
+    "Headquartered at Deen Junction, Negombo, Hands Holding is Sri Lanka's trusted online & retail destination for LED lighting, Arduino & ESP32 robotics, welding tools, electronic spare parts, SHARP air conditioners, and certified AC & lift servicing.",
+  address: "156/1, Mirigama Road, Deen Junction, Negombo, Sri Lanka",
   openingHours: "Mon – Sat: 8:30 AM – 7:30 PM | Sun: 9:30 AM – 4:00 PM",
   deliveryRates: {
     negombo: 350,
@@ -949,6 +1001,9 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
     accountNumber: "1000 4589 2204",
   },
   brandMarquee: INITIAL_BRAND_MARQUEE,
+  socialLinks: INITIAL_SOCIAL_LINKS,
+  invoiceConfig: INITIAL_INVOICE_CONFIG,
+  mapCoords: INITIAL_MAP_COORDS,
 };
 
 export const ADMIN_IMAGE_LIBRARY = [

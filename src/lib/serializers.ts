@@ -294,6 +294,36 @@ export function serializeOfferCampaign(c: PrismaOfferCampaign): OfferCampaign {
 
 export function serializeSiteSettings(s: PrismaSettings): SiteContent {
   const parsedBrands = safeParseJson<MarqueeBrand[]>(s.brandMarqueeJson, []);
+  const rawSocial = safeParseJson<Partial<SiteContent["socialLinks"]>>(s.socialLinksJson, {});
+  const rawInvoice = safeParseJson<Partial<SiteContent["invoiceConfig"]>>(s.invoiceConfigJson, {});
+  const rawCoords = safeParseJson<Partial<SiteContent["mapCoords"]>>(s.mapCoordsJson, {});
+
+  const socialLinks: SiteContent["socialLinks"] = {
+    heading: rawSocial.heading || INITIAL_SITE_CONTENT.socialLinks.heading,
+    subheading: rawSocial.subheading || INITIAL_SITE_CONTENT.socialLinks.subheading,
+    facebook: { ...INITIAL_SITE_CONTENT.socialLinks.facebook, ...(rawSocial.facebook || {}) },
+    instagram: { ...INITIAL_SITE_CONTENT.socialLinks.instagram, ...(rawSocial.instagram || {}) },
+    whatsapp: { ...INITIAL_SITE_CONTENT.socialLinks.whatsapp, ...(rawSocial.whatsapp || {}) },
+    tiktok: { ...INITIAL_SITE_CONTENT.socialLinks.tiktok, ...(rawSocial.tiktok || {}) },
+  };
+
+  const invoiceConfig: SiteContent["invoiceConfig"] = {
+    ...INITIAL_SITE_CONTENT.invoiceConfig,
+    ...rawInvoice,
+  };
+
+  const mapCoords: SiteContent["mapCoords"] = {
+    lat:
+      typeof rawCoords.lat === "number" && Number.isFinite(rawCoords.lat)
+        ? rawCoords.lat
+        : INITIAL_SITE_CONTENT.mapCoords.lat,
+    lng:
+      typeof rawCoords.lng === "number" && Number.isFinite(rawCoords.lng)
+        ? rawCoords.lng
+        : INITIAL_SITE_CONTENT.mapCoords.lng,
+    plusCode: rawCoords.plusCode || INITIAL_SITE_CONTENT.mapCoords.plusCode,
+  };
+
   return {
     announcementEnabled: s.announcementEnabled,
     announcementText: s.announcementText,
@@ -318,11 +348,17 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     servicePhone: s.servicePhone,
     altMobile: s.altMobile,
     email: s.email,
+    salesEmail: s.salesEmail || INITIAL_SITE_CONTENT.salesEmail,
+    websiteUrl: s.websiteUrl || INITIAL_SITE_CONTENT.websiteUrl,
+    footerAbout: s.footerAbout || INITIAL_SITE_CONTENT.footerAbout,
     address: s.address,
     openingHours: s.openingHours,
     deliveryRates: safeParseJson(s.deliveryRatesJson, INITIAL_SITE_CONTENT.deliveryRates),
     bankDetails: safeParseJson(s.bankDetailsJson, INITIAL_SITE_CONTENT.bankDetails),
     brandMarquee: parsedBrands.length > 0 ? parsedBrands : INITIAL_BRAND_MARQUEE,
+    socialLinks,
+    invoiceConfig,
+    mapCoords,
   };
 }
 

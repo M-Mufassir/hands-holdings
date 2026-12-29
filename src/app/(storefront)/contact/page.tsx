@@ -23,6 +23,12 @@ import { ShowroomMap3D, SHOWROOM_COORDS } from "@/components/storefront/Showroom
 export default function ContactPage() {
   const { siteContent, createInquiry } = useStore();
 
+  const mapCoords = siteContent.mapCoords || SHOWROOM_COORDS;
+  const livePinUrl = `https://www.google.com/maps/search/?api=1&query=${mapCoords.lat},${mapCoords.lng}`;
+  const liveDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapCoords.lat},${mapCoords.lng}&travelmode=driving`;
+  const primaryEmail = siteContent.salesEmail || siteContent.email;
+  const displayDomain = (siteContent.websiteUrl || "www.handsholding.lk").replace(/^https?:\/\//, "");
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -67,7 +73,7 @@ export default function ContactPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <a
-            href={SHOWROOM_COORDS.googleMapsDirectionsUrl}
+            href={liveDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-4 py-2.5 text-xs font-bold text-white shadow-md transition"
@@ -99,13 +105,13 @@ export default function ContactPage() {
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Showroom Address</h3>
           <p className="text-xs text-slate-600 leading-relaxed">{siteContent.address}</p>
           <a
-            href={SHOWROOM_COORDS.googleMapsPinUrl}
+            href={livePinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#d4181f] hover:underline pt-0.5"
           >
             <Compass className="h-3 w-3" />
-            <span>{SHOWROOM_COORDS.plusCode} ↗</span>
+            <span>{mapCoords.plusCode} ↗</span>
           </a>
         </div>
 
@@ -145,8 +151,8 @@ export default function ContactPage() {
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Email &amp; Delivery</h3>
           <div className="text-xs text-slate-600 space-y-1">
-            <div className="font-semibold text-[#0d1117]">{siteContent.email}</div>
-            <div>www.handsholding.lk</div>
+            <div className="font-semibold text-[#0d1117]">{primaryEmail}</div>
+            <div>{displayDomain}</div>
             <div className="inline-flex items-center gap-1 text-emerald-700 font-semibold pt-1">
               <Globe2 className="h-3.5 w-3.5" />
               Negombo HQ • Island-Wide SL Delivery
@@ -190,7 +196,7 @@ export default function ContactPage() {
 
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
             <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-semibold text-slate-700 shadow-2xs">
-              GPS: {SHOWROOM_COORDS.lat.toFixed(6)}, {SHOWROOM_COORDS.lng.toFixed(6)}
+              GPS: {mapCoords.lat.toFixed(6)}, {mapCoords.lng.toFixed(6)}
             </span>
             <span className="hidden md:inline-block rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">
               Drag to pan · Right-drag to tilt 3D · Tap logo to center
@@ -204,6 +210,7 @@ export default function ContactPage() {
           servicePhone={siteContent.servicePhone || "072 204 2204"}
           hotlinePhone={siteContent.secondaryPhone}
           openingHours={siteContent.openingHours}
+          coords={mapCoords}
         />
       </section>
 

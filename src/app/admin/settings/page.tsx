@@ -18,6 +18,10 @@ import {
   Crown,
   UserPlus,
   Users,
+  Share2,
+  MapPin,
+  FileText,
+  Globe,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { AdminRole } from "@/lib/types";
@@ -267,21 +271,47 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Official Email</label>
+              <label className="text-xs font-bold text-[#303030]">Official Sales / Contact Email</label>
               <input
                 type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                value={form.salesEmail || form.email}
+                onChange={(e) =>
+                  setForm({ ...form, salesEmail: e.target.value, email: e.target.value })
+                }
+                placeholder="sales@handsholding.lk"
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>
             <div>
+              <label className="text-xs font-bold text-[#303030]">Official Website Domain</label>
+              <div className="mt-1 relative">
+                <Globe className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={form.websiteUrl || "www.handsholding.lk"}
+                  onChange={(e) => setForm({ ...form, websiteUrl: e.target.value })}
+                  placeholder="www.handsholding.lk"
+                  className="w-full rounded-lg border border-[#d4d4d4] pl-8 pr-3 py-2 font-mono text-xs"
+                />
+              </div>
+            </div>
+            <div className="sm:col-span-2">
               <label className="text-xs font-bold text-[#303030]">Opening Hours</label>
               <input
                 type="text"
                 value={form.openingHours}
                 onChange={(e) => setForm({ ...form, openingHours: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Footer Brand Bio / Description</label>
+              <textarea
+                rows={3}
+                value={form.footerAbout || ""}
+                onChange={(e) => setForm({ ...form, footerAbout: e.target.value })}
+                placeholder="Short company description shown in the storefront footer..."
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs leading-relaxed"
               />
             </div>
           </div>
@@ -514,6 +544,362 @@ export default function AdminSettingsPage() {
                   })
                 }
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs font-bold"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Social Media Channels & Footer Links (100% Synced Live to Storefront Footer) */}
+        <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
+              <Share2 className="h-4 w-4 text-[#d4181f]" />
+              <span>Social Media Links &amp; Footer Cards</span>
+            </div>
+            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+              Live Synced to Footer &amp; SEO
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Social Strip Heading</label>
+              <input
+                type="text"
+                value={form.socialLinks?.heading || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    socialLinks: { ...form.socialLinks, heading: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Social Strip Subtitle</label>
+              <input
+                type="text"
+                value={form.socialLinks?.subheading || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    socialLinks: { ...form.socialLinks, subheading: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {(["facebook", "instagram", "tiktok"] as const).map((platform) => {
+              const ch = form.socialLinks?.[platform];
+              if (!ch) return null;
+              return (
+                <div
+                  key={platform}
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#1a1a1a]">
+                      {platform}
+                    </span>
+                    <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={ch.enabled}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            socialLinks: {
+                              ...form.socialLinks,
+                              [platform]: { ...ch, enabled: e.target.checked },
+                            },
+                          })
+                        }
+                        className="h-3.5 w-3.5 accent-[#d4181f]"
+                      />
+                      <span>Visible</span>
+                    </label>
+                  </div>
+                  <input
+                    type="url"
+                    value={ch.url}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        socialLinks: {
+                          ...form.socialLinks,
+                          [platform]: { ...ch, url: e.target.value },
+                        },
+                      })
+                    }
+                    placeholder={`https://${platform}.com/handsholding.lk`}
+                    className="w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 font-mono text-[11px]"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={ch.handle}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          socialLinks: {
+                            ...form.socialLinks,
+                            [platform]: { ...ch, handle: e.target.value },
+                          },
+                        })
+                      }
+                      placeholder="@handsholding.lk"
+                      className="rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 text-[11px]"
+                    />
+                    <input
+                      type="text"
+                      value={ch.subtitle}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          socialLinks: {
+                            ...form.socialLinks,
+                            [platform]: { ...ch, subtitle: e.target.value },
+                          },
+                        })
+                      }
+                      placeholder="Card subtitle"
+                      className="rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 text-[11px]"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* WhatsApp Social Card (Silently uses Hidden Orders Redirect Number) */}
+            {form.socialLinks?.whatsapp && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-950">
+                    WhatsApp Card
+                  </span>
+                  <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-900 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.socialLinks.whatsapp.enabled}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          socialLinks: {
+                            ...form.socialLinks,
+                            whatsapp: {
+                              ...form.socialLinks.whatsapp,
+                              enabled: e.target.checked,
+                            },
+                          },
+                        })
+                      }
+                      className="h-3.5 w-3.5 accent-emerald-600"
+                    />
+                    <span>Visible</span>
+                  </label>
+                </div>
+                <p className="text-[10px] text-emerald-800">
+                  Redirects silently to your Orders WhatsApp channel without displaying raw digits.
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={form.socialLinks.whatsapp.handle}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        socialLinks: {
+                          ...form.socialLinks,
+                          whatsapp: { ...form.socialLinks.whatsapp, handle: e.target.value },
+                        },
+                      })
+                    }
+                    placeholder="Direct Orders Desk"
+                    className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
+                  />
+                  <input
+                    type="text"
+                    value={form.socialLinks.whatsapp.subtitle}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        socialLinks: {
+                          ...form.socialLinks,
+                          whatsapp: { ...form.socialLinks.whatsapp, subtitle: e.target.value },
+                        },
+                      })
+                    }
+                    placeholder="Tap to Order Instantly"
+                    className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 3D Showroom Map GPS Coordinates */}
+        <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
+          <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
+            <MapPin className="h-4 w-4 text-[#d4181f]" />
+            <span>3D Interactive Map GPS Coordinates (Contact Page)</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Latitude (°N)</label>
+              <input
+                type="number"
+                step="0.0000001"
+                value={form.mapCoords?.lat ?? 7.2171623}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    mapCoords: { ...form.mapCoords, lat: parseFloat(e.target.value) || 0 },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Longitude (°E)</label>
+              <input
+                type="number"
+                step="0.0000001"
+                value={form.mapCoords?.lng ?? 79.8534039}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    mapCoords: { ...form.mapCoords, lng: parseFloat(e.target.value) || 0 },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Google Maps Plus Code</label>
+              <input
+                type="text"
+                value={form.mapCoords?.plusCode || "6V83+V9 Negombo"}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    mapCoords: { ...form.mapCoords, plusCode: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Official PDF Invoice Letterhead & Terms */}
+        <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
+          <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
+            <FileText className="h-4 w-4 text-[#d4181f]" />
+            <span>Official PDF Invoice Letterhead &amp; Terms</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Document Header Label</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.documentTitle || "INVOICE"}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, documentTitle: e.target.value },
+                  })
+                }
+                placeholder="INVOICE or ESTIMATE"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs font-bold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Default Sales Person</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.defaultSalesPerson || "Hands Holding Desk"}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, defaultSalesPerson: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Header Tagline Line 1</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.taglineLine1 || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, taglineLine1: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Header Tagline Line 2</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.taglineLine2 || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, taglineLine2: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Terms &amp; Conditions Bullet 1</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.termsLine1 || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, termsLine1: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Terms &amp; Conditions Bullet 2</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.termsLine2 || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, termsLine2: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-[#303030]">Thank-You Footer Line</label>
+              <input
+                type="text"
+                value={form.invoiceConfig?.footerNote || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    invoiceConfig: { ...form.invoiceConfig, footerNote: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>
           </div>

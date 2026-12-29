@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -20,6 +20,7 @@ import {
   Store,
   Wrench,
   ArrowUpRight,
+  ArrowUp,
   Globe,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -55,9 +56,12 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
     siteContent,
     products,
     cartCount,
+    cartOpen,
     setCartOpen,
     christmasPopup,
+    christmasModalOpen,
     setChristmasModalOpen,
+    quickViewProduct,
   } = useStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -66,6 +70,40 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const [searchFocused, setSearchFocused] = useState(false);
   const [waWidgetOpen, setWaWidgetOpen] = useState(false);
   const [devModalOpen, setDevModalOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      setShowScrollTop(y > 340);
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const anyBlockingOverlayOpen =
+    cartOpen || christmasModalOpen || Boolean(quickViewProduct) || devModalOpen;
+  const scrollRingRadius = 18;
+  const scrollRingCircumference = 2 * Math.PI * scrollRingRadius;
+  const scrollRingOffset = scrollRingCircumference * (1 - scrollProgress);
+
+  const socialConfig = siteContent.socialLinks;
+  const activeSocialCount = [
+    socialConfig?.facebook?.enabled,
+    socialConfig?.instagram?.enabled,
+    socialConfig?.whatsapp?.enabled,
+    socialConfig?.tiktok?.enabled,
+  ].filter(Boolean).length;
+  const primaryEmail = siteContent.salesEmail || siteContent.email;
 
   const orderWaNum = siteContent.whatsappNumber || "94722022402";
   const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
@@ -416,164 +454,184 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Modern Architectural Techno Footer (Negombo HQ — Online Electronics Focus) */}
       <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/70">
-        {/* Top Animated Social Media Showcase Band */}
-        <div className="border-b border-white/10 bg-gradient-to-b from-white/[0.025] to-transparent">
-          <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-7 sm:py-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-              <div className="inline-flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6b72] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d4181f]" />
-                </span>
-                <span className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-white">
-                  Connect With Hands Holding
-                </span>
+        {/* Top Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
+        {activeSocialCount > 0 && (
+          <div className="border-b border-white/10 bg-gradient-to-b from-white/[0.025] to-transparent">
+            <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-7 sm:py-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div className="inline-flex items-center gap-2.5">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6b72] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d4181f]" />
+                  </span>
+                  <span className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-white">
+                    {socialConfig.heading || `Connect With ${siteContent.storeName}`}
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-slate-400">
+                  {socialConfig.subheading}
+                </p>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-400">
-                Follow new arrivals, robotics demos, flash drops &amp; direct WhatsApp support
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-              {/* Facebook */}
-              <a
-                href="https://www.facebook.com/handsholding.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#1877F2]/30 bg-gradient-to-br from-[#1877F2]/16 via-[#0f172a]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b82f6]/80 hover:shadow-[0_14px_34px_-10px_rgba(24,119,242,0.55)]"
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 ${
+                  activeSocialCount === 1
+                    ? "lg:grid-cols-1 max-w-md"
+                    : activeSocialCount === 2
+                      ? "lg:grid-cols-2"
+                      : activeSocialCount === 3
+                        ? "lg:grid-cols-3"
+                        : "lg:grid-cols-4"
+                } gap-3.5 sm:gap-4`}
               >
-                <div className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1877F2] to-[#0b5ed7] text-white shadow-lg shadow-[#1877F2]/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                  <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
-                      Facebook
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </div>
-                  <div className="text-xs font-semibold text-blue-300/90 truncate">
-                    @handsholding.lk
-                  </div>
-                  <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
-                    New Arrivals &amp; Showroom Updates
-                  </div>
-                </div>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://www.instagram.com/handsholding.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-pink-500/30 bg-gradient-to-br from-[#dd2a7b]/16 via-[#1a1124]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-pink-400/80 hover:shadow-[0_14px_34px_-10px_rgba(221,42,123,0.55)]"
-              >
-                <div
-                  className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-lg shadow-pink-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-                  style={{ animationDelay: "0.45s" }}
-                >
-                  <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.12a5.88 5.88 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.38 5.88 5.88 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84ZM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z" />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
-                      Instagram
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </div>
-                  <div className="text-xs font-semibold text-pink-300/90 truncate">
-                    @handsholding.lk
-                  </div>
-                  <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
-                    Product Reels &amp; Builds
-                  </div>
-                </div>
-              </a>
-
-              {/* WhatsApp (Silently Redirects to Orders Desk — Number Hidden) */}
-              <a
-                href={buildWhatsAppUrl(
-                  orderWaNum,
-                  "Hello Hands Holding! I'd like to inquire about products or place an order."
+                {/* Facebook */}
+                {socialConfig.facebook?.enabled && (
+                  <a
+                    href={socialConfig.facebook.url || "https://www.facebook.com/handsholding.lk"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#1877F2]/30 bg-gradient-to-br from-[#1877F2]/16 via-[#0f172a]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b82f6]/80 hover:shadow-[0_14px_34px_-10px_rgba(24,119,242,0.55)]"
+                  >
+                    <div className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1877F2] to-[#0b5ed7] text-white shadow-lg shadow-[#1877F2]/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                          {socialConfig.facebook.label || "Facebook"}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </div>
+                      <div className="text-xs font-semibold text-blue-300/90 truncate">
+                        {socialConfig.facebook.handle}
+                      </div>
+                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                        {socialConfig.facebook.subtitle}
+                      </div>
+                    </div>
+                  </a>
                 )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/16 via-[#0c1d18]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#25D366]/80 hover:shadow-[0_14px_34px_-10px_rgba(37,211,102,0.5)]"
-              >
-                <div
-                  className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-emerald-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
-                  style={{ animationDelay: "0.9s" }}
-                >
-                  <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c-.01 5.45-4.45 9.87-9.91 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
-                      WhatsApp
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </div>
-                  <div className="text-xs font-semibold text-emerald-300/90 truncate">
-                    Direct Orders Desk
-                  </div>
-                  <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
-                    Tap to Order Instantly
-                  </div>
-                </div>
-              </a>
 
-              {/* TikTok */}
-              <a
-                href="https://www.tiktok.com/@handsholding.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-[#00f2ea]/12 via-[#180d1a]/90 to-[#ff0050]/12 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff0050]/70 hover:shadow-[0_14px_34px_-10px_rgba(255,0,80,0.45)]"
-              >
-                <div
-                  className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0b0f17] border border-white/15 shadow-[0_0_20px_-4px_rgba(0,242,234,0.45),0_0_20px_-4px_rgba(255,0,80,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-                  style={{ animationDelay: "1.35s" }}
-                >
-                  <svg className="h-7 w-7 sm:h-8 sm:w-8" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                      fill="#00f2ea"
-                      transform="translate(-0.75 -0.45)"
-                    />
-                    <path
-                      d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                      fill="#ff0050"
-                      transform="translate(0.75 0.45)"
-                    />
-                    <path
-                      d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                      fill="#ffffff"
-                    />
-                  </svg>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
-                      TikTok
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </div>
-                  <div className="text-xs font-semibold text-cyan-200/90 truncate">
-                    @handsholding.lk
-                  </div>
-                  <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
-                    Quick Demos &amp; DIY Tech
-                  </div>
-                </div>
-              </a>
+                {/* Instagram */}
+                {socialConfig.instagram?.enabled && (
+                  <a
+                    href={socialConfig.instagram.url || "https://www.instagram.com/handsholding.lk"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-pink-500/30 bg-gradient-to-br from-[#dd2a7b]/16 via-[#1a1124]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-pink-400/80 hover:shadow-[0_14px_34px_-10px_rgba(221,42,123,0.55)]"
+                  >
+                    <div
+                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-lg shadow-pink-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                      style={{ animationDelay: "0.45s" }}
+                    >
+                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.12a5.88 5.88 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.38 5.88 5.88 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84ZM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                          {socialConfig.instagram.label || "Instagram"}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </div>
+                      <div className="text-xs font-semibold text-pink-300/90 truncate">
+                        {socialConfig.instagram.handle}
+                      </div>
+                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                        {socialConfig.instagram.subtitle}
+                      </div>
+                    </div>
+                  </a>
+                )}
+
+                {/* WhatsApp (Silently Redirects to Orders Desk — Number Hidden) */}
+                {socialConfig.whatsapp?.enabled && (
+                  <a
+                    href={buildWhatsAppUrl(
+                      orderWaNum,
+                      `Hello ${siteContent.storeName}! I'd like to inquire about products or place an order.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/16 via-[#0c1d18]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#25D366]/80 hover:shadow-[0_14px_34px_-10px_rgba(37,211,102,0.5)]"
+                  >
+                    <div
+                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-emerald-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                      style={{ animationDelay: "0.9s" }}
+                    >
+                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c-.01 5.45-4.45 9.87-9.91 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                          {socialConfig.whatsapp.label || "WhatsApp"}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </div>
+                      <div className="text-xs font-semibold text-emerald-300/90 truncate">
+                        {socialConfig.whatsapp.handle}
+                      </div>
+                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                        {socialConfig.whatsapp.subtitle}
+                      </div>
+                    </div>
+                  </a>
+                )}
+
+                {/* TikTok */}
+                {socialConfig.tiktok?.enabled && (
+                  <a
+                    href={socialConfig.tiktok.url || "https://www.tiktok.com/@handsholding.lk"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-[#00f2ea]/12 via-[#180d1a]/90 to-[#ff0050]/12 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff0050]/70 hover:shadow-[0_14px_34px_-10px_rgba(255,0,80,0.45)]"
+                  >
+                    <div
+                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0b0f17] border border-white/15 shadow-[0_0_20px_-4px_rgba(0,242,234,0.45),0_0_20px_-4px_rgba(255,0,80,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                      style={{ animationDelay: "1.35s" }}
+                    >
+                      <svg className="h-7 w-7 sm:h-8 sm:w-8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
+                          fill="#00f2ea"
+                          transform="translate(-0.75 -0.45)"
+                        />
+                        <path
+                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
+                          fill="#ff0050"
+                          transform="translate(0.75 0.45)"
+                        />
+                        <path
+                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
+                          fill="#ffffff"
+                        />
+                      </svg>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                          {socialConfig.tiktok.label || "TikTok"}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </div>
+                      <div className="text-xs font-semibold text-cyan-200/90 truncate">
+                        {socialConfig.tiktok.handle}
+                      </div>
+                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                        {socialConfig.tiktok.subtitle}
+                      </div>
+                    </div>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Main 4-Column Footer Directory with Theme-Matched Crimson-White Hover Effects */}
         <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-10 sm:py-12">
@@ -581,10 +639,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <div className="group/col space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400 transition-colors duration-300 group-hover/col:text-[#f8d7da]/90">
-              Headquartered at Deen Junction, Negombo, Hands Holding is Sri Lanka&apos;s trusted
-              online &amp; retail destination for LED lighting, Arduino &amp; ESP32 robotics,
-              welding tools, electronic spare parts, SHARP air conditioners, and certified AC &amp;
-              lift servicing.
+              {siteContent.footerAbout}
             </p>
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row flex-wrap gap-2.5 pt-1">
               <a
@@ -740,11 +795,29 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
               <li>
                 <a
-                  href={`mailto:${siteContent.email}`}
+                  href={`mailto:${primaryEmail}`}
                   className="group flex items-center gap-2.5 transition-transform duration-200 hover:translate-x-1"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#e63946] transition-colors group-hover:text-[#ff9ca0]" />
-                  <span className="footer-hover-blend">{siteContent.email}</span>
+                  <span className="footer-hover-blend">{primaryEmail}</span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href={
+                    (siteContent.websiteUrl || "www.handsholding.lk").startsWith("http")
+                      ? siteContent.websiteUrl
+                      : `https://${siteContent.websiteUrl || "www.handsholding.lk"}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2.5 transition-transform duration-200 hover:translate-x-1"
+                >
+                  <Globe className="h-4 w-4 shrink-0 text-[#e63946] transition-colors group-hover:text-[#ff9ca0]" />
+                  <span className="footer-hover-blend">
+                    {(siteContent.websiteUrl || "www.handsholding.lk").replace(/^https?:\/\//, "")}
+                  </span>
                 </a>
               </li>
 
@@ -888,8 +961,49 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Floating Dual-Channel WhatsApp Concierge Widget (Orders vs Service cleanly separated!) */}
+      {/* Floating Right-Edge Action Stack (Desktop/Tablet): Collision-Free Scroll-to-Top + WhatsApp Concierge */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
+        {/* Scroll-to-Top Circular Progress Button — auto-hides whenever WhatsApp popup or any modal/drawer is open */}
+        <button
+          type="button"
+          onClick={handleScrollToTop}
+          aria-label="Scroll back to top"
+          title="Back to top"
+          className={`group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0b101b]/92 hover:bg-[#d4181f] text-white shadow-xl shadow-black/35 ring-1 ring-white/15 hover:ring-[#ff7a82] backdrop-blur-md transition-all duration-300 cursor-pointer ${
+            showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
+              ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+              : "opacity-0 translate-y-3 scale-90 pointer-events-none"
+          }`}
+        >
+          <svg
+            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+            viewBox="0 0 44 44"
+            aria-hidden="true"
+          >
+            <circle
+              cx="22"
+              cy="22"
+              r={scrollRingRadius}
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              strokeWidth="2.5"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r={scrollRingRadius}
+              fill="none"
+              stroke="#ff4d57"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray={scrollRingCircumference}
+              strokeDashoffset={scrollRingOffset}
+              className="transition-[stroke-dashoffset] duration-150 group-hover:stroke-white"
+            />
+          </svg>
+          <ArrowUp className="relative h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
+        </button>
+
         {waWidgetOpen && (
           <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="bg-[#0c3b2e] px-4 py-3.5 text-white flex items-center justify-between">
@@ -963,6 +1077,46 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <span className="text-xs font-bold tracking-wide">WhatsApp Us</span>
         </button>
       </div>
+
+      {/* Mobile-Only Collision-Free Scroll-to-Top Button (Positioned Cleanly Above Bottom Navigation Bar) */}
+      <button
+        type="button"
+        onClick={handleScrollToTop}
+        aria-label="Scroll back to top"
+        title="Back to top"
+        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#0b101b]/92 active:scale-95 text-white shadow-lg shadow-black/35 ring-1 ring-white/20 backdrop-blur-md transition-all duration-300 cursor-pointer ${
+          showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+            : "opacity-0 translate-y-3 scale-90 pointer-events-none"
+        }`}
+      >
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+          viewBox="0 0 44 44"
+          aria-hidden="true"
+        >
+          <circle
+            cx="22"
+            cy="22"
+            r={scrollRingRadius}
+            fill="none"
+            stroke="rgba(255,255,255,0.14)"
+            strokeWidth="2.5"
+          />
+          <circle
+            cx="22"
+            cy="22"
+            r={scrollRingRadius}
+            fill="none"
+            stroke="#ff4d57"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray={scrollRingCircumference}
+            strokeDashoffset={scrollRingOffset}
+          />
+        </svg>
+        <ArrowUp className="relative h-4 w-4" />
+      </button>
 
       {/* Mobile Bottom Navigation Bar */}
       <div

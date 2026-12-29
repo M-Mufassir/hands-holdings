@@ -57,12 +57,35 @@ export async function PUT(req: NextRequest) {
         body.servicePhone !== undefined ? String(body.servicePhone) : base.servicePhone,
       altMobile: body.altMobile !== undefined ? String(body.altMobile) : base.altMobile,
       email: body.email !== undefined ? String(body.email) : base.email,
+      salesEmail: body.salesEmail !== undefined ? String(body.salesEmail) : base.salesEmail,
+      websiteUrl: body.websiteUrl !== undefined ? String(body.websiteUrl) : base.websiteUrl,
+      footerAbout: body.footerAbout !== undefined ? String(body.footerAbout) : base.footerAbout,
       address: body.address !== undefined ? String(body.address) : base.address,
       openingHours:
         body.openingHours !== undefined ? String(body.openingHours) : base.openingHours,
       deliveryRates: body.deliveryRates || base.deliveryRates,
       bankDetails: body.bankDetails || base.bankDetails,
       brandMarquee: Array.isArray(body.brandMarquee) ? body.brandMarquee : base.brandMarquee,
+      socialLinks: body.socialLinks
+        ? {
+            heading: body.socialLinks.heading ?? base.socialLinks.heading,
+            subheading: body.socialLinks.subheading ?? base.socialLinks.subheading,
+            facebook: { ...base.socialLinks.facebook, ...(body.socialLinks.facebook || {}) },
+            instagram: { ...base.socialLinks.instagram, ...(body.socialLinks.instagram || {}) },
+            whatsapp: { ...base.socialLinks.whatsapp, ...(body.socialLinks.whatsapp || {}) },
+            tiktok: { ...base.socialLinks.tiktok, ...(body.socialLinks.tiktok || {}) },
+          }
+        : base.socialLinks,
+      invoiceConfig: body.invoiceConfig
+        ? { ...base.invoiceConfig, ...body.invoiceConfig }
+        : base.invoiceConfig,
+      mapCoords: body.mapCoords
+        ? {
+            lat: Number(body.mapCoords.lat) || base.mapCoords.lat,
+            lng: Number(body.mapCoords.lng) || base.mapCoords.lng,
+            plusCode: String(body.mapCoords.plusCode ?? base.mapCoords.plusCode),
+          }
+        : base.mapCoords,
     };
 
     // ADMIN edits to Logo, Main Store Settings, Hero Content, or Brand Marquee require Super Admin approval
@@ -127,11 +150,17 @@ export async function PUT(req: NextRequest) {
       servicePhone: mergedObj.servicePhone,
       altMobile: mergedObj.altMobile,
       email: mergedObj.email,
+      salesEmail: mergedObj.salesEmail,
+      websiteUrl: mergedObj.websiteUrl,
+      footerAbout: mergedObj.footerAbout,
       address: mergedObj.address,
       openingHours: mergedObj.openingHours,
       deliveryRatesJson: JSON.stringify(mergedObj.deliveryRates),
       bankDetailsJson: JSON.stringify(mergedObj.bankDetails),
       brandMarqueeJson: JSON.stringify(mergedObj.brandMarquee),
+      socialLinksJson: JSON.stringify(mergedObj.socialLinks),
+      invoiceConfigJson: JSON.stringify(mergedObj.invoiceConfig),
+      mapCoordsJson: JSON.stringify(mergedObj.mapCoords),
     };
 
     const saved = await prisma.siteSettings.upsert({
