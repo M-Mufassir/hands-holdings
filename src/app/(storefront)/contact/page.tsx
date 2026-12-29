@@ -69,14 +69,32 @@ export default function ContactPage() {
         </div>
 
         <div className="techno-card rounded-2xl p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
             <Phone className="h-5 w-5" />
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Order &amp; Service Hotlines</h3>
-          <div className="font-mono text-xs text-slate-700 space-y-1">
-            <div className="font-bold text-emerald-700">Orders WA: 072 202 2402</div>
-            <div className="font-bold text-sky-700">Service WA: 072 204 2204</div>
-            <div>Landline: {siteContent.secondaryPhone}</div>
+          <h3 className="font-display text-sm font-bold text-[#0d1117]">Service &amp; Hotline</h3>
+          <div className="font-mono text-xs text-slate-700 space-y-1.5">
+            <div>
+              <a
+                href={buildWhatsAppUrl(
+                  siteContent.serviceWhatsappNumber || "94722042204",
+                  "Hello Hands Holding Service Desk! I need AC / Lift servicing assistance."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#b91c1c] hover:text-[#d4181f] transition"
+              >
+                Service: {siteContent.servicePhone || "072 204 2204"}
+              </a>
+            </div>
+            <div>
+              <a
+                href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                className="font-bold text-slate-900 hover:text-[#d4181f] transition"
+              >
+                Hotline: {siteContent.secondaryPhone}
+              </a>
+            </div>
           </div>
         </div>
 
@@ -231,8 +249,8 @@ export default function ContactPage() {
                   <MessageCircle className="h-4 w-4" />
                   <span>
                     {subject.includes("AC") || subject.includes("Elevator")
-                      ? "Service WA (072 204 2204)"
-                      : "Orders WA (072 202 2402)"}
+                      ? "Service WhatsApp (072 204 2204)"
+                      : "Order on WhatsApp"}
                   </span>
                 </a>
               </div>

@@ -848,7 +848,7 @@ function ServicesContent() {
                     072 204 2204
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">
-                    Showroom Landline: {siteContent.secondaryPhone}
+                    Hotline: {siteContent.secondaryPhone}
                   </div>
                 </div>
               </div>

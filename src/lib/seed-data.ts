@@ -945,7 +945,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   bankDetails: {
     bankName: "Commercial Bank of Ceylon PLC",
     branch: "Negombo Main Branch",
-    accountName: "Hands Holding (Pvt) Ltd",
+    accountName: "Hands Holding",
     accountNumber: "1000 4589 2204",
   },
   brandMarquee: INITIAL_BRAND_MARQUEE,

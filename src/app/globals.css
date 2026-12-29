@@ -245,3 +245,45 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* === FOOTER THEME-MATCHED CRIMSON-ROSE & WHITE HOVER SYSTEM === */
+
+/* Smooth crimson-red + white blended hover sweep for footer links & rows */
+.footer-hover-blend {
+  color: #cbd5e1;
+  background-image: linear-gradient(
+    90deg,
+    #ef4444 0%,
+    #ff7a82 28%,
+    #fff1f2 48%,
+    #cbd5e1 54%,
+    #94a3b8 100%
+  );
+  background-size: 230% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-hover-blend:hover,
+.group:hover > .footer-hover-blend,
+.group:hover .footer-hover-blend {
+  background-position: 0% 0;
+}
+
+/* Gentle animated float for social media icons */
+@keyframes socialIconFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-social-float {
+  animation: socialIconFloat 3.6s ease-in-out infinite;
+}

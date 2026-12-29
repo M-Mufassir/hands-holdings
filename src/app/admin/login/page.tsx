@@ -129,7 +129,7 @@ function AdminLoginForm() {
         </div>
 
         <p className="text-center text-[11px] text-slate-500">
-          Hands Holding (Pvt) Ltd • Restricted Management Console
+          Hands Holding • Restricted Management Console
         </p>
       </div>
     </div>

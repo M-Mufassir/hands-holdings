@@ -196,7 +196,7 @@ export default function CheckoutPage() {
             cls: "bg-red-50 text-[#b91c1c] border-red-200",
             note:
               placedOrder.paymentMethod === "BANK_TRANSFER"
-                ? "Please complete your bank/mobile transfer and send the receipt via WhatsApp (072 202 2402) for fast verification."
+                ? "Please complete your bank/mobile transfer and send the receipt via our Orders WhatsApp button below for fast verification."
                 : "Cash on Delivery confirmed for Negombo area. Please keep the exact total ready upon arrival.",
           };
 
@@ -665,7 +665,7 @@ export default function CheckoutPage() {
                   <p className="text-slate-500 mt-0.5">
                     Transfer <strong>{formatLKR(grandTotal)}</strong> via Online Banking, FriMi,
                     Genie, or Bank Deposit, then upload your payment receipt below (and optionally
-                    share via WhatsApp <strong>072 202 2402</strong>) for instant Admin verification.
+                    share via our Orders WhatsApp after checkout) for instant Admin verification.
                   </p>
                 </div>
 

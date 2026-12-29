@@ -668,7 +668,7 @@ export default function HomePage() {
             {
               icon: MessageCircle,
               title: "Orders WhatsApp",
-              desc: "Direct SKU ordering & quick stock help on 072 202 2402.",
+              desc: "Direct SKU ordering & instant stock help via WhatsApp.",
               accent: "text-emerald-700 bg-emerald-100/90 border-emerald-200",
             },
             {
@@ -1120,8 +1120,9 @@ export default function HomePage() {
                 {siteContent.address}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
-                <Phone className="h-4 w-4 text-emerald-600 shrink-0" />
-                Orders: 072 202 2402 · Landline: {siteContent.secondaryPhone}
+                <Phone className="h-4 w-4 text-[#d4181f] shrink-0" />
+                Service: {siteContent.servicePhone || "072 204 2204"} · Hotline:{" "}
+                {siteContent.secondaryPhone}
               </span>
             </div>
           </div>
@@ -1438,7 +1439,7 @@ export default function HomePage() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Orders WA: 072 202 2402</span>
+                <span>Order on WhatsApp</span>
               </a>
               <Link
                 href="/contact"

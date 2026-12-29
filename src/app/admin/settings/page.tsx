@@ -287,7 +287,7 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        {/* Separate Order & Service WhatsApp + Landline */}
+        {/* Separate Order Redirect & Public Service + Hotline Numbers */}
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
           <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
             <Phone className="h-4 w-4 text-emerald-600" />
@@ -306,8 +306,8 @@ export default function AdminSettingsPage() {
                 className="mt-1.5 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 font-mono text-xs font-bold"
               />
               <p className="mt-1 text-[11px] text-emerald-800">
-                Default: <strong>072 202 2402</strong> — routes all product, cart &amp; checkout
-                orders.
+                Hidden from public pages — automatically routes all product, cart &amp; checkout
+                WhatsApp order redirects.
               </p>
             </div>
 
@@ -329,7 +329,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#303030]">Showroom Landline</label>
+              <label className="text-xs font-bold text-[#303030]">Hotline Number</label>
               <input
                 type="text"
                 value={form.secondaryPhone}

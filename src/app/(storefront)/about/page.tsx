@@ -162,7 +162,7 @@ export default function AboutPage() {
               {[
                 "Rapid Negombo AC chemical wash, R32/R410A gas charging & SHARP installs",
                 "Elevator, escalator & dumbwaiter servicing available via our Service Desk",
-                "Separate dedicated hotlines: Orders 072 202 2402 & Service 072 204 2204",
+                "Dedicated Service Desk (072 204 2204), Showroom Hotline (031 22 85288) & instant WhatsApp ordering",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />

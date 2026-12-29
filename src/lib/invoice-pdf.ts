@@ -107,8 +107,8 @@ export async function generateInvoicePdfBuffer(
   const bank = site?.bankDetails || INITIAL_SITE_CONTENT.bankDetails;
   const storeAddress = site?.address || INITIAL_SITE_CONTENT.address;
   const storeEmail = site?.email || INITIAL_SITE_CONTENT.email;
-  const orderPhone = site?.altMobile || "072 202 2402";
-  const landline = site?.secondaryPhone || "031 22 85288";
+  const servicePhone = site?.servicePhone || "072 204 2204";
+  const hotline = site?.secondaryPhone || "031 22 85288";
   const logo = await getBrandLogoJpeg();
 
   // Helper to build a single PDF page content stream
@@ -178,7 +178,7 @@ export async function generateInvoicePdfBuffer(
   // Store contact details under logo
   setFill(71, 85, 105);
   textLeft(storeAddress, MARGIN, 92, 8.2, "F1");
-  textLeft(`Orders & WhatsApp: ${orderPhone}  |  Landline: ${landline}  |  ${storeEmail}`, MARGIN, 104, 8.2, "F1");
+  textLeft(`Service: ${servicePhone}  |  Hotline: ${hotline}  |  ${storeEmail}`, MARGIN, 104, 8.2, "F1");
 
   // Right side: INVOICE Title + Metadata
   setFill(13, 17, 23);
@@ -382,7 +382,7 @@ export async function generateInvoicePdfBuffer(
   textLeft(`Account Name: ${bank.accountName}`, MARGIN + 10, summaryTop + 44, 8.3, "F1");
   textLeft(`Account No: ${bank.accountNumber}`, MARGIN + 10, summaryTop + 57, 9, "F2");
   setFill(71, 85, 105);
-  textLeft(`Send payment slip via Website or WhatsApp ${orderPhone}`, MARGIN + 10, summaryTop + 72, 7.8, "F1");
+  textLeft("Send payment slip via Website or our Orders WhatsApp for verification", MARGIN + 10, summaryTop + 72, 7.8, "F1");
 
   if (invoice.notes) {
     setFill(51, 65, 85);
@@ -455,7 +455,7 @@ export async function generateInvoicePdfBuffer(
     "F1"
   );
   textLeft(
-    `Hands Holding (Negombo)  |  Orders WhatsApp: ${orderPhone}  |  AC & Lift Service: 072 204 2204  |  COD available in Negombo area only.`,
+    `Hands Holding (Negombo)  |  Service: ${servicePhone}  |  Hotline: ${hotline}  |  COD available in Negombo area only.`,
     MARGIN,
     footY + 28,
     7.6,

@@ -329,9 +329,9 @@ export interface SiteContent {
   shopIntroBody: string;
   storeName: string;
   tagline: string;
-  whatsappNumber: string; // Orders WhatsApp (072 202 2402 -> 94722022402)
+  whatsappNumber: string; // Internal Orders Redirect WhatsApp (hidden publicly)
   serviceWhatsappNumber: string; // Services WhatsApp (072 204 2204 -> 94722042204)
-  secondaryPhone: string; // Landline (031 22 85288)
+  secondaryPhone: string; // Hotline (031 22 85288)
   servicePhone: string;
   altMobile: string;
   email: string;
