@@ -10,9 +10,15 @@ import {
   CheckCircle2,
   Send,
   Globe2,
+  Navigation,
+  Car,
+  Zap,
+  ShieldCheck,
+  Compass,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import { ShowroomMap3D, SHOWROOM_COORDS } from "@/components/storefront/ShowroomMap3D";
 
 export default function ContactPage() {
   const { siteContent, createInquiry } = useStore();
@@ -43,22 +49,48 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-12">
       {/* Header */}
-      <div className="max-w-2xl">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-          Visit or Reach Us Anytime
-        </span>
-        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-          Contact Hands Holding — Negombo HQ
-        </h1>
-        <p className="mt-2 text-sm sm:text-base text-slate-600">
-          Walk into our Deen Junction showroom for instant pickup, message us on WhatsApp for quick
-          orders, or send an inquiry directly to our management dashboard.
-        </p>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
+            Visit or Reach Us Anytime
+          </span>
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
+            Contact Hands Holding — Negombo HQ
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-slate-600">
+            Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D
+            location map below, or send an inquiry directly to our management dashboard.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={SHOWROOM_COORDS.googleMapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-4 py-2.5 text-xs font-bold text-white shadow-md transition"
+          >
+            <Navigation className="h-3.5 w-3.5 text-[#ff7a82]" />
+            <span>Navigate to Showroom</span>
+          </a>
+          <a
+            href={buildWhatsAppUrl(
+              siteContent.whatsappNumber,
+              "Hello Hands Holding! I would like to place an order or get showroom directions."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs font-bold text-white shadow-md transition"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>Order on WhatsApp</span>
+          </a>
+        </div>
       </div>
 
-      {/* Contact Cards */}
+      {/* 4 Contact Info Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <div className="techno-card rounded-2xl p-5 space-y-2.5">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
@@ -66,6 +98,15 @@ export default function ContactPage() {
           </div>
           <h3 className="font-display text-sm font-bold text-[#0d1117]">Showroom Address</h3>
           <p className="text-xs text-slate-600 leading-relaxed">{siteContent.address}</p>
+          <a
+            href={SHOWROOM_COORDS.googleMapsPinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#d4181f] hover:underline pt-0.5"
+          >
+            <Compass className="h-3 w-3" />
+            <span>{SHOWROOM_COORDS.plusCode} ↗</span>
+          </a>
         </div>
 
         <div className="techno-card rounded-2xl p-5 space-y-2.5">
@@ -134,9 +175,41 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* Form + Negombo Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="techno-card lg:col-span-6 rounded-3xl p-6 sm:p-8">
+      {/* === FULL-WIDTH MODERN 3D GOOGLE-MAPS-STYLE INTERACTIVE SHOWROOM MAP === */}
+      <section className="space-y-3.5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#d4181f]">
+              <span className="h-2 w-2 rounded-full bg-[#d4181f] animate-pulse" />
+              <span>Interactive 3D Location Explorer</span>
+            </div>
+            <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#0d1117]">
+              Find Hands Holding at Deen Junction, Negombo
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+            <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-semibold text-slate-700 shadow-2xs">
+              GPS: {SHOWROOM_COORDS.lat.toFixed(6)}, {SHOWROOM_COORDS.lng.toFixed(6)}
+            </span>
+            <span className="hidden md:inline-block rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600">
+              Drag to pan · Right-drag to tilt 3D · Tap logo to center
+            </span>
+          </div>
+        </div>
+
+        <ShowroomMap3D
+          address={siteContent.address}
+          whatsappNumber={siteContent.whatsappNumber}
+          servicePhone={siteContent.servicePhone || "072 204 2204"}
+          hotlinePhone={siteContent.secondaryPhone}
+          openingHours={siteContent.openingHours}
+        />
+      </section>
+
+      {/* === DIRECT MESSAGE FORM + SHOWROOM PICKUP & BANNER === */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div className="techno-card lg:col-span-7 rounded-3xl p-6 sm:p-8">
           <h2 className="font-display text-xl font-extrabold text-[#0d1117] mb-1">
             Send a Direct Message
           </h2>
@@ -258,36 +331,47 @@ export default function ContactPage() {
           )}
         </div>
 
-        {/* Map Embed + Showroom Visual */}
-        <div className="lg:col-span-6 space-y-5">
-          <div className="techno-card overflow-hidden rounded-3xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-              <div>
-                <div className="text-xs font-bold text-[#0d1117]">
-                  Deen Junction, Mirigama Road, Negombo
+        {/* Showroom Visit Perks + Flagship Visual */}
+        <div className="lg:col-span-5 space-y-5">
+          <div className="techno-card rounded-3xl p-6 space-y-4">
+            <h3 className="font-display text-base font-extrabold text-[#0d1117]">
+              Visiting Our Deen Junction Showroom
+            </h3>
+            <div className="space-y-3">
+              {[
+                {
+                  icon: Zap,
+                  title: "30-Minute Express Pickup Counter",
+                  desc: "Order online or via WhatsApp and collect packed SKUs right at Mirigama Road.",
+                },
+                {
+                  icon: Car,
+                  title: "Easy Mirigama Road Access & Parking",
+                  desc: "Located right at Deen Junction — 2 min from Periyamulla & 5 min from Negombo Town.",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Live Component & Tool Testing Bench",
+                  desc: "Test Arduino boards, spot welders, power supplies & LED lights before taking home.",
+                },
+              ].map((perk) => (
+                <div
+                  key={perk.title}
+                  className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-100 text-[#d4181f]">
+                    <perk.icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-[#0d1117]">{perk.title}</div>
+                    <p className="mt-0.5 text-[11px] text-slate-600 leading-relaxed">{perk.desc}</p>
+                  </div>
                 </div>
-                <div className="text-[11px] text-slate-500">
-                  Easy parking &amp; express 30-min order pickup counter
-                </div>
-              </div>
-              <a
-                href="https://maps.google.com/?q=Deen+Junction+Mirigama+Road+Negombo+Sri+Lanka"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-[#0d1117]"
-              >
-                Open Maps ↗
-              </a>
+              ))}
             </div>
-            <iframe
-              title="Hands Holding Negombo Location"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=79.825%2C7.195%2C79.865%2C7.225&layer=mapnik&marker=7.2094%2C79.8442"
-              className="h-72 w-full border-0"
-              loading="lazy"
-            />
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-md">
             <img
               src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
               alt="Hands Holding Negombo Official Banner"
