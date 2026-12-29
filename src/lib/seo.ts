@@ -114,7 +114,7 @@ export function buildLocalBusinessJsonLd() {
 
   return {
     "@context": "https://schema.org",
-    "@type": "ElectronicsStore",
+    "@type": ["ElectronicsStore", "Organization"],
     "@id": `${SITE_URL}/#organization`,
     name: "Hands Holding",
     alternateName: [
@@ -124,8 +124,20 @@ export function buildLocalBusinessJsonLd() {
       "Hands Holding Robotic & Electronic Shop",
     ],
     url: SITE_URL,
-    logo: `${SITE_URL}/images/brand/hands-holding-logo-light.webp`,
-    image: DEFAULT_OG_IMAGE,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/images/brand/hands-holding-logo-square.png`,
+      contentUrl: `${SITE_URL}/images/brand/hands-holding-logo-square.png`,
+      width: 512,
+      height: 512,
+      caption: "Hands Holding Official Logo",
+    },
+    image: [
+      `${SITE_URL}/images/brand/hands-holding-logo-square.png`,
+      `${SITE_URL}/images/brand/hands-holding-logo-invoice.png`,
+      DEFAULT_OG_IMAGE,
+    ],
     description:
       "Hands Holding is Negombo's flagship electronics & robotics shop at 156/1 Mirigama Road, Deen Junction — supplying Arduino, ESP32, robotics sensors, solar controllers, LED lighting, spot welding machines, SHARP air conditioners, and certified AC & elevator services across Sri Lanka.",
     email: site.salesEmail,

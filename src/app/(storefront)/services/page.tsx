@@ -22,7 +22,6 @@ import {
   Compass,
   HardHat,
   HeartHandshake,
-  MapPin,
   ThermometerSnowflake,
   Zap,
 } from "lucide-react";
@@ -340,8 +339,12 @@ function ServicesContent() {
         <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
           {/* Prominent Interactive Division Switcher Toggle */}
           <div className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
-              <MapPin className="h-3.5 w-3.5 text-[#d4181f]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 pl-2 pr-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
+              <img
+                src="/images/brand/hands-holding-icon-dark.webp"
+                alt="Hands Holding"
+                className="h-4.5 w-4.5 object-contain shrink-0"
+              />
               <span>Negombo HQ • {siteContent.address}</span>
             </div>
 

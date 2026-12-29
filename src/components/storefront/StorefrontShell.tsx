@@ -28,6 +28,7 @@ import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { CartDrawer } from "./CartDrawer";
 import { ChristmasOfferPopup } from "./ChristmasOfferPopup";
 import { QuickViewModal } from "./QuickViewModal";
+import { CookieConsentBanner } from "./CookieConsentBanner";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -1176,10 +1177,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </a>
       </div>
 
-      {/* Global Storefront Modals & Drawers */}
+      {/* Global Storefront Modals, Drawers & Cookie Consent */}
       <CartDrawer />
       <QuickViewModal />
       <ChristmasOfferPopup />
+      <CookieConsentBanner />
     </div>
   );
 }

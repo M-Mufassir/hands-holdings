@@ -132,9 +132,13 @@ export default function GalleryPage() {
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-[#d4181f]/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-red-300">
-                <Camera className="h-3.5 w-3.5" />
-                <span>Visual Showcase • Negombo Flagship Store</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-[#d4181f]/15 pl-2 pr-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-red-300">
+                <img
+                  src="/images/brand/hands-holding-icon-dark.webp"
+                  alt="Hands Holding"
+                  className="h-4 w-4 object-contain shrink-0"
+                />
+                <span>Hands Holding Showcase • Negombo Flagship</span>
               </div>
               <h1 className="mt-3 font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12]">
                 Showroom, Products &amp;{" "}

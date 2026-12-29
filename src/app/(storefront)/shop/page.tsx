@@ -267,10 +267,17 @@ function ShopCatalogContent() {
         </div>
         <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div>
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-red-400">
-              Hands Holding Retail &amp; Wholesale Store
-            </span>
-            <h1 className="mt-1 sm:mt-2 font-display text-2xl sm:text-4xl font-extrabold">
+            <div className="inline-flex items-center gap-2">
+              <img
+                src="/images/brand/hands-holding-icon-dark.webp"
+                alt="Hands Holding"
+                className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
+              />
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-red-400">
+                Hands Holding Retail &amp; Wholesale Store
+              </span>
+            </div>
+            <h1 className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-4xl font-extrabold">
               Electronics, Lighting, AC &amp; Spare Parts
             </h1>
             <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm text-slate-300">

@@ -383,17 +383,23 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] lg:min-h-[540px] py-7 sm:py-10 lg:py-12">
             {/* LEFT COLUMN: Editorial Headline, Quick Intents, Live Search & CTAs */}
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5 backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#d4181f] animate-pulse shrink-0" />
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 pl-2 pr-3.5 py-1.5 backdrop-blur-md">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#090d14] border border-[#ff7a82]/50 p-1 shadow-xs">
+                  <img
+                    src="/images/brand/hands-holding-icon-dark.webp"
+                    alt="Hands Holding"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
                 <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-slate-200">
                   {siteContent.heroBadge || "Negombo Flagship Electronics & Robotics Hub"}
                 </span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-white leading-[1.06]">
-                What are you{" "}
+                {siteContent.heroTitle || "Precision Electronics,"}{" "}
                 <span className="block bg-gradient-to-r from-[#ff4d54] via-[#fb7185] to-[#fbbf24] bg-clip-text text-transparent">
-                  working on today?
+                  {siteContent.heroHighlight || "Robotics & Cooling Hub"}
                 </span>
               </h1>
 

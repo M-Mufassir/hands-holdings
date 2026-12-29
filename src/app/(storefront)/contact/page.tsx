@@ -59,11 +59,18 @@ export default function ContactPage() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-            Visit or Reach Us Anytime
-          </span>
+          <div className="inline-flex items-center gap-2">
+            <img
+              src="/images/brand/hands-holding-icon.webp"
+              alt="Hands Holding"
+              className="h-6 w-6 object-contain"
+            />
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
+              Visit or Reach Us Anytime
+            </span>
+          </div>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-            Contact Hands Holding — Negombo HQ
+            Contact {siteContent.storeName} — Negombo HQ
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
             Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D
