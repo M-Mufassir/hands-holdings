@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Building2,
   ArrowUpDown,
@@ -10,112 +11,291 @@ import {
   Car,
   Wind,
   Wrench,
-  Globe2,
   CheckCircle2,
   MessageCircle,
   Phone,
   ShieldCheck,
   Clock,
+  ArrowRight,
+  Sparkles,
+  ClipboardList,
+  Compass,
+  HardHat,
+  HeartHandshake,
+  MapPin,
+  ThermometerSnowflake,
+  Zap,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { RequestType, ServiceInquiry, ServiceType } from "@/lib/types";
 import { buildServiceWhatsAppMessage, buildWhatsAppUrl } from "@/lib/utils";
 
-const SOLUTIONS = [
+interface SolutionItem {
+  key: ServiceType;
+  code: string;
+  group: "Vertical Transport" | "Parking & Hydraulics";
+  title: string;
+  shortTitle: string;
+  badge: string;
+  icon: React.ComponentType<{ className?: string }>;
+  image: string;
+  capacityStat: string;
+  standardStat: string;
+  description: string;
+  highlights: string[];
+}
+
+const ELEVATOR_SOLUTIONS: SolutionItem[] = [
   {
-    key: "ELEVATOR" as ServiceType,
+    key: "ELEVATOR",
+    code: "LIFT-01",
+    group: "Vertical Transport",
     title: "Passenger & Panoramic Elevators",
+    shortTitle: "Elevators",
     badge: "MRL & Traction",
     icon: Building2,
+    image: "/images/services/commercial-elevators-escalators.webp",
+    capacityStat: "4 – 24 Persons",
+    standardStat: "EN-81 Certified",
     description:
-      "Smooth, silent, energy-regenerative passenger, panoramic glass, hospital bed, and freight elevators compliant with European EN-81 safety standards.",
+      "Smooth, silent, energy-regenerative passenger, panoramic glass, hospital bed, and freight elevators installed and maintained by our Negombo engineering crew across Sri Lanka.",
     highlights: [
-      "Machine-Room-Less (MRL) & Geared Traction",
-      "Custom stainless steel & glass cabin interiors",
-      "24/7 emergency rescue & ARD auto-landing",
+      "Machine-Room-Less (MRL) & Geared Traction drives",
+      "Custom stainless steel, hairline gold & glass cabins",
+      "ARD auto-rescue landing & 24/7 emergency crew",
     ],
   },
   {
-    key: "ESCALATOR" as ServiceType,
+    key: "ESCALATOR",
+    code: "LIFT-02",
+    group: "Vertical Transport",
     title: "Commercial Escalators",
+    shortTitle: "Escalators",
     badge: "Heavy Traffic",
     icon: MoveUpRight,
+    image: "/images/services/commercial-elevators-escalators.webp",
+    capacityStat: "Up to 9,000 / hr",
+    standardStat: "VVVF Eco-Drive",
     description:
-      "High-durability indoor & semi-outdoor escalators engineered for shopping malls, airports, transit hubs, and corporate atriums.",
+      "High-durability indoor and semi-outdoor escalators engineered for shopping malls, commercial plazas, and corporate buildings across Sri Lanka.",
     highlights: [
-      "VVVF energy-saving standby speed control",
-      "Linear LED skirt & handrail illumination",
-      "Anti-pinch safety sensors & comb protection",
+      "Smart VVVF standby speed for lower electricity bills",
+      "Linear LED skirt & handrail safety illumination",
+      "Anti-pinch sensors & stainless comb protection",
     ],
   },
   {
-    key: "TRAVELATOR" as ServiceType,
+    key: "TRAVELATOR",
+    code: "LIFT-03",
+    group: "Vertical Transport",
     title: "Moving Walks & Travelators",
-    badge: "Inclined & Horizontal",
+    shortTitle: "Travelators",
+    badge: "0° – 12° Incline",
     icon: ArrowUpDown,
+    image: "/images/services/commercial-elevators-escalators.webp",
+    capacityStat: "800–1,000mm Step",
+    standardStat: "Trolley Lock Safe",
     description:
-      "Effortless horizontal and inclined moving walkways for supermarkets, retail centers, and multi-level hospitality terminals.",
+      "Smooth horizontal and inclined moving walkways tailored for supermarkets, retail centers, and multi-level commercial spaces.",
     highlights: [
-      "0° to 12° smooth trolley-friendly pallets",
-      "Heavy-duty truss & corrosion protection",
-      "Low-vibration quiet drive system",
+      "Trolley-safe anti-slip aluminum alloy pallets",
+      "Corrosion-resistant heavy structural steel truss",
+      "Ultra-low vibration & quiet continuous operation",
     ],
   },
   {
-    key: "DUMBWAITER" as ServiceType,
+    key: "DUMBWAITER",
+    code: "LIFT-04",
+    group: "Vertical Transport",
     title: "Hospitality & Kitchen Dumbwaiters",
+    shortTitle: "Dumbwaiters",
     badge: "50kg – 300kg",
     icon: Layers,
+    image: "/images/services/commercial-elevators-escalators.webp",
+    capacityStat: "50 – 300 kg",
+    standardStat: "SUS304 Food-Grade",
     description:
-      "Hygienic food-grade SUS304 stainless steel service lifts for hotels, restaurants, villas, banks, and multi-storey clinics.",
+      "Hygienic stainless steel kitchen and service lifts crafted for hotels, restaurants, villas, banks, and multi-storey clinics in Negombo and across Sri Lanka.",
     highlights: [
-      "Compact shaft footprint & rapid install",
-      "Bi-parting or rise-and-fall doors",
-      "Popular across Sri Lanka & Maldives resorts",
+      "Compact shaft footprint & rapid installation",
+      "Bi-parting or rise-and-fall precision doors",
+      "Easy-clean food-grade stainless steel cabins",
     ],
   },
   {
-    key: "CAR_PARKING" as ServiceType,
+    key: "CAR_PARKING",
+    code: "LIFT-05",
+    group: "Parking & Hydraulics",
     title: "Automated Car Parking Systems",
-    badge: "2–6 Level Stackers",
+    shortTitle: "Car Parking",
+    badge: "2 – 6 Level Stackers",
     icon: Car,
+    image: "/images/services/automated-car-parking.webp",
+    capacityStat: "2x – 6x Capacity",
+    standardStat: "Anti-Fall Locks",
     description:
-      "Multiply urban commercial and residential parking capacity with mechanical pit, puzzle, and multi-level hydraulic parking lifts.",
+      "Multiply urban commercial and residential parking capacity using mechanical pit stackers, puzzle towers, and hydraulic multi-level car lifts.",
     highlights: [
-      "Double & triple capacity in same footprint",
-      "Hydraulic anti-fall safety locks",
-      "Ideal for apartments, hotels & office towers",
+      "Double or triple capacity in the same footprint",
+      "Dual hydraulic & mechanical anti-fall safety locks",
+      "Ideal for apartments, hotels & city offices",
     ],
   },
   {
-    key: "HYDRAULIC_PLATFORM" as ServiceType,
+    key: "HYDRAULIC_PLATFORM",
+    code: "LIFT-06",
+    group: "Parking & Hydraulics",
     title: "Hydraulic Lifting Platforms",
-    badge: "Cargo & Goods",
+    shortTitle: "Hydraulics",
+    badge: "500kg – 5,000kg",
     icon: Wrench,
+    image: "/images/services/automated-car-parking.webp",
+    capacityStat: "0.5 – 5.0 Tons",
+    standardStat: "Heavy Industrial",
     description:
-      "Heavy-duty scissor lifts, warehouse cargo platforms, dock levelers, and custom industrial elevation equipment.",
+      "Industrial scissor lifts, warehouse cargo elevators, loading dock levelers, and custom heavy-duty hydraulic elevation platforms.",
     highlights: [
-      "500kg to 5,000kg load ratings",
-      "Overload valve & emergency descent safety",
-      "Custom deck dimensions & ramp options",
+      "500kg to 5,000kg certified heavy load ratings",
+      "Overload relief valve & manual emergency descent",
+      "Custom deck dimensions, guardrails & ramps",
     ],
   },
 ];
 
-export default function ServicesPage() {
+const AC_SERVICES = [
+  {
+    code: "AC-01",
+    title: "Deep Chemical Wash & Servicing",
+    badge: "Home & Office",
+    desc: "High-pressure indoor/outdoor coil chemical cleaning, drain line flushing, filter sanitization, and cooling airflow check.",
+    req: "MAINTENANCE" as RequestType,
+    svc: "RESIDENTIAL_AC" as ServiceType,
+  },
+  {
+    code: "AC-02",
+    title: "R32 / R410A / R22 Gas Refilling",
+    badge: "Leak Test Included",
+    desc: "Electronic nitrogen leak detection, copper flare/brazing seal repair, deep vacuuming, and digital refrigerant charging.",
+    req: "URGENT_REPAIR" as RequestType,
+    svc: "RESIDENTIAL_AC" as ServiceType,
+  },
+  {
+    code: "AC-03",
+    title: "Inverter PCB & Breakdown Repair",
+    badge: "Genuine Parts",
+    desc: "Fast fault-finding for inverter PCB boards, outdoor fan motors, capacitors, thermistors, drainage pumps, and compressors.",
+    req: "URGENT_REPAIR" as RequestType,
+    svc: "COMMERCIAL_AC" as ServiceType,
+  },
+  {
+    code: "AC-04",
+    title: "SHARP Split & Commercial AC Install",
+    badge: "Full Copper Kit",
+    desc: "Complete supply and neat installation of SHARP 12,000–24,000 BTU split units, cassette ACs, and commercial VRF systems.",
+    req: "NEW_INSTALL" as RequestType,
+    svc: "COMMERCIAL_AC" as ServiceType,
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: "01",
+    title: "Negombo Site Survey",
+    desc: "Shaft measurements, electrical load audit, and technical inspection on site.",
+    icon: Compass,
+  },
+  {
+    num: "02",
+    title: "Layout & Transparent BOQ",
+    desc: "Clear LKR quotation, technical specifications, and safety compliance details.",
+    icon: ClipboardList,
+  },
+  {
+    num: "03",
+    title: "Certified Installation",
+    desc: "Precision mechanical assembly, load testing, and EN-81 safety commissioning.",
+    icon: HardHat,
+  },
+  {
+    num: "04",
+    title: "24/7 AMC & Support",
+    desc: "Preventive maintenance schedules, genuine spare parts, and rapid rescue.",
+    icon: HeartHandshake,
+  },
+];
+
+const REQUEST_MODES: { value: RequestType; label: string }[] = [
+  { value: "MAINTENANCE", label: "Service / AMC" },
+  { value: "URGENT_REPAIR", label: "Urgent Repair" },
+  { value: "NEW_INSTALL", label: "New Install" },
+  { value: "MODERNIZATION", label: "Upgrade" },
+  { value: "CONSULTATION", label: "Consultation" },
+];
+
+function ServicesContent() {
+  const searchParams = useSearchParams();
   const { createInquiry, siteContent } = useStore();
+
+  const initialMode = searchParams.get("mode") === "elevators" ? "elevators" : "ac";
+  const [serviceMode, setServiceMode] = useState<"ac" | "elevators">(initialMode);
+
+  const [divisionFilter, setDivisionFilter] = useState<
+    "All" | "Vertical Transport" | "Parking & Hydraulics"
+  >("All");
+  const [selectedSolutionKey, setSelectedSolutionKey] = useState<ServiceType>("ELEVATOR");
 
   const [companyName, setCompanyName] = useState("");
   const [contactPerson, setContactPerson] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [region, setRegion] = useState<"Sri Lanka" | "Maldives" | "U.A.E">("Sri Lanka");
-  const [serviceType, setServiceType] = useState<ServiceType>("ELEVATOR");
-  const [requestType, setRequestType] = useState<RequestType>("NEW_INSTALL");
+  const [serviceType, setServiceType] = useState<ServiceType>(
+    initialMode === "elevators" ? "ELEVATOR" : "RESIDENTIAL_AC"
+  );
+  const [requestType, setRequestType] = useState<RequestType>(
+    initialMode === "elevators" ? "NEW_INSTALL" : "MAINTENANCE"
+  );
   const [projectLocation, setProjectLocation] = useState("");
   const [floorsOrCapacity, setFloorsOrCapacity] = useState("");
   const [details, setDetails] = useState("");
   const [submitted, setSubmitted] = useState<ServiceInquiry | null>(null);
+
+  const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
+
+  useEffect(() => {
+    if (searchParams.get("mode") === "elevators") {
+      setServiceMode("elevators");
+      setServiceType("ELEVATOR");
+      setRequestType("NEW_INSTALL");
+    }
+  }, [searchParams]);
+
+  const handleToggleMode = (mode: "ac" | "elevators") => {
+    setServiceMode(mode);
+    setSubmitted(null);
+    if (mode === "ac") {
+      setServiceType("RESIDENTIAL_AC");
+      setRequestType("MAINTENANCE");
+    } else {
+      setServiceType("ELEVATOR");
+      setRequestType("NEW_INSTALL");
+    }
+  };
+
+  const visibleSolutions = useMemo(() => {
+    if (divisionFilter === "All") return ELEVATOR_SOLUTIONS;
+    return ELEVATOR_SOLUTIONS.filter((s) => s.group === divisionFilter);
+  }, [divisionFilter]);
+
+  const activeSolution =
+    ELEVATOR_SOLUTIONS.find((s) => s.key === selectedSolutionKey) ?? ELEVATOR_SOLUTIONS[0];
+
+  const jumpToQuote = (svc: ServiceType, req?: RequestType) => {
+    setServiceType(svc);
+    if (req) setRequestType(req);
+    setSubmitted(null);
+    const el = document.getElementById("quote");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,10 +305,10 @@ export default function ServicesPage() {
       contactPerson: contactPerson.trim(),
       phone: phone.trim(),
       email: email.trim() || "not-provided@client.lk",
-      region,
+      region: "Sri Lanka",
       serviceType,
       requestType,
-      projectLocation: projectLocation.trim() || region,
+      projectLocation: projectLocation.trim() || "Negombo, Sri Lanka",
       floorsOrCapacity: floorsOrCapacity.trim() || undefined,
       details: details.trim(),
     });
@@ -137,289 +317,593 @@ export default function ServicesPage() {
 
   return (
     <div>
-      {/* Engineering Hero */}
-      <section className="relative bg-[#0d1117] text-white overflow-hidden">
+      {/* === 1. MODERN DARK SERVICE HERO WITH INTERACTIVE AC <-> ELEVATOR TOGGLE === */}
+      <section className="relative bg-techno-dark text-white overflow-hidden border-b border-white/10">
         <div className="absolute inset-0">
           <img
-            src="/images/services/commercial-elevators-escalators.webp"
-            alt="Hands Holding Commercial Elevators and Escalators"
-            className="h-full w-full object-cover opacity-35"
+            src={
+              serviceMode === "ac"
+                ? "/images/services/ac-service-repair.webp"
+                : "/images/services/commercial-elevators-escalators.webp"
+            }
+            alt={
+              serviceMode === "ac"
+                ? "Hands Holding Negombo AC Servicing & Repair"
+                : "Hands Holding Elevator & Lift Engineering"
+            }
+            className="h-full w-full object-cover opacity-28 transition-all duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1117] via-[#0d1117]/90 to-[#0d1117]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090d14] via-[#090d14]/90 to-[#090d14]/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#090d14] via-transparent to-transparent" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24">
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-[#d4181f]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-red-300">
-              <Globe2 className="h-3.5 w-3.5" />
-              <span>Commercial Engineering Division • Sri Lanka · Maldives · U.A.E</span>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
+          {/* Prominent Interactive Division Switcher Toggle */}
+          <div className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
+              <MapPin className="h-3.5 w-3.5 text-[#d4181f]" />
+              <span>Negombo HQ • 156/A, Mirigama Rd, Deen Junction</span>
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight">
-              Vertical Transportation, Car Parking &amp; HVAC Engineering
-            </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              From turnkey passenger elevators and escalators for commercial towers to automated
-              car parking systems and rapid air conditioning servicing — engineered with{" "}
-              <strong className="text-white">Your Safety Our Priority</strong>.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href="#quote"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3.5 text-sm font-bold text-white transition"
+
+            {/* Primary Toggle Switch: AC Services (Default) <-> Elevator Services */}
+            <div
+              role="tablist"
+              aria-label="Service Division Toggle"
+              className="inline-grid grid-cols-2 rounded-2xl border border-white/20 bg-black/55 p-1.5 backdrop-blur-md shadow-xl w-full sm:w-auto"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={serviceMode === "ac"}
+                onClick={() => handleToggleMode("ac")}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  serviceMode === "ac"
+                    ? "bg-sky-500 text-[#051829] shadow-lg"
+                    : "text-slate-300 hover:text-white"
+                }`}
               >
-                <span>Request Engineering Quotation</span>
-              </a>
-              <a
-                href={buildWhatsAppUrl(
-                  siteContent.whatsappNumber,
-                  "Hello Hands Holding Engineering Team! I would like to discuss an elevator, escalator, parking system, or AC engineering project."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-6 py-3.5 text-sm font-bold text-white transition"
+                <Wind className="h-4 w-4 shrink-0" />
+                <span>AC &amp; Electrical Services</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={serviceMode === "elevators"}
+                onClick={() => handleToggleMode("elevators")}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  serviceMode === "elevators"
+                    ? "bg-[#d4181f] text-white shadow-lg"
+                    : "text-slate-300 hover:text-white"
+                }`}
               >
-                <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp Engineering Desk</span>
-              </a>
+                <Building2 className="h-4 w-4 shrink-0" />
+                <span>Elevator &amp; Lift Services</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              {serviceMode === "ac" ? (
+                <>
+                  <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+                    Certified Air Conditioning{" "}
+                    <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-white bg-clip-text text-transparent">
+                      Service, Gas &amp; Repair
+                    </span>
+                  </h1>
+                  <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Fast, reliable home and commercial air conditioning servicing dispatched from
+                    our Negombo Deen Junction workshop — deep chemical wash, R32/R410A gas
+                    refilling, inverter PCB repairs, and new SHARP Split AC installations.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+                    Elevators, Escalators &amp;{" "}
+                    <span className="bg-gradient-to-r from-red-400 via-rose-300 to-white bg-clip-text text-transparent">
+                      Car Parking Systems
+                    </span>
+                  </h1>
+                  <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Complete vertical transportation engineering from our Negombo headquarters —
+                    passenger &amp; panoramic elevators, commercial escalators, stainless kitchen
+                    dumbwaiters, automated car parking stackers, and hydraulic lifting platforms.
+                  </p>
+                </>
+              )}
+
+              <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+                <a
+                  href="#quote"
+                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition ${
+                    serviceMode === "ac"
+                      ? "bg-sky-600 hover:bg-sky-500"
+                      : "bg-[#d4181f] hover:bg-[#b51218]"
+                  }`}
+                >
+                  <span>
+                    {serviceMode === "ac" ? "Book AC Technician Visit" : "Request Lift Quotation"}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    serviceWaNum,
+                    serviceMode === "ac"
+                      ? "Hello Hands Holding Service Desk! I would like to book an AC servicing / gas refill / repair technician."
+                      : "Hello Hands Holding Service Desk! I would like to request details / quotation for Elevator & Lift Services."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Service WhatsApp: 072 204 2204</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right 2x2 Proof Cards */}
+            <div className="lg:col-span-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+              {(serviceMode === "ac"
+                ? [
+                    { val: "Same-Day", lbl: "Negombo Dispatch" },
+                    { val: "R32 / R410A", lbl: "Genuine Gas Refill" },
+                    { val: "Inverter PCB", lbl: "Expert Diagnostics" },
+                    { val: "072 204 2204", lbl: "Dedicated Service WA" },
+                  ]
+                : [
+                    { val: "EN-81", lbl: "Safety Standard" },
+                    { val: "Negombo HQ", lbl: "Island-Wide Sri Lanka" },
+                    { val: "24/7", lbl: "Breakdown Rescue" },
+                    { val: "Free BOQ", lbl: "On-Site Shaft Survey" },
+                  ]
+              ).map((stat) => (
+                <div
+                  key={stat.lbl}
+                  className="techno-card-dark rounded-2xl p-3.5 sm:p-4 backdrop-blur-md"
+                >
+                  <div className="font-display text-base sm:text-lg font-extrabold text-white">
+                    {stat.val}
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium text-slate-400">{stat.lbl}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Regional Footprint Strip */}
-      <section className="bg-techno-stripes-light border-b border-slate-300/85 py-6">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-3 gap-4 px-4 sm:px-6">
-          {[
-            {
-              country: "Sri Lanka (Headquarters)",
-              hub: "156/A, Mirigama Road, Deen Junction, Negombo",
-              scope: "Full island installation, modernization, 24/7 lift breakdown crew & HVAC servicing.",
-            },
-            {
-              country: "Republic of Maldives",
-              hub: "Malé & Resort Islands",
-              scope: "Marine-grade panoramic elevators, stainless kitchen dumbwaiters & resort HVAC supply.",
-            },
-            {
-              country: "United Arab Emirates",
-              hub: "Dubai & Regional Partners",
-              scope: "Commercial vertical transport spare parts, technical consulting & B2B project sourcing.",
-            },
-          ].map((reg) => (
-            <div key={reg.country} className="techno-card rounded-2xl p-5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                {reg.country}
-              </div>
-              <div className="mt-1 font-display text-base font-bold text-[#0a0e16]">{reg.hub}</div>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{reg.scope}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Solutions Grid */}
-      <section id="solutions" className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
-        <div className="max-w-2xl mb-10">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-            Vertical Transport &amp; Automation
-          </span>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
-            Turnkey Solutions Built for Safety &amp; Longevity
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {SOLUTIONS.map((sol) => (
-            <div
-              key={sol.key}
-              className="techno-card flex flex-col justify-between rounded-2xl p-6 sm:hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0d1117] text-white">
-                    <sol.icon className="h-6 w-6" />
-                  </div>
-                  <span className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#d4181f]">
-                    {sol.badge}
-                  </span>
+      {/* ===================================================================== */}
+      {/* VIEW A (DEFAULT): AIR CONDITIONING & ELECTRICAL SERVICES               */}
+      {/* ===================================================================== */}
+      {serviceMode === "ac" && (
+        <section id="ac-service" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+          <div className="techno-card overflow-hidden rounded-3xl p-4 sm:p-7 lg:p-9">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
+              <div className="lg:col-span-5">
+                <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0a101b] border border-slate-300/70 shadow-lg">
+                  <img
+                    src="/images/services/ac-service-repair.webp"
+                    alt="Hands Holding Certified AC Service & Repair"
+                    className="block w-full h-auto"
+                  />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-extrabold text-[#0d1117]">
-                  {sol.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{sol.description}</p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
-                  {sol.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-xs text-slate-700">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{h}</span>
-                    </li>
+              </div>
+
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-800">
+                  <ThermometerSnowflake className="h-3.5 w-3.5" />
+                  <span>Negombo HVAC &amp; Cooling Specialists</span>
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117] leading-tight">
+                  Select an AC Service Package to Book Instantly
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Our Negombo service technicians carry genuine refrigerants, high-pressure coil
+                  wash machines, copper piping, capacitors, and factory inverter spare parts —
+                  serving homes, shops, offices, and hotels across Negombo and surrounding areas.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {AC_SERVICES.map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => jumpToQuote(item.svc, item.req)}
+                      className="text-left rounded-2xl border border-slate-200/90 bg-white hover:border-sky-500 hover:shadow-md p-4 transition cursor-pointer group"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 font-mono text-[10px] font-extrabold text-sky-800">
+                          {item.code} • {item.badge}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-sky-600 shrink-0" />
+                      </div>
+                      <h3 className="font-display text-sm font-extrabold text-[#0d1117] group-hover:text-sky-700 transition">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                    </button>
                   ))}
-                </ul>
-              </div>
-              <a
-                href="#quote"
-                onClick={() => setServiceType(sol.key)}
-                className="mt-6 inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#0d1117] hover:text-white hover:border-[#0d1117] px-4 py-2.5 text-xs font-bold text-[#0d1117] transition"
-              >
-                Request {sol.title.split(" ")[0]} Quote
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
+                </div>
 
-      {/* Air Conditioning & Refrigeration Service Spotlight */}
-      <section id="ac-service" className="bg-techno-stripes-light border-y border-slate-300/85 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-lg">
-                <img
-                  src="/images/services/ac-service-repair.webp"
-                  alt="Hands Holding AC Service and Repair"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-800">
-                <Wind className="h-3.5 w-3.5" />
-                <span>Residential &amp; Commercial HVAC Division</span>
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
-                Complete Air Conditioning Installation, Servicing &amp; Rapid Repair
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Keep your home, hotel, or office cool and energy-efficient year-round. Our
-                Negombo-based HVAC technicians arrive equipped with genuine refrigerants, inverter
-                PCB diagnostic gear, copper piping, and factory spare parts.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {[
-                  {
-                    title: "Deep Cleaning & Maintenance",
-                    desc: "High-pressure indoor/outdoor coil wash, drain flushing & airflow sanitization.",
-                  },
-                  {
-                    title: "R32 / R410A / R22 Gas Refilling",
-                    desc: "Vacuum leak testing, copper brazing & precision digital refrigerant charging.",
-                  },
-                  {
-                    title: "Repairs & Genuine Spare Parts",
-                    desc: "Inverter PCB diagnostics, fan motors, capacitors, sensors & compressors.",
-                  },
-                  {
-                    title: "New Installations & Upgrades",
-                    desc: "Authorized SHARP Split AC supply + full neat copper-piping installation.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => jumpToQuote("RESIDENTIAL_AC", "MAINTENANCE")}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-sky-600 px-5 py-3 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
                   >
-                    <h4 className="font-display text-sm font-bold text-[#0d1117]">{item.title}</h4>
-                    <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                    <Zap className="h-4 w-4" />
+                    <span>Book Technician Now</span>
+                  </button>
+                  <Link
+                    href="/shop/sharp-12000-btu-split-air-conditioner"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3 text-xs sm:text-sm font-bold text-[#0d1117] transition"
+                  >
+                    <span>Buy SHARP 12,000 BTU AC</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleMode("elevators")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 hover:bg-[#d4181f] hover:text-white px-4 py-3 text-xs font-bold text-[#d4181f] transition cursor-pointer"
+                  >
+                    <Building2 className="h-4 w-4" />
+                    <span>Switch to Elevator Services →</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ===================================================================== */}
+      {/* VIEW B (TOGGLED ON): ELEVATOR, ESCALATOR & LIFT SERVICES               */}
+      {/* ===================================================================== */}
+      {serviceMode === "elevators" && (
+        <>
+          <section id="solutions" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-9">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Vertical Transport &amp; Automation — Negombo HQ</span>
+                </span>
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
+                  Elevator, Escalator &amp; Lifting Divisions
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                  Tap any division below to inspect technical capabilities and pre-fill your custom
+                  quotation request.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                {(["All", "Vertical Transport", "Parking & Hydraulics"] as const).map((grp) => (
+                  <button
+                    key={grp}
+                    type="button"
+                    onClick={() => setDivisionFilter(grp)}
+                    className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                      divisionFilter === grp
+                        ? "bg-[#0d1117] text-white shadow-sm"
+                        : "bg-white border border-slate-300 text-slate-700 hover:border-[#d4181f]/50"
+                    }`}
+                  >
+                    {grp}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Active Elevator Division Spotlight */}
+            <div className="mb-7 sm:mb-9 overflow-hidden rounded-3xl bg-techno-dark border border-white/12 text-white shadow-2xl">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 relative min-h-[210px] sm:min-h-[280px] overflow-hidden bg-[#06090f]">
+                  <img
+                    src={activeSolution.image}
+                    alt={activeSolution.title}
+                    className="h-full w-full object-cover opacity-85 transition duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#090d14] via-[#090d14]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#090d14]" />
+                  <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <span className="rounded-lg bg-[#d4181f] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white">
+                      {activeSolution.code}
+                    </span>
+                    <span className="rounded-lg bg-black/70 border border-white/15 px-2.5 py-1 text-[10px] font-bold text-slate-200 backdrop-blur-md">
+                      {activeSolution.badge}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex gap-2">
+                    <div className="rounded-xl bg-black/70 border border-white/15 px-3 py-2 backdrop-blur-md">
+                      <div className="text-[9px] uppercase tracking-wider text-slate-400">
+                        Capacity
+                      </div>
+                      <div className="font-mono text-xs font-extrabold text-white">
+                        {activeSolution.capacityStat}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-black/70 border border-white/15 px-3 py-2 backdrop-blur-md">
+                      <div className="text-[9px] uppercase tracking-wider text-slate-400">
+                        Standard
+                      </div>
+                      <div className="font-mono text-xs font-extrabold text-emerald-300">
+                        {activeSolution.standardStat}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d4181f]/20 border border-red-500/35 text-red-400">
+                        <activeSolution.icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                          {activeSolution.group}
+                        </div>
+                        <h3 className="font-display text-lg sm:text-2xl font-extrabold text-white">
+                          {activeSolution.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="mt-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {activeSolution.description}
+                    </p>
+
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {activeSolution.highlights.map((h) => (
+                        <div
+                          key={h}
+                          className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-start gap-2"
+                        >
+                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <span className="text-[11px] sm:text-xs text-slate-200 leading-snug">
+                            {h}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => jumpToQuote(activeSolution.key, "NEW_INSTALL")}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+                    >
+                      <span>Request {activeSolution.shortTitle} Quote</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <a
+                      href={buildWhatsAppUrl(
+                        serviceWaNum,
+                        `Hello Hands Holding Service Desk! I need technical details & quotation for: ${activeSolution.title}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-[#16a34a] border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Service WA: 072 204 2204</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 6 Selectable Division Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+              {visibleSolutions.map((sol) => {
+                const isSelected = activeSolution.key === sol.key;
+                return (
+                  <div
+                    key={sol.key}
+                    onClick={() => setSelectedSolutionKey(sol.key)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedSolutionKey(sol.key);
+                      }
+                    }}
+                    className={`techno-card flex flex-col justify-between rounded-2xl p-3.5 sm:p-5 cursor-pointer transition ${
+                      isSelected
+                        ? "!border-[#d4181f] ring-2 ring-red-500/20 shadow-lg"
+                        : "sm:hover:-translate-y-1"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl transition ${
+                            isSelected ? "bg-[#d4181f] text-white" : "bg-[#0d1117] text-white"
+                          }`}
+                        >
+                          <sol.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        </div>
+                        <span className="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-600">
+                          {sol.code}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 sm:mt-4 font-display text-xs sm:text-base font-extrabold text-[#0d1117] leading-snug">
+                        {sol.title}
+                      </h3>
+                      <p className="mt-1 hidden sm:block text-xs text-slate-600 leading-relaxed line-clamp-2">
+                        {sol.description}
+                      </p>
+
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <span className="rounded-md bg-red-50 border border-red-200/70 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#d4181f]">
+                          {sol.badge}
+                        </span>
+                        <span className="hidden sm:inline-block rounded-md bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                          {sol.standardStat}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                      <span className="text-[10px] sm:text-xs font-bold text-slate-500">
+                        {isSelected ? "Viewing Specs" : "Inspect Specs"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedSolutionKey(sol.key);
+                          jumpToQuote(sol.key, "NEW_INSTALL");
+                        }}
+                        className="rounded-lg bg-[#0d1117] hover:bg-[#d4181f] px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-bold text-white transition cursor-pointer"
+                      >
+                        Quote
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 4-Stage Delivery Process */}
+          <section className="bg-techno-dark text-white py-10 sm:py-14 border-y border-white/10">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+              <div className="max-w-2xl mb-7 sm:mb-9">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-red-400">
+                  How We Execute Elevator Projects
+                </span>
+                <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold">
+                  Structured 4-Stage Delivery from Negombo HQ
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                {PROCESS_STEPS.map((step) => (
+                  <div
+                    key={step.num}
+                    className="techno-card-dark rounded-2xl p-4 sm:p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#d4181f]/20 border border-red-500/35 text-red-400">
+                          <step.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        </div>
+                        <span className="font-mono text-lg sm:text-xl font-extrabold text-white/25">
+                          {step.num}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xs sm:text-base font-extrabold text-white">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="#quote"
-                  onClick={() => {
-                    setServiceType("COMMERCIAL_AC");
-                    setRequestType("MAINTENANCE");
-                  }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-5 py-3 text-sm font-bold text-white transition"
-                >
-                  <span>Book AC Technician Visit</span>
-                </a>
-                <Link
-                  href="/shop/sharp-12000-btu-split-air-conditioner"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-[#0d1117] hover:bg-slate-50 transition"
-                >
-                  <span>Shop SHARP 12,000 BTU AC</span>
-                </Link>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
-      {/* Interactive Service Quote & Maintenance Form */}
-      <section id="quote" className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-              Direct B2B &amp; Maintenance Desk
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
-              Request a Technical Quotation or Urgent Repair
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Submit your project or maintenance details below. Your request is logged with a
-              dedicated tracking ticket by our Engineering Desk, and you can fast-track it directly
-              via WhatsApp.
-            </p>
+      {/* === SHARED SERVICE BOOKING & QUOTATION DESK (NEGOMBO / SRI LANKA) === */}
+      <section id="quote" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
+                Negombo Service &amp; Maintenance Desk
+              </span>
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
+                {serviceMode === "ac"
+                  ? "Book an AC Technician or Repair Visit"
+                  : "Request an Elevator & Lift Quotation"}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Submit your details below. Your request creates a tracked ticket (
+                <span className="font-mono font-bold text-[#0d1117]">SRV-2026-XXX</span>) in our
+                Admin Dashboard and lets you fast-track straight to our dedicated{" "}
+                <strong>Service WhatsApp (072 204 2204)</strong>.
+              </p>
+            </div>
 
-            <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <ShieldCheck className="h-5 w-5 text-[#d4181f] shrink-0 mt-0.5" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600 shrink-0">
+                  <Phone className="h-5 w-5" />
+                </div>
                 <div>
-                  <div className="text-sm font-bold text-[#0d1117]">Free Site Inspection &amp; BOQ</div>
-                  <div className="text-xs text-slate-500 mt-0.5">
-                    Complimentary shaft measurement &amp; load planning for Sri Lanka projects.
+                  <div className="text-sm font-bold text-[#0d1117]">
+                    Dedicated Service WhatsApp
+                  </div>
+                  <div className="font-mono text-sm font-extrabold text-sky-700 mt-0.5">
+                    072 204 2204
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">
+                    Showroom Landline: {siteContent.secondaryPhone}
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <Clock className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+
+              <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#d4181f] shrink-0">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
                 <div>
-                  <div className="text-sm font-bold text-[#0d1117]">Rapid Breakdown Support</div>
-                  <div className="text-xs text-slate-500 mt-0.5">
-                    Dedicated service hotlines: 072 204 2204 / 077 914 7298
+                  <div className="text-sm font-bold text-[#0d1117]">
+                    Negombo Headquarters Dispatch
+                  </div>
+                  <div className="text-xs text-slate-600 mt-0.5">
+                    156/A, Mirigama Road, Deen Junction, Negombo, Sri Lanka.
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <Phone className="h-5 w-5 text-slate-800 shrink-0 mt-0.5" />
+
+              <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shrink-0">
+                  <Clock className="h-5 w-5" />
+                </div>
                 <div>
-                  <div className="text-sm font-bold text-[#0d1117]">Automated Car Parking Preview</div>
-                  <img
-                    src="/images/services/automated-car-parking.webp"
-                    alt="Hydraulic Car Parking Engineering"
-                    className="mt-2.5 h-32 w-full rounded-xl object-cover"
-                  />
+                  <div className="text-sm font-bold text-[#0d1117]">Rapid Response Crew</div>
+                  <div className="text-xs text-slate-600 mt-0.5">
+                    Same-day Negombo inspections &amp; island-wide technical site visits.
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="techno-card rounded-3xl p-6 sm:p-8">
+            <div className="techno-card rounded-3xl p-5 sm:p-8">
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
                     <CheckCircle2 className="h-9 w-9" />
                   </div>
-                  <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 font-mono text-xs font-bold text-emerald-700">
+                  <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 font-mono text-xs font-bold text-emerald-700">
                     TICKET {submitted.ticketNumber}
                   </span>
                   <h3 className="font-display text-2xl font-extrabold text-[#0d1117]">
-                    Engineering Request Logged!
+                    Service Request Logged!
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto">
-                    Thank you, <strong>{submitted.contactPerson}</strong>. Our engineering
-                    coordinators have received your{" "}
-                    <strong>{submitted.serviceType.replace(/_/g, " ")}</strong> inquiry and will
-                    respond promptly.
+                    Thank you, <strong>{submitted.contactPerson}</strong>. Our Negombo service team
+                    has received your{" "}
+                    <strong>{submitted.serviceType.replace(/_/g, " ")}</strong> request and will
+                    contact you shortly.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center pt-3">
                     <a
                       href={buildWhatsAppUrl(
-                        siteContent.whatsappNumber,
+                        serviceWaNum,
                         buildServiceWhatsAppMessage(submitted)
                       )}
                       target="_blank"
@@ -427,7 +911,7 @@ export default function ServicesPage() {
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3 text-sm font-bold text-white"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Fast-Track on WhatsApp</span>
+                      <span>Send to Service WA (072 204 2204)</span>
                     </a>
                     <button
                       type="button"
@@ -442,19 +926,77 @@ export default function ServicesPage() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div>
+                    <label className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                      1. Requirement Type *
+                    </label>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {REQUEST_MODES.map((m) => (
+                        <button
+                          key={m.value}
+                          type="button"
+                          onClick={() => setRequestType(m.value)}
+                          className={`rounded-xl px-3.5 py-2 text-xs font-bold border transition cursor-pointer ${
+                            requestType === m.value
+                              ? "bg-[#d4181f] text-white border-[#d4181f] shadow-sm"
+                              : "bg-white text-slate-700 border-slate-200 hover:border-[#d4181f]/50"
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-xs font-bold text-slate-600">Service Category *</label>
+                      <select
+                        value={serviceType}
+                        onChange={(e) => setServiceType(e.target.value as ServiceType)}
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm font-medium focus:border-[#0d1117] focus:outline-none"
+                      >
+                        <option value="RESIDENTIAL_AC">Home AC Service / Gas / Repair</option>
+                        <option value="COMMERCIAL_AC">Commercial AC / New SHARP Install</option>
+                        <option value="ELEVATOR">Passenger / Panoramic / Cargo Elevator</option>
+                        <option value="ESCALATOR">Commercial Escalator</option>
+                        <option value="TRAVELATOR">Moving Walk / Travelator</option>
+                        <option value="DUMBWAITER">Hospitality / Kitchen Dumbwaiter</option>
+                        <option value="CAR_PARKING">Automated Car Parking System</option>
+                        <option value="HYDRAULIC_PLATFORM">Hydraulic Lifting Platform</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-slate-600">
+                        Units / Capacity / Floors
+                      </label>
+                      <input
+                        type="text"
+                        value={floorsOrCapacity}
+                        onChange={(e) => setFloorsOrCapacity(e.target.value)}
+                        placeholder={
+                          serviceMode === "ac"
+                            ? "e.g. 2 Split AC Units (12,000 BTU)"
+                            : "e.g. 5 Floors, 8-Person Elevator"
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-bold text-slate-600">
-                        Company / Homeowner Name *
+                        Name / Business Name *
                       </label>
                       <input
                         required
                         type="text"
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        placeholder="e.g. Ocean View Hotel / Mr. Silva"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                        placeholder="e.g. Mr. Silva / Lagoon Hotel"
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -465,7 +1007,7 @@ export default function ServicesPage() {
                         value={contactPerson}
                         onChange={(e) => setContactPerson(e.target.value)}
                         placeholder="Full Name"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -480,117 +1022,56 @@ export default function ServicesPage() {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+94 77 123 4567"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                        placeholder="077 123 4567"
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-slate-600">Email Address</label>
+                      <label className="text-xs font-bold text-slate-600">Email (Optional)</label>
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="engineering@company.lk"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label className="text-xs font-bold text-slate-600">Region *</label>
-                      <select
-                        value={region}
-                        onChange={(e) =>
-                          setRegion(e.target.value as "Sri Lanka" | "Maldives" | "U.A.E")
-                        }
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
-                      >
-                        <option value="Sri Lanka">Sri Lanka</option>
-                        <option value="Maldives">Maldives</option>
-                        <option value="U.A.E">U.A.E</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-slate-600">Service Type *</label>
-                      <select
-                        value={serviceType}
-                        onChange={(e) => setServiceType(e.target.value as ServiceType)}
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
-                      >
-                        <option value="ELEVATOR">Passenger / Cargo Elevator</option>
-                        <option value="ESCALATOR">Commercial Escalator</option>
-                        <option value="TRAVELATOR">Moving Travelator</option>
-                        <option value="DUMBWAITER">Dumbwaiter Lift</option>
-                        <option value="CAR_PARKING">Automated Car Parking</option>
-                        <option value="HYDRAULIC_PLATFORM">Hydraulic Platform</option>
-                        <option value="COMMERCIAL_AC">Commercial HVAC / VRF</option>
-                        <option value="RESIDENTIAL_AC">Home AC Service / Install</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-slate-600">Request Type *</label>
-                      <select
-                        value={requestType}
-                        onChange={(e) => setRequestType(e.target.value as RequestType)}
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
-                      >
-                        <option value="NEW_INSTALL">New Installation</option>
-                        <option value="MAINTENANCE">Annual Maintenance (AMC)</option>
-                        <option value="URGENT_REPAIR">Urgent Repair / Breakdown</option>
-                        <option value="MODERNIZATION">Modernization / Upgrade</option>
-                        <option value="CONSULTATION">Technical Consultation</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-bold text-slate-600">
-                        Project / Site Location *
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        value={projectLocation}
-                        onChange={(e) => setProjectLocation(e.target.value)}
-                        placeholder="e.g. Negombo / Colombo 03 / Malé"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-slate-600">
-                        Floors / Units / Capacity
-                      </label>
-                      <input
-                        type="text"
-                        value={floorsOrCapacity}
-                        onChange={(e) => setFloorsOrCapacity(e.target.value)}
-                        placeholder="e.g. 5 Floors, 8-Person / 6 AC Units"
-                        className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                        placeholder="you@example.com"
+                        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="text-xs font-bold text-slate-600">
-                      Project Requirements &amp; Details *
+                      Site Address / Town (Sri Lanka) *
+                    </label>
+                    <input
+                      required
+                      type="text"
+                      value={projectLocation}
+                      onChange={(e) => setProjectLocation(e.target.value)}
+                      placeholder="e.g. Negombo / Kochchikade / Ja-Ela / Colombo"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-600">
+                      Issue / Service Details *
                     </label>
                     <textarea
                       required
-                      rows={4}
+                      rows={3}
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
-                      placeholder="Describe your building specs, timeline, or urgent repair issue..."
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      placeholder="Describe AC issue, preferred date, or lift project requirements..."
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#0d1117] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
                   >
-                    Submit Quotation Request to Engineering Desk
+                    <span>Submit Request to Negombo Service Desk</span>
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </form>
               )}
@@ -599,5 +1080,13 @@ export default function ServicesPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function ServicesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-techno-canvas" />}>
+      <ServicesContent />
+    </Suspense>
   );
 }

@@ -50,8 +50,8 @@ export function ChristmasOfferCard({
 
   const whatsappOfferHref = buildWhatsAppUrl(
     whatsappNumber,
-    `Hello Hands Holding! 👋 I saw your ${config.title || "Special Offer"} (${
-      config.highlightText || "Holiday Deals"
+    `Hello Hands Holding Orders Desk! 👋 I saw your ${config.title || "Special Offer"} (${
+      config.highlightText || "Storefront Deals"
     }) on the website. I'd like to inquire about the offer products!`
   );
 
@@ -222,7 +222,7 @@ export function ChristmasOfferCard({
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3.5 text-sm font-bold text-white transition"
           >
             <MessageCircle className="h-4 w-4" />
-            <span>Inquire on WhatsApp</span>
+            <span>Order on WhatsApp</span>
           </a>
         </div>
 

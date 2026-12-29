@@ -8,9 +8,7 @@ import {
   ShieldCheck,
   Truck,
   MessageCircle,
-  Globe2,
   Gift,
-  Building2,
   Wrench,
   Cpu,
   Zap,
@@ -23,24 +21,15 @@ import {
   Award,
   Pause,
   Play,
+  Wind,
+  Building2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
+import { BrandMarquee } from "@/components/storefront/BrandMarquee";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { GalleryItem } from "@/lib/types";
-
-const TECHNO_TICKER_ITEMS = [
-  "SHARP 12,000 BTU AIR CONDITIONERS",
-  "AKRA 50W SOLAR LIGHTING",
-  "8000W PULSE SPOT WELDERS",
-  "ARDUINO & SCHOOL ROBOTICS",
-  "BIXTON LED SERIES",
-  "ELEVATORS & ESCALATORS",
-  "AUTOMATED CAR PARKING",
-  "SRI LANKA · MALDIVES · U.A.E",
-  "SAME-DAY NEGOMBO DISPATCH",
-];
 
 export default function HomePage() {
   const {
@@ -170,20 +159,20 @@ export default function HomePage() {
                   href="/services"
                   className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-black/45 hover:bg-black/65 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition"
                 >
-                  <Building2 className="h-4 w-4 text-red-400 shrink-0" />
+                  <Wind className="h-4 w-4 text-sky-400 shrink-0" />
                   <span>{siteContent.heroSecondaryCta}</span>
                 </Link>
                 <a
                   href={buildWhatsAppUrl(
                     siteContent.whatsappNumber,
-                    "Hello Hands Holding! I'd like to inquire about your products & services."
+                    "Hello Hands Holding Orders Desk! I'd like to inquire about ordering electronics products."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg ring-1 ring-white/15 transition"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp Direct</span>
+                  <span>Order on WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -193,9 +182,9 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-2 rounded-2xl border border-white/20 bg-black/50 p-3 backdrop-blur-md shadow-xl">
                 {[
                   { value: "5,000+", label: "Electronics SKUs" },
-                  { value: "3 Nations", label: "LK · Maldives · UAE" },
+                  { value: "Negombo HQ", label: "Deen Junction" },
                   { value: "2 Years", label: "Official Warranty" },
-                  { value: "Same-Day", label: "Negombo Dispatch" },
+                  { value: "Island-Wide", label: "Fast SL Delivery" },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -236,48 +225,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TECHNO MARQUEE TICKER STRIP (Bridges Hero into Page with High-Tech Energy) */}
-      <div className="relative overflow-hidden border-y border-slate-700/80 bg-[#0b1019] py-3 text-white">
-        <div className="animate-marquee items-center gap-8">
-          {[...TECHNO_TICKER_ITEMS, ...TECHNO_TICKER_ITEMS].map((item, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center gap-3 font-mono text-[11px] sm:text-xs font-bold tracking-[0.16em] text-slate-200 whitespace-nowrap"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d4181f] shadow-[0_0_8px_#d4181f]" />
-              <span>{item}</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* MODERN SCROLLING ELECTRONICS BRANDS MARQUEE (Editable from Admin Dashboard) */}
+      <BrandMarquee brands={siteContent.brandMarquee} />
 
-      {/* 2. KEY FEATURES & VALUE ASSURANCE BAR (Shaded Outlined Cards on Diagonal Techno Stripes) */}
+      {/* 2. KEY FEATURES & VALUE ASSURANCE BAR (Online Electronics Retail + Negombo Service Focus) */}
       <section className="bg-techno-stripes-light border-b border-slate-300/80 py-6 sm:py-8">
         <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-6">
           {[
             {
               icon: Truck,
               title: "Island-Wide Delivery",
-              desc: "Same-day Negombo dispatch & 1–3 day courier island-wide.",
+              desc: "Same-day Negombo dispatch & 1–3 day courier across Sri Lanka.",
               accent: "text-[#d4181f] bg-red-100/90 border-red-200",
             },
             {
               icon: MessageCircle,
-              title: "WhatsApp Ordering",
-              desc: "One-click SKU orders & technician help on 072 204 2204.",
+              title: "Orders WhatsApp",
+              desc: "Direct SKU ordering & quick stock help on 072 202 2402.",
               accent: "text-emerald-700 bg-emerald-100/90 border-emerald-200",
             },
             {
               icon: ShieldCheck,
-              title: "Official Warranties",
-              desc: "Authorized AKRA, BIXTON, SHARP, AKKO STAR & STMicro stock.",
+              title: "Genuine Electronics",
+              desc: "Arduino, ESP32, SHARP, AKRA, BIXTON & 5,000+ warranted parts.",
               accent: "text-slate-900 bg-slate-200/90 border-slate-300",
             },
             {
-              icon: Building2,
-              title: "B2B Engineering",
-              desc: "Elevators, escalators & HVAC across LK, MV & U.A.E.",
-              accent: "text-amber-800 bg-amber-100/90 border-amber-200",
+              icon: Wind,
+              title: "AC & Lift Servicing",
+              desc: "Certified Negombo technicians on Service Desk 072 204 2204.",
+              accent: "text-sky-800 bg-sky-100/90 border-sky-200",
             },
           ].map((feat) => (
             <div
@@ -557,7 +534,7 @@ export default function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
                 <Phone className="h-4 w-4 text-emerald-600 shrink-0" />
-                {siteContent.secondaryPhone} / 072 204 2204
+                Orders: 072 202 2402 • Landline: {siteContent.secondaryPhone}
               </span>
             </div>
           </div>
@@ -593,33 +570,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. COMMERCIAL ENGINEERING & SERVICES DIVISION (DEEP CARBON TECHNO GRID BAND) */}
-      <section className="bg-techno-dark border-y-2 border-[#d4181f]/50 text-white py-12 sm:py-16">
+      {/* 7. NEGOMBO AC SERVICING & LIFT SUPPORT SPOTLIGHT (Compact, Retail-First) */}
+      <section className="bg-techno-dark border-y-2 border-[#d4181f]/50 text-white py-11 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-[#d4181f]/18 px-3.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-red-300">
-                <Globe2 className="h-3.5 w-3.5" />
-                <span>Sri Lanka · Maldives · U.A.E</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
+                <Wind className="h-3.5 w-3.5" />
+                <span>Negombo Certified Technical Services</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
-                Commercial Elevators, Escalators &amp; HVAC Engineering
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+                Air Conditioning Servicing, Repair &amp; Lift Support
               </h2>
-              <p className="text-xs sm:text-base text-slate-300 leading-relaxed">
-                Beyond retail electronics, Hands Holding engineers, installs, modernizes, and
-                maintains vertical transportation and climate control infrastructure for hotels,
-                shopping malls, hospitals, and corporate towers across three countries.
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Alongside our online electronics store, our Negombo technical crew provides
+                certified AC installation, deep chemical washes, R32/R410A gas refilling, inverter
+                PCB repairs — plus dedicated elevator &amp; lift services available on request.
               </p>
 
               <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
                 {[
-                  "Passenger, Panoramic & Hospital Elevators (MRL & Traction)",
-                  "Commercial Escalators, Moving Travelators & Dumbwaiters",
-                  "Automated Multi-Level Car Parking & Hydraulic Platforms",
-                  "Commercial VRF/Chiller & Residential AC Service & Gas Refilling",
+                  "SHARP Split AC supply, full copper-pipe installation & chemical servicing",
+                  "Inverter AC PCB diagnostics, gas refilling & genuine replacement spares",
+                  "Dedicated Service Hotline & WhatsApp: 072 204 2204 (separate from Shop Orders)",
+                  "Elevator, escalator & dumbwaiter installation & maintenance (toggle on Services page)",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#d4181f] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -628,73 +605,78 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 sm:px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg ring-1 ring-white/15 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-lg transition"
                 >
-                  <span>Explore Engineering</span>
+                  <Wind className="h-4 w-4" />
+                  <span>Book AC Service</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/services#quote"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-500/60 bg-white/8 hover:bg-white/15 px-5 py-3 text-xs sm:text-sm font-bold text-white transition"
+                  href="/services?mode=elevators"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-500/60 bg-white/8 hover:bg-white/15 px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
                 >
-                  <span>Request B2B Quote</span>
+                  <Building2 className="h-4 w-4 text-red-400" />
+                  <span>Elevator Services</span>
                 </Link>
+                <a
+                  href={buildWhatsAppUrl(
+                    siteContent.serviceWhatsappNumber || "94722042204",
+                    "Hello Hands Holding Service Desk! I'd like to book an AC / technical service visit."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Service WA: 072 204 2204</span>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
-              {[
-                {
-                  title: "Elevators & Escalators",
-                  tag: "Turnkey Install & AMC",
-                  desc: "MRL passenger lifts, panoramic glass lifts & escalators to EN-81 safety.",
-                  img: "/images/services/commercial-elevators-escalators.webp",
-                },
-                {
-                  title: "AC & Commercial HVAC",
-                  tag: "24/7 Rapid Response",
-                  desc: "Deep cleaning, gas refilling, inverter PCB repairs & split/VRF installs.",
-                  img: "/images/services/ac-service-repair.webp",
-                },
-                {
-                  title: "Car Parking & Hydraulics",
-                  tag: "Space Optimization",
-                  desc: "Multi-tier mechanical car stackers, hydraulic platforms & dumbwaiters.",
-                  img: "/images/services/automated-car-parking.webp",
-                },
-                {
-                  title: "Electrical Spare Supply",
-                  tag: "Negombo · Malé · Dubai",
-                  desc: "BOQ estimation, certified install teams & wholesale spare parts chain.",
-                  img: "/images/banners/electrical-new-arrivals.webp",
-                },
-              ].map((card) => (
-                <Link
-                  key={card.title}
-                  href="/services"
-                  className="techno-card-dark group relative overflow-hidden rounded-2xl sm:hover:-translate-y-1"
-                >
-                  <div className="aspect-[16/10] overflow-hidden border-b border-white/10">
-                    <img
-                      src={card.img}
-                      alt={card.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105 opacity-95"
-                    />
-                  </div>
-                  <div className="p-3 sm:p-4">
-                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-red-400">
-                      {card.tag}
-                    </span>
-                    <h3 className="mt-0.5 sm:mt-1 font-display text-xs sm:text-base font-bold text-white">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1 hidden sm:line-clamp-2 text-xs text-slate-400 leading-relaxed">
-                      {card.desc}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+              <Link
+                href="/services"
+                className="techno-card-dark group overflow-hidden rounded-2xl sm:hover:-translate-y-1"
+              >
+                <div className="aspect-square overflow-hidden border-b border-white/10 bg-[#0b111c]">
+                  <img
+                    src="/images/services/ac-service-repair.webp"
+                    alt="AC Service & Repair Negombo"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 sm:p-4">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-sky-400">
+                    Negombo Rapid Crew
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xs sm:text-base font-bold text-white">
+                    AC Service &amp; Gas Refill
+                  </h3>
+                </div>
+              </Link>
+
+              <Link
+                href="/services?mode=elevators"
+                className="techno-card-dark group overflow-hidden rounded-2xl sm:hover:-translate-y-1"
+              >
+                <div className="aspect-square overflow-hidden border-b border-white/10 bg-[#0b111c]">
+                  <img
+                    src="/images/services/commercial-elevators-escalators.webp"
+                    alt="Elevator & Lift Services"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 sm:p-4">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-red-400">
+                    Toggle On Services
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xs sm:text-base font-bold text-white">
+                    Elevator &amp; Lift Systems
+                  </h3>
+                </div>
+              </Link>
             </div>
           </div>
         </div>
@@ -826,32 +808,36 @@ export default function HomePage() {
             <div className="lg:col-span-8 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-300">
                 <Award className="h-4 w-4" />
-                <span>Fast Island-Wide Dispatch &amp; B2B Support</span>
+                <span>Fast Island-Wide Dispatch from Negombo</span>
               </div>
               <h2 className="font-display text-xl sm:text-3xl font-extrabold">
                 Need Wholesale Pricing, Urgent Spare Parts, or Same-Day Delivery?
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-                Chat directly with our Negombo sales desk on WhatsApp or arrange doorstep delivery
-                online. Free delivery island-wide on orders above{" "}
+                Chat directly with our Negombo Orders Desk on WhatsApp or arrange island-wide
+                delivery online.{" "}
                 <strong className="text-white">
-                  {formatLKR(siteContent.deliveryRates.freeThreshold)}
+                  Cash on Delivery available in Negombo area
+                </strong>{" "}
+                • Fast Bank / Mobile Transfer across all 25 districts (delivery from{" "}
+                <strong className="text-white">
+                  {formatLKR(siteContent.deliveryRates.negombo)}
                 </strong>
-                .
+                ).
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
               <a
                 href={buildWhatsAppUrl(
                   siteContent.whatsappNumber,
-                  "Hello Hands Holding! I'd like to inquire about wholesale pricing / delivery."
+                  "Hello Hands Holding Orders Desk! I'd like to inquire about wholesale pricing / delivery."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>WhatsApp 072 204 2204</span>
+                <span>Orders WA: 072 202 2402</span>
               </a>
               <Link
                 href="/contact"

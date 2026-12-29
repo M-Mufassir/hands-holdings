@@ -1,20 +1,78 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
+import { createApprovalRequest } from "@/lib/approvals";
+import { deleteStoredMedia } from "@/lib/media-storage";
 import { serializeProduct } from "@/lib/serializers";
 
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { id } = await context.params;
     const body = await req.json();
 
+    // Check if an ADMIN (non-SuperAdmin) is modifying Offers/Promotion status or Offer pricing
+    const existing = await prisma.product.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Product not found." }, { status: 404 });
+    }
+
+    const changingOfferFlag =
+      body.christmasDeal !== undefined && Boolean(body.christmasDeal) !== existing.christmasDeal;
+
+    if (!isSuperAdmin(session) && (body.isOfferAction === true || changingOfferFlag)) {
+      const offerPatch: Record<string, unknown> = {};
+      if (body.christmasDeal !== undefined) offerPatch.christmasDeal = Boolean(body.christmasDeal);
+      if (body.badge !== undefined) offerPatch.badge = String(body.badge);
+      if (body.priceLKR !== undefined)
+        offerPatch.priceLKR = Math.max(0, Math.round(Number(body.priceLKR)));
+      if ("compareAtLKR" in body) offerPatch.compareAtLKR = body.compareAtLKR;
+
+      const summaryParts: string[] = [];
+      if (changingOfferFlag) {
+        summaryParts.push(
+          body.christmasDeal ? "Add product to Special Offers" : "Remove product from Special Offers"
+        );
+      }
+      if (body.priceLKR !== undefined && Number(body.priceLKR) !== existing.priceLKR) {
+        summaryParts.push(`Offer price Rs. ${Number(body.priceLKR).toLocaleString()}`);
+      }
+      if (
+        "compareAtLKR" in body &&
+        (body.compareAtLKR || null) !== (existing.compareAtLKR || null)
+      ) {
+        summaryParts.push(
+          body.compareAtLKR
+            ? `Original price Rs. ${Number(body.compareAtLKR).toLocaleString()}`
+            : "Clear original price"
+        );
+      }
+
+      const approval = await createApprovalRequest({
+        actionType: "OFFER_PRODUCT",
+        targetEntity: `Offer Product: ${existing.name} (${existing.sku})`,
+        summary: summaryParts.join(" • ") || `Update Special Offer settings for ${existing.name}`,
+        payload: { productId: id, patch: offerPatch },
+        previous: {
+          christmasDeal: existing.christmasDeal,
+          priceLKR: existing.priceLKR,
+          compareAtLKR: existing.compareAtLKR,
+          badge: existing.badge,
+        },
+        requestedBy: session.username,
+      });
+
+      return NextResponse.json({ pendingApproval: true, approval }, { status: 202 });
+    }
+
+    // Standard Product Management edits (permitted directly for both ADMIN & SUPER_ADMIN)
     const data: Record<string, unknown> = {};
+    if (body.itemCode !== undefined) data.itemCode = String(body.itemCode).trim();
     if (body.name !== undefined) data.name = String(body.name).trim();
     if (body.sku !== undefined) data.sku = String(body.sku).trim().toUpperCase();
     if (body.categorySlug !== undefined) data.categorySlug = String(body.categorySlug);
@@ -34,7 +92,9 @@ export async function PATCH(
     if (body.status !== undefined) data.status = String(body.status);
     if (body.badge !== undefined) data.badge = String(body.badge);
     if (body.featured !== undefined) data.featured = Boolean(body.featured);
-    if (body.christmasDeal !== undefined) data.christmasDeal = Boolean(body.christmasDeal);
+    if (body.christmasDeal !== undefined && isSuperAdmin(session)) {
+      data.christmasDeal = Boolean(body.christmasDeal);
+    }
     if (body.warranty !== undefined) data.warranty = String(body.warranty);
     if (body.shortDescription !== undefined) data.shortDescription = String(body.shortDescription);
     if (body.description !== undefined) data.description = String(body.description);
@@ -57,12 +117,23 @@ export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { id } = await context.params;
+    const existing = await prisma.product.findUnique({ where: { id } });
     await prisma.product.delete({ where: { id } });
+    if (existing?.imagesJson) {
+      try {
+        const imgs = JSON.parse(existing.imagesJson) as string[];
+        for (const url of imgs) {
+          await deleteStoredMedia(url);
+        }
+      } catch {
+        // ignore JSON parse issues
+      }
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("DELETE /api/admin/products/[id] error:", err);
@@ -74,7 +145,7 @@ export async function POST(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
@@ -86,6 +157,7 @@ export async function POST(
     const copy = await prisma.product.create({
       data: {
         id: `prod-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+        itemCode: orig.itemCode,
         sku: `${orig.sku}-CPY${suffix}`,
         name: `${orig.name} (Copy)`,
         slug: `${orig.slug}-${suffix}`,

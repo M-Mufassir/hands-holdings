@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
+import { createApprovalRequest } from "@/lib/approvals";
 import { serializeSiteSettings } from "@/lib/serializers";
 import { INITIAL_SITE_CONTENT } from "@/lib/seed-data";
+import type { ApprovalActionType } from "@/lib/types";
 
 export async function PUT(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
@@ -13,7 +15,7 @@ export async function PUT(req: NextRequest) {
     const existing = await prisma.siteSettings.findUnique({ where: { id: "default" } });
     const base = existing ? serializeSiteSettings(existing) : INITIAL_SITE_CONTENT;
 
-    const merged = {
+    const mergedObj = {
       announcementEnabled:
         body.announcementEnabled !== undefined
           ? Boolean(body.announcementEnabled)
@@ -36,6 +38,7 @@ export async function PUT(req: NextRequest) {
         body.heroSecondaryCta !== undefined ? String(body.heroSecondaryCta) : base.heroSecondaryCta,
       heroVideo: body.heroVideo !== undefined ? String(body.heroVideo) : base.heroVideo,
       heroImage: body.heroImage !== undefined ? String(body.heroImage) : base.heroImage,
+      logoUrl: body.logoUrl !== undefined ? String(body.logoUrl) : base.logoUrl,
       shopIntroTitle:
         body.shopIntroTitle !== undefined ? String(body.shopIntroTitle) : base.shopIntroTitle,
       shopIntroBody:
@@ -44,6 +47,10 @@ export async function PUT(req: NextRequest) {
       tagline: body.tagline !== undefined ? String(body.tagline) : base.tagline,
       whatsappNumber:
         body.whatsappNumber !== undefined ? String(body.whatsappNumber) : base.whatsappNumber,
+      serviceWhatsappNumber:
+        body.serviceWhatsappNumber !== undefined
+          ? String(body.serviceWhatsappNumber)
+          : base.serviceWhatsappNumber,
       secondaryPhone:
         body.secondaryPhone !== undefined ? String(body.secondaryPhone) : base.secondaryPhone,
       servicePhone:
@@ -53,14 +60,84 @@ export async function PUT(req: NextRequest) {
       address: body.address !== undefined ? String(body.address) : base.address,
       openingHours:
         body.openingHours !== undefined ? String(body.openingHours) : base.openingHours,
-      deliveryRatesJson: JSON.stringify(body.deliveryRates || base.deliveryRates),
-      bankDetailsJson: JSON.stringify(body.bankDetails || base.bankDetails),
+      deliveryRates: body.deliveryRates || base.deliveryRates,
+      bankDetails: body.bankDetails || base.bankDetails,
+      brandMarquee: Array.isArray(body.brandMarquee) ? body.brandMarquee : base.brandMarquee,
+    };
+
+    // ADMIN edits to Logo, Main Store Settings, Hero Content, or Brand Marquee require Super Admin approval
+    if (!isSuperAdmin(session)) {
+      let actionType: ApprovalActionType = "SITE_SETTINGS";
+      let targetEntity = "Storefront Main Settings & Contacts";
+      let summary = "Update business profile, hotlines, delivery fees, or bank details";
+
+      if (body.logoUrl !== undefined && body.logoUrl !== base.logoUrl) {
+        actionType = "LOGO_BRANDING";
+        targetEntity = "Brand Logo & Store Identity";
+        summary = body.logoUrl
+          ? "Upload / update primary storefront logo image"
+          : "Reset storefront logo to default monogram";
+      } else if (body.brandMarquee !== undefined) {
+        actionType = "BRAND_MARQUEE";
+        targetEntity = "Homepage Electronics Brands Marquee";
+        summary = `Update scrolling electronics brands (${mergedObj.brandMarquee.length} brands configured)`;
+      } else if (
+        body.heroVideo !== undefined ||
+        body.heroTitle !== undefined ||
+        body.announcementText !== undefined
+      ) {
+        actionType = "HERO_CONTENT";
+        targetEntity = "Hero Video, Headings & Announcement Bar";
+        summary = `Update storefront announcement / hero section ("${mergedObj.heroTitle}")`;
+      }
+
+      const approval = await createApprovalRequest({
+        actionType,
+        targetEntity,
+        summary,
+        payload: body,
+        previous: base as unknown as Record<string, unknown>,
+        requestedBy: session.username,
+      });
+
+      return NextResponse.json({ pendingApproval: true, approval }, { status: 202 });
+    }
+
+    const dbPayload = {
+      announcementEnabled: mergedObj.announcementEnabled,
+      announcementText: mergedObj.announcementText,
+      announcementCta: mergedObj.announcementCta,
+      announcementLink: mergedObj.announcementLink,
+      heroBadge: mergedObj.heroBadge,
+      heroTitle: mergedObj.heroTitle,
+      heroHighlight: mergedObj.heroHighlight,
+      heroSubtitle: mergedObj.heroSubtitle,
+      heroPrimaryCta: mergedObj.heroPrimaryCta,
+      heroSecondaryCta: mergedObj.heroSecondaryCta,
+      heroVideo: mergedObj.heroVideo,
+      heroImage: mergedObj.heroImage,
+      logoUrl: mergedObj.logoUrl,
+      shopIntroTitle: mergedObj.shopIntroTitle,
+      shopIntroBody: mergedObj.shopIntroBody,
+      storeName: mergedObj.storeName,
+      tagline: mergedObj.tagline,
+      whatsappNumber: mergedObj.whatsappNumber,
+      serviceWhatsappNumber: mergedObj.serviceWhatsappNumber,
+      secondaryPhone: mergedObj.secondaryPhone,
+      servicePhone: mergedObj.servicePhone,
+      altMobile: mergedObj.altMobile,
+      email: mergedObj.email,
+      address: mergedObj.address,
+      openingHours: mergedObj.openingHours,
+      deliveryRatesJson: JSON.stringify(mergedObj.deliveryRates),
+      bankDetailsJson: JSON.stringify(mergedObj.bankDetails),
+      brandMarqueeJson: JSON.stringify(mergedObj.brandMarquee),
     };
 
     const saved = await prisma.siteSettings.upsert({
       where: { id: "default" },
-      update: merged,
-      create: { id: "default", ...merged },
+      update: dbPayload,
+      create: { id: "default", ...dbPayload },
     });
 
     return NextResponse.json({ siteContent: serializeSiteSettings(saved) });

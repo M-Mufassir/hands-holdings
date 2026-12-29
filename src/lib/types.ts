@@ -1,5 +1,6 @@
 export type ProductStatus = "active" | "draft" | "out_of_stock";
 export type ProductAvailability = "in_stock" | "low_stock" | "pre_order";
+export type AdminRole = "SUPER_ADMIN" | "ADMIN";
 
 export interface ProductSpec {
   label: string;
@@ -18,6 +19,7 @@ export interface Category {
 
 export interface Product {
   id: string;
+  itemCode: string;
   sku: string;
   name: string;
   slug: string;
@@ -55,11 +57,12 @@ export type OrderStatus =
   | "cancelled";
 
 export type PaymentMethod = "COD" | "BANK_TRANSFER" | "CARD";
-export type PaymentStatus = "pending" | "paid" | "slip_uploaded";
+export type PaymentStatus = "pending" | "paid" | "slip_uploaded" | "partial";
 export type DeliveryMethod = "delivery" | "pickup";
 
 export interface OrderItem {
   productId: string;
+  itemCode?: string;
   sku: string;
   name: string;
   image: string;
@@ -71,6 +74,7 @@ export interface Order {
   id: string;
   orderNumber: string;
   source: "storefront" | "whatsapp" | "express";
+  customerId?: string;
   customerName: string;
   phone: string;
   email?: string;
@@ -84,6 +88,7 @@ export interface Order {
   trackingNumber?: string;
   paymentMethod: PaymentMethod;
   paymentStatus: PaymentStatus;
+  paymentReceiptUrl?: string;
   orderStatus: OrderStatus;
   items: OrderItem[];
   subtotalLKR: number;
@@ -91,8 +96,67 @@ export interface Order {
   promoCode?: string;
   deliveryFeeLKR: number;
   totalLKR: number;
+  invoiceId?: string;
+  invoiceNumber?: string;
+  customerOrderCount?: number;
   createdAt: string;
   isReadByAdmin: boolean;
+}
+
+export interface Customer {
+  id: string;
+  name: string;
+  phone: string;
+  normalizedPhone: string;
+  email?: string;
+  address: string;
+  city: string;
+  district: string;
+  notes?: string;
+  totalOrders: number;
+  totalSpentLKR: number;
+  lastOrderAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InvoiceItem {
+  id?: string;
+  productId?: string;
+  itemCode: string;
+  sku: string;
+  name: string;
+  quantity: number;
+  unitPriceLKR: number;
+  totalLKR: number;
+}
+
+export interface Invoice {
+  id: string;
+  invoiceNumber: string;
+  orderId?: string;
+  orderNumber?: string;
+  customerId?: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  customerAddress: string;
+  district: string;
+  deliveryMethod: DeliveryMethod;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  paymentReceiptUrl?: string;
+  subtotalLKR: number;
+  discountType: "fixed" | "percent";
+  discountValue: number;
+  discountLKR: number;
+  deliveryFeeLKR: number;
+  totalLKR: number;
+  notes?: string;
+  issuedBy?: string;
+  items: InvoiceItem[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export type ServiceType =
@@ -140,7 +204,7 @@ export interface ServiceInquiry {
   isReadByAdmin: boolean;
 }
 
-export interface ChristmasPopupConfig {
+export interface OfferPopupConfig {
   enabled: boolean;
   showOverlayText: boolean;
   badgeText: string;
@@ -153,6 +217,9 @@ export interface ChristmasPopupConfig {
   showCountdown: boolean;
   bannerImage: string;
 }
+
+// Backward-compatible alias
+export type ChristmasPopupConfig = OfferPopupConfig;
 
 export interface OfferDeal {
   id: string;
@@ -189,11 +256,36 @@ export interface GalleryItem {
   image: string;
 }
 
+export type BrandIconKey =
+  | "arduino"
+  | "esp32"
+  | "raspberry"
+  | "chip"
+  | "sharp"
+  | "led"
+  | "solar"
+  | "fan"
+  | "welder"
+  | "bolt"
+  | "meter"
+  | "sensor";
+
+export interface MarqueeBrand {
+  id: string;
+  name: string;
+  category: string;
+  iconKey: BrandIconKey;
+  customIconUrl?: string;
+  accentColor: string;
+  active: boolean;
+}
+
 export interface DeliveryRates {
   negombo: number;
   colombo: number;
   islandWide: number;
   freeThreshold: number;
+  freeDeliveryEnabled?: boolean;
 }
 
 export interface SiteContent {
@@ -209,12 +301,14 @@ export interface SiteContent {
   heroSecondaryCta: string;
   heroVideo: string;
   heroImage: string;
+  logoUrl: string;
   shopIntroTitle: string;
   shopIntroBody: string;
   storeName: string;
   tagline: string;
-  whatsappNumber: string;
-  secondaryPhone: string;
+  whatsappNumber: string; // Orders WhatsApp (072 202 2402 -> 94722022402)
+  serviceWhatsappNumber: string; // Services WhatsApp (072 204 2204 -> 94722042204)
+  secondaryPhone: string; // Landline (031 22 85288)
   servicePhone: string;
   altMobile: string;
   email: string;
@@ -227,4 +321,41 @@ export interface SiteContent {
     accountName: string;
     accountNumber: string;
   };
+  brandMarquee: MarqueeBrand[];
+}
+
+export type ApprovalActionType =
+  | "OFFER_POPUP"
+  | "OFFER_PRODUCT"
+  | "LOGO_BRANDING"
+  | "SITE_SETTINGS"
+  | "HERO_CONTENT"
+  | "BRAND_MARQUEE"
+  | "PROMO_BANNER_CREATE"
+  | "PROMO_BANNER_UPDATE"
+  | "PROMO_BANNER_DELETE";
+
+export type ApprovalStatus = "pending" | "approved" | "rejected";
+
+export interface ApprovalRequest {
+  id: string;
+  requestNumber: string;
+  actionType: ApprovalActionType;
+  targetEntity: string;
+  summary: string;
+  payload: Record<string, unknown>;
+  previous?: Record<string, unknown> | null;
+  status: ApprovalStatus;
+  requestedBy: string;
+  reviewedBy?: string;
+  reviewNote?: string;
+  createdAt: string;
+  reviewedAt?: string;
+}
+
+export interface AdminAccountInfo {
+  id: string;
+  username: string;
+  role: AdminRole;
+  createdAt: string;
 }

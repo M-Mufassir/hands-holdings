@@ -4,18 +4,18 @@ import path from "path";
 import os from "os";
 import { execFile } from "child_process";
 import { promisify } from "util";
-import sharp from "sharp";
-import { getAdminSession } from "@/lib/auth";
+import { getLiveAdminSession } from "@/lib/auth";
+import { optimizeImageForWeb } from "@/lib/media-optimizer";
+import { storeOptimizedMedia } from "@/lib/media-storage";
 import { slugify } from "@/lib/utils";
 
 const execFileAsync = promisify(execFile);
-const UPLOAD_ROOT = path.join(process.cwd(), "uploads");
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -30,7 +30,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file uploaded." }, { status: 400 });
     }
 
-    const mime = file.type || "";
+    const mime = (file.type || "").toLowerCase();
+    const extLower = path.extname(file.name).toLowerCase();
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     const originalBytes = buffer.length;
@@ -38,8 +39,12 @@ export async function POST(req: NextRequest) {
     const baseName = slugify(path.parse(file.name).name).slice(0, 48) || "media";
     const stamp = Date.now();
 
-    // 1. IMAGE AUTO-OPTIMIZATION -> Resized Compressed WebP
-    if (mime.startsWith("image/")) {
+    // 1. IMAGE AUTO-OPTIMIZATION -> Adaptive Compressed WebP in backend BEFORE Cloudinary upload
+    const isImage =
+      mime.startsWith("image/") ||
+      [".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".heif", ".gif"].includes(extLower);
+
+    if (isImage) {
       if (originalBytes > 25 * 1024 * 1024) {
         return NextResponse.json(
           { error: "Image exceeds maximum size (25 MB)." },
@@ -47,42 +52,31 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const maxDim = safeFolder === "products" ? 1080 : 1440;
-      const webpBuffer = await sharp(buffer)
-        .rotate()
-        .resize({
-          width: maxDim,
-          height: maxDim,
-          fit: "inside",
-          withoutEnlargement: true,
-        })
-        .webp({ quality: 82, effort: 5 })
-        .toBuffer();
-
-      const outDir = path.join(UPLOAD_ROOT, "images", safeFolder);
-      fs.mkdirSync(outDir, { recursive: true });
+      const opt = await optimizeImageForWeb(buffer, safeFolder);
       const fileName = `${baseName}-${stamp}.webp`;
-      const outPath = path.join(outDir, fileName);
-      fs.writeFileSync(outPath, webpBuffer);
-
-      const optimizedBytes = webpBuffer.length;
-      const savingsPercent = Math.max(
-        0,
-        Math.round((1 - optimizedBytes / Math.max(originalBytes, 1)) * 100)
-      );
+      const stored = await storeOptimizedMedia({
+        buffer: opt.buffer,
+        fileName,
+        folder: safeFolder,
+        kind: "image",
+        mimeType: "image/webp",
+      });
 
       return NextResponse.json({
         ok: true,
         kind: "image",
-        url: `/api/uploads/images/${safeFolder}/${fileName}`,
-        originalBytes,
-        optimizedBytes,
-        savingsPercent,
+        storage: stored.storage,
+        url: stored.url,
+        width: opt.width,
+        height: opt.height,
+        originalBytes: opt.originalBytes,
+        optimizedBytes: opt.optimizedBytes,
+        savingsPercent: opt.savingsPercent,
       });
     }
 
-    // 2. VIDEO AUTO-OPTIMIZATION -> Faststart 720p H.264 MP4 + WebP Poster
-    if (mime.startsWith("video/")) {
+    // 2. VIDEO AUTO-OPTIMIZATION -> Faststart 720p H.264 MP4 before Cloudinary upload
+    if (mime.startsWith("video/") || [".mp4", ".webm", ".mov"].includes(extLower)) {
       if (originalBytes > 60 * 1024 * 1024) {
         return NextResponse.json(
           { error: "Video exceeds maximum size (60 MB)." },
@@ -90,19 +84,15 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const outDir = path.join(UPLOAD_ROOT, "videos");
-      fs.mkdirSync(outDir, { recursive: true });
-
-      const ext = path.extname(file.name).toLowerCase() || ".mp4";
+      const ext = extLower || ".mp4";
       const tmpIn = path.join(os.tmpdir(), `hh-in-${stamp}${ext}`);
+      const tmpOut = path.join(os.tmpdir(), `hh-out-${stamp}.mp4`);
       fs.writeFileSync(tmpIn, buffer);
 
       const mp4Name = `${baseName}-${stamp}.mp4`;
-      const mp4Out = path.join(outDir, mp4Name);
       let optimized = false;
 
       try {
-        // Transcode via native GStreamer: strip audio, max 720p, H.264 main profile, faststart=true
         await execFileAsync(
           "gst-launch-1.0",
           [
@@ -122,7 +112,7 @@ export async function POST(req: NextRequest) {
             "!",
             "x264enc",
             "pass=qual",
-            "quantizer=25",
+            "quantizer=27",
             "speed-preset=fast",
             "key-int-max=48",
             "byte-stream=false",
@@ -133,29 +123,35 @@ export async function POST(req: NextRequest) {
             "faststart=true",
             "!",
             "filesink",
-            `location=${mp4Out}`,
+            `location=${tmpOut}`,
           ],
           { timeout: 55000 }
         );
-        if (fs.existsSync(mp4Out) && fs.statSync(mp4Out).size > 1000) {
+        if (fs.existsSync(tmpOut) && fs.statSync(tmpOut).size > 1000) {
           optimized = true;
         }
       } catch (gstErr) {
         console.warn("GStreamer video optimization fallback:", gstErr);
       }
 
-      // Fallback: keep uploaded video directly if encoder wasn't available
-      if (!optimized) {
-        fs.copyFileSync(tmpIn, mp4Out);
-      }
+      const finalBuffer = optimized ? fs.readFileSync(tmpOut) : buffer;
 
       try {
-        fs.unlinkSync(tmpIn);
+        if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn);
+        if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut);
       } catch {
         // ignore cleanup
       }
 
-      const optimizedBytes = fs.statSync(mp4Out).size;
+      const stored = await storeOptimizedMedia({
+        buffer: finalBuffer,
+        fileName: mp4Name,
+        folder: "videos",
+        kind: "video",
+        mimeType: "video/mp4",
+      });
+
+      const optimizedBytes = finalBuffer.length;
       const savingsPercent = Math.max(
         0,
         Math.round((1 - optimizedBytes / Math.max(originalBytes, 1)) * 100)
@@ -165,7 +161,8 @@ export async function POST(req: NextRequest) {
         ok: true,
         kind: "video",
         optimized,
-        url: `/api/uploads/videos/${mp4Name}`,
+        storage: stored.storage,
+        url: stored.url,
         originalBytes,
         optimizedBytes,
         savingsPercent,

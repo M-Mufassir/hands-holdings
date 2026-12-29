@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { deleteStoredMedia } from "@/lib/media-storage";
 
 export async function DELETE(
   _req: NextRequest,
@@ -11,7 +12,11 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
+    const item = await prisma.galleryItem.findUnique({ where: { id } });
     await prisma.galleryItem.delete({ where: { id } });
+    if (item?.image) {
+      await deleteStoredMedia(item.image);
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("DELETE /api/admin/gallery/[id] error:", err);

@@ -3,18 +3,28 @@ import type {
   Product as PrismaProduct,
   Order as PrismaOrder,
   OrderItem as PrismaOrderItem,
+  Customer as PrismaCustomer,
+  Invoice as PrismaInvoice,
+  InvoiceItem as PrismaInvoiceItem,
   ServiceInquiry as PrismaInquiry,
   PromoBanner as PrismaBanner,
   GalleryItem as PrismaGallery,
   OfferPopupConfig as PrismaPopup,
   SiteSettings as PrismaSettings,
+  ApprovalRequest as PrismaApproval,
 } from "@prisma/client";
 import type {
+  ApprovalActionType,
+  ApprovalRequest,
+  ApprovalStatus,
   Category,
-  ChristmasPopupConfig,
+  Customer,
   DeliveryMethod,
   GalleryItem,
   InquiryStatus,
+  Invoice,
+  MarqueeBrand,
+  OfferPopupConfig,
   Order,
   OrderStatus,
   PaymentMethod,
@@ -29,9 +39,10 @@ import type {
   ServiceType,
   SiteContent,
 } from "./types";
-import { INITIAL_SITE_CONTENT } from "./seed-data";
+import { INITIAL_BRAND_MARQUEE, INITIAL_SITE_CONTENT } from "./seed-data";
 
-function safeParseJson<T>(raw: string, fallback: T): T {
+function safeParseJson<T>(raw: string | null | undefined, fallback: T): T {
+  if (!raw) return fallback;
   try {
     return JSON.parse(raw) as T;
   } catch {
@@ -54,6 +65,7 @@ export function serializeCategory(c: PrismaCategory): Category {
 export function serializeProduct(p: PrismaProduct): Product {
   return {
     id: p.id,
+    itemCode: p.itemCode || "",
     sku: p.sku,
     name: p.name,
     slug: p.slug,
@@ -78,11 +90,37 @@ export function serializeProduct(p: PrismaProduct): Product {
   };
 }
 
-export function serializeOrder(o: PrismaOrder & { items: PrismaOrderItem[] }): Order {
+export function serializeCustomer(c: PrismaCustomer): Customer {
+  return {
+    id: c.id,
+    name: c.name,
+    phone: c.phone,
+    normalizedPhone: c.normalizedPhone,
+    email: c.email ?? undefined,
+    address: c.address,
+    city: c.city,
+    district: c.district,
+    notes: c.notes ?? undefined,
+    totalOrders: c.totalOrders,
+    totalSpentLKR: c.totalSpentLKR,
+    lastOrderAt: c.lastOrderAt ? c.lastOrderAt.toISOString() : undefined,
+    createdAt: c.createdAt.toISOString(),
+    updatedAt: c.updatedAt.toISOString(),
+  };
+}
+
+export function serializeOrder(
+  o: PrismaOrder & {
+    items: PrismaOrderItem[];
+    invoice?: { id: string; invoiceNumber: string } | null;
+    customer?: { totalOrders: number } | null;
+  }
+): Order {
   return {
     id: o.id,
     orderNumber: o.orderNumber,
     source: o.source as Order["source"],
+    customerId: o.customerId ?? undefined,
     customerName: o.customerName,
     phone: o.phone,
     email: o.email ?? undefined,
@@ -96,9 +134,11 @@ export function serializeOrder(o: PrismaOrder & { items: PrismaOrderItem[] }): O
     trackingNumber: o.trackingNumber ?? undefined,
     paymentMethod: o.paymentMethod as PaymentMethod,
     paymentStatus: o.paymentStatus as PaymentStatus,
+    paymentReceiptUrl: o.paymentReceiptUrl ?? undefined,
     orderStatus: o.orderStatus as OrderStatus,
     items: o.items.map((i) => ({
       productId: i.productId,
+      itemCode: i.itemCode || "",
       sku: i.sku,
       name: i.name,
       image: i.image,
@@ -110,8 +150,55 @@ export function serializeOrder(o: PrismaOrder & { items: PrismaOrderItem[] }): O
     promoCode: o.promoCode ?? undefined,
     deliveryFeeLKR: o.deliveryFeeLKR,
     totalLKR: o.totalLKR,
+    invoiceId: o.invoice?.id ?? undefined,
+    invoiceNumber: o.invoice?.invoiceNumber ?? undefined,
+    customerOrderCount: o.customer?.totalOrders ?? undefined,
     createdAt: o.createdAt.toISOString(),
     isReadByAdmin: o.isReadByAdmin,
+  };
+}
+
+export function serializeInvoice(
+  inv: PrismaInvoice & {
+    items: PrismaInvoiceItem[];
+    order?: { orderNumber: string } | null;
+  }
+): Invoice {
+  return {
+    id: inv.id,
+    invoiceNumber: inv.invoiceNumber,
+    orderId: inv.orderId ?? undefined,
+    orderNumber: inv.order?.orderNumber ?? undefined,
+    customerId: inv.customerId ?? undefined,
+    customerName: inv.customerName,
+    customerPhone: inv.customerPhone,
+    customerEmail: inv.customerEmail ?? undefined,
+    customerAddress: inv.customerAddress,
+    district: inv.district,
+    deliveryMethod: inv.deliveryMethod as DeliveryMethod,
+    paymentMethod: inv.paymentMethod as PaymentMethod,
+    paymentStatus: inv.paymentStatus as PaymentStatus,
+    paymentReceiptUrl: inv.paymentReceiptUrl ?? undefined,
+    subtotalLKR: inv.subtotalLKR,
+    discountType: inv.discountType === "percent" ? "percent" : "fixed",
+    discountValue: inv.discountValue,
+    discountLKR: inv.discountLKR,
+    deliveryFeeLKR: inv.deliveryFeeLKR,
+    totalLKR: inv.totalLKR,
+    notes: inv.notes ?? undefined,
+    issuedBy: inv.issuedBy ?? undefined,
+    items: inv.items.map((item) => ({
+      id: item.id,
+      productId: item.productId ?? undefined,
+      itemCode: item.itemCode,
+      sku: item.sku,
+      name: item.name,
+      quantity: item.quantity,
+      unitPriceLKR: item.unitPriceLKR,
+      totalLKR: item.totalLKR,
+    })),
+    createdAt: inv.createdAt.toISOString(),
+    updatedAt: inv.updatedAt.toISOString(),
   };
 }
 
@@ -161,7 +248,7 @@ export function serializeGallery(g: PrismaGallery): GalleryItem {
   };
 }
 
-export function serializePopup(p: PrismaPopup): ChristmasPopupConfig {
+export function serializePopup(p: PrismaPopup): OfferPopupConfig {
   return {
     enabled: p.enabled,
     showOverlayText: p.showOverlayText,
@@ -178,6 +265,7 @@ export function serializePopup(p: PrismaPopup): ChristmasPopupConfig {
 }
 
 export function serializeSiteSettings(s: PrismaSettings): SiteContent {
+  const parsedBrands = safeParseJson<MarqueeBrand[]>(s.brandMarqueeJson, []);
   return {
     announcementEnabled: s.announcementEnabled,
     announcementText: s.announcementText,
@@ -191,11 +279,13 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     heroSecondaryCta: s.heroSecondaryCta,
     heroVideo: s.heroVideo,
     heroImage: s.heroImage,
+    logoUrl: s.logoUrl || "",
     shopIntroTitle: s.shopIntroTitle,
     shopIntroBody: s.shopIntroBody,
     storeName: s.storeName,
     tagline: s.tagline,
     whatsappNumber: s.whatsappNumber,
+    serviceWhatsappNumber: s.serviceWhatsappNumber || INITIAL_SITE_CONTENT.serviceWhatsappNumber,
     secondaryPhone: s.secondaryPhone,
     servicePhone: s.servicePhone,
     altMobile: s.altMobile,
@@ -204,5 +294,24 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     openingHours: s.openingHours,
     deliveryRates: safeParseJson(s.deliveryRatesJson, INITIAL_SITE_CONTENT.deliveryRates),
     bankDetails: safeParseJson(s.bankDetailsJson, INITIAL_SITE_CONTENT.bankDetails),
+    brandMarquee: parsedBrands.length > 0 ? parsedBrands : INITIAL_BRAND_MARQUEE,
+  };
+}
+
+export function serializeApproval(a: PrismaApproval): ApprovalRequest {
+  return {
+    id: a.id,
+    requestNumber: a.requestNumber,
+    actionType: a.actionType as ApprovalActionType,
+    targetEntity: a.targetEntity,
+    summary: a.summary,
+    payload: safeParseJson<Record<string, unknown>>(a.payloadJson, {}),
+    previous: a.previousJson ? safeParseJson<Record<string, unknown>>(a.previousJson, {}) : null,
+    status: a.status as ApprovalStatus,
+    requestedBy: a.requestedBy,
+    reviewedBy: a.reviewedBy ?? undefined,
+    reviewNote: a.reviewNote ?? undefined,
+    createdAt: a.createdAt.toISOString(),
+    reviewedAt: a.reviewedAt ? a.reviewedAt.toISOString() : undefined,
   };
 }

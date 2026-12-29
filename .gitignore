@@ -147,6 +147,11 @@ data/*.db-wal
 data/*.db-shm
 uploads/
 
+# Internal client proposals, documentation & signed agreements (never push to GitHub)
+docs/
+*.docx
+*.pdf
+
 # Vite files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*

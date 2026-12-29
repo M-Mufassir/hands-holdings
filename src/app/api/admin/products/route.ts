@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     const created = await prisma.product.create({
       data: {
         id: `prod-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+        itemCode: String(body.itemCode || body.sku || "").trim(),
         sku: String(body.sku).trim().toUpperCase(),
         name: String(body.name).trim(),
         slug,

@@ -1,0 +1,65 @@
+/**
+ * Pushes the Prisma SQLite schema cleanly and idempotently to the remote Turso libSQL database.
+ * Usage: npm run db:push:turso
+ */
+import "dotenv/config";
+import { execSync } from "child_process";
+import { createClient } from "@libsql/client";
+
+async function main() {
+  const url = process.env.TURSO_DATABASE_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN;
+
+  if (!url || !authToken) {
+    console.error("Missing TURSO_DATABASE_URL or TURSO_AUTH_TOKEN in .env");
+    process.exit(1);
+  }
+
+  console.log(`Connecting to Turso: ${url}`);
+  const client = createClient({ url, authToken });
+
+  // Generate authoritative SQLite DDL straight from prisma/schema.prisma
+  const rawSql = execSync(
+    "npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script",
+    { encoding: "utf8" }
+  );
+
+  // Convert CREATE TABLE / CREATE [UNIQUE] INDEX to idempotent IF NOT EXISTS
+  const idempotentSql = rawSql
+    .replace(/CREATE TABLE\s+"([^"]+)"/g, 'CREATE TABLE IF NOT EXISTS "$1"')
+    .replace(/CREATE UNIQUE INDEX\s+"([^"]+)"/g, 'CREATE UNIQUE INDEX IF NOT EXISTS "$1"')
+    .replace(/CREATE INDEX\s+"([^"]+)"/g, 'CREATE INDEX IF NOT EXISTS "$1"');
+
+  // Split statements safely on semicolon followed by newline
+  const statements = idempotentSql
+    .split(/;\s*\n/)
+    .map((s) =>
+      s
+        .split("\n")
+        .filter((line) => !line.trim().startsWith("--"))
+        .join("\n")
+        .trim()
+    )
+    .filter(Boolean);
+
+  console.log(`Applying ${statements.length} DDL statements to Turso...`);
+  let executed = 0;
+  for (const stmt of statements) {
+    await client.execute(stmt);
+    executed++;
+  }
+
+  // Verify live tables on Turso
+  const tablesRes = await client.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+  );
+  const tableNames = tablesRes.rows.map((r) => String(r.name));
+  console.log(`✓ Executed ${executed} statements. Live Turso tables (${tableNames.length}):`);
+  console.log("  " + tableNames.join(", "));
+  client.close();
+}
+
+main().catch((err) => {
+  console.error("Turso schema push failed:", err);
+  process.exit(1);
+});

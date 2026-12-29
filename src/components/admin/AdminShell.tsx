@@ -19,6 +19,12 @@ import {
   Store,
   ChevronRight,
   LogOut,
+  CheckSquare,
+  Crown,
+  Shield,
+  FileText,
+  Users,
+  RefreshCw,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
@@ -29,17 +35,30 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const {
     adminUser,
+    systemStatus,
+    isSuperAdmin,
     unreadOrdersCount,
     unreadInquiriesCount,
+    pendingApprovalsCount,
     orders,
+    invoices,
+    customers,
     products,
     siteContent,
+    refreshAdminData,
     showToast,
   } = useStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
 
-  // Render /admin/login standalone without Admin sidebar/topbar
+  const handleManualRefresh = async () => {
+    setRefreshing(true);
+    await refreshAdminData();
+    setRefreshing(false);
+    showToast("Synced latest data from database");
+  };
+
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
@@ -55,22 +74,43 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const pendingVerificationCount = orders.filter((o) => o.paymentStatus === "slip_uploaded").length;
+
   const primaryNav = [
     { label: "Home", href: "/admin", icon: Home, badge: 0 },
     { label: "Orders & Delivery", href: "/admin/orders", icon: ShoppingBag, badge: unreadOrdersCount },
+    {
+      label: "Invoices & Billing",
+      href: "/admin/invoices",
+      icon: FileText,
+      badge: pendingVerificationCount,
+    },
+    { label: "Customers CRM", href: "/admin/customers", icon: Users, badge: 0 },
     { label: "Products", href: "/admin/products", icon: Package, badge: 0 },
-    { label: "Service Leads", href: "/admin/inquiries", icon: Wrench, badge: unreadInquiriesCount },
+    { label: "Service Requests", href: "/admin/inquiries", icon: Wrench, badge: unreadInquiriesCount },
+    { label: "Approvals", href: "/admin/approvals", icon: CheckSquare, badge: pendingApprovalsCount },
   ];
 
   const storeNav = [
-    { label: "Banners & Content", href: "/admin/content", icon: ImageIcon },
-    { label: "Offers & Popup Banner", href: "/admin/offers", icon: Percent },
+    { label: "Content, Brands & Banners", href: "/admin/content", icon: ImageIcon },
+    { label: "Special Offers & Popup", href: "/admin/offers", icon: Percent },
   ];
 
   const handleAdminSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = quickSearch.trim().toLowerCase();
     if (!q) return;
+    const matchInv = invoices.find(
+      (i) =>
+        i.invoiceNumber.toLowerCase().includes(q) ||
+        i.customerName.toLowerCase().includes(q) ||
+        i.customerPhone.toLowerCase().includes(q)
+    );
+    if (matchInv && q.startsWith("inv")) {
+      router.push(`/admin/invoices?edit=${matchInv.id}`);
+      setQuickSearch("");
+      return;
+    }
     const matchOrder = orders.find(
       (o) =>
         o.orderNumber.toLowerCase().includes(q) ||
@@ -81,8 +121,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       setQuickSearch("");
       return;
     }
+    const matchCust = customers.find(
+      (c) => c.phone.toLowerCase().includes(q) || c.normalizedPhone.includes(q.replace(/[^\d]/g, ""))
+    );
+    if (matchCust && /\d{5,}/.test(q)) {
+      router.push("/admin/customers");
+      setQuickSearch("");
+      return;
+    }
     const matchProd = products.find(
-      (p) => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        (p.itemCode || "").toLowerCase().includes(q) ||
+        p.sku.toLowerCase().includes(q)
     );
     if (matchProd) {
       router.push("/admin/products");
@@ -96,28 +147,53 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const SidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[#ebebeb] border-r border-[#dcdcdc] text-[#303030]">
       <div className="p-3 space-y-5 overflow-y-auto">
-        {/* Store Selector Pill */}
-        <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2.5 shadow-2xs border border-[#e3e3e3]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <HandsHoldingLogo variant="compact" />
-            <div className="min-w-0">
-              <div className="text-xs font-bold text-[#1a1a1a] truncate">
-                {siteContent.storeName}
-              </div>
-              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span>SQLite Connected</span>
+        {/* Store Selector + Role Pill */}
+        <div className="rounded-xl bg-white px-3 py-2.5 shadow-2xs border border-[#e3e3e3] space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <HandsHoldingLogo variant="compact" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#1a1a1a] truncate">
+                  {siteContent.storeName}
+                </div>
+                <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700 truncate">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="truncate">
+                    {systemStatus
+                      ? `${systemStatus.database} • ${systemStatus.storage.split(" ")[0]}`
+                      : "Cloud Connected"}
+                  </span>
+                </div>
               </div>
             </div>
+            <Link
+              href="/"
+              target="_blank"
+              title="Open Live Storefront"
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-black"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <Link
-            href="/"
-            target="_blank"
-            title="Open Live Storefront"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-black"
+          <div
+            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${
+              isSuperAdmin
+                ? "bg-amber-100/90 text-amber-950 border border-amber-300"
+                : "bg-slate-100 text-slate-700 border border-slate-200"
+            }`}
           >
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+            <span className="inline-flex items-center gap-1.5">
+              {isSuperAdmin ? (
+                <Crown className="h-3 w-3 text-amber-600" />
+              ) : (
+                <Shield className="h-3 w-3 text-blue-600" />
+              )}
+              <span>{isSuperAdmin ? "Super Admin" : "Admin Role"}</span>
+            </span>
+            <span className="font-mono text-[9px] opacity-80">
+              {isSuperAdmin ? "Full Access" : "Approval Flow"}
+            </span>
+          </div>
         </div>
 
         {/* Core Commerce Nav */}
@@ -145,7 +221,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <span>{item.label}</span>
                 </span>
                 {item.badge > 0 && (
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#d4181f] px-1.5 font-mono text-[10px] font-bold text-white">
+                  <span
+                    className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 font-mono text-[10px] font-bold text-white ${
+                      item.href === "/admin/approvals" ? "bg-amber-600" : "bg-[#d4181f]"
+                    }`}
+                  >
                     {item.badge}
                   </span>
                 )}
@@ -157,7 +237,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Sales Channel: Online Store */}
         <div>
           <div className="px-3 mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6b6b6b]">
-            <span>Sales Channels</span>
+            <span>Storefront &amp; Offers</span>
             <ChevronRight className="h-3 w-3" />
           </div>
           <div className="space-y-0.5">
@@ -168,16 +248,23 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
+                  className={`flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
                     active
                       ? "bg-white text-[#1a1a1a] shadow-2xs"
                       : "text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a]"
                   }`}
                 >
-                  <item.icon
-                    className={`h-4 w-4 ${active ? "text-[#1a1a1a]" : "text-[#616161]"}`}
-                  />
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-2.5">
+                    <item.icon
+                      className={`h-4 w-4 ${active ? "text-[#1a1a1a]" : "text-[#616161]"}`}
+                    />
+                    <span>{item.label}</span>
+                  </span>
+                  {!isSuperAdmin && (
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
+                      Req. Appr.
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -201,14 +288,21 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/admin/settings"
           onClick={() => setSidebarOpen(false)}
-          className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
+          className={`flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
             pathname.startsWith("/admin/settings")
               ? "bg-white text-[#1a1a1a] shadow-2xs"
               : "text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a]"
           }`}
         >
-          <Settings className="h-4 w-4" />
-          <span>Settings &amp; Security</span>
+          <span className="flex items-center gap-2.5">
+            <Settings className="h-4 w-4" />
+            <span>Logo, Settings &amp; Roles</span>
+          </span>
+          {!isSuperAdmin && (
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
+              Appr.
+            </span>
+          )}
         </Link>
         <button
           type="button"
@@ -224,7 +318,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f1f2f4] text-[#1a1a1a]">
-      {/* Shopify-Style Top Obsidian Command Bar */}
+      {/* Top Obsidian Command Bar */}
       <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-3 bg-[#1a1a1a] px-3 sm:px-5 text-white border-b border-white/10">
         <div className="flex items-center gap-3">
           <button
@@ -253,7 +347,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               type="text"
               value={quickSearch}
               onChange={(e) => setQuickSearch(e.target.value)}
-              placeholder="Search orders, products, SKUs..."
+              placeholder="Search Item Code, Invoice #, Order #, Customer..."
               className="w-full rounded-lg border border-white/15 bg-[#2c2c2c] py-1.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-400 focus:border-white/40 focus:bg-[#333333] focus:outline-none"
             />
           </div>
@@ -261,6 +355,27 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleManualRefresh}
+            disabled={refreshing}
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer"
+            title="Sync Latest Orders & Data"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
+          </button>
+          <Link
+            href="/admin/approvals"
+            className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
+            title="Pending Approvals"
+          >
+            <CheckSquare className="h-4 w-4" />
+            {pendingApprovalsCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 font-mono text-[10px] font-bold text-black">
+                {pendingApprovalsCount}
+              </span>
+            )}
+          </Link>
           <Link
             href="/admin/orders"
             className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
@@ -282,10 +397,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <ExternalLink className="h-3 w-3" />
           </Link>
           <div className="hidden md:flex items-center gap-2 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500 text-[10px] font-extrabold text-black">
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-md text-[10px] font-extrabold ${
+                isSuperAdmin ? "bg-amber-400 text-black" : "bg-sky-500 text-white"
+              }`}
+            >
               {(adminUser?.username || "AD").slice(0, 2).toUpperCase()}
             </span>
-            <span>{adminUser?.username || "Admin"}</span>
+            <div className="leading-tight">
+              <div className="text-[11px] font-bold">{adminUser?.username || "Admin"}</div>
+              <div className="text-[9px] text-slate-300 uppercase">
+                {isSuperAdmin ? "Super Admin" : "Admin"}
+              </div>
+            </div>
           </div>
           <button
             type="button"
@@ -300,12 +424,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Body Grid */}
       <div className="flex flex-1 min-h-[calc(100vh-3.5rem)]">
-        {/* Desktop Sidebar */}
         <aside className="hidden lg:block w-60 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)]">
           {SidebarContent}
         </aside>
 
-        {/* Mobile Drawer Sidebar */}
         {sidebarOpen && (
           <div
             className="fixed inset-0 z-50 flex lg:hidden bg-black/50"
@@ -317,7 +439,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Main Workspace Canvas */}
         <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1400px] mx-auto w-full">
           {children}
         </main>

@@ -238,3 +238,12 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
+
+/* Hide scrollbars cleanly for horizontal pill docks on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

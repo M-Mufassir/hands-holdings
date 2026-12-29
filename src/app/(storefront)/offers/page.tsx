@@ -116,7 +116,7 @@ export default function OffersPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center space-y-3">
             <Gift className="mx-auto h-10 w-10 text-slate-300" />
             <h3 className="font-display text-lg font-bold text-[#0d1117]">
-              New seasonal offers coming soon
+              New special offers coming soon
             </h3>
             <p className="text-sm text-slate-500 max-w-md mx-auto">
               Browse our full catalog for genuine LED lighting, SHARP air conditioners, welding

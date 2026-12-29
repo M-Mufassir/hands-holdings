@@ -1,8 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  compress: true,
+  poweredByHeader: false,
+  serverExternalPackages: ["@libsql/client", "@prisma/adapter-libsql"],
+  outputFileTracingIncludes: {
+    "/api/invoices/[id]/pdf": ["./public/images/brand/hands-holding-logo-invoice.png"],
+  },
   images: {
     unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+    ],
   },
   async headers() {
     return [

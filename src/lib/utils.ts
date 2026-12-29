@@ -1,4 +1,4 @@
-import { DeliveryMethod, DeliveryRates, Order, Product, ServiceInquiry } from "./types";
+import { DeliveryMethod, DeliveryRates, Invoice, Order, Product, ServiceInquiry } from "./types";
 
 export const SRI_LANKA_DISTRICTS = [
   "Negombo / Gampaha",
@@ -32,6 +32,33 @@ export function getDiscountPercent(price: number, compareAt?: number): number {
   return Math.round(((compareAt - price) / compareAt) * 100);
 }
 
+/**
+ * Normalizes Sri Lankan phone numbers (e.g., "+94 72 202 2402", "072-202-2402", "722022402")
+ * into a canonical 10-digit local format "0722022402" for reliable Existing Customer detection.
+ */
+export function normalizePhoneNumber(phone: string): string {
+  const digits = (phone || "").replace(/[^\d]/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("94") && digits.length >= 11) {
+    return `0${digits.slice(2, 11)}`;
+  }
+  if (digits.startsWith("0") && digits.length >= 10) {
+    return digits.slice(0, 10);
+  }
+  if (digits.length === 9 && (digits.startsWith("7") || digits.startsWith("3") || digits.startsWith("1"))) {
+    return `0${digits}`;
+  }
+  return digits;
+}
+
+/**
+ * Strictly checks whether a district / delivery area is eligible for Cash on Delivery (Negombo area only).
+ */
+export function isNegomboCodArea(district: string): boolean {
+  const lower = (district || "").toLowerCase();
+  return lower.includes("negombo");
+}
+
 export function calculateDeliveryFee(
   district: string,
   method: DeliveryMethod,
@@ -39,7 +66,13 @@ export function calculateDeliveryFee(
   rates: DeliveryRates
 ): number {
   if (method === "pickup") return 0;
-  if (subtotalLKR >= rates.freeThreshold && rates.freeThreshold > 0) return 0;
+  if (
+    rates.freeDeliveryEnabled === true &&
+    rates.freeThreshold > 0 &&
+    subtotalLKR >= rates.freeThreshold
+  ) {
+    return 0;
+  }
   const lower = district.toLowerCase();
   if (lower.includes("negombo") || lower.includes("gampaha")) {
     return rates.negombo;
@@ -54,7 +87,7 @@ export function estimateDeliveryETA(district: string, method: DeliveryMethod): s
   if (method === "pickup") return "Ready in 30 mins at Deen Junction, Negombo";
   const lower = district.toLowerCase();
   if (lower.includes("negombo") || lower.includes("gampaha")) {
-    return "Same-Day / Next-Day via Hands Holding Express";
+    return "Same-Day / Next-Day via Hands Holding Negombo Fleet";
   }
   if (lower.includes("colombo")) {
     return "Next-Day Express Delivery (24 Hours)";
@@ -79,51 +112,141 @@ export function buildProductWhatsAppMessage(
     `I would like to order from your website:`,
     ``,
     `📦 *Product:* ${product.name}`,
+    product.itemCode ? `🏷️ *Item Code:* ${product.itemCode}` : "",
     `🔖 *SKU:* ${product.sku}`,
     `🔢 *Quantity:* ${quantity}`,
     `💰 *Unit Price:* ${formatLKR(product.priceLKR)}`,
-    `🧾 *Estimated Total:* ${formatLKR(total)}`,
+    `🧾 *Items Subtotal:* ${formatLKR(total)}`,
     `🚚 *Delivery Option:* ${
       deliveryMethod === "pickup"
-        ? "Negombo Store Pickup (156/A Mirigama Rd)"
-        : `Delivery to ${district}`
+        ? "Negombo Store Pickup (156/A Mirigama Rd — Free)"
+        : `Delivery to ${district} (Delivery charges apply)`
     }`,
     ``,
     `Please confirm availability and delivery schedule. Thank you!`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
-export function buildOrderWhatsAppMessage(order: Order): string {
+export function buildOrderWhatsAppMessage(
+  order: Order,
+  originUrl?: string
+): string {
   const itemLines = order.items
-    .map(
-      (item, idx) =>
-        `${idx + 1}. ${item.name} (${item.sku}) × ${item.quantity} — ${formatLKR(
-          item.priceLKR * item.quantity
-        )}`
-    )
+    .map((item, idx) => {
+      const codeTag = item.itemCode ? `Code: ${item.itemCode}` : item.sku;
+      return `${idx + 1}. [${codeTag}] ${item.name} × ${item.quantity} — ${formatLKR(
+        item.priceLKR * item.quantity
+      )}`;
+    })
     .join("\n");
+
+  const statusLabel =
+    order.paymentStatus === "paid"
+      ? "PAID"
+      : order.paymentStatus === "slip_uploaded"
+      ? "PAYMENT PENDING VERIFICATION (Receipt Uploaded)"
+      : "PAYMENT PENDING";
+
+  const receiptLink =
+    order.paymentReceiptUrl && originUrl && order.paymentReceiptUrl.startsWith("/")
+      ? `${originUrl}${order.paymentReceiptUrl}`
+      : order.paymentReceiptUrl || "";
+
+  const invoicePdfLink =
+    order.invoiceId && originUrl
+      ? `${originUrl}/api/invoices/${order.invoiceId}/pdf`
+      : "";
 
   return [
     `Hello Hands Holding! 🛍️`,
-    `New Order Confirmation: *${order.orderNumber}*`,
+    `New Order: *${order.orderNumber}*`,
+    order.invoiceNumber ? `🧾 *Invoice Ref:* ${order.invoiceNumber} (*${statusLabel}*)` : `📌 *Status:* ${statusLabel}`,
     ``,
     `👤 *Customer:* ${order.customerName}`,
-    `📞 *Phone:* ${order.phone}`,
+    `📞 *Mobile:* ${order.phone}`,
     `🚚 *Fulfillment:* ${
       order.deliveryMethod === "pickup"
-        ? "Showroom Pickup (Deen Junction, Negombo)"
+        ? "Showroom Pickup (156/A Mirigama Rd, Negombo)"
         : `Delivery to ${order.address}, ${order.city} (${order.district})`
     }`,
     order.deliveryDate ? `📅 *Preferred Date:* ${order.deliveryDate}` : "",
-    `💳 *Payment:* ${order.paymentMethod.replace("_", " ")}`,
+    `💳 *Payment Method:* ${
+      order.paymentMethod === "BANK_TRANSFER"
+        ? "Online Bank / Mobile Transfer"
+        : order.paymentMethod === "COD"
+        ? "Cash on Delivery (Negombo Area)"
+        : order.paymentMethod
+    }`,
     ``,
     `*Ordered Items:*`,
     itemLines,
     ``,
     `Subtotal: ${formatLKR(order.subtotalLKR)}`,
-    order.discountLKR > 0 ? `Discount (${order.promoCode}): -${formatLKR(order.discountLKR)}` : "",
-    `Delivery: ${order.deliveryFeeLKR === 0 ? "FREE" : formatLKR(order.deliveryFeeLKR)}`,
+    order.discountLKR > 0
+      ? `Discount${order.promoCode ? ` (${order.promoCode})` : ""}: -${formatLKR(order.discountLKR)}`
+      : "",
+    `Delivery Charge: ${
+      order.deliveryMethod === "pickup"
+        ? "Rs. 0 (Showroom Pickup)"
+        : order.deliveryFeeLKR === 0
+        ? "FREE"
+        : formatLKR(order.deliveryFeeLKR)
+    }`,
     `✅ *Grand Total: ${formatLKR(order.totalLKR)}*`,
+    ``,
+    receiptLink ? `📎 *Payment Receipt Uploaded:* ${receiptLink}` : "",
+    invoicePdfLink ? `📄 *Invoice PDF (${statusLabel}):* ${invoicePdfLink}` : "",
+    order.paymentMethod === "BANK_TRANSFER" && !receiptLink
+      ? `📎 *Note:* I will attach my bank/mobile transfer receipt right here for verification.`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function buildInvoiceWhatsAppMessage(invoice: Invoice, originUrl?: string): string {
+  const statusLabel =
+    invoice.paymentStatus === "paid"
+      ? "PAID"
+      : invoice.paymentStatus === "slip_uploaded"
+      ? "PENDING VERIFICATION"
+      : invoice.paymentStatus === "partial"
+      ? "PARTIALLY PAID"
+      : "PAYMENT PENDING";
+
+  const lines = invoice.items
+    .map(
+      (item, idx) =>
+        `${idx + 1}. [${item.itemCode || item.sku || "-"}] ${item.name} × ${item.quantity} = ${formatLKR(
+          item.totalLKR
+        )}`
+    )
+    .join("\n");
+
+  const pdfLink = originUrl ? `${originUrl}/api/invoices/${invoice.id}/pdf` : "";
+
+  return [
+    `*HANDS HOLDING — OFFICIAL INVOICE*`,
+    `🧾 *Invoice No:* ${invoice.invoiceNumber}`,
+    `📌 *Payment Status:* ${statusLabel}`,
+    ``,
+    `👤 *Customer:* ${invoice.customerName}`,
+    `📞 *Mobile:* ${invoice.customerPhone}`,
+    `📍 *Address:* ${invoice.customerAddress} (${invoice.district})`,
+    ``,
+    `*Items:*`,
+    lines,
+    ``,
+    `Subtotal: ${formatLKR(invoice.subtotalLKR)}`,
+    invoice.discountLKR > 0 ? `Discount: -${formatLKR(invoice.discountLKR)}` : "",
+    `Delivery Charge: ${formatLKR(invoice.deliveryFeeLKR)}`,
+    `💰 *Total Payable: ${formatLKR(invoice.totalLKR)}*`,
+    invoice.notes ? `📝 *Notes:* ${invoice.notes}` : "",
+    ``,
+    pdfLink ? `📄 *Download PDF Invoice:* ${pdfLink}` : "",
+    `Thank you for choosing Hands Holding, Negombo!`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -131,18 +254,17 @@ export function buildOrderWhatsAppMessage(order: Order): string {
 
 export function buildServiceWhatsAppMessage(inquiry: ServiceInquiry): string {
   return [
-    `Hello Hands Holding Engineering Team! 🛠️`,
-    `Service Inquiry Reference: *${inquiry.ticketNumber}*`,
+    `Hello Hands Holding Technical Team! 🛠️`,
+    `Service Request Reference: *${inquiry.ticketNumber}*`,
     ``,
-    `🏢 *Company / Name:* ${inquiry.companyName} (${inquiry.contactPerson})`,
-    `🌍 *Region:* ${inquiry.region}`,
+    `🏢 *Customer / Company:* ${inquiry.companyName} (${inquiry.contactPerson})`,
     `⚙️ *Service:* ${inquiry.serviceType.replace(/_/g, " ")}`,
     `📋 *Request Type:* ${inquiry.requestType.replace(/_/g, " ")}`,
-    `📍 *Project Site:* ${inquiry.projectLocation}`,
-    inquiry.floorsOrCapacity ? `📐 *Specs / Scale:* ${inquiry.floorsOrCapacity}` : "",
+    `📍 *Location:* ${inquiry.projectLocation}`,
+    inquiry.floorsOrCapacity ? `📐 *Specs / Units:* ${inquiry.floorsOrCapacity}` : "",
     `📝 *Details:* ${inquiry.details}`,
     ``,
-    `Please arrange an engineering consultation / quotation.`,
+    `Please arrange an inspection / service quotation.`,
   ]
     .filter(Boolean)
     .join("\n");

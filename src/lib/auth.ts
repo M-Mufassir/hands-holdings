@@ -100,3 +100,29 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   return verifySessionToken(token);
 }
+
+/**
+ * Resolves the live Admin session against the database so role updates take effect immediately.
+ */
+export async function getLiveAdminSession(): Promise<
+  (AdminSessionPayload & { role: "SUPER_ADMIN" | "ADMIN" }) | null
+> {
+  const session = await getAdminSession();
+  if (!session) return null;
+  const { prisma } = await import("./db");
+  const dbUser = await prisma.adminUser.findUnique({
+    where: { id: session.uid },
+    select: { id: true, username: true, role: true },
+  });
+  if (!dbUser) return null;
+  const role = dbUser.role === "SUPER_ADMIN" ? "SUPER_ADMIN" : "ADMIN";
+  return {
+    ...session,
+    username: dbUser.username,
+    role,
+  };
+}
+
+export function isSuperAdmin(session: { role?: string } | null | undefined): boolean {
+  return session?.role === "SUPER_ADMIN";
+}

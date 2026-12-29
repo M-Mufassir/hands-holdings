@@ -72,12 +72,11 @@ export default function ContactPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700">
             <Phone className="h-5 w-5" />
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Direct Hotlines</h3>
+          <h3 className="font-display text-sm font-bold text-[#0d1117]">Order &amp; Service Hotlines</h3>
           <div className="font-mono text-xs text-slate-700 space-y-1">
-            <div>WhatsApp: +94 72 204 2204</div>
+            <div className="font-bold text-emerald-700">Orders WA: 072 202 2402</div>
+            <div className="font-bold text-sky-700">Service WA: 072 204 2204</div>
             <div>Landline: {siteContent.secondaryPhone}</div>
-            <div>Service: {siteContent.servicePhone}</div>
-            <div>Sales: {siteContent.altMobile}</div>
           </div>
         </div>
 
@@ -85,13 +84,13 @@ export default function ContactPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 border border-slate-300 text-slate-900">
             <Mail className="h-5 w-5" />
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Email &amp; Web</h3>
+          <h3 className="font-display text-sm font-bold text-[#0d1117]">Email &amp; Delivery</h3>
           <div className="text-xs text-slate-600 space-y-1">
             <div className="font-semibold text-[#0d1117]">{siteContent.email}</div>
             <div>www.handsholding.lk</div>
             <div className="inline-flex items-center gap-1 text-emerald-700 font-semibold pt-1">
               <Globe2 className="h-3.5 w-3.5" />
-              Sri Lanka · Maldives · U.A.E
+              Negombo HQ • Island-Wide SL Delivery
             </div>
           </div>
         </div>
@@ -220,7 +219,9 @@ export default function ContactPage() {
                 </button>
                 <a
                   href={buildWhatsAppUrl(
-                    siteContent.whatsappNumber,
+                    subject.includes("AC") || subject.includes("Elevator")
+                      ? siteContent.serviceWhatsappNumber || "94722042204"
+                      : siteContent.whatsappNumber,
                     `Hello Hands Holding! (${subject}) ${message || "I would like to speak with your team."}`
                   )}
                   target="_blank"
@@ -228,7 +229,11 @@ export default function ContactPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3.5 text-sm font-bold text-white transition"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp Direct</span>
+                  <span>
+                    {subject.includes("AC") || subject.includes("Elevator")
+                      ? "Service WA (072 204 2204)"
+                      : "Orders WA (072 202 2402)"}
+                  </span>
                 </a>
               </div>
             </form>

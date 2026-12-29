@@ -28,11 +28,12 @@ import {
   estimateDeliveryETA,
   formatLKR,
   getDiscountPercent,
+  isNegomboCodArea,
 } from "@/lib/utils";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
-  const { products, categories, addToCart, siteContent, createOrder } = useStore();
+  const { products, categories, addToCart, siteContent, submitOrder } = useStore();
 
   const product = useMemo(
     () => products.find((p) => p.slug === params.slug),
@@ -49,7 +50,11 @@ export default function ProductDetailPage() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [deliveryDate, setDeliveryDate] = useState("");
-  const [submittedOrderRef, setSubmittedOrderRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedOrder, setSubmittedOrder] = useState<{
+    orderNumber: string;
+    invoiceId?: string;
+  } | null>(null);
 
   if (!product) {
     return (
@@ -90,8 +95,11 @@ export default function ProductDetailPage() {
     siteContent.deliveryRates
   );
 
-  const handleWhatsAppOrder = () => {
-    const order = createOrder({
+  const codAllowed = deliveryMethod === "pickup" || isNegomboCodArea(district);
+
+  const handleWhatsAppOrder = async () => {
+    setSubmitting(true);
+    const res = await submitOrder({
       source: "whatsapp",
       customerName: customerName || "WhatsApp Product Customer",
       phone: phone || "Direct WhatsApp Chat",
@@ -103,10 +111,11 @@ export default function ProductDetailPage() {
       district,
       deliveryMethod,
       deliveryDate: deliveryDate || undefined,
-      paymentMethod: "COD",
+      paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
       items: [
         {
           productId: product.id,
+          itemCode: product.itemCode,
           sku: product.sku,
           name: product.name,
           image: product.images[0],
@@ -119,21 +128,24 @@ export default function ProductDetailPage() {
       deliveryFeeLKR: deliveryFee,
       totalLKR: subtotal + deliveryFee,
     });
+    setSubmitting(false);
 
+    const refNum = res.order?.orderNumber || "Pending";
     const msg = `${buildProductWhatsAppMessage(
       product,
       qty,
       district,
       deliveryMethod
-    )}\n\nOrder Reference: *${order.orderNumber}*`;
+    )}\n\nOrder Reference: *${refNum}*`;
     window.open(buildWhatsAppUrl(siteContent.whatsappNumber, msg), "_blank", "noopener,noreferrer");
-    setSubmittedOrderRef(order.orderNumber);
+    setSubmittedOrder({ orderNumber: refNum, invoiceId: res.invoice?.id });
   };
 
-  const handleExpressOrderSubmit = (e: React.FormEvent) => {
+  const handleExpressOrderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName.trim() || !phone.trim()) return;
-    const order = createOrder({
+    if (!customerName.trim() || !phone.trim() || submitting) return;
+    setSubmitting(true);
+    const res = await submitOrder({
       source: "express",
       customerName: customerName.trim(),
       phone: phone.trim(),
@@ -145,10 +157,11 @@ export default function ProductDetailPage() {
       district,
       deliveryMethod,
       deliveryDate: deliveryDate || undefined,
-      paymentMethod: "COD",
+      paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
       items: [
         {
           productId: product.id,
+          itemCode: product.itemCode,
           sku: product.sku,
           name: product.name,
           image: product.images[0],
@@ -161,8 +174,11 @@ export default function ProductDetailPage() {
       deliveryFeeLKR: deliveryFee,
       totalLKR: subtotal + deliveryFee,
     });
-    setSubmittedOrderRef(order.orderNumber);
-    setShowExpressForm(false);
+    setSubmitting(false);
+    if (res.ok && res.order) {
+      setSubmittedOrder({ orderNumber: res.order.orderNumber, invoiceId: res.invoice?.id });
+      setShowExpressForm(false);
+    }
   };
 
   return (
@@ -240,6 +256,11 @@ export default function ProductDetailPage() {
               <span className="rounded-md bg-red-50 px-2.5 py-1 uppercase tracking-wider text-[#d4181f] font-bold">
                 {product.brand}
               </span>
+              {product.itemCode && (
+                <span className="rounded-md bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-white">
+                  ITEM CODE: {product.itemCode}
+                </span>
+              )}
               <span className="font-mono text-slate-500">SKU: {product.sku}</span>
               <span className="inline-flex items-center gap-1 text-amber-500">
                 <Star className="h-3.5 w-3.5 fill-amber-400" />
@@ -369,21 +390,32 @@ export default function ProductDetailPage() {
 
             <p className="text-xs text-slate-500 flex items-center gap-1.5">
               <Truck className="h-3.5 w-3.5 text-[#d4181f] shrink-0" />
-              <span>{estimateDeliveryETA(district, deliveryMethod)}</span>
+              <span>
+                {estimateDeliveryETA(district, deliveryMethod)} •{" "}
+                <strong className="text-slate-700">COD available in Negombo area only</strong>
+              </span>
             </p>
 
             {/* Order Confirmation Feedback */}
-            {submittedOrderRef && (
+            {submittedOrder && (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-900 space-y-1">
+                <div className="text-xs text-emerald-900 space-y-2">
                   <div className="font-bold text-sm">
-                    Order Request Logged: <span className="font-mono">{submittedOrderRef}</span>
+                    Order Request Logged: <span className="font-mono">{submittedOrder.orderNumber}</span>
                   </div>
                   <p>
-                    Your order has been received by our Negombo dispatch team. We will contact you
-                    shortly to confirm delivery timing.
+                    Your order has been received by our Negombo dispatch team. An invoice (Payment
+                    Pending) has been generated for your records.
                   </p>
+                  {submittedOrder.invoiceId && (
+                    <a
+                      href={`/api/invoices/${submittedOrder.invoiceId}/pdf?download=1`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white"
+                    >
+                      Download Invoice PDF (Payment Pending)
+                    </a>
+                  )}
                 </div>
               </div>
             )}
@@ -395,8 +427,17 @@ export default function ProductDetailPage() {
                 className="rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-3"
               >
                 <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                  Direct Express Order (Sent Instantly to Hands Holding Dispatch)
+                  {codAllowed
+                    ? "Direct Express Order — COD (Negombo Area)"
+                    : "Direct Express Order — Bank Transfer (COD is Negombo Only)"}
                 </div>
+                {!codAllowed && (
+                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    Cash on Delivery is available only in the Negombo area. For {district}, please
+                    use full Checkout to upload your bank/mobile transfer slip, or submit here to
+                    receive a Pending Invoice PDF.
+                  </p>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <input
                     required
@@ -435,9 +476,14 @@ export default function ProductDetailPage() {
                 )}
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] py-3 text-xs font-bold text-white transition cursor-pointer"
+                  disabled={submitting}
+                  className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-3 text-xs font-bold text-white transition cursor-pointer"
                 >
-                  Confirm COD Order • Total {formatLKR(subtotal + deliveryFee)}
+                  {submitting
+                    ? "Placing Order..."
+                    : `${codAllowed ? "Confirm COD Order" : "Confirm Bank Transfer Order"} • Total ${formatLKR(
+                        subtotal + deliveryFee
+                      )}`}
                 </button>
               </form>
             )}

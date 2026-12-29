@@ -14,14 +14,34 @@ import {
   ExternalLink,
   Upload,
   Film,
+  Cpu,
+  ShieldAlert,
+  ArrowUp,
+  ArrowDown,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
-import { GalleryItem, PromoBanner } from "@/lib/types";
+import { BrandIconKey, GalleryItem, MarqueeBrand, PromoBanner } from "@/lib/types";
+
+const BRAND_ICON_OPTIONS: { key: BrandIconKey; label: string }[] = [
+  { key: "arduino", label: "Arduino / STEM" },
+  { key: "esp32", label: "ESP32 / Wi-Fi SoC" },
+  { key: "raspberry", label: "Raspberry Pi / Board" },
+  { key: "chip", label: "Microchip / ST IC" },
+  { key: "sharp", label: "SHARP / Cooling" },
+  { key: "solar", label: "Solar / Green LED" },
+  { key: "led", label: "LED Lighting" },
+  { key: "fan", label: "Ceiling Fan / Motor" },
+  { key: "welder", label: "Welding / Tools" },
+  { key: "meter", label: "Multimeter / Test" },
+  { key: "bolt", label: "Power Supply / Surge" },
+  { key: "sensor", label: "Sensors & Robotics" },
+];
 
 export default function AdminContentPage() {
   const {
     hydrated,
+    isSuperAdmin,
     siteContent,
     updateSiteContent,
     banners,
@@ -34,15 +54,27 @@ export default function AdminContentPage() {
     uploadMedia,
   } = useStore();
 
-  const [tab, setTab] = useState<"hero" | "banners" | "gallery">("hero");
+  const [tab, setTab] = useState<"hero" | "brands" | "banners" | "gallery">("hero");
   const [contentForm, setContentForm] = useState(siteContent);
+  const [brandsDraft, setBrandsDraft] = useState<MarqueeBrand[]>(siteContent.brandMarquee || []);
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [uploadingBanner, setUploadingBanner] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [uploadingBrandIcon, setUploadingBrandIcon] = useState(false);
+
+  const [newBrand, setNewBrand] = useState<Omit<MarqueeBrand, "id">>({
+    name: "",
+    category: "Electronics",
+    iconKey: "chip",
+    customIconUrl: "",
+    accentColor: "#00979D",
+    active: true,
+  });
 
   useEffect(() => {
     if (hydrated) {
       setContentForm(siteContent);
+      setBrandsDraft(siteContent.brandMarquee || []);
     }
   }, [hydrated, siteContent]);
 
@@ -80,7 +112,69 @@ export default function AdminContentPage() {
 
   const handleSaveHero = (e: React.FormEvent) => {
     e.preventDefault();
-    updateSiteContent(contentForm);
+    updateSiteContent({
+      announcementEnabled: contentForm.announcementEnabled,
+      announcementText: contentForm.announcementText,
+      announcementCta: contentForm.announcementCta,
+      announcementLink: contentForm.announcementLink,
+      heroBadge: contentForm.heroBadge,
+      heroTitle: contentForm.heroTitle,
+      heroHighlight: contentForm.heroHighlight,
+      heroSubtitle: contentForm.heroSubtitle,
+      heroPrimaryCta: contentForm.heroPrimaryCta,
+      heroSecondaryCta: contentForm.heroSecondaryCta,
+      heroVideo: contentForm.heroVideo,
+      shopIntroTitle: contentForm.shopIntroTitle,
+      shopIntroBody: contentForm.shopIntroBody,
+    });
+  };
+
+  const handleSaveBrands = () => {
+    updateSiteContent({ brandMarquee: brandsDraft });
+  };
+
+  const handleAddBrand = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newBrand.name.trim()) return;
+    const item: MarqueeBrand = {
+      id: `br-${Date.now()}`,
+      name: newBrand.name.trim(),
+      category: newBrand.category.trim() || "Electronics",
+      iconKey: newBrand.iconKey,
+      customIconUrl: newBrand.customIconUrl || undefined,
+      accentColor: newBrand.accentColor || "#d4181f",
+      active: true,
+    };
+    setBrandsDraft((prev) => [...prev, item]);
+    setNewBrand({
+      name: "",
+      category: "Electronics",
+      iconKey: "chip",
+      customIconUrl: "",
+      accentColor: "#00979D",
+      active: true,
+    });
+  };
+
+  const moveBrand = (idx: number, dir: -1 | 1) => {
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= brandsDraft.length) return;
+    const arr = [...brandsDraft];
+    const [picked] = arr.splice(idx, 1);
+    arr.splice(nextIdx, 0, picked);
+    setBrandsDraft(arr);
+  };
+
+  const handleBrandIconUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingBrandIcon(true);
+    const res = await uploadMedia(file, "brands");
+    if (res?.url) {
+      setNewBrand((prev) => ({ ...prev, customIconUrl: res.url }));
+    }
+    setUploadingBrandIcon(false);
+    e.target.value = "";
   };
 
   const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -156,11 +250,11 @@ export default function AdminContentPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Storefront Content, Video Hero &amp; Banners
+            Storefront Content, Brands Marquee &amp; Banners
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Customize the background video hero headings, announcement bar, promotional banners, and
-            gallery photos.
+            Customize hero video headings, announcement bar, scrolling electronics brands (Arduino,
+            ESP32, etc.), promo banners, and gallery photos.
           </p>
         </div>
         <Link
@@ -173,10 +267,30 @@ export default function AdminContentPage() {
         </Link>
       </div>
 
+      {/* Role Approval Notice */}
+      {!isSuperAdmin && tab !== "gallery" && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
+          <div className="flex items-start gap-2.5">
+            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              <strong>Approval Required (Admin Role):</strong> Hero, Brands Marquee, and Promo
+              Banner changes are queued for <strong>Super Admin Approval</strong> before publishing.
+            </span>
+          </div>
+          <Link
+            href="/admin/approvals"
+            className="shrink-0 rounded-lg bg-amber-900 px-3 py-1.5 text-[11px] font-bold text-white"
+          >
+            View Approvals →
+          </Link>
+        </div>
+      )}
+
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-[#dcdcdc] pb-3">
         {[
           { k: "hero", label: "Hero Video & Announcement", icon: LayoutTemplate },
+          { k: "brands", label: `Electronics Brands (${brandsDraft.length})`, icon: Cpu },
           { k: "banners", label: `Promo Banners (${midBanners.length})`, icon: Megaphone },
           { k: "gallery", label: `Gallery Manager (${gallery.length})`, icon: Camera },
         ].map((t) => (
@@ -200,7 +314,6 @@ export default function AdminContentPage() {
       {tab === "hero" && (
         <form onSubmit={handleSaveHero} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-6 space-y-5">
-            {/* Announcement Bar */}
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -208,7 +321,7 @@ export default function AdminContentPage() {
                     Top Announcement Bar
                   </h2>
                   <p className="text-xs text-[#616161]">
-                    Displayed across the top of every storefront page.
+                    Displayed with high-visibility Order &amp; Service hotlines across every page.
                   </p>
                 </div>
                 <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
@@ -248,7 +361,6 @@ export default function AdminContentPage() {
               </div>
             </div>
 
-            {/* Hero Copy & Video Source */}
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
               <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
                 <Film className="h-4 w-4 text-[#d4181f]" />
@@ -346,7 +458,6 @@ export default function AdminContentPage() {
               </div>
             </div>
 
-            {/* Showroom Story */}
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5">
               <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
                 Shop Introduction Block
@@ -376,7 +487,6 @@ export default function AdminContentPage() {
             </div>
           </div>
 
-          {/* Right: Live Background Video Hero Preview */}
           <div className="lg:col-span-6 space-y-5">
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 sticky top-20">
               <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
@@ -422,14 +532,237 @@ export default function AdminContentPage() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-3 text-xs font-bold text-white transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
-                <span>Save &amp; Publish Storefront Content</span>
+                <span>
+                  {isSuperAdmin
+                    ? "Save & Publish Storefront Content"
+                    : "Submit Content Changes for Approval"}
+                </span>
               </button>
             </div>
           </div>
         </form>
       )}
 
-      {/* TAB 2: PROMOTIONAL BANNERS */}
+      {/* TAB 2: EDITABLE SCROLLING ELECTRONICS BRANDS MARQUEE */}
+      {tab === "brands" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+                  Homepage Scrolling Electronics Brands ({brandsDraft.filter((b) => b.active).length} Active)
+                </h2>
+                <p className="text-xs text-[#616161]">
+                  Reorder, toggle visibility, or remove brands shown in the right-to-left homepage
+                  electronics marquee.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleSaveBrands}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+              >
+                <Save className="h-3.5 w-3.5" />
+                <span>{isSuperAdmin ? "Publish Brands" : "Submit for Approval"}</span>
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {brandsDraft.map((br, idx) => (
+                <div
+                  key={br.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className="h-9 w-9 rounded-lg flex items-center justify-center text-white font-mono text-[10px] font-extrabold shrink-0 overflow-hidden"
+                      style={{ backgroundColor: br.accentColor || "#0d1117" }}
+                    >
+                      {br.customIconUrl ? (
+                        <img
+                          src={br.customIconUrl}
+                          alt={br.name}
+                          className="h-full w-full object-contain bg-white p-1"
+                        />
+                      ) : (
+                        br.name.slice(0, 3).toUpperCase()
+                      )}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-display text-sm font-bold text-[#1a1a1a] truncate">
+                        {br.name}
+                      </div>
+                      <div className="text-[11px] text-[#616161]">
+                        {br.category} • Icon: <span className="font-mono">{br.iconKey}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => moveBrand(idx, -1)}
+                      disabled={idx === 0}
+                      className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                      title="Move up"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveBrand(idx, 1)}
+                      disabled={idx === brandsDraft.length - 1}
+                      className="rounded-lg border border-slate-200 p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                      title="Move down"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setBrandsDraft((prev) =>
+                          prev.map((item) =>
+                            item.id === br.id ? { ...item, active: !item.active } : item
+                          )
+                        )
+                      }
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer ${
+                        br.active
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {br.active ? "Visible" : "Hidden"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setBrandsDraft((prev) => prev.filter((item) => item.id !== br.id))
+                      }
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleAddBrand}
+            className="lg:col-span-5 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit sticky top-20"
+          >
+            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+              <Plus className="h-4 w-4 text-[#d4181f]" />
+              <span>Add Electronics Brand to Marquee</span>
+            </h2>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Brand Name *</label>
+              <input
+                required
+                type="text"
+                value={newBrand.name}
+                onChange={(e) => setNewBrand({ ...newBrand, name: e.target.value })}
+                placeholder="e.g. Espressif ESP32 / Fluke / Omron"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Category Tag</label>
+              <input
+                type="text"
+                value={newBrand.category}
+                onChange={(e) => setNewBrand({ ...newBrand, category: e.target.value })}
+                placeholder="e.g. Wi-Fi & IoT / Microcontrollers"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Built-in Tech Icon</label>
+                <select
+                  value={newBrand.iconKey}
+                  onChange={(e) =>
+                    setNewBrand({ ...newBrand, iconKey: e.target.value as BrandIconKey })
+                  }
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                >
+                  {BRAND_ICON_OPTIONS.map((opt) => (
+                    <option key={opt.key} value={opt.key}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Accent Color</label>
+                <div className="mt-1 flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={newBrand.accentColor}
+                    onChange={(e) => setNewBrand({ ...newBrand, accentColor: e.target.value })}
+                    className="h-9 w-12 rounded border border-[#d4d4d4] p-0.5 cursor-pointer"
+                  />
+                  <input
+                    type="text"
+                    value={newBrand.accentColor}
+                    onChange={(e) => setNewBrand({ ...newBrand, accentColor: e.target.value })}
+                    className="flex-1 rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#303030]">
+                  Or Upload Custom Brand Logo (Optional)
+                </label>
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                  <Upload className="h-3 w-3" />
+                  <span>{uploadingBrandIcon ? "Uploading..." : "Upload Icon"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingBrandIcon}
+                    onChange={handleBrandIconUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              {newBrand.customIconUrl && (
+                <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
+                  <img
+                    src={newBrand.customIconUrl}
+                    alt="Uploaded icon"
+                    className="h-8 w-8 rounded object-contain bg-white p-0.5"
+                  />
+                  <span className="font-mono text-[10px] text-slate-500 truncate flex-1">
+                    {newBrand.customIconUrl}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNewBrand({ ...newBrand, customIconUrl: "" })}
+                    className="text-[11px] font-bold text-red-600 cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+            >
+              + Add to List (Click &ldquo;{isSuperAdmin ? "Publish Brands" : "Submit for Approval"}&rdquo; to Save)
+            </button>
+          </form>
+        </div>
+      )}
+
+      {/* TAB 3: PROMOTIONAL BANNERS */}
       {tab === "banners" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
@@ -503,7 +836,7 @@ export default function AdminContentPage() {
                 type="text"
                 value={newBanner.title}
                 onChange={(e) => setNewBanner({ ...newBanner, title: e.target.value })}
-                placeholder="e.g. Solar Lighting Festive Clearance"
+                placeholder="e.g. Solar Lighting Special Clearance"
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>
@@ -535,7 +868,7 @@ export default function AdminContentPage() {
                 >
                   <option value="/shop">Shop Catalog</option>
                   <option value="/offers">Special Offers</option>
-                  <option value="/services">Engineering Services</option>
+                  <option value="/services">AC &amp; Lift Services</option>
                   <option value="/contact">Contact Showroom</option>
                 </select>
               </div>
@@ -578,13 +911,13 @@ export default function AdminContentPage() {
               type="submit"
               className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
-              Publish Banner Live
+              {isSuperAdmin ? "Publish Banner Live" : "Submit Banner for Approval"}
             </button>
           </form>
         </div>
       )}
 
-      {/* TAB 3: GALLERY MANAGER */}
+      {/* TAB 4: GALLERY MANAGER */}
       {tab === "gallery" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -631,7 +964,7 @@ export default function AdminContentPage() {
                 type="text"
                 value={newGallery.title}
                 onChange={(e) => setNewGallery({ ...newGallery, title: e.target.value })}
-                placeholder="e.g. Negombo Hotel Elevator Handover"
+                placeholder="e.g. Negombo Showroom Robotics Counter"
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
               />
             </div>

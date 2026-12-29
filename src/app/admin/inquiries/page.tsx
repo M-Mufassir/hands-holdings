@@ -74,11 +74,11 @@ export default function AdminInquiriesPage() {
     <div className="space-y-5">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-          B2B Engineering &amp; AC Service Leads
+          AC Service, Lift &amp; Customer Requests
         </h1>
         <p className="text-xs sm:text-sm text-[#616161]">
-          All elevator, escalator, car parking, AC repair, and contact form inquiries arrive here
-          automatically.
+          All Negombo &amp; island-wide AC repair, elevator service, and contact form inquiries
+          arrive here automatically.
         </p>
       </div>
 
@@ -100,16 +100,11 @@ export default function AdminInquiriesPage() {
               </button>
             ))}
 
-            <select
-              value={regionFilter}
-              onChange={(e) => setRegionFilter(e.target.value)}
-              className="rounded-lg border border-[#d4d4d4] bg-[#fafafa] px-2.5 py-1.5 text-xs font-semibold"
-            >
-              <option value="all">All Regions</option>
-              <option value="Sri Lanka">Sri Lanka</option>
-              <option value="Maldives">Maldives</option>
-              <option value="U.A.E">U.A.E</option>
-            </select>
+            <button
+              type="button"
+              onClick={() => setRegionFilter("all")}
+              className="hidden"
+            />
           </div>
 
           <div className="relative w-full lg:w-64">

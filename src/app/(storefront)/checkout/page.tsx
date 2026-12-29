@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Truck,
@@ -13,9 +13,17 @@ import {
   ArrowLeft,
   ShieldCheck,
   ShoppingBag,
+  Upload,
+  FileText,
+  Download,
+  Lock,
+  AlertCircle,
+  X,
+  Image as ImageIcon,
+  Loader2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { Order, PaymentMethod } from "@/lib/types";
+import { Invoice, Order, PaymentMethod } from "@/lib/types";
 import {
   SRI_LANKA_DISTRICTS,
   buildOrderWhatsAppMessage,
@@ -23,6 +31,7 @@ import {
   calculateDeliveryFee,
   estimateDeliveryETA,
   formatLKR,
+  isNegomboCodArea,
 } from "@/lib/utils";
 
 export default function CheckoutPage() {
@@ -31,7 +40,8 @@ export default function CheckoutPage() {
     products,
     cartSubtotal,
     siteContent,
-    createOrder,
+    submitOrder,
+    uploadPaymentReceipt,
     clearCart,
   } = useStore();
 
@@ -44,9 +54,24 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState("");
   const [deliveryDate, setDeliveryDate] = useState("");
   const [deliveryNotes, setDeliveryNotes] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("COD");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("BANK_TRANSFER");
   const [bankRef, setBankRef] = useState("");
+  const [receiptUrl, setReceiptUrl] = useState("");
+  const [receiptKind, setReceiptKind] = useState<"image" | "pdf" | null>(null);
+  const [uploadingReceipt, setUploadingReceipt] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [placedInvoice, setPlacedInvoice] = useState<Invoice | null>(null);
+
+  const codAvailable = deliveryMethod === "pickup" || isNegomboCodArea(district);
+
+  // Automatically switch away from COD if user chooses a district outside Negombo
+  useEffect(() => {
+    if (!codAvailable && paymentMethod === "COD") {
+      setPaymentMethod("BANK_TRANSFER");
+    }
+  }, [codAvailable, paymentMethod]);
 
   const cartDetails = cart
     .map((item) => {
@@ -63,11 +88,38 @@ export default function CheckoutPage() {
   );
   const grandTotal = cartSubtotal + finalDeliveryFee;
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (cartDetails.length === 0) return;
+  const handleReceiptFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingReceipt(true);
+    setErrorMsg("");
+    const uploaded = await uploadPaymentReceipt(file);
+    setUploadingReceipt(false);
+    if (uploaded) {
+      setReceiptUrl(uploaded.url);
+      setReceiptKind(uploaded.kind);
+    }
+    e.target.value = "";
+  };
 
-    const order = createOrder({
+  const handlePlaceOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (cartDetails.length === 0 || submitting) return;
+
+    if (paymentMethod === "CARD") {
+      setErrorMsg("Online Card Payment is coming soon. Please select Bank/Mobile Transfer or COD (Negombo area only).");
+      return;
+    }
+
+    if (deliveryMethod === "delivery" && paymentMethod === "COD" && !codAvailable) {
+      setErrorMsg("Cash on Delivery (COD) is available only in the Negombo area.");
+      return;
+    }
+
+    setSubmitting(true);
+    setErrorMsg("");
+
+    const result = await submitOrder({
       source: "storefront",
       customerName: customerName.trim(),
       phone: phone.trim(),
@@ -84,20 +136,20 @@ export default function CheckoutPage() {
         [
           deliveryNotes.trim(),
           paymentMethod === "BANK_TRANSFER" && bankRef.trim()
-            ? `Bank Transfer Ref: ${bankRef.trim()}`
+            ? `Bank/Mobile Ref: ${bankRef.trim()}`
             : "",
         ]
           .filter(Boolean)
           .join(" | ") || undefined,
       paymentMethod,
       paymentStatus:
-        paymentMethod === "CARD"
-          ? "paid"
-          : paymentMethod === "BANK_TRANSFER" && bankRef.trim()
+        paymentMethod === "BANK_TRANSFER" && (receiptUrl || bankRef.trim())
           ? "slip_uploaded"
           : "pending",
+      paymentReceiptUrl: paymentMethod === "BANK_TRANSFER" && receiptUrl ? receiptUrl : undefined,
       items: cartDetails.map((c) => ({
         productId: c.product.id,
+        itemCode: c.product.itemCode,
         sku: c.product.sku,
         name: c.product.name,
         image: c.product.images[0],
@@ -110,32 +162,68 @@ export default function CheckoutPage() {
       totalLKR: grandTotal,
     });
 
+    setSubmitting(false);
+
+    if (!result.ok || !result.order) {
+      setErrorMsg(result.error || "Unable to complete order. Please verify details and retry.");
+      return;
+    }
+
     clearCart();
-    setPlacedOrder(order);
+    setPlacedOrder(result.order);
+    setPlacedInvoice(result.invoice || null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   if (placedOrder) {
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
     const waHref = buildWhatsAppUrl(
       siteContent.whatsappNumber,
-      buildOrderWhatsAppMessage(placedOrder)
+      buildOrderWhatsAppMessage(placedOrder, origin)
     );
+    const invoiceId = placedInvoice?.id || placedOrder.invoiceId;
+    const invoiceNumber = placedInvoice?.invoiceNumber || placedOrder.invoiceNumber;
+    const statusBanner =
+      placedOrder.paymentStatus === "slip_uploaded"
+        ? {
+            label: "PENDING VERIFICATION",
+            cls: "bg-amber-50 text-amber-800 border-amber-200",
+            note: "Your transfer receipt has been submitted to our Admin team for verification. Once confirmed, we will dispatch your order and issue a PAID invoice.",
+          }
+        : {
+            label: "PAYMENT PENDING",
+            cls: "bg-red-50 text-[#b91c1c] border-red-200",
+            note:
+              placedOrder.paymentMethod === "BANK_TRANSFER"
+                ? "Please complete your bank/mobile transfer and send the receipt via WhatsApp (072 202 2402) for fast verification."
+                : "Cash on Delivery confirmed for Negombo area. Please keep the exact total ready upon arrival.",
+          };
+
     return (
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-12 sm:py-16">
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-10 shadow-lg text-center">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-lg text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
             <CheckCircle2 className="h-9 w-9" />
           </div>
-          <span className="mt-4 inline-block rounded-full bg-emerald-50 px-3 py-1 font-mono text-xs font-bold text-emerald-700">
-            ORDER CONFIRMED • {placedOrder.orderNumber}
-          </span>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 font-mono text-xs font-bold text-emerald-700">
+              ORDER #{placedOrder.orderNumber}
+            </span>
+            {invoiceNumber && (
+              <span className="inline-block rounded-full bg-slate-100 border border-slate-200 px-3 py-1 font-mono text-xs font-bold text-slate-800">
+                INVOICE #{invoiceNumber}
+              </span>
+            )}
+            <span className={`inline-block rounded-full border px-3 py-1 font-mono text-xs font-bold ${statusBanner.cls}`}>
+              {statusBanner.label}
+            </span>
+          </div>
+
           <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
             Thank You, {placedOrder.customerName}!
           </h1>
-          <p className="mt-2 text-sm text-slate-600 max-w-lg mx-auto">
-            Your order has been received by Hands Holding Dispatch. Our Negombo team will reach out
-            on <strong className="font-mono text-[#0d1117]">{placedOrder.phone}</strong> to finalize
-            delivery.
+          <p className="mt-2 text-sm text-slate-600 max-w-xl mx-auto">
+            {statusBanner.note}
           </p>
 
           <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left space-y-3 text-xs sm:text-sm">
@@ -144,23 +232,29 @@ export default function CheckoutPage() {
                 <div className="text-[11px] font-bold uppercase text-slate-400">Fulfillment</div>
                 <div className="font-semibold text-[#0d1117] mt-0.5">
                   {placedOrder.deliveryMethod === "pickup"
-                    ? "Negombo Showroom Pickup"
+                    ? "Negombo Showroom Pickup (Free)"
                     : `${placedOrder.address}, ${placedOrder.city} (${placedOrder.district})`}
                 </div>
               </div>
               <div>
                 <div className="text-[11px] font-bold uppercase text-slate-400">Payment Method</div>
                 <div className="font-semibold text-[#0d1117] mt-0.5">
-                  {placedOrder.paymentMethod.replace("_", " ")} •{" "}
-                  <span className="uppercase text-emerald-700">{placedOrder.paymentStatus}</span>
+                  {placedOrder.paymentMethod === "BANK_TRANSFER"
+                    ? "Online Bank / Mobile Transfer"
+                    : "Cash on Delivery (Negombo Area)"}
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              {placedOrder.items.map((item) => (
-                <div key={item.productId} className="flex justify-between gap-2">
+              {placedOrder.items.map((item, idx) => (
+                <div key={`${item.productId}-${idx}`} className="flex justify-between gap-2">
                   <span className="text-slate-700">
+                    {item.itemCode && (
+                      <span className="mr-1.5 rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                        #{item.itemCode}
+                      </span>
+                    )}
                     {item.name} × <strong className="font-mono">{item.quantity}</strong>
                   </span>
                   <span className="font-mono font-semibold text-[#0d1117] shrink-0">
@@ -170,13 +264,53 @@ export default function CheckoutPage() {
               ))}
             </div>
 
+            <div className="border-t border-slate-200 pt-2.5 space-y-1 text-xs">
+              <div className="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span className="font-mono">{formatLKR(placedOrder.subtotalLKR)}</span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>Delivery Charge</span>
+                <span className="font-mono">
+                  {placedOrder.deliveryFeeLKR === 0 ? "Rs. 0 (Pickup)" : formatLKR(placedOrder.deliveryFeeLKR)}
+                </span>
+              </div>
+            </div>
+
             <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0d1117]">
               <span>Grand Total</span>
               <span className="font-mono text-lg">{formatLKR(placedOrder.totalLKR)}</span>
             </div>
+
+            {placedOrder.paymentReceiptUrl && (
+              <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                  <CheckCircle2 className="h-4 w-4" />
+                  Payment Receipt Uploaded for Admin Verification
+                </span>
+                <a
+                  href={placedOrder.paymentReceiptUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold text-[#d4181f] underline"
+                >
+                  View Receipt
+                </a>
+              </div>
+            )}
           </div>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+          {/* Action Buttons: Download Invoice PDF + WhatsApp Dispatch */}
+          <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            {invoiceId && (
+              <a
+                href={`/api/invoices/${invoiceId}/pdf?download=1`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download Invoice PDF ({statusBanner.label})</span>
+              </a>
+            )}
             <a
               href={waHref}
               target="_blank"
@@ -184,7 +318,7 @@ export default function CheckoutPage() {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-6 py-3.5 text-sm font-bold text-white transition"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Send Receipt on WhatsApp</span>
+              <span>Send Order &amp; Receipt on WhatsApp</span>
             </a>
             <Link
               href="/shop"
@@ -231,6 +365,13 @@ export default function CheckoutPage() {
       <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117] mb-7">
         Checkout &amp; Delivery Arrangement
       </h1>
+
+      {errorMsg && (
+        <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+          <AlertCircle className="h-5 w-5 text-[#d4181f] shrink-0 mt-0.5" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
 
       <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Customer, Delivery, Payment */}
@@ -306,7 +447,9 @@ export default function CheckoutPage() {
                 <div>
                   <div className="text-sm font-bold text-[#0d1117]">Island-Wide Delivery</div>
                   <div className="text-xs text-slate-500 mt-0.5">
-                    Doorstep delivery across all 25 districts
+                    Negombo {formatLKR(siteContent.deliveryRates.negombo)} • Colombo{" "}
+                    {formatLKR(siteContent.deliveryRates.colombo)} • Island-Wide{" "}
+                    {formatLKR(siteContent.deliveryRates.islandWide)}
                   </div>
                 </div>
               </button>
@@ -323,7 +466,7 @@ export default function CheckoutPage() {
                 <div>
                   <div className="text-sm font-bold text-[#0d1117]">Negombo Store Pickup</div>
                   <div className="text-xs text-slate-500 mt-0.5">
-                    FREE • 156/A Mirigama Rd, Deen Junction
+                    Rs. 0 • 156/A Mirigama Rd, Deen Junction
                   </div>
                 </div>
               </button>
@@ -401,11 +544,16 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600">
-                  Estimated Dispatch:{" "}
-                  <strong className="text-[#0d1117]">
-                    {estimateDeliveryETA(district, deliveryMethod)}
-                  </strong>
+                <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    Estimated Dispatch:{" "}
+                    <strong className="text-[#0d1117]">
+                      {estimateDeliveryETA(district, deliveryMethod)}
+                    </strong>
+                  </span>
+                  <span className="font-mono font-bold text-[#d4181f]">
+                    Delivery Fee: {formatLKR(finalDeliveryFee)}
+                  </span>
                 </div>
               </div>
             ) : (
@@ -427,63 +575,212 @@ export default function CheckoutPage() {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {[
-                {
-                  id: "COD" as const,
-                  title: "Cash on Delivery",
-                  desc: "Pay cash at doorstep",
-                  icon: Banknote,
-                },
-                {
-                  id: "BANK_TRANSFER" as const,
-                  title: "Bank Deposit",
-                  desc: "Commercial Bank",
-                  icon: Building,
-                },
-                {
-                  id: "CARD" as const,
-                  title: "Card / PayHere",
-                  desc: "Visa & Mastercard",
-                  icon: CreditCard,
-                },
-              ].map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setPaymentMethod(m.id)}
-                  className={`flex flex-col items-start rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
-                    paymentMethod === m.id
-                      ? "border-[#0d1117] bg-slate-50"
-                      : "border-slate-200 hover:border-slate-300"
+              {/* Online Bank / Mobile Transfer */}
+              <button
+                type="button"
+                onClick={() => setPaymentMethod("BANK_TRANSFER")}
+                className={`relative flex flex-col items-start rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
+                  paymentMethod === "BANK_TRANSFER"
+                    ? "border-[#0d1117] bg-slate-50 shadow-xs"
+                    : "border-slate-200 hover:border-slate-300"
+                }`}
+              >
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-800">
+                  Island-Wide
+                </span>
+                <Building className="h-5 w-5 text-[#d4181f] mb-2" />
+                <div className="text-sm font-bold text-[#0d1117]">Bank / Mobile Pay</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
+                  Transfer &amp; upload receipt for verification
+                </div>
+              </button>
+
+              {/* Cash on Delivery — Strictly Negombo Only */}
+              <button
+                type="button"
+                disabled={!codAvailable}
+                onClick={() => codAvailable && setPaymentMethod("COD")}
+                className={`relative flex flex-col items-start rounded-2xl border-2 p-4 text-left transition ${
+                  !codAvailable
+                    ? "border-slate-200 bg-slate-100/80 opacity-65 cursor-not-allowed"
+                    : paymentMethod === "COD"
+                    ? "border-[#0d1117] bg-slate-50 shadow-xs cursor-pointer"
+                    : "border-slate-200 hover:border-slate-300 cursor-pointer"
+                }`}
+              >
+                <span
+                  className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase ${
+                    codAvailable
+                      ? "bg-amber-100 text-amber-800"
+                      : "bg-red-100 text-red-700"
                   }`}
                 >
-                  <m.icon className="h-5 w-5 text-[#d4181f] mb-2" />
-                  <div className="text-sm font-bold text-[#0d1117]">{m.title}</div>
-                  <div className="text-xs text-slate-500">{m.desc}</div>
-                </button>
-              ))}
+                  Negombo Only
+                </span>
+                <Banknote className="h-5 w-5 text-[#d4181f] mb-2" />
+                <div className="text-sm font-bold text-[#0d1117]">Cash on Delivery</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">
+                  {codAvailable
+                    ? "COD available in Negombo area"
+                    : "COD available only in Negombo area"}
+                </div>
+              </button>
+
+              {/* Card Payment — Disabled Coming Soon */}
+              <div
+                aria-disabled="true"
+                className="relative flex flex-col items-start rounded-2xl border-2 border-dashed border-slate-200 bg-slate-100/70 p-4 text-left opacity-70 select-none cursor-not-allowed"
+              >
+                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-slate-800 px-2 py-0.5 text-[9px] font-extrabold uppercase text-white">
+                  <Lock className="h-2.5 w-2.5" />
+                  Coming Soon
+                </span>
+                <CreditCard className="h-5 w-5 text-slate-400 mb-2" />
+                <div className="text-sm font-bold text-slate-500">Card Payment</div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  Visa / Mastercard online gateway coming soon
+                </div>
+              </div>
             </div>
 
+            {!codAvailable && deliveryMethod === "delivery" && (
+              <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+                <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+                <span>
+                  <strong>Notice:</strong> Cash on Delivery (COD) is available{" "}
+                  <strong>only in the Negombo area</strong>. For{" "}
+                  <strong>{district}</strong>, please pay via Online Bank / Mobile Banking and
+                  upload your payment receipt below.
+                </span>
+              </div>
+            )}
+
             {paymentMethod === "BANK_TRANSFER" && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3 text-xs">
-                <div className="font-bold text-[#0d1117]">
-                  Direct Bank Deposit Account Details
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4 text-xs">
+                <div>
+                  <div className="font-bold text-[#0d1117] text-sm">
+                    Online Bank &amp; Mobile Transfer Details
+                  </div>
+                  <p className="text-slate-500 mt-0.5">
+                    Transfer <strong>{formatLKR(grandTotal)}</strong> via Online Banking, FriMi,
+                    Genie, or Bank Deposit, then upload your payment receipt below (and optionally
+                    share via WhatsApp <strong>072 202 2402</strong>) for instant Admin verification.
+                  </p>
                 </div>
-                <div className="grid grid-cols-2 gap-2 font-mono text-slate-700">
-                  <div>Bank: {siteContent.bankDetails.bankName}</div>
-                  <div>Branch: {siteContent.bankDetails.branch}</div>
-                  <div>Name: {siteContent.bankDetails.accountName}</div>
-                  <div className="font-bold text-[#0d1117]">
-                    A/C: {siteContent.bankDetails.accountNumber}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-white border border-slate-200 p-3.5 font-mono text-slate-700">
+                  <div>
+                    <span className="text-slate-400 font-sans text-[11px] block">Bank</span>
+                    <strong>{siteContent.bankDetails.bankName}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 font-sans text-[11px] block">Branch</span>
+                    <strong>{siteContent.bankDetails.branch}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 font-sans text-[11px] block">Account Name</span>
+                    <strong>{siteContent.bankDetails.accountName}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 font-sans text-[11px] block">Account Number</span>
+                    <strong className="text-[#d4181f] text-sm">
+                      {siteContent.bankDetails.accountNumber}
+                    </strong>
                   </div>
                 </div>
-                <input
-                  type="text"
-                  value={bankRef}
-                  onChange={(e) => setBankRef(e.target.value)}
-                  placeholder="Optional: Paste Transfer Reference / Slip Number"
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-[#0d1117] focus:outline-none"
-                />
+
+                {/* Upload Payment Slip / Screenshot */}
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold text-[#0d1117]">
+                    Upload Payment Receipt / Transfer Slip (JPG, PNG, WebP or PDF)
+                  </label>
+                  {receiptUrl ? (
+                    <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {receiptKind === "pdf" ? (
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#d4181f]">
+                            <FileText className="h-6 w-6" />
+                          </div>
+                        ) : (
+                          <img
+                            src={receiptUrl}
+                            alt="Uploaded payment receipt"
+                            className="h-12 w-12 shrink-0 rounded-lg object-cover border border-emerald-300 bg-white"
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-bold text-emerald-900 flex items-center gap-1">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                            Receipt Attached — Ready for Admin Verification
+                          </div>
+                          <a
+                            href={receiptUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-emerald-700 underline truncate block"
+                          >
+                            Preview Uploaded Slip
+                          </a>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReceiptUrl("");
+                          setReceiptKind(null);
+                        }}
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-white hover:text-red-600 cursor-pointer"
+                        title="Remove receipt"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-[#d4181f] hover:bg-red-50/20 px-4 py-5 text-center transition cursor-pointer">
+                      {uploadingReceipt ? (
+                        <>
+                          <Loader2 className="h-6 w-6 animate-spin text-[#d4181f]" />
+                          <span className="font-semibold text-slate-700">
+                            Uploading &amp; securing payment slip...
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-[#d4181f]">
+                            <Upload className="h-5 w-5" />
+                          </div>
+                          <div className="font-bold text-slate-800">
+                            Click to Upload Bank / Mobile Transfer Screenshot or PDF
+                          </div>
+                          <div className="text-[11px] text-slate-500 flex items-center gap-1">
+                            <ImageIcon className="h-3.5 w-3.5" />
+                            Sent securely to Hands Holding Admin Panel &amp; WhatsApp confirmation
+                          </div>
+                        </>
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*,.pdf"
+                        onChange={handleReceiptFileChange}
+                        className="hidden"
+                        disabled={uploadingReceipt}
+                      />
+                    </label>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                    Transfer Reference Number (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={bankRef}
+                    onChange={(e) => setBankRef(e.target.value)}
+                    placeholder="e.g. FT2612345678 / Mobile Banking Ref"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-[#0d1117] focus:outline-none"
+                  />
+                </div>
               </div>
             )}
           </div>
@@ -511,7 +808,14 @@ export default function CheckoutPage() {
                     <div className="text-xs font-bold text-[#0d1117] line-clamp-1">
                       {product.name}
                     </div>
-                    <div className="font-mono text-[11px] text-slate-400">{product.sku}</div>
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+                      {product.itemCode && (
+                        <span className="rounded bg-slate-900 px-1 py-0.2 text-[9px] font-bold text-white">
+                          #{product.itemCode}
+                        </span>
+                      )}
+                      <span>{product.sku}</span>
+                    </div>
                   </div>
                   <div className="font-mono text-xs font-bold text-[#0d1117] shrink-0">
                     {formatLKR(product.priceLKR * quantity)}
@@ -523,16 +827,20 @@ export default function CheckoutPage() {
             {/* Totals */}
             <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
               <div className="flex justify-between text-slate-600">
-                <span>Subtotal</span>
+                <span>Items Subtotal</span>
                 <span className="font-mono font-semibold text-[#0d1117]">
                   {formatLKR(cartSubtotal)}
                 </span>
               </div>
               <div className="flex justify-between text-slate-600">
-                <span>Delivery Fee</span>
+                <span>
+                  {deliveryMethod === "pickup"
+                    ? "Negombo Showroom Pickup"
+                    : `Delivery Charge (${district.split(" / ")[0]})`}
+                </span>
                 <span className="font-mono font-semibold text-[#0d1117]">
                   {finalDeliveryFee === 0 ? (
-                    <span className="text-emerald-600 font-bold">FREE</span>
+                    <span className="text-emerald-600 font-bold">Rs. 0</span>
                   ) : (
                     formatLKR(finalDeliveryFee)
                   )}
@@ -546,14 +854,25 @@ export default function CheckoutPage() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
+              disabled={submitting || uploadingReceipt}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
             >
-              Confirm Order &amp; Arrange Delivery
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Confirming Order &amp; Generating Invoice PDF...</span>
+                </>
+              ) : (
+                <span>Place Order &amp; Generate Invoice PDF</span>
+              )}
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Fast Negombo Dispatch • Genuine Hands Holding Warranty</span>
+            <div className="space-y-1.5 text-[11px] text-slate-500 text-center">
+              <div className="flex items-center justify-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>Auto Invoice PDF generated (Payment Pending until verified)</span>
+              </div>
+              <div>COD available in Negombo only • Island-wide Bank/Mobile Transfer</div>
             </div>
           </div>
         </div>

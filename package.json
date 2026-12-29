@@ -8,12 +8,17 @@
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",
+    "db:push:turso": "tsx scripts/push-turso-schema.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
+    "media:optimize-static": "tsx scripts/optimize-static-images.ts",
     "admin:reset-password": "tsx scripts/reset-admin-password.ts"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@prisma/adapter-libsql": "^6.19.3",
     "@prisma/client": "^6.19.3",
+    "dotenv": "^18.0.10",
     "lucide-react": "^0.469.0",
     "next": "^15.1.6",
     "react": "^19.0.0",

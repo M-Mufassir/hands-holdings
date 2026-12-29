@@ -18,8 +18,10 @@ export function HeroVideoCanvas({
   posterUrl = "/videos/hero-poster.webp",
   paused = false,
 }: HeroVideoCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoReady, setVideoReady] = useState(false);
+  const [inView, setInView] = useState(true);
   const [mode, setMode] = useState<"pending" | "desktop" | "mobile" | "poster_only">("pending");
 
   const isDefaultHero = !customVideoUrl || customVideoUrl === "/videos/hero-bg.mp4";
@@ -45,19 +47,31 @@ export function HeroVideoCanvas({
     setMode(isSmallOrSlow ? "mobile" : "desktop");
   }, []);
 
+  // Automatically pause hero video when scrolled out of viewport (saves mobile battery & CPU)
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   useEffect(() => {
     const v = videoRef.current;
     if (!v || mode === "pending" || mode === "poster_only") return;
-    if (paused) {
+    if (paused || !inView) {
       v.pause();
     } else {
       v.play().catch(() => {});
     }
-  }, [paused, mode]);
+  }, [paused, inView, mode]);
 
   return (
-    <div className="absolute inset-0 h-full w-full overflow-hidden bg-[#090c11]">
-      {/* Layer 1: Exact Frame-1 WebP Poster (~35 KB) — Paints Instantly at 0ms (Zero Flash!) */}
+    <div ref={containerRef} className="absolute inset-0 h-full w-full overflow-hidden bg-[#090c11]">
+      {/* Layer 1: Exact Frame-1 WebP Poster (36 KB) — Paints Instantly at 0ms */}
       <img
         src={posterUrl}
         alt=""
@@ -77,7 +91,7 @@ export function HeroVideoCanvas({
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           onLoadedData={() => setVideoReady(true)}
           onPlaying={() => setVideoReady(true)}
           className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.01] transition-opacity duration-500 ${

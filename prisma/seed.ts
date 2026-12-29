@@ -1,7 +1,11 @@
-import { PrismaClient } from "@prisma/client";
+import "dotenv/config";
+import { createPrismaClient, isTursoConfigured } from "../src/lib/db";
 import { hashPassword } from "../src/lib/auth";
 import {
+  DEPRECATED_CATEGORY_IDS,
+  DEPRECATED_PRODUCT_IDS,
   INITIAL_BANNERS,
+  INITIAL_BRAND_MARQUEE,
   INITIAL_CATEGORIES,
   INITIAL_CHRISTMAS_POPUP,
   INITIAL_GALLERY,
@@ -10,13 +14,34 @@ import {
   INITIAL_PRODUCTS,
   INITIAL_SITE_CONTENT,
 } from "../src/lib/seed-data";
+import { normalizePhoneNumber } from "../src/lib/utils";
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 async function main() {
-  console.log("Seeding Hands Holding SQLite database...");
+  console.log(
+    `Seeding Hands Holding database (${
+      isTursoConfigured() ? "Turso Cloud libSQL" : "Local SQLite"
+    })...`
+  );
 
-  // 1. Admin Account (Admin / Admin123) — only creates if not present so custom password isn't overwritten
+  // 1. Admin & Super Admin Accounts (passwords preserved if already created)
+  const existingSuper = await prisma.adminUser.findUnique({
+    where: { username: "SuperAdmin" },
+  });
+  if (!existingSuper) {
+    await prisma.adminUser.create({
+      data: {
+        username: "SuperAdmin",
+        passwordHash: hashPassword("SuperAdmin123"),
+        role: "SUPER_ADMIN",
+      },
+    });
+    console.log("  ✓ Seeded SuperAdmin user (role: SUPER_ADMIN)");
+  } else {
+    console.log("  • SuperAdmin user already exists (password preserved)");
+  }
+
   const existingAdmin = await prisma.adminUser.findUnique({
     where: { username: "Admin" },
   });
@@ -25,15 +50,29 @@ async function main() {
       data: {
         username: "Admin",
         passwordHash: hashPassword("Admin123"),
-        role: "SUPER_ADMIN",
+        role: "ADMIN",
       },
     });
-    console.log("  ✓ Seeded default Admin user");
+    console.log("  ✓ Seeded Admin user (role: ADMIN)");
+  } else if (existingAdmin.role !== "ADMIN") {
+    await prisma.adminUser.update({
+      where: { username: "Admin" },
+      data: { role: "ADMIN" },
+    });
+    console.log("  ✓ Updated Admin user role to ADMIN (password preserved)");
   } else {
     console.log("  • Admin user already exists (password preserved)");
   }
 
-  // 2. Categories
+  // 2. Remove deprecated grouped placeholder categories & products
+  await prisma.product.deleteMany({
+    where: { id: { in: DEPRECATED_PRODUCT_IDS } },
+  });
+  await prisma.category.deleteMany({
+    where: { id: { in: DEPRECATED_CATEGORY_IDS } },
+  });
+
+  // 3. Categories (8 authentic departments)
   for (let i = 0; i < INITIAL_CATEGORIES.length; i++) {
     const cat = INITIAL_CATEGORIES[i];
     await prisma.category.upsert({
@@ -61,13 +100,19 @@ async function main() {
   }
   console.log(`  ✓ Seeded ${INITIAL_CATEGORIES.length} categories`);
 
-  // 3. Products
+  // 4. Products (10 flagship + 96 official Arduino Education Catalogue 2026 products = 106 real SKUs)
   for (const prod of INITIAL_PRODUCTS) {
     await prisma.product.upsert({
       where: { id: prod.id },
-      update: {},
+      update: {
+        itemCode: prod.itemCode,
+        categorySlug: prod.categorySlug,
+        imagesJson: JSON.stringify(prod.images),
+        specsJson: JSON.stringify(prod.specs),
+      },
       create: {
         id: prod.id,
+        itemCode: prod.itemCode,
         sku: prod.sku,
         name: prod.name,
         slug: prod.slug,
@@ -92,17 +137,45 @@ async function main() {
       },
     });
   }
-  console.log(`  ✓ Seeded ${INITIAL_PRODUCTS.length} products`);
+  console.log(`  ✓ Seeded ${INITIAL_PRODUCTS.length} authentic item-coded products`);
 
-  // 4. Orders & Order Items
-  for (const ord of INITIAL_ORDERS) {
-    const exists = await prisma.order.findUnique({ where: { id: ord.id } });
-    if (!exists) {
+  // 5. Orders, Customers CRM & Linked Invoices
+  for (let idx = 0; idx < INITIAL_ORDERS.length; idx++) {
+    const ord = INITIAL_ORDERS[idx];
+    const normPhone = normalizePhoneNumber(ord.phone);
+
+    const customer = await prisma.customer.upsert({
+      where: { normalizedPhone: normPhone },
+      update: {
+        name: ord.customerName,
+        phone: ord.phone,
+        email: ord.email ?? undefined,
+        address: ord.address,
+        city: ord.city,
+        district: ord.district,
+      },
+      create: {
+        name: ord.customerName,
+        phone: ord.phone,
+        normalizedPhone: normPhone,
+        email: ord.email ?? null,
+        address: ord.address,
+        city: ord.city,
+        district: ord.district,
+        totalOrders: 1,
+        totalSpentLKR: ord.totalLKR,
+        lastOrderAt: new Date(ord.createdAt),
+      },
+    });
+
+    const existingOrder = await prisma.order.findUnique({ where: { id: ord.id } });
+    if (!existingOrder) {
       await prisma.order.create({
         data: {
           id: ord.id,
           orderNumber: ord.orderNumber,
           source: ord.source,
+          customerId: customer.id,
           customerName: ord.customerName,
           phone: ord.phone,
           email: ord.email ?? null,
@@ -127,6 +200,7 @@ async function main() {
           items: {
             create: ord.items.map((item) => ({
               productId: item.productId,
+              itemCode: item.itemCode || "",
               sku: item.sku,
               name: item.name,
               image: item.image,
@@ -136,11 +210,61 @@ async function main() {
           },
         },
       });
+    } else {
+      await prisma.order.update({
+        where: { id: ord.id },
+        data: {
+          customerId: customer.id,
+          paymentMethod: ord.paymentMethod,
+          deliveryFeeLKR: ord.deliveryFeeLKR,
+          totalLKR: ord.totalLKR,
+        },
+      });
+    }
+
+    // Ensure every seeded order has a linked Invoice record
+    const existingInv = await prisma.invoice.findUnique({ where: { orderId: ord.id } });
+    if (!existingInv) {
+      await prisma.invoice.create({
+        data: {
+          invoiceNumber: `INV-2026-${1042 - idx}`,
+          orderId: ord.id,
+          customerId: customer.id,
+          customerName: ord.customerName,
+          customerPhone: ord.phone,
+          customerEmail: ord.email ?? null,
+          customerAddress: `${ord.address}, ${ord.city}`,
+          district: ord.district,
+          deliveryMethod: ord.deliveryMethod,
+          paymentMethod: ord.paymentMethod,
+          paymentStatus: ord.paymentStatus,
+          subtotalLKR: ord.subtotalLKR,
+          discountType: "fixed",
+          discountValue: ord.discountLKR,
+          discountLKR: ord.discountLKR,
+          deliveryFeeLKR: ord.deliveryFeeLKR,
+          totalLKR: ord.totalLKR,
+          notes: ord.deliveryNotes ?? null,
+          issuedBy: "System",
+          createdAt: new Date(ord.createdAt),
+          items: {
+            create: ord.items.map((item) => ({
+              productId: item.productId,
+              itemCode: item.itemCode || "",
+              sku: item.sku,
+              name: item.name,
+              quantity: item.quantity,
+              unitPriceLKR: item.priceLKR,
+              totalLKR: item.priceLKR * item.quantity,
+            })),
+          },
+        },
+      });
     }
   }
-  console.log(`  ✓ Seeded ${INITIAL_ORDERS.length} sample orders`);
+  console.log(`  ✓ Seeded ${INITIAL_ORDERS.length} sample orders, customers & linked invoices`);
 
-  // 5. Service Inquiries
+  // 6. Service Inquiries
   for (const inq of INITIAL_INQUIRIES) {
     await prisma.serviceInquiry.upsert({
       where: { id: inq.id },
@@ -168,12 +292,17 @@ async function main() {
   }
   console.log(`  ✓ Seeded ${INITIAL_INQUIRIES.length} engineering & AC service leads`);
 
-  // 6. Promo Banners
+  // 7. Promo Banners
   for (let i = 0; i < INITIAL_BANNERS.length; i++) {
     const b = INITIAL_BANNERS[i];
     await prisma.promoBanner.upsert({
       where: { id: b.id },
-      update: {},
+      update: {
+        title: b.title,
+        subtitle: b.subtitle,
+        ctaLink: b.ctaLink,
+        image: b.image,
+      },
       create: {
         id: b.id,
         tag: b.tag,
@@ -190,11 +319,15 @@ async function main() {
   }
   console.log(`  ✓ Seeded ${INITIAL_BANNERS.length} banners`);
 
-  // 7. Gallery
+  // 8. Gallery
   for (const g of INITIAL_GALLERY) {
     await prisma.galleryItem.upsert({
       where: { id: g.id },
-      update: {},
+      update: {
+        title: g.title,
+        caption: g.caption,
+        image: g.image,
+      },
       create: {
         id: g.id,
         title: g.title,
@@ -206,10 +339,15 @@ async function main() {
   }
   console.log(`  ✓ Seeded ${INITIAL_GALLERY.length} gallery items`);
 
-  // 8. Offer Popup Singleton
+  // 9. Offer Popup Singleton
   await prisma.offerPopupConfig.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      badgeText: INITIAL_CHRISTMAS_POPUP.badgeText,
+      title: INITIAL_CHRISTMAS_POPUP.title,
+      subtitle: INITIAL_CHRISTMAS_POPUP.subtitle,
+      endDate: INITIAL_CHRISTMAS_POPUP.endDate,
+    },
     create: {
       id: "default",
       enabled: INITIAL_CHRISTMAS_POPUP.enabled,
@@ -225,12 +363,26 @@ async function main() {
       bannerImage: INITIAL_CHRISTMAS_POPUP.bannerImage,
     },
   });
-  console.log("  ✓ Seeded Offer Popup config");
 
-  // 9. Site Settings Singleton
+  // 10. Site Settings Singleton (sync updated delivery rates with freeDeliveryEnabled: false)
   await prisma.siteSettings.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      announcementText: INITIAL_SITE_CONTENT.announcementText,
+      heroBadge: INITIAL_SITE_CONTENT.heroBadge,
+      heroTitle: INITIAL_SITE_CONTENT.heroTitle,
+      heroHighlight: INITIAL_SITE_CONTENT.heroHighlight,
+      heroSubtitle: INITIAL_SITE_CONTENT.heroSubtitle,
+      heroSecondaryCta: INITIAL_SITE_CONTENT.heroSecondaryCta,
+      shopIntroBody: INITIAL_SITE_CONTENT.shopIntroBody,
+      whatsappNumber: INITIAL_SITE_CONTENT.whatsappNumber,
+      serviceWhatsappNumber: INITIAL_SITE_CONTENT.serviceWhatsappNumber,
+      secondaryPhone: INITIAL_SITE_CONTENT.secondaryPhone,
+      servicePhone: INITIAL_SITE_CONTENT.servicePhone,
+      altMobile: INITIAL_SITE_CONTENT.altMobile,
+      deliveryRatesJson: JSON.stringify(INITIAL_SITE_CONTENT.deliveryRates),
+      brandMarqueeJson: JSON.stringify(INITIAL_BRAND_MARQUEE),
+    },
     create: {
       id: "default",
       announcementEnabled: INITIAL_SITE_CONTENT.announcementEnabled,
@@ -245,11 +397,13 @@ async function main() {
       heroSecondaryCta: INITIAL_SITE_CONTENT.heroSecondaryCta,
       heroVideo: INITIAL_SITE_CONTENT.heroVideo,
       heroImage: INITIAL_SITE_CONTENT.heroImage,
+      logoUrl: INITIAL_SITE_CONTENT.logoUrl,
       shopIntroTitle: INITIAL_SITE_CONTENT.shopIntroTitle,
       shopIntroBody: INITIAL_SITE_CONTENT.shopIntroBody,
       storeName: INITIAL_SITE_CONTENT.storeName,
       tagline: INITIAL_SITE_CONTENT.tagline,
       whatsappNumber: INITIAL_SITE_CONTENT.whatsappNumber,
+      serviceWhatsappNumber: INITIAL_SITE_CONTENT.serviceWhatsappNumber,
       secondaryPhone: INITIAL_SITE_CONTENT.secondaryPhone,
       servicePhone: INITIAL_SITE_CONTENT.servicePhone,
       altMobile: INITIAL_SITE_CONTENT.altMobile,
@@ -258,10 +412,11 @@ async function main() {
       openingHours: INITIAL_SITE_CONTENT.openingHours,
       deliveryRatesJson: JSON.stringify(INITIAL_SITE_CONTENT.deliveryRates),
       bankDetailsJson: JSON.stringify(INITIAL_SITE_CONTENT.bankDetails),
+      brandMarqueeJson: JSON.stringify(INITIAL_BRAND_MARQUEE),
     },
   });
-  console.log("  ✓ Seeded Site Settings");
 
+  console.log("  ✓ Seeded Site Settings & synced Negombo delivery defaults");
   console.log("Database seed completed successfully!");
 }
 

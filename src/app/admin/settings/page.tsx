@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Save,
   Phone,
@@ -11,12 +12,30 @@ import {
   KeyRound,
   AlertCircle,
   CheckCircle2,
+  Upload,
+  Image as ImageIcon,
+  ShieldAlert,
+  Crown,
+  UserPlus,
+  Users,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { AdminRole } from "@/lib/types";
+import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 
 export default function AdminSettingsPage() {
-  const { hydrated, siteContent, updateSiteContent, showToast } = useStore();
+  const {
+    hydrated,
+    isSuperAdmin,
+    adminUsers,
+    siteContent,
+    updateSiteContent,
+    uploadMedia,
+    createAdminAccount,
+    showToast,
+  } = useStore();
   const [form, setForm] = useState(siteContent);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -26,15 +45,58 @@ export default function AdminSettingsPage() {
   );
   const [changingPwd, setChangingPwd] = useState(false);
 
+  // Super Admin: New Staff Account form
+  const [staffUsername, setStaffUsername] = useState("");
+  const [staffPassword, setStaffPassword] = useState("");
+  const [staffRole, setStaffRole] = useState<AdminRole>("ADMIN");
+  const [staffMsg, setStaffMsg] = useState<{ type: "error" | "success"; msg: string } | null>(null);
+  const [creatingStaff, setCreatingStaff] = useState(false);
+
   useEffect(() => {
     if (hydrated) {
       setForm(siteContent);
     }
   }, [hydrated, siteContent]);
 
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingLogo(true);
+    const res = await uploadMedia(file, "logos");
+    if (res?.url) {
+      setForm((prev) => ({ ...prev, logoUrl: res.url }));
+    }
+    setUploadingLogo(false);
+    e.target.value = "";
+  };
+
+  const handleSaveLogo = () => {
+    updateSiteContent({ logoUrl: form.logoUrl });
+  };
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     updateSiteContent(form);
+  };
+
+  const handleCreateStaff = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStaffMsg(null);
+    setCreatingStaff(true);
+    const res = await createAdminAccount({
+      username: staffUsername.trim(),
+      password: staffPassword,
+      role: staffRole,
+    });
+    setCreatingStaff(false);
+    if (!res.ok) {
+      setStaffMsg({ type: "error", msg: res.error || "Could not create user." });
+    } else {
+      setStaffMsg({ type: "success", msg: `Account "${staffUsername}" created successfully.` });
+      setStaffUsername("");
+      setStaffPassword("");
+      setStaffRole("ADMIN");
+    }
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {
@@ -61,12 +123,12 @@ export default function AdminSettingsPage() {
       } else {
         setPwdStatus({
           type: "success",
-          msg: data.message || "Admin password updated in SQLite.",
+          msg: data.message || "Password updated securely in database.",
         });
         setCurrentPassword("");
         setNewPassword("");
         setConfirmPassword("");
-        showToast("Admin password updated securely!");
+        showToast("Password updated securely!");
       }
     } catch {
       setPwdStatus({ type: "error", msg: "Network error updating password." });
@@ -79,12 +141,93 @@ export default function AdminSettingsPage() {
     <div className="max-w-4xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-          Store Settings &amp; Admin Security
+          Logo, Store Settings &amp; Role Security
         </h1>
         <p className="text-xs sm:text-sm text-[#616161]">
-          Manage business contact numbers, WhatsApp checkout destination, delivery fees, bank
-          transfer details, and your Admin password.
+          Manage brand logo, separate Order &amp; Service WhatsApp numbers, Negombo showroom
+          details, delivery rates, bank transfer info, and account security.
         </p>
+      </div>
+
+      {!isSuperAdmin && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
+          <div className="flex items-start gap-2.5">
+            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              <strong>Approval Required (Admin Role):</strong> Logo updates and Main Store Setting
+              changes require <strong>Super Admin Approval</strong> before going live.
+            </span>
+          </div>
+          <Link
+            href="/admin/approvals"
+            className="shrink-0 rounded-lg bg-amber-900 px-3 py-1.5 text-[11px] font-bold text-white"
+          >
+            View Approvals →
+          </Link>
+        </div>
+      )}
+
+      {/* Brand Logo Manager */}
+      <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
+            <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+            <span>Storefront Brand Logo</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleSaveLogo}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer"
+          >
+            <Save className="h-3.5 w-3.5" />
+            <span>{isSuperAdmin ? "Publish Logo" : "Submit Logo for Approval"}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div className="sm:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-center min-h-[88px]">
+            {form.logoUrl ? (
+              <img
+                src={form.logoUrl}
+                alt="Custom Store Logo"
+                className="max-h-14 w-auto object-contain"
+              />
+            ) : (
+              <HandsHoldingLogo variant="light" />
+            )}
+          </div>
+          <div className="sm:col-span-7 space-y-2.5">
+            <div className="flex flex-wrap gap-2">
+              <label className="inline-flex items-center gap-2 rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition">
+                <Upload className="h-3.5 w-3.5" />
+                <span>{uploadingLogo ? "Optimizing Logo..." : "Upload Custom Logo (PNG/WebP)"}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={uploadingLogo}
+                  onChange={handleLogoUpload}
+                  className="hidden"
+                />
+              </label>
+              {form.logoUrl && (
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, logoUrl: "" })}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                >
+                  Reset Default Emblem
+                </button>
+              )}
+            </div>
+            <input
+              type="text"
+              value={form.logoUrl || ""}
+              onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
+              placeholder="Leave empty for default vector HH emblem, or paste logo URL"
+              className="w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-[11px]"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Store Settings Form */}
@@ -93,7 +236,7 @@ export default function AdminSettingsPage() {
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
           <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
             <Store className="h-4 w-4 text-[#d4181f]" />
-            <span>Business Profile &amp; Showroom</span>
+            <span>Business Profile &amp; Negombo Showroom</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -115,7 +258,7 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="text-xs font-bold text-[#303030]">Showroom Address</label>
+              <label className="text-xs font-bold text-[#303030]">Negombo Showroom Address</label>
               <input
                 type="text"
                 value={form.address}
@@ -144,28 +287,47 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        {/* WhatsApp & Hotlines */}
+        {/* Separate Order & Service WhatsApp + Landline */}
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
           <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
             <Phone className="h-4 w-4 text-emerald-600" />
-            <span>WhatsApp Direct &amp; Phone Hotlines</span>
+            <span>Separate Order &amp; Service WhatsApp Channels</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-xs font-bold text-[#303030]">
-                WhatsApp Order Number (International Format, no +)
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+              <label className="text-xs font-extrabold text-emerald-900">
+                Shop Orders WhatsApp (International, no +)
               </label>
               <input
                 type="text"
                 value={form.whatsappNumber}
                 onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
-                placeholder="94722042204"
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs font-bold"
+                placeholder="94722022402"
+                className="mt-1.5 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 font-mono text-xs font-bold"
               />
-              <p className="mt-1 text-[11px] text-[#616161]">
-                Updates every &ldquo;Order via WhatsApp&rdquo; button across the entire website.
+              <p className="mt-1 text-[11px] text-emerald-800">
+                Default: <strong>072 202 2402</strong> — routes all product, cart &amp; checkout
+                orders.
               </p>
             </div>
+
+            <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-3.5">
+              <label className="text-xs font-extrabold text-sky-900">
+                AC &amp; Lift Service WhatsApp (International, no +)
+              </label>
+              <input
+                type="text"
+                value={form.serviceWhatsappNumber || "94722042204"}
+                onChange={(e) => setForm({ ...form, serviceWhatsappNumber: e.target.value })}
+                placeholder="94722042204"
+                className="mt-1.5 w-full rounded-lg border border-sky-300 bg-white px-3 py-2 font-mono text-xs font-bold"
+              />
+              <p className="mt-1 text-[11px] text-sky-800">
+                Default: <strong>072 204 2204</strong> — routes all AC servicing &amp; lift repair
+                inquiries.
+              </p>
+            </div>
+
             <div>
               <label className="text-xs font-bold text-[#303030]">Showroom Landline</label>
               <input
@@ -176,20 +338,11 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">AC / Engineering Hotline</label>
+              <label className="text-xs font-bold text-[#303030]">Display Service Phone</label>
               <input
                 type="text"
                 value={form.servicePhone}
                 onChange={(e) => setForm({ ...form, servicePhone: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
-              />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-[#303030]">Sales Mobile</label>
-              <input
-                type="text"
-                value={form.altMobile}
-                onChange={(e) => setForm({ ...form, altMobile: e.target.value })}
                 className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
               />
             </div>
@@ -198,15 +351,25 @@ export default function AdminSettingsPage() {
 
         {/* Delivery Rates */}
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 shadow-2xs">
-          <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
-            <Truck className="h-4 w-4 text-[#d4181f]" />
-            <span>Sri Lanka Delivery Fee Calculator (LKR)</span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-[#1a1a1a]">
+              <Truck className="h-4 w-4 text-[#d4181f]" />
+              <span>Delivery Charges &amp; Negombo COD Rules (LKR)</span>
+            </div>
+            <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-900">
+              COD Restricted to Negombo Area Only
+            </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <p className="text-xs text-[#616161]">
+            Delivery charges apply automatically on checkout based on customer district (Negombo
+            showroom pickup is Rs. 0). Update charges anytime below.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-xs font-bold text-[#303030]">Negombo / Gampaha</label>
+              <label className="text-xs font-bold text-[#303030]">Negombo / Gampaha (LKR)</label>
               <input
                 type="number"
+                min={0}
                 value={form.deliveryRates.negombo}
                 onChange={(e) =>
                   setForm({
@@ -214,13 +377,14 @@ export default function AdminSettingsPage() {
                     deliveryRates: { ...form.deliveryRates, negombo: Number(e.target.value) },
                   })
                 }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs font-bold"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Colombo</label>
+              <label className="text-xs font-bold text-[#303030]">Colombo District (LKR)</label>
               <input
                 type="number"
+                min={0}
                 value={form.deliveryRates.colombo}
                 onChange={(e) =>
                   setForm({
@@ -228,13 +392,14 @@ export default function AdminSettingsPage() {
                     deliveryRates: { ...form.deliveryRates, colombo: Number(e.target.value) },
                   })
                 }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs font-bold"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Island-Wide</label>
+              <label className="text-xs font-bold text-[#303030]">Island-Wide Courier (LKR)</label>
               <input
                 type="number"
+                min={0}
                 value={form.deliveryRates.islandWide}
                 onChange={(e) =>
                   setForm({
@@ -242,26 +407,49 @@ export default function AdminSettingsPage() {
                     deliveryRates: { ...form.deliveryRates, islandWide: Number(e.target.value) },
                   })
                 }
-                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs font-bold"
               />
             </div>
-            <div>
-              <label className="text-xs font-bold text-emerald-700">Free Delivery Over</label>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label className="flex items-center gap-2.5 text-xs font-bold text-slate-800 cursor-pointer">
               <input
-                type="number"
-                value={form.deliveryRates.freeThreshold}
+                type="checkbox"
+                checked={form.deliveryRates.freeDeliveryEnabled === true}
                 onChange={(e) =>
                   setForm({
                     ...form,
                     deliveryRates: {
                       ...form.deliveryRates,
-                      freeThreshold: Number(e.target.value),
+                      freeDeliveryEnabled: e.target.checked,
                     },
                   })
                 }
-                className="mt-1 w-full rounded-lg border border-emerald-300 bg-emerald-50/40 px-3 py-2 font-mono text-xs font-bold"
+                className="h-4 w-4 accent-[#1a1a1a]"
               />
-            </div>
+              <span>Optional: Enable Free Delivery Over Minimum Order Amount</span>
+            </label>
+            {form.deliveryRates.freeDeliveryEnabled === true && (
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-slate-600">Threshold Rs.</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={form.deliveryRates.freeThreshold}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      deliveryRates: {
+                        ...form.deliveryRates,
+                        freeThreshold: Number(e.target.value),
+                      },
+                    })
+                  }
+                  className="w-32 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 font-mono text-xs font-bold"
+                />
+              </div>
+            )}
           </div>
         </div>
 
@@ -337,12 +525,113 @@ export default function AdminSettingsPage() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-3 text-xs font-bold text-white shadow-sm transition cursor-pointer"
           >
             <Save className="h-4 w-4" />
-            <span>Save Store Settings to Database</span>
+            <span>
+              {isSuperAdmin ? "Save Store Settings Live" : "Submit Settings for Super Admin Approval"}
+            </span>
           </button>
         </div>
       </form>
 
-      {/* Admin Security — Change Password (Authenticated Admin Only!) */}
+      {/* Super Admin Only: Admin Team & Roles */}
+      {isSuperAdmin && (
+        <div className="rounded-xl border border-amber-200 bg-white p-5 sm:p-6 space-y-5 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-[#ebebeb] pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                <Users className="h-4 w-4" />
+              </div>
+              <div>
+                <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+                  Admin Team &amp; Role Management (Super Admin Only)
+                </h2>
+                <p className="text-xs text-[#616161]">
+                  Super Admins have full instant publish control; Admins manage orders, inquiries
+                  &amp; products directly and submit Offers/Logo/Main changes for approval.
+                </p>
+              </div>
+            </div>
+            <Crown className="h-5 w-5 text-amber-500 shrink-0" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {adminUsers.map((u) => (
+              <div
+                key={u.id}
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5"
+              >
+                <div>
+                  <div className="text-xs font-extrabold text-[#1a1a1a]">{u.username}</div>
+                  <div className="text-[10px] text-slate-500">
+                    Active Staff Account
+                  </div>
+                </div>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
+                    u.role === "SUPER_ADMIN"
+                      ? "bg-amber-100 text-amber-900 border border-amber-300"
+                      : "bg-sky-100 text-sky-900 border border-sky-200"
+                  }`}
+                >
+                  {u.role === "SUPER_ADMIN" ? "Super Admin" : "Admin"}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <form onSubmit={handleCreateStaff} className="space-y-3 pt-2 border-t border-slate-100">
+            <div className="text-xs font-bold text-[#1a1a1a] flex items-center gap-1.5">
+              <UserPlus className="h-3.5 w-3.5 text-[#d4181f]" />
+              <span>Add New Staff Account</span>
+            </div>
+            {staffMsg && (
+              <div
+                className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                  staffMsg.type === "error"
+                    ? "bg-red-50 text-red-700 border border-red-200"
+                    : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                }`}
+              >
+                {staffMsg.msg}
+              </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input
+                required
+                type="text"
+                value={staffUsername}
+                onChange={(e) => setStaffUsername(e.target.value)}
+                placeholder="Username (e.g. SalesAdmin)"
+                className="rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+              <input
+                required
+                type="password"
+                value={staffPassword}
+                onChange={(e) => setStaffPassword(e.target.value)}
+                placeholder="Password (min 6 chars)"
+                className="rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+              />
+              <select
+                value={staffRole}
+                onChange={(e) => setStaffRole(e.target.value as AdminRole)}
+                className="rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-semibold"
+              >
+                <option value="ADMIN">Admin (Approval Flow)</option>
+                <option value="SUPER_ADMIN">Super Admin (Full)</option>
+              </select>
+              <button
+                type="submit"
+                disabled={creatingStaff}
+                className="rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50"
+              >
+                {creatingStaff ? "Adding..." : "Create Account"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Admin Security — Change Own Password */}
       <form
         onSubmit={handleChangePassword}
         className="rounded-xl border border-[#e3e3e3] bg-white p-5 sm:p-6 space-y-4 shadow-2xs"
@@ -354,11 +643,11 @@ export default function AdminSettingsPage() {
             </div>
             <div>
               <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
-                Admin Account Security — Reset Password
+                Account Security — Change Your Password
               </h2>
               <p className="text-xs text-[#616161]">
-                Passwords are stored with salted scrypt hashes in SQLite. Only a signed-in Admin
-                (or developer server CLI) can update credentials.
+                Passwords use salted scrypt hashing. Only a signed-in user (or developer server CLI)
+                can update credentials.
               </p>
             </div>
           </div>
@@ -425,7 +714,7 @@ export default function AdminSettingsPage() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 px-5 py-2.5 text-xs font-bold text-white transition cursor-pointer"
           >
             <KeyRound className="h-3.5 w-3.5" />
-            <span>{changingPwd ? "Updating..." : "Update Admin Password"}</span>
+            <span>{changingPwd ? "Updating..." : "Update Password"}</span>
           </button>
         </div>
       </form>

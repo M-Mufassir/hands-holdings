@@ -5,10 +5,11 @@
  * Example:
  *   npm run admin:reset-password -- NewSecurePass2026! Admin
  */
-import { PrismaClient } from "@prisma/client";
+import "dotenv/config";
+import { createPrismaClient } from "../src/lib/db";
 import { hashPassword } from "../src/lib/auth";
 
-const prisma = new PrismaClient();
+const prisma = createPrismaClient();
 
 async function main() {
   const newPassword = process.argv[2];

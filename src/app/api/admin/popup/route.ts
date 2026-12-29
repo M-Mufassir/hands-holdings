@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
+import { createApprovalRequest } from "@/lib/approvals";
 import { serializePopup } from "@/lib/serializers";
 import { INITIAL_CHRISTMAS_POPUP } from "@/lib/seed-data";
 
 export async function PUT(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
@@ -29,6 +30,21 @@ export async function PUT(req: NextRequest) {
         body.showCountdown !== undefined ? Boolean(body.showCountdown) : base.showCountdown,
       bannerImage: body.bannerImage !== undefined ? String(body.bannerImage) : base.bannerImage,
     };
+
+    // ADMIN changes to Offers / Popup Banner require Super Admin approval
+    if (!isSuperAdmin(session)) {
+      const approval = await createApprovalRequest({
+        actionType: "OFFER_POPUP",
+        targetEntity: "Promotional Offer Banner & Popup",
+        summary: `Update Offer Banner "${merged.title || "Full Banner"}" (Popup ${
+          merged.enabled ? "Active" : "Paused"
+        }, Overlay ${merged.showOverlayText ? "ON" : "OFF"})`,
+        payload: merged,
+        previous: base as unknown as Record<string, unknown>,
+        requestedBy: session.username,
+      });
+      return NextResponse.json({ pendingApproval: true, approval }, { status: 202 });
+    }
 
     const saved = await prisma.offerPopupConfig.upsert({
       where: { id: "default" },

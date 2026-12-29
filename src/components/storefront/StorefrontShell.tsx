@@ -20,7 +20,7 @@ import {
   Store,
   Wrench,
   ShieldCheck,
-  Globe2,
+  Truck,
   ArrowUpRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -40,6 +40,15 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+function formatLocalPhone(waIntl: string, fallback: string): string {
+  const digits = (waIntl || "").replace(/\D/g, "");
+  if (digits.startsWith("94") && digits.length === 11) {
+    const local = "0" + digits.slice(2);
+    return `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
+  }
+  return fallback;
+}
+
 export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -58,6 +67,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const [searchFocused, setSearchFocused] = useState(false);
   const [waWidgetOpen, setWaWidgetOpen] = useState(false);
 
+  const orderWaNum = siteContent.whatsappNumber || "94722022402";
+  const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
+  const orderPhoneDisplay = formatLocalPhone(orderWaNum, "072 202 2402");
+  const servicePhoneDisplay = formatLocalPhone(serviceWaNum, "072 204 2204");
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
@@ -66,6 +80,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         (p) =>
           p.status === "active" &&
           (p.name.toLowerCase().includes(q) ||
+            (p.itemCode || "").toLowerCase().includes(q) ||
             p.sku.toLowerCase().includes(q) ||
             p.brand.toLowerCase().includes(q) ||
             p.categorySlug.toLowerCase().includes(q))
@@ -84,48 +99,89 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
-      {/* Editable Announcement Bar */}
+      {/* === EYE-CATCHING HIGH-CONTRAST TOP PROMO & DUAL-HOTLINE UTILITY BAR === */}
       {siteContent.announcementEnabled && (
-        <div className="relative bg-gradient-to-r from-[#090d14] via-[#131b29] to-[#4a0b10] text-white border-b border-white/10">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 py-2 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#f5d073]" />
-              <span className="font-medium text-white/95 truncate">
-                {siteContent.announcementText}
-              </span>
-            </div>
-            <div className="flex items-center gap-3 shrink-0">
-              {christmasPopup.enabled && (
-                <button
-                  type="button"
-                  onClick={() => setChristmasModalOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#e8c56b]/20 hover:bg-[#e8c56b]/30 border border-[#e8c56b]/40 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#f8df9b] transition cursor-pointer"
+        <div className="relative bg-gradient-to-r from-[#0a0f1a] via-[#1c0c13] to-[#7c0d14] text-white border-b border-red-500/35 shadow-md">
+          <div className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+              {/* Promo Message + Bright Offer Pill */}
+              <div className="flex items-center justify-between lg:justify-start gap-2.5 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 border border-amber-300/40">
+                    <Sparkles className="h-3 w-3 text-amber-300" />
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-bold tracking-wide text-white truncate">
+                    {siteContent.announcementText}
+                  </span>
+                </div>
+
+                {christmasPopup.enabled && (
+                  <button
+                    type="button"
+                    onClick={() => setChristmasModalOpen(true)}
+                    className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400 hover:bg-amber-300 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-[#0d1117] shadow-sm transition cursor-pointer"
+                  >
+                    <Gift className="h-3 w-3" />
+                    <span>{siteContent.announcementCta || "View Offers"}</span>
+                  </button>
+                )}
+              </div>
+
+              {/* High-Visibility Clickable Order, Service & Showroom Hotline Pills */}
+              <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
+                <a
+                  href={buildWhatsAppUrl(
+                    orderWaNum,
+                    "Hello Hands Holding Orders Desk! I would like to place an electronics order."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-[#052e16] shadow-sm transition"
                 >
-                  <Gift className="h-3 w-3" />
-                  <span>{siteContent.announcementCta || "Offers"}</span>
-                </button>
-              )}
-              <span className="hidden lg:inline-flex items-center gap-1.5 text-white/75">
-                <Phone className="h-3 w-3 text-emerald-400" />
-                <span className="font-mono">{siteContent.secondaryPhone}</span>
-                <span>•</span>
-                <span className="font-mono">072 204 2204</span>
-              </span>
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span className="uppercase tracking-wider text-[9px] sm:text-[10px] opacity-85">
+                    Orders:
+                  </span>
+                  <span className="font-mono tracking-tight">{orderPhoneDisplay}</span>
+                </a>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    serviceWaNum,
+                    "Hello Hands Holding Service Desk! I need AC / Lift servicing assistance."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-[#082f49] shadow-sm transition"
+                >
+                  <Wrench className="h-3.5 w-3.5 shrink-0" />
+                  <span className="uppercase tracking-wider text-[9px] sm:text-[10px] opacity-85">
+                    Service:
+                  </span>
+                  <span className="font-mono tracking-tight">{servicePhoneDisplay}</span>
+                </a>
+
+                <a
+                  href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                  className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-1 text-xs font-extrabold text-white transition"
+                >
+                  <Phone className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                  <span className="font-mono">{siteContent.secondaryPhone}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {/* Main Sticky Header — Sleek Metallic Frosted Techno Bar */}
-      <header className="sticky top-0 z-50 border-b border-slate-300/85 bg-[#f7f9fc]/92 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
+      <header className="sticky top-0 z-50 border-b border-slate-300/85 bg-[#f7f9fc]/94 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
-            {/* Logo */}
             <Link href="/" className="shrink-0">
               <HandsHoldingLogo variant="light" />
             </Link>
 
-            {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) => {
                 const active =
@@ -146,9 +202,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            {/* Right Utility Controls */}
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {/* Wide-Desktop Search Bar (only when plenty of width so it never squishes) */}
               <div className="relative hidden 2xl:block w-60">
                 <form onSubmit={handleSearchSubmit} className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -158,7 +212,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     onFocus={() => setSearchFocused(true)}
                     onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search products, SKU..."
+                    placeholder="Search Code (01209), Arduino..."
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
                   />
                 </form>
@@ -184,7 +238,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                                 {p.name}
                               </div>
                               <div className="text-[10px] font-mono text-slate-400">
-                                {p.sku} • {p.brand}
+                                {p.itemCode ? `#${p.itemCode} • ` : ""}{p.sku} • {p.brand}
                               </div>
                             </div>
                             <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
@@ -210,7 +264,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 )}
               </div>
 
-              {/* Clean Search Trigger for Mobile / Tablet / Laptop (<= 2xl) */}
               <button
                 type="button"
                 onClick={() => {
@@ -255,7 +308,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Expandable Clean Search Bar (Mobile / Tablet / Laptop) */}
+        {/* Expandable Clean Search Bar */}
         {searchOpen && (
           <div className="2xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
             <div className="mx-auto max-w-2xl relative">
@@ -267,7 +320,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search LED lights, SHARP AC, Arduino, spot welder, SKU..."
+                    placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
                     className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-[#0d1117] focus:bg-white focus:outline-none"
                   />
                 </div>
@@ -347,7 +400,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
-      {/* Modern Architectural Techno Footer */}
+      {/* Modern Architectural Techno Footer (Negombo HQ — Online Electronics Focus) */}
       <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/60">
         <div className="border-b border-white/10">
           <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 py-7 sm:py-8">
@@ -358,7 +411,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               <div>
                 <h4 className="text-xs sm:text-sm font-bold text-white">Your Safety Our Priority</h4>
                 <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
-                  Genuine warranties &amp; certified engineering.
+                  Genuine warranties &amp; tested electronics.
                 </p>
               </div>
             </div>
@@ -367,31 +420,31 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-white">WhatsApp Orders</h4>
-                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
-                  Direct SKU orders on 072 204 2204.
+                <h4 className="text-xs sm:text-sm font-bold text-white">Orders WhatsApp</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-300 font-mono">
+                  {orderPhoneDisplay}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 sm:gap-3">
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
-                <Globe2 className="h-4 w-4 sm:h-5 sm:w-5" />
+                <Wrench className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-white">LK · Maldives · U.A.E</h4>
-                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
-                  Regional elevator, escalator &amp; HVAC projects.
+                <h4 className="text-xs sm:text-sm font-bold text-white">AC &amp; Lift Service</h4>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-300 font-mono">
+                  {servicePhoneDisplay}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 sm:gap-3">
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
-                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
+                <Truck className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-bold text-white">Negombo HQ</h4>
+                <h4 className="text-xs sm:text-sm font-bold text-white">Island-Wide Delivery</h4>
                 <p className="mt-0.5 text-[11px] sm:text-xs text-slate-400">
-                  156/A, Mirigama Rd, Deen Junction.
+                  Dispatched daily from Negombo HQ.
                 </p>
               </div>
             </div>
@@ -402,29 +455,42 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400">
-              Hands Holding bridges Sri Lanka&apos;s most comprehensive retail &amp; wholesale
-              electronics showroom with turnkey commercial vertical transportation and HVAC
-              engineering services across Sri Lanka, Maldives, and U.A.E.
+              Headquartered at Deen Junction, Negombo, Hands Holding is Sri Lanka&apos;s trusted
+              online &amp; retail destination for LED lighting, Arduino &amp; ESP32 robotics,
+              welding tools, electronic spare parts, SHARP air conditioners, and certified AC &amp;
+              lift servicing.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <a
                 href={buildWhatsAppUrl(
-                  siteContent.whatsappNumber,
-                  "Hello Hands Holding! I'd like to inquire about your products/services."
+                  orderWaNum,
+                  "Hello Hands Holding Orders Desk! I'd like to order electronics products."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-bold text-white transition"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3 py-2 text-xs font-bold text-white transition"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp Hotline</span>
+                <span>Orders: {orderPhoneDisplay}</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  serviceWaNum,
+                  "Hello Hands Holding Service Desk! I'd like to book AC / Lift servicing."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-2 text-xs font-bold text-white transition"
+              >
+                <Wrench className="h-3.5 w-3.5" />
+                <span>Service: {servicePhoneDisplay}</span>
               </a>
             </div>
           </div>
 
           <div>
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Retail Storefront
+              Online Store
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li>
@@ -444,7 +510,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </li>
               <li>
                 <Link href="/shop?category=arduino-robotics" className="hover:text-white transition">
-                  Arduino &amp; School Robotics Kits
+                  Arduino, ESP32 &amp; Robotics Kits
                 </Link>
               </li>
               <li>
@@ -454,7 +520,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </li>
               <li>
                 <Link href="/offers" className="text-[#f8df9b] hover:underline">
-                  Special Seasonal Offers
+                  Special Offers &amp; Deals
                 </Link>
               </li>
             </ul>
@@ -462,37 +528,32 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
           <div>
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Engineering &amp; Company
+              Services &amp; Info
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li>
                 <Link href="/services" className="hover:text-white transition">
-                  Elevators &amp; Escalators
+                  AC Service, Gas Refill &amp; Repair
                 </Link>
               </li>
               <li>
-                <Link href="/services#solutions" className="hover:text-white transition">
-                  Travelators &amp; Dumbwaiters
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#solutions" className="hover:text-white transition">
-                  Car Parking &amp; Hydraulic Systems
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#ac-service" className="hover:text-white transition">
-                  Commercial &amp; Home AC Service
+                <Link href="/services?mode=elevators" className="hover:text-white transition">
+                  Elevator &amp; Lift Services
                 </Link>
               </li>
               <li>
                 <Link href="/gallery" className="hover:text-white transition">
-                  Product &amp; Project Gallery
+                  Showroom &amp; Product Gallery
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-white transition">
                   About Hands Holding
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition">
+                  Visit Negombo Showroom
                 </Link>
               </li>
             </ul>
@@ -509,12 +570,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#d4181f] mt-0.5" />
-                <div className="font-mono text-xs space-y-0.5">
-                  <div>Hotline / WA: +94 72 204 2204</div>
+                <div className="font-mono text-xs space-y-1">
+                  <div className="text-emerald-400 font-bold">Orders WA: {orderPhoneDisplay}</div>
+                  <div className="text-sky-400 font-bold">Service WA: {servicePhoneDisplay}</div>
                   <div>Landline: {siteContent.secondaryPhone}</div>
-                  <div>
-                    Service Desk: {siteContent.servicePhone} / {siteContent.altMobile}
-                  </div>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -532,11 +591,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-5 text-xs text-slate-500">
             <div>
-              © {new Date().getFullYear()} {siteContent.storeName} (Pvt) Ltd. All rights reserved.
-              www.handsholding.lk
+              © {new Date().getFullYear()} {siteContent.storeName} (Pvt) Ltd — Negombo, Sri Lanka.
+              All rights reserved.
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              {["Cash on Delivery", "Bank Transfer", "PayHere Ready", "WhatsApp Express"].map(
+              {["Cash on Delivery", "Bank Transfer", "Negombo Pickup", "WhatsApp Orders"].map(
                 (badge) => (
                   <span
                     key={badge}
@@ -551,10 +610,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Direct Concierge Widget (hidden on small mobile where bottom nav has WhatsApp) */}
+      {/* Floating Dual-Channel WhatsApp Concierge Widget (Orders vs Service cleanly separated!) */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
         {waWidgetOpen && (
-          <div className="animate-fade-scale w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="bg-[#0c3b2e] px-4 py-3.5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">
@@ -562,7 +621,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 </div>
                 <div>
                   <div className="text-sm font-bold leading-tight">Hands Holding Direct</div>
-                  <div className="text-[11px] text-emerald-200">Typically replies in 5 mins</div>
+                  <div className="text-[11px] text-emerald-200">Choose Orders or Service Desk</div>
                 </div>
               </div>
               <button
@@ -573,31 +632,45 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
             <div className="p-3 space-y-2 bg-slate-50">
-              {[
-                {
-                  title: "Order Electronics & Spare Parts",
-                  msg: "Hello Hands Holding! I'd like to inquire about ordering electronics / LED lighting.",
-                },
-                {
-                  title: "Book AC Service or Split AC Unit",
-                  msg: "Hello Hands Holding! I need assistance with AC servicing / SHARP Split AC purchase.",
-                },
-                {
-                  title: "Elevator / Escalator B2B Quote",
-                  msg: "Hello Hands Holding Engineering Team! I'd like to request a commercial elevator/escalator quote.",
-                },
-              ].map((item) => (
-                <a
-                  key={item.title}
-                  href={buildWhatsAppUrl(siteContent.whatsappNumber, item.msg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 hover:border-emerald-400 hover:bg-emerald-50/40 transition"
-                >
-                  <span>{item.title}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                </a>
-              ))}
+              <a
+                href={buildWhatsAppUrl(
+                  orderWaNum,
+                  "Hello Hands Holding Orders Desk! I'd like to inquire about ordering electronics / lighting / robotics."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 hover:border-emerald-400 transition"
+              >
+                <div>
+                  <div className="text-xs font-extrabold text-emerald-950">
+                    Shop Orders &amp; Delivery
+                  </div>
+                  <div className="font-mono text-[11px] font-bold text-emerald-700">
+                    WhatsApp: {orderPhoneDisplay}
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-emerald-700 shrink-0" />
+              </a>
+
+              <a
+                href={buildWhatsAppUrl(
+                  serviceWaNum,
+                  "Hello Hands Holding Service Desk! I need assistance with AC servicing / repair or elevator services."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 hover:border-sky-400 transition"
+              >
+                <div>
+                  <div className="text-xs font-extrabold text-sky-950">
+                    AC Repair &amp; Lift Services
+                  </div>
+                  <div className="font-mono text-[11px] font-bold text-sky-700">
+                    WhatsApp: {servicePhoneDisplay}
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-sky-700 shrink-0" />
+              </a>
             </div>
           </div>
         )}
@@ -653,15 +726,15 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </Link>
         <a
           href={buildWhatsAppUrl(
-            siteContent.whatsappNumber,
-            "Hello Hands Holding! I'd like to inquire about an order."
+            orderWaNum,
+            "Hello Hands Holding Orders Desk! I'd like to inquire about an order."
           )}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-emerald-700"
         >
           <MessageCircle className="h-4 w-4 mb-0.5" />
-          <span>WhatsApp</span>
+          <span>Order WA</span>
         </a>
       </div>
 

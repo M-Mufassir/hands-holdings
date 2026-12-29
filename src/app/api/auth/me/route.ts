@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { getLiveAdminSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) {
     return NextResponse.json({ authenticated: false, user: null });
   }

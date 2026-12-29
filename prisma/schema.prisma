@@ -29,6 +29,7 @@ model Category {
 
 model Product {
   id               String   @id
+  itemCode         String   @default("")
   sku              String   @unique
   name             String
   slug             String   @unique
@@ -53,45 +54,111 @@ model Product {
   updatedAt        DateTime @updatedAt
 }
 
+model Customer {
+  id              String    @id @default(cuid())
+  name            String
+  phone           String
+  normalizedPhone String    @unique
+  email           String?
+  address         String    @default("")
+  city            String    @default("")
+  district        String    @default("Negombo / Gampaha")
+  notes           String?
+  totalOrders     Int       @default(0)
+  totalSpentLKR   Int       @default(0)
+  lastOrderAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  orders          Order[]
+  invoices        Invoice[]
+}
+
 model Order {
-  id             String      @id
-  orderNumber    String      @unique
-  source         String      @default("storefront")
-  customerName   String
-  phone          String
-  email          String?
-  address        String
-  city           String
-  district       String
-  deliveryMethod String      @default("delivery")
-  deliveryDate   String?
-  deliveryNotes  String?
-  courier        String?
-  trackingNumber String?
-  paymentMethod  String      @default("COD")
-  paymentStatus  String      @default("pending")
-  orderStatus    String      @default("pending")
-  subtotalLKR    Int
-  discountLKR    Int         @default(0)
-  promoCode      String?
-  deliveryFeeLKR Int         @default(0)
-  totalLKR       Int
-  isReadByAdmin  Boolean     @default(false)
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
-  items          OrderItem[]
+  id                String      @id
+  orderNumber       String      @unique
+  source            String      @default("storefront")
+  customerId        String?
+  customerName      String
+  phone             String
+  email             String?
+  address           String
+  city              String
+  district          String
+  deliveryMethod    String      @default("delivery")
+  deliveryDate      String?
+  deliveryNotes     String?
+  courier           String?
+  trackingNumber    String?
+  paymentMethod     String      @default("COD")
+  paymentStatus     String      @default("pending")
+  paymentReceiptUrl String?
+  orderStatus       String      @default("pending")
+  subtotalLKR       Int
+  discountLKR       Int         @default(0)
+  promoCode         String?
+  deliveryFeeLKR    Int         @default(0)
+  totalLKR          Int
+  isReadByAdmin     Boolean     @default(false)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  customer          Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items             OrderItem[]
+  invoice           Invoice?
 }
 
 model OrderItem {
   id        String @id @default(cuid())
   orderId   String
   productId String
+  itemCode  String @default("")
   sku       String
   name      String
   image     String
   priceLKR  Int
   quantity  Int
   order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Invoice {
+  id                String        @id @default(cuid())
+  invoiceNumber     String        @unique
+  orderId           String?       @unique
+  customerId        String?
+  customerName      String
+  customerPhone     String
+  customerEmail     String?
+  customerAddress   String        @default("")
+  district          String        @default("Negombo / Gampaha")
+  deliveryMethod    String        @default("delivery")
+  paymentMethod     String        @default("BANK_TRANSFER")
+  paymentStatus     String        @default("pending")
+  paymentReceiptUrl String?
+  subtotalLKR       Int           @default(0)
+  discountType      String        @default("fixed")
+  discountValue     Float         @default(0)
+  discountLKR       Int           @default(0)
+  deliveryFeeLKR    Int           @default(0)
+  totalLKR          Int           @default(0)
+  notes             String?
+  issuedBy          String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  order             Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  customer          Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items             InvoiceItem[]
+}
+
+model InvoiceItem {
+  id           String  @id @default(cuid())
+  invoiceId    String
+  productId    String?
+  itemCode     String  @default("")
+  sku          String  @default("")
+  name         String
+  quantity     Int     @default(1)
+  unitPriceLKR Int     @default(0)
+  totalLKR     Int     @default(0)
+  invoice      Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 }
 
 model ServiceInquiry {
@@ -155,31 +222,50 @@ model OfferPopupConfig {
 }
 
 model SiteSettings {
-  id                  String   @id @default("default")
-  announcementEnabled Boolean  @default(true)
-  announcementText    String
-  announcementCta     String
-  announcementLink    String
-  heroBadge           String
-  heroTitle           String
-  heroHighlight       String
-  heroSubtitle        String
-  heroPrimaryCta      String
-  heroSecondaryCta    String
-  heroVideo           String   @default("/videos/hero-bg.mp4")
-  heroImage           String
-  shopIntroTitle      String
-  shopIntroBody       String
-  storeName           String
-  tagline             String
-  whatsappNumber      String
-  secondaryPhone      String
-  servicePhone        String
-  altMobile           String
-  email               String
-  address             String
-  openingHours        String
-  deliveryRatesJson   String
-  bankDetailsJson     String
-  updatedAt           DateTime @updatedAt
+  id                    String   @id @default("default")
+  announcementEnabled   Boolean  @default(true)
+  announcementText      String
+  announcementCta       String
+  announcementLink      String
+  heroBadge             String
+  heroTitle             String
+  heroHighlight         String
+  heroSubtitle          String
+  heroPrimaryCta        String
+  heroSecondaryCta      String
+  heroVideo             String   @default("/videos/hero-bg.mp4")
+  heroImage             String
+  logoUrl               String   @default("")
+  shopIntroTitle        String
+  shopIntroBody         String
+  storeName             String
+  tagline               String
+  whatsappNumber        String
+  serviceWhatsappNumber String   @default("94722042204")
+  secondaryPhone        String
+  servicePhone          String
+  altMobile             String
+  email                 String
+  address               String
+  openingHours          String
+  deliveryRatesJson     String
+  bankDetailsJson       String
+  brandMarqueeJson      String   @default("[]")
+  updatedAt             DateTime @updatedAt
+}
+
+model ApprovalRequest {
+  id            String    @id @default(cuid())
+  requestNumber String    @unique
+  actionType    String
+  targetEntity  String
+  summary       String
+  payloadJson   String
+  previousJson  String?
+  status        String    @default("pending")
+  requestedBy   String
+  reviewedBy    String?
+  reviewNote    String?
+  createdAt     DateTime  @default(now())
+  reviewedAt    DateTime?
 }

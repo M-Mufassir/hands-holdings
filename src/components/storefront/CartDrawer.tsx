@@ -22,6 +22,7 @@ import {
   calculateDeliveryFee,
   estimateDeliveryETA,
   formatLKR,
+  isNegomboCodArea,
 } from "@/lib/utils";
 
 export function CartDrawer() {
@@ -62,13 +63,15 @@ export function CartDrawer() {
   );
   const grandTotal = cartSubtotal + finalDeliveryFee;
 
+  const freeEnabled = siteContent.deliveryRates.freeDeliveryEnabled === true;
   const freeThreshold = siteContent.deliveryRates.freeThreshold;
-  const amountToFree = Math.max(0, freeThreshold - cartSubtotal);
+  const amountToFree = freeEnabled ? Math.max(0, freeThreshold - cartSubtotal) : 0;
   const freeProgress =
-    freeThreshold > 0 ? Math.min(100, (cartSubtotal / freeThreshold) * 100) : 100;
+    freeEnabled && freeThreshold > 0 ? Math.min(100, (cartSubtotal / freeThreshold) * 100) : 0;
 
   const handleWhatsAppCartOrder = () => {
     if (cartDetails.length === 0) return;
+    const codAllowed = deliveryMethod === "pickup" || isNegomboCodArea(district);
     const order = createOrder({
       source: "whatsapp",
       customerName: "WhatsApp Direct Customer",
@@ -81,9 +84,10 @@ export function CartDrawer() {
       district,
       deliveryMethod,
       deliveryNotes: "Initiated directly from Shopping Cart WhatsApp checkout.",
-      paymentMethod: "COD",
+      paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
       items: cartDetails.map((c) => ({
         productId: c.product.id,
+        itemCode: c.product.itemCode,
         sku: c.product.sku,
         name: c.product.name,
         image: c.product.images[0],
@@ -97,7 +101,7 @@ export function CartDrawer() {
     });
     const url = buildWhatsAppUrl(
       siteContent.whatsappNumber,
-      buildOrderWhatsAppMessage(order)
+      buildOrderWhatsAppMessage(order, typeof window !== "undefined" ? window.location.origin : undefined)
     );
     clearCart();
     setCartOpen(false);
@@ -137,31 +141,44 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {/* Free delivery progress */}
+        {/* Delivery Charges & Negombo COD Notice */}
         {cartDetails.length > 0 && (
           <div className="border-b border-slate-100 bg-slate-50 px-5 py-3">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-700 mb-1.5">
-              {amountToFree === 0 ? (
-                <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  You unlocked FREE Island-Wide Delivery!
-                </span>
-              ) : (
+            {freeEnabled && freeThreshold > 0 ? (
+              <>
+                <div className="flex items-center justify-between text-xs font-medium text-slate-700 mb-1.5">
+                  {amountToFree === 0 ? (
+                    <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      You unlocked FREE Island-Wide Delivery!
+                    </span>
+                  ) : (
+                    <span>
+                      Add <strong className="text-[#0d1117]">{formatLKR(amountToFree)}</strong> for{" "}
+                      <strong className="text-emerald-700">FREE Delivery</strong>
+                    </span>
+                  )}
+                  <span className="font-mono text-[11px] text-slate-500">
+                    {Math.round(freeProgress)}%
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#d4181f] to-emerald-500 transition-all duration-300"
+                    style={{ width: `${freeProgress}%` }}
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="flex items-start gap-2 text-[11px] text-slate-600">
+                <Truck className="h-3.5 w-3.5 text-[#d4181f] shrink-0 mt-0.5" />
                 <span>
-                  Add <strong className="text-[#0d1117]">{formatLKR(amountToFree)}</strong> for{" "}
-                  <strong className="text-emerald-700">FREE Delivery</strong>
+                  Delivery charges apply by district.{" "}
+                  <strong className="text-[#0d1117]">COD available in Negombo area only.</strong>{" "}
+                  Showroom pickup is FREE.
                 </span>
-              )}
-              <span className="font-mono text-[11px] text-slate-500">
-                {Math.round(freeProgress)}%
-              </span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#d4181f] to-emerald-500 transition-all duration-300"
-                style={{ width: `${freeProgress}%` }}
-              />
-            </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -223,7 +240,14 @@ export function CartDrawer() {
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400">{product.sku}</div>
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+                      {product.itemCode && (
+                        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                          #{product.itemCode}
+                        </span>
+                      )}
+                      <span>{product.sku}</span>
+                    </div>
                     <div className="mt-2 flex items-center justify-between">
                       <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50">
                         <button

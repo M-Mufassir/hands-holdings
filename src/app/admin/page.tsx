@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Sparkles,
   Image as ImageIcon,
+  CheckSquare,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatLKR, formatShortDate } from "@/lib/utils";
@@ -28,6 +29,7 @@ export default function AdminOverviewPage() {
     categories,
     unreadOrdersCount,
     unreadInquiriesCount,
+    pendingApprovalsCount,
   } = useStore();
 
   const stats = useMemo(() => {
@@ -87,7 +89,7 @@ export default function AdminOverviewPage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a] shadow-2xs transition"
           >
             <Gift className="h-3.5 w-3.5 text-[#d4181f]" />
-            <span>Christmas Popup</span>
+            <span>Special Offers</span>
           </Link>
           <Link
             href="/admin/content"
@@ -121,8 +123,17 @@ export default function AdminOverviewPage() {
           className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 text-xs font-bold text-red-900 transition"
         >
           <Wrench className="h-3.5 w-3.5" />
-          <span>{stats.newLeads} new engineering quotes</span>
+          <span>{stats.newLeads} new AC / service requests</span>
         </Link>
+        {pendingApprovalsCount > 0 && (
+          <Link
+            href="/admin/approvals"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 px-3 py-1.5 text-xs font-bold text-purple-900 transition"
+          >
+            <CheckSquare className="h-3.5 w-3.5" />
+            <span>{pendingApprovalsCount} pending approvals</span>
+          </Link>
+        )}
         <Link
           href="/admin/offers"
           className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition ${
@@ -201,7 +212,7 @@ export default function AdminOverviewPage() {
 
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between text-xs font-semibold text-[#616161]">
-            <span>B2B Engineering &amp; AC Leads</span>
+            <span>AC &amp; Lift Service Leads</span>
             <Wrench className="h-4 w-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
@@ -215,7 +226,7 @@ export default function AdminOverviewPage() {
             )}
           </div>
           <div className="mt-1.5 text-[11px] text-[#616161]">
-            Sri Lanka · Maldives · U.A.E requests
+            Negombo &amp; Island-Wide service requests
           </div>
         </div>
       </div>

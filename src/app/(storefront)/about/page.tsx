@@ -42,15 +42,15 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-5">
               <HandsHoldingLogo variant="dark" />
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight">
-                Two Core Pillars. One Uncompromising Standard of Safety.
+                Negombo&apos;s Trusted Electronics, Robotics &amp; Cooling Hub.
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
                 Headquartered at Deen Junction, Negombo,{" "}
-                <strong className="text-white">Hands Holding</strong> has grown into a
-                dual-division leader uniting Sri Lanka&apos;s trusted wholesale &amp; retail
-                electronics hub with an international commercial engineering team delivering
-                elevators, escalators, parking lifts, and HVAC systems across Sri Lanka, Maldives,
-                and the U.A.E.
+                <strong className="text-white">Hands Holding</strong> is a premier Sri Lankan
+                online &amp; retail electronics destination — supplying LED &amp; solar lighting,
+                Arduino &amp; ESP32 robotics kits, precision welding tools, SHARP air conditioners,
+                and 5,000+ genuine electronic parts island-wide, backed by certified AC and
+                elevator technical servicing.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   href="/services"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-6 py-3 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition"
                 >
-                  <span>Engineering Services</span>
+                  <span>AC &amp; Lift Services</span>
                 </Link>
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function AboutPage() {
                     Deen Junction, Negombo
                   </span>
                   <span className="font-mono text-[11px] font-bold text-emerald-400">
-                    LK · MV · U.A.E
+                    NEGOMBO • SRI LANKA
                   </span>
                 </div>
               </div>
@@ -101,9 +101,9 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
-            { num: "3 Nations", label: "Operations in Sri Lanka, Maldives & U.A.E" },
+            { num: "Negombo HQ", label: "156/A, Mirigama Rd, Deen Junction" },
             { num: "25 Districts", label: "Island-Wide Express Courier Coverage" },
-            { num: "24/7", label: "Elevator & AC Technical Support Response" },
+            { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines" },
           ].map((m) => (
             <div key={m.label} className="techno-card rounded-2xl p-4 sm:p-5 text-center lg:text-left">
               <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0a0e16]">
@@ -150,19 +150,19 @@ export default function AboutPage() {
               <Building2 className="h-6 w-6" />
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0d1117]">
-              Pillar 2: Commercial Vertical Transport &amp; HVAC
+              Pillar 2: Certified AC &amp; Lift Technical Services
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Our B2B engineering team designs, installs, modernizes, and services passenger
-              elevators, escalators, travelators, resort dumbwaiters, automated car parking lifts,
-              hydraulic platforms, and commercial air conditioning across Sri Lanka, the Maldives,
-              and the U.A.E.
+              Alongside our online retail store, our Negombo technical division delivers certified
+              residential &amp; commercial air conditioning servicing, gas refilling, inverter PCB
+              repairs, and turnkey elevator, dumbwaiter, and car parking lift maintenance across
+              Sri Lanka.
             </p>
             <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[
-                "Strict adherence to EN-81 & international elevator safety protocols",
-                "Comprehensive Annual Maintenance Contracts (AMC) & genuine parts",
-                "Rapid-response HVAC cleaning, gas refilling & compressor repairs",
+                "Rapid Negombo AC chemical wash, R32/R410A gas charging & SHARP installs",
+                "Elevator, escalator & dumbwaiter servicing available via our Service Desk",
+                "Separate dedicated hotlines: Orders 072 202 2402 & Service 072 204 2204",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />

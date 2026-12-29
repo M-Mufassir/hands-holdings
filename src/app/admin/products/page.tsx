@@ -20,9 +20,10 @@ import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { formatLKR, getDiscountPercent } from "@/lib/utils";
 
 const EMPTY_FORM = {
+  itemCode: "",
   name: "",
   sku: "",
-  categorySlug: "led-solar-lighting",
+  categorySlug: "arduino-boards",
   brand: "Hands Holding",
   priceLKR: 2500,
   compareAtLKR: 0,
@@ -66,10 +67,12 @@ function AdminProductsContent() {
   }, [searchParams]);
 
   const openCreateModal = () => {
+    const codeNum = `0${Math.floor(1800 + Math.random() * 8000)}`;
     setEditingId(null);
     setForm({
       ...EMPTY_FORM,
-      sku: `HH-PRD-${Math.floor(1000 + Math.random() * 9000)}`,
+      itemCode: codeNum,
+      sku: `HH-${codeNum}`,
     });
     setEditorOpen(true);
   };
@@ -77,6 +80,7 @@ function AdminProductsContent() {
   const openEditModal = (product: Product) => {
     setEditingId(product.id);
     setForm({
+      itemCode: product.itemCode || "",
       name: product.name,
       sku: product.sku,
       categorySlug: product.categorySlug,
@@ -125,6 +129,7 @@ function AdminProductsContent() {
       });
 
     const payload = {
+      itemCode: form.itemCode.trim(),
       name: form.name.trim(),
       sku: form.sku.trim().toUpperCase(),
       categorySlug: form.categorySlug,
@@ -170,6 +175,7 @@ function AdminProductsContent() {
         q &&
         !(
           p.name.toLowerCase().includes(q) ||
+          (p.itemCode || "").toLowerCase().includes(q) ||
           p.sku.toLowerCase().includes(q) ||
           p.brand.toLowerCase().includes(q)
         )
@@ -212,7 +218,7 @@ function AdminProductsContent() {
               { k: "all", l: `All (${products.length})` },
               { k: "active", l: "Active" },
               { k: "draft", l: "Draft" },
-              { k: "christmas", l: "Christmas Deals" },
+              { k: "christmas", l: "Special Offers" },
             ].map((t) => (
               <button
                 key={t.k}
@@ -248,7 +254,7 @@ function AdminProductsContent() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search title, SKU, brand..."
+              placeholder="Item Code (01209), title, SKU..."
               className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
             />
           </div>
@@ -258,11 +264,12 @@ function AdminProductsContent() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+                <th className="py-3 px-4">Item Code</th>
                 <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4">Inventory</th>
                 <th className="py-3 px-4">Price (LKR)</th>
-                <th className="py-3 px-4">Xmas Deal</th>
+                <th className="py-3 px-4">Special Offer</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -272,6 +279,11 @@ function AdminProductsContent() {
                 const cat = categories.find((c) => c.slug === p.categorySlug);
                 return (
                   <tr key={p.id} className="hover:bg-[#fafafa] transition">
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <span className="inline-block rounded-md bg-slate-900 px-2 py-1 font-mono text-[11px] font-extrabold text-white">
+                        {p.itemCode || "-"}
+                      </span>
+                    </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3 min-w-[240px]">
                         <img
@@ -347,7 +359,7 @@ function AdminProductsContent() {
                         onClick={() =>
                           updateProduct(p.id, {
                             christmasDeal: !p.christmasDeal,
-                            badge: !p.christmasDeal ? "Christmas Deal" : p.badge === "Christmas Deal" ? "" : p.badge,
+                            badge: !p.christmasDeal ? "Special Offer" : p.badge === "Special Offer" || p.badge === "Christmas Deal" ? "" : p.badge,
                           })
                         }
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
@@ -446,7 +458,18 @@ function AdminProductsContent() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                      <label className="text-xs font-bold text-[#d4181f]">Item Code *</label>
+                      <input
+                        required
+                        type="text"
+                        value={form.itemCode}
+                        onChange={(e) => setForm({ ...form, itemCode: e.target.value })}
+                        placeholder="e.g. 01209"
+                        className="mt-1 w-full rounded-lg border border-red-300 bg-red-50/30 px-3 py-2 font-mono text-xs font-bold"
+                      />
+                    </div>
                     <div>
                       <label className="text-xs font-bold text-[#303030]">SKU *</label>
                       <input
@@ -556,7 +579,7 @@ function AdminProductsContent() {
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
                       >
                         <option value="">No Badge</option>
-                        <option value="Christmas Deal">Christmas Deal</option>
+                        <option value="Special Offer">Special Offer</option>
                         <option value="New Arrival">New Arrival</option>
                         <option value="Best Seller">Best Seller</option>
                         <option value="2 Year Warranty">2 Year Warranty</option>
@@ -604,7 +627,7 @@ function AdminProductsContent() {
                         onChange={(e) => setForm({ ...form, christmasDeal: e.target.checked })}
                         className="h-4 w-4 accent-[#0c3b2e]"
                       />
-                      <span>Include in Christmas Offer Deals</span>
+                      <span>Include in Special Offers Page (Requires Super Admin Approval for Admins)</span>
                     </label>
                   </div>
 

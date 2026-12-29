@@ -24,6 +24,7 @@ import {
   estimateDeliveryETA,
   formatLKR,
   getDiscountPercent,
+  isNegomboCodArea,
 } from "@/lib/utils";
 
 export function QuickViewModal() {
@@ -32,7 +33,7 @@ export function QuickViewModal() {
     setQuickViewProduct,
     addToCart,
     siteContent,
-    createOrder,
+    submitOrder,
   } = useStore();
 
   const [qty, setQty] = useState(1);
@@ -43,7 +44,8 @@ export function QuickViewModal() {
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const [orderedRef, setOrderedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [orderedRef, setOrderedRef] = useState<{ orderNumber: string; invoiceId?: string } | null>(null);
 
   if (!quickViewProduct) return null;
 
@@ -65,8 +67,11 @@ export function QuickViewModal() {
     setQuickViewProduct(null);
   };
 
-  const handleWhatsAppDirect = () => {
-    const order = createOrder({
+  const codEligible = deliveryMethod === "pickup" || isNegomboCodArea(district);
+
+  const handleWhatsAppDirect = async () => {
+    setSubmitting(true);
+    const res = await submitOrder({
       source: "whatsapp",
       customerName: customerName || "WhatsApp Quick Inquiry",
       phone: phone || "Direct WhatsApp Customer",
@@ -77,10 +82,11 @@ export function QuickViewModal() {
       city: district.split(" / ")[0],
       district,
       deliveryMethod,
-      paymentMethod: "COD",
+      paymentMethod: codEligible ? "COD" : "BANK_TRANSFER",
       items: [
         {
           productId: product.id,
+          itemCode: product.itemCode,
           sku: product.sku,
           name: product.name,
           image: product.images[0],
@@ -93,18 +99,21 @@ export function QuickViewModal() {
       deliveryFeeLKR: deliveryFee,
       totalLKR: subtotal + deliveryFee,
     });
+    setSubmitting(false);
+    const orderNum = res.order?.orderNumber || "Pending";
     const url = buildWhatsAppUrl(
       siteContent.whatsappNumber,
-      `${buildProductWhatsAppMessage(product, qty, district, deliveryMethod)}\n\nOrder Ref: ${order.orderNumber}`
+      `${buildProductWhatsAppMessage(product, qty, district, deliveryMethod)}\n\nOrder Ref: ${orderNum}`
     );
     window.open(url, "_blank", "noopener,noreferrer");
-    setOrderedRef(order.orderNumber);
+    setOrderedRef({ orderNumber: orderNum, invoiceId: res.invoice?.id });
   };
 
-  const handleExpressOrder = (e: React.FormEvent) => {
+  const handleExpressOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName.trim() || !phone.trim()) return;
-    const order = createOrder({
+    setSubmitting(true);
+    const res = await submitOrder({
       source: "express",
       customerName: customerName.trim(),
       phone: phone.trim(),
@@ -115,10 +124,11 @@ export function QuickViewModal() {
       city: district.split(" / ")[0],
       district,
       deliveryMethod,
-      paymentMethod: "COD",
+      paymentMethod: codEligible ? "COD" : "BANK_TRANSFER",
       items: [
         {
           productId: product.id,
+          itemCode: product.itemCode,
           sku: product.sku,
           name: product.name,
           image: product.images[0],
@@ -131,7 +141,10 @@ export function QuickViewModal() {
       deliveryFeeLKR: deliveryFee,
       totalLKR: subtotal + deliveryFee,
     });
-    setOrderedRef(order.orderNumber);
+    setSubmitting(false);
+    if (res.ok && res.order) {
+      setOrderedRef({ orderNumber: res.order.orderNumber, invoiceId: res.invoice?.id });
+    }
   };
 
   return (
@@ -200,10 +213,18 @@ export function QuickViewModal() {
                   Order Received!
                 </h3>
                 <p className="text-sm text-slate-600">
-                  Reference <strong className="font-mono text-[#0d1117]">{orderedRef}</strong> has
+                  Reference <strong className="font-mono text-[#0d1117]">{orderedRef.orderNumber}</strong> has
                   been sent directly to Hands Holding dispatch. Our Negombo team will confirm delivery shortly.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2.5 pt-2 justify-center">
+                  {orderedRef.invoiceId && (
+                    <a
+                      href={`/api/invoices/${orderedRef.invoiceId}/pdf?download=1`}
+                      className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-sm font-semibold text-white"
+                    >
+                      Download Invoice PDF (Pending)
+                    </a>
+                  )}
                   <button
                     onClick={resetAndClose}
                     className="rounded-xl bg-[#0d1117] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
@@ -215,9 +236,13 @@ export function QuickViewModal() {
             ) : (
               <>
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
                     <span className="text-[#d4181f] uppercase tracking-wider">{product.brand}</span>
-                    <span>•</span>
+                    {product.itemCode && (
+                      <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                        ITEM CODE: {product.itemCode}
+                      </span>
+                    )}
                     <span className="font-mono">{product.sku}</span>
                   </div>
 
@@ -325,8 +350,15 @@ export function QuickViewModal() {
                       className="mt-4 rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-2.5"
                     >
                       <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                        Express Cash-on-Delivery Order
+                        {codEligible
+                          ? "Express Cash-on-Delivery (Negombo Area)"
+                          : "Express Bank Transfer Order (COD is Negombo Only)"}
                       </div>
+                      {!codEligible && (
+                        <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                          Cash on Delivery is available only in the Negombo area. Please pay via Bank/Mobile Transfer or go to full Checkout to upload your receipt.
+                        </p>
+                      )}
                       <input
                         required
                         type="text"
@@ -355,9 +387,12 @@ export function QuickViewModal() {
                       )}
                       <button
                         type="submit"
-                        className="w-full rounded-xl bg-[#d4181f] py-2.5 text-xs font-bold text-white hover:bg-[#b51218] cursor-pointer"
+                        disabled={submitting}
+                        className="w-full rounded-xl bg-[#d4181f] py-2.5 text-xs font-bold text-white hover:bg-[#b51218] disabled:opacity-60 cursor-pointer"
                       >
-                        Confirm Express Order ({formatLKR(subtotal + deliveryFee)})
+                        {submitting
+                          ? "Generating Invoice..."
+                          : `Confirm Express Order (${formatLKR(subtotal + deliveryFee)})`}
                       </button>
                     </form>
                   )}

@@ -35,6 +35,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       items: [
         {
           productId: product.id,
+          itemCode: product.itemCode,
           sku: product.sku,
           name: product.name,
           image: product.images[0],
@@ -44,8 +45,8 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       ],
       subtotalLKR: product.priceLKR,
       discountLKR: 0,
-      deliveryFeeLKR: 0,
-      totalLKR: product.priceLKR,
+      deliveryFeeLKR: siteContent.deliveryRates.negombo,
+      totalLKR: product.priceLKR + siteContent.deliveryRates.negombo,
     });
     const url = buildWhatsAppUrl(
       siteContent.whatsappNumber,
@@ -79,6 +80,11 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
               <span className="rounded bg-red-100/90 border border-red-200 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#b91c1c] text-[10px]">
                 {product.brand}
               </span>
+              {product.itemCode && (
+                <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                  CODE: {product.itemCode}
+                </span>
+              )}
               <span className="font-mono text-slate-500">{product.sku}</span>
               <span>•</span>
               <span className="inline-flex items-center gap-1 text-amber-600 font-bold">
@@ -197,9 +203,16 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       {/* Shaded Details Body */}
       <div className="flex flex-1 flex-col p-2.5 sm:p-4">
         <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
-          <span className="rounded bg-red-50 border border-red-200/80 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#c4141b] truncate max-w-[68%]">
-            {product.brand}
-          </span>
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="rounded bg-red-50 border border-red-200/80 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#c4141b] truncate max-w-[95px]">
+              {product.brand}
+            </span>
+            {product.itemCode && (
+              <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-white shrink-0">
+                #{product.itemCode}
+              </span>
+            )}
+          </div>
           <span className="inline-flex items-center gap-0.5 font-bold text-slate-700 shrink-0">
             <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-500" />
             {product.rating.toFixed(1)}

@@ -67,6 +67,7 @@ function ShopCatalogContent() {
         q &&
         !(
           p.name.toLowerCase().includes(q) ||
+          (p.itemCode || "").toLowerCase().includes(q) ||
           p.sku.toLowerCase().includes(q) ||
           p.brand.toLowerCase().includes(q) ||
           p.shortDescription.toLowerCase().includes(q)
@@ -124,7 +125,7 @@ function ShopCatalogContent() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Name, SKU, brand..."
+            placeholder="Item Code (01209), name, SKU..."
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#0d1117] focus:outline-none"
           />
         </div>
@@ -180,7 +181,7 @@ function ShopCatalogContent() {
           />
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
             <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
-            Christmas Deals Only
+            Special Offers Only
           </span>
         </label>
         <label className="flex items-center gap-2.5 cursor-pointer">
@@ -288,7 +289,7 @@ function ShopCatalogContent() {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search LED, SHARP AC, Arduino, welder, SKU..."
+          placeholder="Search Item Code (e.g. 01209), Arduino, ESP32, SHARP AC..."
           className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm shadow-2xs focus:border-[#0d1117] focus:outline-none"
         />
         {searchQuery && (

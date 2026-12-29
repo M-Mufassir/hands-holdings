@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { isTursoConfigured, prisma } from "@/lib/db";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
+import { isCloudinaryConfigured } from "@/lib/media-storage";
 import {
+  serializeApproval,
   serializeBanner,
   serializeCategory,
+  serializeCustomer,
   serializeGallery,
   serializeInquiry,
+  serializeInvoice,
   serializeOrder,
   serializePopup,
   serializeProduct,
@@ -22,38 +26,92 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await getAdminSession();
+  const session = await getLiveAdminSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const [categories, products, orders, inquiries, banners, gallery, popup, settings] =
-      await Promise.all([
-        prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
-        prisma.product.findMany({ orderBy: { createdAt: "desc" } }),
-        prisma.order.findMany({
-          include: { items: true },
-          orderBy: { createdAt: "desc" },
-        }),
-        prisma.serviceInquiry.findMany({ orderBy: { createdAt: "desc" } }),
-        prisma.promoBanner.findMany({ orderBy: { sortOrder: "asc" } }),
-        prisma.galleryItem.findMany({ orderBy: { createdAt: "desc" } }),
-        prisma.offerPopupConfig.findUnique({ where: { id: "default" } }),
-        prisma.siteSettings.findUnique({ where: { id: "default" } }),
-      ]);
+    const [
+      categories,
+      products,
+      orders,
+      invoices,
+      customers,
+      inquiries,
+      banners,
+      gallery,
+      popup,
+      settings,
+      approvals,
+      adminUsers,
+    ] = await Promise.all([
+      prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.product.findMany({ orderBy: { createdAt: "desc" } }),
+      prisma.order.findMany({
+        include: {
+          items: true,
+          invoice: { select: { id: true, invoiceNumber: true } },
+          customer: { select: { totalOrders: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.invoice.findMany({
+        include: {
+          items: true,
+          order: { select: { orderNumber: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.customer.findMany({
+        orderBy: [{ lastOrderAt: "desc" }, { createdAt: "desc" }],
+      }),
+      prisma.serviceInquiry.findMany({ orderBy: { createdAt: "desc" } }),
+      prisma.promoBanner.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.galleryItem.findMany({ orderBy: { createdAt: "desc" } }),
+      prisma.offerPopupConfig.findUnique({ where: { id: "default" } }),
+      prisma.siteSettings.findUnique({ where: { id: "default" } }),
+      prisma.approvalRequest.findMany({ orderBy: { createdAt: "desc" } }),
+      isSuperAdmin(session)
+        ? prisma.adminUser.findMany({
+            select: { id: true, username: true, role: true, createdAt: true },
+            orderBy: { createdAt: "asc" },
+          })
+        : Promise.resolve([]),
+    ]);
 
-    return NextResponse.json({
-      user: { username: session.username, role: session.role },
-      categories: categories.length ? categories.map(serializeCategory) : INITIAL_CATEGORIES,
-      products: products.map(serializeProduct),
-      orders: orders.map(serializeOrder),
-      inquiries: inquiries.map(serializeInquiry),
-      banners: banners.length ? banners.map(serializeBanner) : INITIAL_BANNERS,
-      gallery: gallery.length ? gallery.map(serializeGallery) : INITIAL_GALLERY,
-      christmasPopup: popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP,
-      siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
-    });
+    return NextResponse.json(
+      {
+        user: { username: session.username, role: session.role },
+        systemStatus: {
+          database: isTursoConfigured() ? "Turso Cloud" : "Local SQLite",
+          storage: isCloudinaryConfigured() ? "Cloudinary CDN" : "Local Disk",
+          region: process.env.VERCEL_REGION || "local",
+        },
+        categories: categories.length ? categories.map(serializeCategory) : INITIAL_CATEGORIES,
+        products: products.map(serializeProduct),
+        orders: orders.map(serializeOrder),
+        invoices: invoices.map(serializeInvoice),
+        customers: customers.map(serializeCustomer),
+        inquiries: inquiries.map(serializeInquiry),
+        banners: banners.length ? banners.map(serializeBanner) : INITIAL_BANNERS,
+        gallery: gallery.length ? gallery.map(serializeGallery) : INITIAL_GALLERY,
+        christmasPopup: popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP,
+        siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
+        approvals: approvals.map(serializeApproval),
+        adminUsers: adminUsers.map((u) => ({
+          id: u.id,
+          username: u.username,
+          role: u.role === "SUPER_ADMIN" ? "SUPER_ADMIN" : "ADMIN",
+          createdAt: u.createdAt.toISOString(),
+        })),
+      },
+      {
+        headers: {
+          "Cache-Control": "private, no-store, max-age=0",
+        },
+      }
+    );
   } catch (err) {
     console.error("GET /api/admin/bootstrap error:", err);
     return NextResponse.json({ error: "Failed to load admin data." }, { status: 500 });
