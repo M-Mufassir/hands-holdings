@@ -240,7 +240,8 @@ export async function deleteStoredMedia(url: string | null | undefined): Promise
         if (
           publicId.startsWith("hands-holding/seed/banners/") ||
           publicId.startsWith("hands-holding/seed/services/") ||
-          publicId.startsWith("hands-holding/seed/videos/")
+          publicId.startsWith("hands-holding/seed/videos/") ||
+          publicId.startsWith("hands-holding/seed/brands/")
         ) {
           return;
         }

@@ -4,23 +4,29 @@ import React from "react";
 import { BrandIconKey, MarqueeBrand } from "@/lib/types";
 import { INITIAL_BRAND_MARQUEE } from "@/lib/seed-data";
 
-function BrandSvgIcon({
+export function BrandLogoMark({
   iconKey,
   color,
   customUrl,
   name,
+  compact = false,
 }: {
   iconKey: BrandIconKey;
   color: string;
   customUrl?: string;
   name: string;
+  compact?: boolean;
 }) {
   if (customUrl) {
     return (
       <img
         src={customUrl}
         alt={name}
-        className="h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9 object-contain rounded"
+        className={
+          compact
+            ? "h-8 max-w-[82px] w-auto object-contain"
+            : "h-9 sm:h-10 lg:h-11 max-w-[96px] sm:max-w-[116px] lg:max-w-[128px] w-auto object-contain"
+        }
         loading="lazy"
       />
     );
@@ -194,24 +200,24 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
         {loopList.map((brand, idx) => (
           <div
             key={`${brand.id}-${idx}`}
-            className="group shrink-0 inline-flex items-center gap-3 sm:gap-3.5 lg:gap-4 rounded-2xl border border-white/14 bg-white/[0.045] hover:bg-white/[0.1] hover:border-white/30 px-4 py-2.5 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4 transition backdrop-blur-sm shadow-sm"
+            className="group shrink-0 inline-flex items-center gap-3 sm:gap-3.5 lg:gap-4 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-white/30 px-3.5 py-2.5 sm:px-4.5 sm:py-3 lg:px-5 lg:py-3.5 transition backdrop-blur-sm shadow-sm"
           >
             <span
-              className="flex h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14 items-center justify-center rounded-xl border border-white/12 bg-[#0f1624] shadow-inner shrink-0"
-              style={{ boxShadow: `0 0 22px -6px ${brand.accentColor}` }}
+              className="flex h-12 sm:h-13 lg:h-14 min-w-[54px] sm:min-w-[64px] items-center justify-center rounded-lg border border-white/10 bg-[#0d1422] px-2.5 sm:px-3 shadow-inner shrink-0"
+              style={{ boxShadow: `0 0 24px -8px ${brand.accentColor}` }}
             >
-              <BrandSvgIcon
+              <BrandLogoMark
                 iconKey={brand.iconKey}
                 color={brand.accentColor || "#d4181f"}
                 customUrl={brand.customIconUrl}
                 name={brand.name}
               />
             </span>
-            <div className="leading-tight pr-1.5">
+            <div className="leading-tight pr-1">
               <div className="font-display text-sm sm:text-[15px] lg:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
                 {brand.name}
               </div>
-              <div className="mt-0.5 text-[10px] sm:text-[11px] lg:text-xs font-mono uppercase tracking-wider text-slate-300/90 whitespace-nowrap">
+              <div className="mt-0.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-300/85 whitespace-nowrap">
                 {brand.category}
               </div>
             </div>

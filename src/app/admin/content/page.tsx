@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { BrandMarquee, BrandLogoMark } from "@/components/storefront/BrandMarquee";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { BrandIconKey, GalleryItem, MarqueeBrand, PromoBanner } from "@/lib/types";
 
@@ -63,6 +64,7 @@ export default function AdminContentPage() {
   const [uploadingBanner, setUploadingBanner] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [uploadingBrandIcon, setUploadingBrandIcon] = useState(false);
+  const [uploadingRowBrandId, setUploadingRowBrandId] = useState<string | null>(null);
 
   const [newBrand, setNewBrand] = useState<Omit<MarqueeBrand, "id">>({
     name: "",
@@ -176,6 +178,25 @@ export default function AdminContentPage() {
       setNewBrand((prev) => ({ ...prev, customIconUrl: res.url }));
     }
     setUploadingBrandIcon(false);
+    e.target.value = "";
+  };
+
+  const handleExistingBrandLogoUpload = async (
+    brandId: string,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingRowBrandId(brandId);
+    const res = await uploadMedia(file, "brands");
+    if (res?.url) {
+      setBrandsDraft((prev) =>
+        prev.map((item) =>
+          item.id === brandId ? { ...item, customIconUrl: res.url } : item
+        )
+      );
+    }
+    setUploadingRowBrandId(null);
     e.target.value = "";
   };
 
@@ -547,7 +568,17 @@ export default function AdminContentPage() {
 
       {/* TAB 2: EDITABLE SCROLLING ELECTRONICS BRANDS MARQUEE */}
       {tab === "brands" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="space-y-5">
+          {/* Live Real-Time Marquee Preview Inside Admin Portal */}
+          <div className="overflow-hidden rounded-xl border border-[#dcdcdc] bg-[#090d16] shadow-xs">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+              <span>Live Storefront Marquee Preview ({brandsDraft.filter((b) => b.active).length} Visible Logos)</span>
+              <span className="font-mono text-[10px] text-emerald-400">Cutout Logos Active</span>
+            </div>
+            <BrandMarquee brands={brandsDraft} />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center justify-between">
               <div>
@@ -555,8 +586,7 @@ export default function AdminContentPage() {
                   Homepage Scrolling Electronics Brands ({brandsDraft.filter((b) => b.active).length} Active)
                 </h2>
                 <p className="text-xs text-[#616161]">
-                  Reorder, toggle visibility, or remove brands shown in the right-to-left homepage
-                  electronics marquee.
+                  Upload transparent cutout logos, reorder, toggle visibility, or remove brands shown in the homepage marquee.
                 </p>
               </div>
               <button
@@ -573,34 +603,50 @@ export default function AdminContentPage() {
               {brandsDraft.map((br, idx) => (
                 <div
                   key={br.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs"
+                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="h-9 w-9 rounded-lg flex items-center justify-center text-white font-mono text-[10px] font-extrabold shrink-0 overflow-hidden"
-                      style={{ backgroundColor: br.accentColor || "#0d1117" }}
+                      className="h-11 w-24 rounded-lg border border-slate-700/80 bg-[#0d1422] flex items-center justify-center px-2 shrink-0 overflow-hidden"
+                      style={{ boxShadow: `0 0 18px -6px ${br.accentColor || "#0d1117"}` }}
                     >
-                      {br.customIconUrl ? (
-                        <img
-                          src={br.customIconUrl}
-                          alt={br.name}
-                          className="h-full w-full object-contain bg-white p-1"
-                        />
-                      ) : (
-                        br.name.slice(0, 3).toUpperCase()
-                      )}
+                      <BrandLogoMark
+                        iconKey={br.iconKey}
+                        color={br.accentColor || "#d4181f"}
+                        customUrl={br.customIconUrl}
+                        name={br.name}
+                        compact={true}
+                      />
                     </span>
                     <div className="min-w-0">
                       <div className="font-display text-sm font-bold text-[#1a1a1a] truncate">
                         {br.name}
                       </div>
-                      <div className="text-[11px] text-[#616161]">
-                        {br.category} • Icon: <span className="font-mono">{br.iconKey}</span>
+                      <div className="text-[11px] text-[#616161] flex items-center gap-1.5 flex-wrap">
+                        <span>{br.category}</span>
+                        <span>•</span>
+                        <span className={br.customIconUrl ? "text-emerald-700 font-semibold" : "font-mono"}>
+                          {br.customIconUrl ? "Cutout Logo" : `SVG: ${br.iconKey}`}
+                        </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
+                    <label
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#1a1a1a] cursor-pointer"
+                      title="Upload custom transparent cutout logo image"
+                    >
+                      <Upload className="h-3 w-3" />
+                      <span>{uploadingRowBrandId === br.id ? "Uploading..." : "Logo"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        disabled={uploadingRowBrandId === br.id}
+                        onChange={(e) => handleExistingBrandLogoUpload(br.id, e)}
+                        className="hidden"
+                      />
+                    </label>
                     <button
                       type="button"
                       onClick={() => moveBrand(idx, -1)}
@@ -761,6 +807,7 @@ export default function AdminContentPage() {
               + Add to List (Click &ldquo;{isSuperAdmin ? "Publish Brands" : "Submit for Approval"}&rdquo; to Save)
             </button>
           </form>
+          </div>
         </div>
       )}
 

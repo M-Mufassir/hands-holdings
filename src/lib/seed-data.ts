@@ -32,18 +32,18 @@ export const DEPRECATED_CATEGORY_IDS = [
 ];
 
 export const INITIAL_BRAND_MARQUEE: MarqueeBrand[] = [
-  { id: "br-arduino", name: "Arduino", category: "STEM & Boards", iconKey: "arduino", accentColor: "#00979D", active: true },
-  { id: "br-esp32", name: "ESP32", category: "Wi-Fi & IoT SoC", iconKey: "esp32", accentColor: "#E7352C", active: true },
-  { id: "br-rpi", name: "Raspberry Pi", category: "Single-Board PC", iconKey: "raspberry", accentColor: "#C51A4A", active: true },
-  { id: "br-st", name: "STMicro", category: "ICs & MCUs", iconKey: "chip", accentColor: "#03234B", active: true },
-  { id: "br-sharp", name: "SHARP", category: "Air Conditioning", iconKey: "sharp", accentColor: "#E60012", active: true },
-  { id: "br-akra", name: "AKRA Solar", category: "LED & Solar", iconKey: "solar", accentColor: "#16A34A", active: true },
-  { id: "br-bixton", name: "BIXTON", category: "LED Lighting", iconKey: "led", accentColor: "#F59E0B", active: true },
-  { id: "br-akko", name: "AKKO STAR", category: "Ceiling Fans", iconKey: "fan", accentColor: "#0EA5E9", active: true },
-  { id: "br-docreate", name: "DOCREATE", category: "Spot Welders", iconKey: "welder", accentColor: "#F97316", active: true },
-  { id: "br-unit", name: "UNI-T", category: "Test & Meters", iconKey: "meter", accentColor: "#EF4444", active: true },
-  { id: "br-meanwell", name: "Mean Well", category: "Power Supplies", iconKey: "bolt", accentColor: "#38BDF8", active: true },
-  { id: "br-microchip", name: "Microchip", category: "PIC & Sensors", iconKey: "sensor", accentColor: "#A855F7", active: true },
+  { id: "br-arduino", name: "Arduino", category: "STEM & Boards", iconKey: "arduino", accentColor: "#00979D",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538344/hands-holding/seed/brands/brand-arduino.webp", active: true },
+  { id: "br-esp32", name: "ESP32", category: "Wi-Fi & IoT SoC", iconKey: "esp32", accentColor: "#E7352C",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538360/hands-holding/seed/brands/brand-esp32.webp", active: true },
+  { id: "br-rpi", name: "Raspberry Pi", category: "Single-Board PC", iconKey: "raspberry", accentColor: "#C51A4A",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538375/hands-holding/seed/brands/brand-rpi.webp", active: true },
+  { id: "br-st", name: "STMicro", category: "ICs & MCUs", iconKey: "chip", accentColor: "#03234B",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538390/hands-holding/seed/brands/brand-st.webp", active: true },
+  { id: "br-sharp", name: "SHARP", category: "Air Conditioning", iconKey: "sharp", accentColor: "#E60012",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538409/hands-holding/seed/brands/brand-sharp.webp", active: true },
+  { id: "br-akra", name: "AKRA Solar", category: "LED & Solar", iconKey: "solar", accentColor: "#16A34A",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538429/hands-holding/seed/brands/brand-akra.webp", active: true },
+  { id: "br-bixton", name: "BIXTON", category: "LED Lighting", iconKey: "led", accentColor: "#F59E0B",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538434/hands-holding/seed/brands/brand-bixton.webp", active: true },
+  { id: "br-akko", name: "AKKO STAR", category: "Ceiling Fans", iconKey: "fan", accentColor: "#0EA5E9",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538438/hands-holding/seed/brands/brand-akko.webp", active: true },
+  { id: "br-docreate", name: "DOCREATE", category: "Spot Welders", iconKey: "welder", accentColor: "#F97316",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538441/hands-holding/seed/brands/brand-docreate.webp", active: true },
+  { id: "br-unit", name: "UNI-T", category: "Test & Meters", iconKey: "meter", accentColor: "#EF4444",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538446/hands-holding/seed/brands/brand-unit.webp", active: true },
+  { id: "br-meanwell", name: "Mean Well", category: "Power Supplies", iconKey: "bolt", accentColor: "#38BDF8",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538465/hands-holding/seed/brands/brand-meanwell.webp", active: true },
+  { id: "br-microchip", name: "Microchip", category: "PIC & Sensors", iconKey: "sensor", accentColor: "#A855F7",customIconUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798538591/hands-holding/seed/brands/brand-microchip.webp", active: true },
 ];
 
 export const INITIAL_CATEGORIES: Category[] = [
