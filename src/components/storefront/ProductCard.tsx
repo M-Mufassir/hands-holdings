@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShoppingCart, Eye, MessageCircle, Star, ShieldCheck } from "lucide-react";
+import { ShoppingCart, Eye, MessageCircle, Star, ShieldCheck, Plus } from "lucide-react";
 import { Product } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import {
@@ -14,7 +14,7 @@ import {
 
 interface ProductCardProps {
   product: Product;
-  layout?: "grid" | "list";
+  layout?: "grid" | "list" | "showcase";
 }
 
 export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
@@ -159,19 +159,97 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
     );
   }
 
+  if (layout === "showcase") {
+    return (
+      <div className="techno-card group relative flex flex-col overflow-hidden rounded-2xl p-2.5 sm:p-3 sm:hover:-translate-y-1">
+        {/* Clean Pure-White Studio Product Frame */}
+        <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
+          <Link href={`/shop/${product.slug}`} className="block h-full w-full">
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              loading="lazy"
+              className="h-full w-full object-contain p-3 sm:p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-106"
+            />
+          </Link>
+
+          {discountPct > 0 ? (
+            <span className="absolute left-2 top-2 rounded-md bg-[#c8161d] px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow-xs">
+              -{discountPct}%
+            </span>
+          ) : visibleBadge ? (
+            <span className="absolute left-2 top-2 rounded-md bg-[#0e1116] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+              {visibleBadge}
+            </span>
+          ) : null}
+
+          {product.itemCode && (
+            <span className="absolute right-2 top-2 rounded-md bg-slate-100/95 border border-slate-200/80 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-600">
+              #{product.itemCode}
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setQuickViewProduct(product)}
+            aria-label="Quick view product"
+            title="Quick View"
+            className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white/95 border border-slate-200 text-slate-700 shadow-sm opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0e1116] hover:text-white cursor-pointer"
+          >
+            <Eye className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {/* Minimal Editorial Footer with Signature Quick-Add '+' Button */}
+        <div className="flex flex-1 flex-col pt-3 px-1">
+          <Link
+            href={`/shop/${product.slug}`}
+            className="font-display text-xs sm:text-[13.5px] font-bold text-[#0e1116] leading-snug line-clamp-2 hover:text-[#c8161d] transition min-h-[36px]"
+          >
+            {product.name}
+          </Link>
+
+          <div className="mt-auto pt-2.5 flex items-end justify-between gap-2">
+            <div className="min-w-0">
+              <div className="font-mono text-sm sm:text-[15px] font-extrabold text-[#0e1116] leading-none">
+                {formatLKR(product.priceLKR)}
+              </div>
+              {product.compareAtLKR && product.compareAtLKR > product.priceLKR ? (
+                <div className="mt-1 font-mono text-[10px] sm:text-[11px] text-slate-400 line-through leading-none">
+                  {formatLKR(product.compareAtLKR)}
+                </div>
+              ) : (
+                <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
+                  {product.brand}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => addToCart(product.id, 1, true)}
+              title="Add to Cart"
+              aria-label={`Add ${product.name} to cart`}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0e1116] hover:bg-[#c8161d] text-white shadow-sm transition active:scale-95 cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="techno-card group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl sm:hover:-translate-y-1">
-      {/* Subtle Top Accent Bar */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#0d1117] via-slate-400/60 to-[#d4181f]/80 opacity-80 group-hover:opacity-100 transition" />
-
-      {/* Product Stage — Subtle Grid & Radial Spotlight Shading */}
-      <div className="product-stage-bg relative aspect-square sm:aspect-[4/3] overflow-hidden border-b border-slate-300/75">
+      {/* Product Stage — Seamless Pure-White Studio Backdrop */}
+      <div className="product-stage-bg relative aspect-square sm:aspect-[4/3] overflow-hidden border-b border-slate-100">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-contain p-2.5 sm:p-3.5 drop-shadow-[0_6px_12px_rgba(15,23,42,0.12)] transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-contain p-3 sm:p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 

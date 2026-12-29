@@ -225,7 +225,7 @@ function ShopCatalogContent() {
         <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
           Brands
         </label>
-        <div className="mt-2.5 space-y-2 max-h-48 overflow-y-auto pr-1">
+        <div className="mt-2.5 space-y-2 max-h-48 overflow-y-auto no-scrollbar pr-1">
           {allBrands.map((brand) => (
             <label key={brand} className="flex items-center gap-2.5 cursor-pointer">
               <input
@@ -338,9 +338,9 @@ function ShopCatalogContent() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        {/* Desktop Sidebar */}
+        {/* Desktop Sidebar — Independent Invisible Scroll */}
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="techno-card sticky top-24 rounded-2xl p-5">
+          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain no-scrollbar rounded-2xl p-5">
             {FilterPanel}
           </div>
         </aside>
