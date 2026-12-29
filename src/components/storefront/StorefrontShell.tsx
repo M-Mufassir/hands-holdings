@@ -22,6 +22,7 @@ import {
   ShieldCheck,
   Truck,
   ArrowUpRight,
+  Globe,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
@@ -66,6 +67,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [waWidgetOpen, setWaWidgetOpen] = useState(false);
+  const [devModalOpen, setDevModalOpen] = useState(false);
 
   const orderWaNum = siteContent.whatsappNumber || "94722022402";
   const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
@@ -606,12 +608,35 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="border-t border-white/10">
-          <div className="w-full max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 px-3 sm:px-5 lg:px-8 py-5 text-xs text-slate-500">
-            <div>
+          <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-3 items-center gap-4 px-3 sm:px-5 lg:px-8 py-5 text-xs text-slate-500">
+            <div className="text-center lg:text-left">
               © {new Date().getFullYear()} {siteContent.storeName} (Pvt) Ltd — Negombo, Sri Lanka.
               All rights reserved.
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+
+            {/* Middle-Aligned Clickable Developer Credit (Blended Transparent TechTitude Labs Full Logo) */}
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setDevModalOpen(true)}
+                className="group inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 rounded-xl border border-transparent hover:border-sky-400/35 hover:bg-white/[0.04] px-3.5 py-2 transition cursor-pointer"
+                aria-label="Designed and Developed by TechTitude Labs — View contact details"
+              >
+                <span className="text-[11px] font-medium tracking-wide text-slate-400 group-hover:text-slate-200 transition">
+                  Designed &amp; Developed by
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <img
+                    src="/images/brand/techtitude-labs-logo.webp"
+                    alt="TechTitude Labs"
+                    className="h-11 sm:h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(14,165,233,0.28)] transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-sky-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                </span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
               {["Cash on Delivery", "Bank Transfer", "Negombo Pickup", "WhatsApp Orders"].map(
                 (badge) => (
                   <span
@@ -626,6 +651,101 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      {/* Techtitude Labs Contact & Live Website Modal */}
+      {devModalOpen && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          onClick={() => setDevModalOpen(false)}
+        >
+          <div
+            className="animate-fade-scale relative w-full max-w-md overflow-hidden rounded-2xl border border-sky-500/30 bg-[#0b111d] text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Accent Header with Full Blended TechTitude Labs Logo */}
+            <div className="relative bg-gradient-to-b from-[#040914] via-[#091529] to-[#0b111d] px-6 pt-6 pb-5 border-b border-white/10 text-center">
+              <button
+                type="button"
+                onClick={() => setDevModalOpen(false)}
+                className="absolute right-4 top-4 rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-slate-200 transition cursor-pointer"
+                aria-label="Close TechTitude Labs dialog"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <img
+                src="/images/brand/techtitude-labs-logo.webp"
+                alt="TechTitude Labs"
+                className="mx-auto h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(14,165,233,0.35)]"
+              />
+              <span className="mt-3 inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                Design &amp; Software Engineering Partner
+              </span>
+            </div>
+
+            {/* Body */}
+            <div className="p-6 space-y-4">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-center">
+                This platform was designed &amp; developed by{" "}
+                <strong className="text-white">TechTitude Labs</strong> — building custom
+                e-commerce systems, POS &amp; billing studios, mobile apps, and cloud web
+                applications.
+              </p>
+
+              <div className="space-y-2 text-xs">
+                <a
+                  href="mailto:techtitude.labs@gmail.com"
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] px-3.5 py-2.5 transition"
+                >
+                  <span className="flex items-center gap-2.5 text-slate-200">
+                    <Mail className="h-4 w-4 text-sky-400 shrink-0" />
+                    <span className="font-mono">techtitude.labs@gmail.com</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                </a>
+
+                <a
+                  href="https://wa.me/94774233426?text=Hello%20Techtitude%20Labs!%20I%20saw%20your%20work%20on%20Hands%20Holding%20and%20would%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 hover:bg-emerald-500/20 px-3.5 py-2.5 transition"
+                >
+                  <span className="flex items-center gap-2.5 text-emerald-200">
+                    <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <span className="font-mono font-bold">+94 77 423 3426 (WhatsApp)</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-emerald-300" />
+                </a>
+
+                <a
+                  href="tel:+94740747677"
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] px-3.5 py-2.5 transition"
+                >
+                  <span className="flex items-center gap-2.5 text-slate-200">
+                    <Phone className="h-4 w-4 text-indigo-400 shrink-0" />
+                    <span className="font-mono">+94 74 074 7677</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                </a>
+              </div>
+
+              {/* Primary Live Website Button */}
+              <div className="pt-2 flex flex-col gap-2">
+                <a
+                  href="https://techtitudelabs.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] via-[#0284c7] to-[#0ea5e9] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-sky-950/50 transition"
+                >
+                  <Globe className="h-4 w-4" />
+                  <span>Visit Live Website — techtitudelabs.com</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Dual-Channel WhatsApp Concierge Widget (Orders vs Service cleanly separated!) */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
