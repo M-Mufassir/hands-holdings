@@ -149,16 +149,17 @@ model Invoice {
 }
 
 model InvoiceItem {
-  id           String  @id @default(cuid())
-  invoiceId    String
-  productId    String?
-  itemCode     String  @default("")
-  sku          String  @default("")
-  name         String
-  quantity     Int     @default(1)
-  unitPriceLKR Int     @default(0)
-  totalLKR     Int     @default(0)
-  invoice      Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  id               String  @id @default(cuid())
+  invoiceId        String
+  productId        String?
+  itemCode         String  @default("")
+  sku              String  @default("")
+  name             String
+  quantity         Int     @default(1)
+  originalPriceLKR Int?
+  unitPriceLKR     Int     @default(0)
+  totalLKR         Int     @default(0)
+  invoice          Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 }
 
 model ServiceInquiry {

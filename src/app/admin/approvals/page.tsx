@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
   XCircle,
@@ -15,10 +16,12 @@ import {
   Megaphone,
   Sparkles,
   FileText,
+  Banknote,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ApprovalActionType, ApprovalRequest } from "@/lib/types";
-import { formatShortDate } from "@/lib/utils";
+import { formatLKR, formatShortDate } from "@/lib/utils";
 
 const ACTION_META: Record<
   ApprovalActionType,
@@ -33,6 +36,7 @@ const ACTION_META: Record<
   PROMO_BANNER_CREATE: { label: "New Promo Banner", color: "bg-amber-100 text-amber-900", icon: Megaphone },
   PROMO_BANNER_UPDATE: { label: "Edit Promo Banner", color: "bg-amber-100 text-amber-900", icon: Megaphone },
   PROMO_BANNER_DELETE: { label: "Delete Promo Banner", color: "bg-rose-100 text-rose-900", icon: Megaphone },
+  INVOICE_PRICE_OVERRIDE: { label: "Invoice Price Override", color: "bg-red-100 text-red-900", icon: Banknote },
 };
 
 function extractPreviewImage(req: ApprovalRequest): string | null {
@@ -45,7 +49,9 @@ function extractPreviewImage(req: ApprovalRequest): string | null {
   return null;
 }
 
-export default function AdminApprovalsPage() {
+function AdminApprovalsContent() {
+  const searchParams = useSearchParams();
+  const confirm = useConfirm();
   const {
     adminUser,
     isSuperAdmin,
@@ -59,8 +65,22 @@ export default function AdminApprovalsPage() {
   const [statusFilter, setStatusFilter] = useState<"pending" | "approved" | "rejected" | "all">(
     "pending"
   );
+  const [highlightId, setHighlightId] = useState<string | null>(null);
   const [notesById, setNotesById] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const inspectId = searchParams.get("inspect");
+    if (inspectId) {
+      setHighlightId(inspectId);
+      const found = approvals.find((a) => a.id === inspectId);
+      if (found && found.status !== "pending") {
+        setStatusFilter(found.status);
+      } else if (inspectId && !found) {
+        setStatusFilter("all");
+      }
+    }
+  }, [searchParams, approvals]);
 
   const counts = useMemo(
     () => ({
@@ -77,21 +97,45 @@ export default function AdminApprovalsPage() {
     return approvals.filter((a) => a.status === statusFilter);
   }, [approvals, statusFilter]);
 
-  const handleApprove = async (id: string) => {
-    setBusyId(id);
-    await approveRequest(id, notesById[id]);
+  const handleApprove = async (req: ApprovalRequest) => {
+    const ok = await confirm({
+      title: `Approve ${req.requestNumber}?`,
+      description: `This will immediately publish "${req.targetEntity}" (${req.summary}) live to the system.`,
+      confirmLabel: "Approve & Publish Live",
+      variant: "success",
+    });
+    if (!ok.confirmed) return;
+    setBusyId(req.id);
+    await approveRequest(req.id, notesById[req.id]);
     setBusyId(null);
   };
 
-  const handleReject = async (id: string) => {
-    setBusyId(id);
-    await rejectRequest(id, notesById[id] || "Changes declined by Super Admin.");
+  const handleReject = async (req: ApprovalRequest) => {
+    const res = await confirm({
+      title: `Reject ${req.requestNumber}?`,
+      description: `Decline "${req.targetEntity}" submitted by ${req.requestedBy}. Please enter a brief reason for the team.`,
+      confirmLabel: "Reject Request",
+      variant: "danger",
+      requireReason: true,
+      reasonLabel: "Rejection Reason *",
+      reasonPlaceholder: "e.g. Discount exceeds margin limit / please adjust banner text...",
+    });
+    if (!res.confirmed) return;
+    setBusyId(req.id);
+    await rejectRequest(req.id, res.reason || notesById[req.id] || "Declined by Super Admin.");
     setBusyId(null);
   };
 
-  const handleWithdraw = async (id: string) => {
-    setBusyId(id);
-    await withdrawApproval(id);
+  const handleWithdraw = async (req: ApprovalRequest) => {
+    const ok = await confirm({
+      title: `Withdraw ${req.requestNumber}?`,
+      description: `Remove your pending request "${req.targetEntity}" from the approval queue?`,
+      confirmLabel: "Withdraw Request",
+      variant: "danger",
+    });
+    if (!ok.confirmed) return;
+    setBusyId(req.id);
+    await withdrawApproval(req.id);
     setBusyId(null);
   };
 
@@ -118,8 +162,8 @@ export default function AdminApprovalsPage() {
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
             {isSuperAdmin
-              ? "Review, approve, or reject restricted storefront changes (Offers, Logo, Main Settings, Banners & Brand Marquee) submitted by Admin staff."
-              : "Track pending Super Admin approvals for your submitted Offer campaigns, Logo changes, Banners, and Main Site updates."}
+              ? "Review, approve, or reject Invoice Price Overrides, Offers, Logo, Main Settings, Banners & Brand Marquee updates submitted by Admin staff."
+              : "Track pending Super Admin approvals for your submitted Invoice Price Overrides, Offer campaigns, Logo changes, Banners, and Main Site updates."}
           </p>
         </div>
 
@@ -133,7 +177,7 @@ export default function AdminApprovalsPage() {
         </button>
       </div>
 
-      {/* Role Policy Overview Banner */}
+      {/* KPI Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 flex items-center justify-between">
           <div>
@@ -206,8 +250,8 @@ export default function AdminApprovalsPage() {
           </h3>
           <p className="text-xs text-[#616161] max-w-md mx-auto">
             {isSuperAdmin
-              ? "When an Admin submits changes to Offers, Logo, Main Settings, Promo Banners, or the Electronics Brands Marquee, they will appear here for your 1-click approval."
-              : "Changes you submit for Offers, Logo, Banners, or Main Store Settings appear here until approved by a Super Admin."}
+              ? "When an Admin submits Invoice Price Overrides or changes to Offers, Logo, Main Settings, Promo Banners, or Brands Marquee, they appear here for your 1-click approval."
+              : "Changes you submit for Invoice Price Overrides, Offers, Logo, Banners, or Main Store Settings appear here until approved by a Super Admin."}
           </p>
         </div>
       ) : (
@@ -217,16 +261,21 @@ export default function AdminApprovalsPage() {
             const Icon = meta.icon;
             const previewImg = extractPreviewImage(req);
             const isPending = req.status === "pending";
+            const isPriceOverride = req.actionType === "INVOICE_PRICE_OVERRIDE";
+            const isHighlighted = highlightId === req.id;
 
             return (
               <div
                 key={req.id}
                 className={`rounded-2xl border bg-white p-5 shadow-2xs transition ${
-                  isPending ? "border-amber-300 ring-1 ring-amber-200/70" : "border-[#e3e3e3]"
+                  isHighlighted
+                    ? "border-[#d4181f] ring-2 ring-[#d4181f]/30"
+                    : isPending
+                    ? "border-amber-300 ring-1 ring-amber-200/70"
+                    : "border-[#e3e3e3]"
                 }`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                  {/* Left Details */}
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${meta.color}`}
@@ -261,6 +310,25 @@ export default function AdminApprovalsPage() {
                       </h3>
                       <p className="text-xs sm:text-sm text-[#4a4a4a]">{req.summary}</p>
 
+                      {/* Crisp Strikethrough Visual Preview for Invoice Price Overrides */}
+                      {isPriceOverride && (
+                        <div className="mt-2 inline-flex flex-wrap items-center gap-3 rounded-xl border border-red-200 bg-red-50/50 px-3.5 py-2 text-xs">
+                          <span className="font-semibold text-slate-600">
+                            Invoice <strong>{String(req.payload.invoiceNumber || "")}</strong> (
+                            {String(req.payload.customerName || "")}):
+                          </span>
+                          <span className="font-mono text-slate-400 line-through">
+                            {formatLKR(Number(req.payload.actualPriceLKR || 0))}
+                          </span>
+                          <span className="font-mono text-sm font-extrabold text-[#d4181f]">
+                            → {formatLKR(Number(req.payload.requestedPriceLKR || 0))}
+                          </span>
+                          <span className="text-slate-500">
+                            (Qty {Number(req.payload.quantity || 1)})
+                          </span>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#616161] pt-0.5">
                         <span>
                           Requested by <strong className="text-[#1a1a1a]">{req.requestedBy}</strong>
@@ -280,8 +348,7 @@ export default function AdminApprovalsPage() {
                         </div>
                       )}
 
-                      {/* Compact Payload Keys Preview */}
-                      <details className="pt-1">
+                      <details className="pt-1" open={isHighlighted}>
                         <summary className="text-[11px] font-bold text-[#005bd3] cursor-pointer select-none">
                           Inspect proposed change data
                         </summary>
@@ -292,7 +359,6 @@ export default function AdminApprovalsPage() {
                     </div>
                   </div>
 
-                  {/* Optional Uploaded Image Preview */}
                   {previewImg && (
                     <div className="shrink-0">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
@@ -309,7 +375,6 @@ export default function AdminApprovalsPage() {
                   )}
                 </div>
 
-                {/* Action Footer */}
                 {isPending && (
                   <div className="mt-4 pt-4 border-t border-[#ebebeb] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     {isSuperAdmin ? (
@@ -320,14 +385,14 @@ export default function AdminApprovalsPage() {
                           onChange={(e) =>
                             setNotesById((prev) => ({ ...prev, [req.id]: e.target.value }))
                           }
-                          placeholder="Optional review note (e.g. Approved for weekend promo)..."
+                          placeholder="Optional review note (e.g. Approved for school bulk order)..."
                           className="flex-1 rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs focus:border-[#1a1a1a] focus:outline-none"
                         />
                         <div className="flex items-center gap-2 shrink-0">
                           <button
                             type="button"
                             disabled={busyId === req.id}
-                            onClick={() => handleReject(req.id)}
+                            onClick={() => handleReject(req)}
                             className="inline-flex items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-600 hover:text-white px-4 py-2 text-xs font-bold text-rose-800 transition cursor-pointer disabled:opacity-50"
                           >
                             <XCircle className="h-4 w-4" />
@@ -336,7 +401,7 @@ export default function AdminApprovalsPage() {
                           <button
                             type="button"
                             disabled={busyId === req.id}
-                            onClick={() => handleApprove(req.id)}
+                            onClick={() => handleApprove(req)}
                             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-50"
                           >
                             <CheckCircle2 className="h-4 w-4" />
@@ -356,7 +421,7 @@ export default function AdminApprovalsPage() {
                           <button
                             type="button"
                             disabled={busyId === req.id}
-                            onClick={() => handleWithdraw(req.id)}
+                            onClick={() => handleWithdraw(req)}
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 px-3 py-1.5 text-xs font-bold text-slate-600 transition cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -373,5 +438,13 @@ export default function AdminApprovalsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AdminApprovalsPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-xs text-slate-500">Loading approvals queue...</div>}>
+      <AdminApprovalsContent />
+    </Suspense>
   );
 }

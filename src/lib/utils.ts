@@ -129,6 +129,37 @@ export function buildProductWhatsAppMessage(
     .join("\n");
 }
 
+export function isPdfReceiptUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  const clean = url.split("?")[0].toLowerCase();
+  return clean.endsWith(".pdf") || clean.includes("/raw/upload/");
+}
+
+/**
+ * Returns a safe, ACL-proof URL for viewing or sharing any uploaded receipt.
+ * Routes Cloudinary PDF / raw files through our signed `/api/receipts/view` proxy
+ * so customers and admins never hit Cloudinary's `401 deny or ACL failure`.
+ */
+export function getReceiptViewerUrl(
+  url: string | null | undefined,
+  options?: { download?: boolean; originUrl?: string }
+): string {
+  if (!url) return "";
+  const needsProxy =
+    url.includes("res.cloudinary.com/") &&
+    (isPdfReceiptUrl(url) || options?.download);
+  if (needsProxy) {
+    const pathUrl = `/api/receipts/view?url=${encodeURIComponent(url)}${
+      options?.download ? "&download=1" : ""
+    }`;
+    return options?.originUrl ? `${options.originUrl}${pathUrl}` : pathUrl;
+  }
+  if (url.startsWith("/") && options?.originUrl) {
+    return `${options.originUrl}${url}`;
+  }
+  return url;
+}
+
 export function buildOrderWhatsAppMessage(
   order: Order,
   originUrl?: string
@@ -149,10 +180,9 @@ export function buildOrderWhatsAppMessage(
       ? "PAYMENT PENDING VERIFICATION (Receipt Uploaded)"
       : "PAYMENT PENDING";
 
-  const receiptLink =
-    order.paymentReceiptUrl && originUrl && order.paymentReceiptUrl.startsWith("/")
-      ? `${originUrl}${order.paymentReceiptUrl}`
-      : order.paymentReceiptUrl || "";
+  const receiptLink = order.paymentReceiptUrl
+    ? getReceiptViewerUrl(order.paymentReceiptUrl, { originUrl })
+    : "";
 
   const invoicePdfLink =
     order.invoiceId && originUrl

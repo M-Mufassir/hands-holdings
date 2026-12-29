@@ -16,21 +16,76 @@ import {
   Sparkles,
   Image as ImageIcon,
   CheckSquare,
+  Crown,
+  Eye,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  X,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { ApprovalRequest } from "@/lib/types";
 import { formatLKR, formatShortDate } from "@/lib/utils";
 
 export default function AdminOverviewPage() {
+  const confirm = useConfirm();
   const {
+    isSuperAdmin,
     orders,
     products,
     inquiries,
+    approvals,
     christmasPopup,
     categories,
     unreadOrdersCount,
     unreadInquiriesCount,
     pendingApprovalsCount,
+    approveRequest,
+    rejectRequest,
   } = useStore();
+
+  const [inspectReq, setInspectReq] = React.useState<ApprovalRequest | null>(null);
+  const [inspectBusy, setInspectBusy] = React.useState(false);
+
+  const recentApprovals = useMemo(() => {
+    const pendingFirst = [
+      ...approvals.filter((a) => a.status === "pending"),
+      ...approvals.filter((a) => a.status !== "pending"),
+    ];
+    return pendingFirst.slice(0, 6);
+  }, [approvals]);
+
+  const handleDashboardApprove = async (req: ApprovalRequest) => {
+    const ok = await confirm({
+      title: `Approve ${req.requestNumber}?`,
+      description: `Apply "${req.targetEntity}" (${req.summary}) live right now?`,
+      confirmLabel: "Approve & Publish Live",
+      variant: "success",
+    });
+    if (!ok.confirmed) return;
+    setInspectBusy(true);
+    const done = await approveRequest(req.id, "Approved from Super Admin Dashboard.");
+    setInspectBusy(false);
+    if (done) setInspectReq(null);
+  };
+
+  const handleDashboardReject = async (req: ApprovalRequest) => {
+    const res = await confirm({
+      title: `Reject ${req.requestNumber}?`,
+      description: `Decline "${req.targetEntity}" submitted by ${req.requestedBy}.`,
+      confirmLabel: "Reject Request",
+      variant: "danger",
+      requireReason: true,
+      reasonLabel: "Rejection Reason *",
+      reasonPlaceholder: "Enter brief reason for declining...",
+    });
+    if (!res.confirmed) return;
+    setInspectBusy(true);
+    const done = await rejectRequest(req.id, res.reason);
+    setInspectBusy(false);
+    if (done) setInspectReq(null);
+  };
 
   const stats = useMemo(() => {
     const validOrders = orders.filter((o) => o.orderStatus !== "cancelled");
@@ -444,6 +499,236 @@ export default function AdminOverviewPage() {
           </div>
         </div>
       </div>
+
+      {/* Super Admin Approvals & Recent Change Requests Feed */}
+      <div
+        className={`rounded-xl border bg-white shadow-2xs overflow-hidden ${
+          isSuperAdmin && pendingApprovalsCount > 0
+            ? "border-amber-300 ring-1 ring-amber-200/80"
+            : "border-[#e3e3e3]"
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebeb] bg-gradient-to-r from-amber-50/60 via-white to-white px-5 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+              {isSuperAdmin ? <Crown className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                  {isSuperAdmin ? "Super Admin Approvals & Recent Requests" : "Recent Approval Requests"}
+                </h2>
+                {pendingApprovalsCount > 0 && (
+                  <span className="rounded-full bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-black">
+                    {pendingApprovalsCount} Pending
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#616161]">
+                Click Inspect to review &amp; approve directly, or open the full Approvals Queue.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/admin/approvals"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition"
+          >
+            <span>Open Approvals Page</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {recentApprovals.length === 0 ? (
+          <div className="px-5 py-8 text-center text-xs text-[#616161]">
+            No approval requests submitted yet. Price overrides, offer deals, logo updates, and
+            setting changes submitted by Admin staff will appear here.
+          </div>
+        ) : (
+          <div className="divide-y divide-[#f1f2f4]">
+            {recentApprovals.map((req) => (
+              <div
+                key={req.id}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#fafafa] transition ${
+                  req.status === "pending" ? "bg-amber-50/25" : ""
+                }`}
+              >
+                <Link
+                  href={`/admin/approvals?inspect=${req.id}`}
+                  className="min-w-0 flex-1 group"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-extrabold text-[#1a1a1a] group-hover:text-[#d4181f] transition">
+                      {req.requestNumber}
+                    </span>
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                      {req.actionType.replace(/_/g, " ")}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                        req.status === "pending"
+                          ? "bg-amber-100 text-amber-900"
+                          : req.status === "approved"
+                          ? "bg-emerald-100 text-emerald-900"
+                          : "bg-rose-100 text-rose-900"
+                      }`}
+                    >
+                      {req.status === "pending" ? (
+                        <Clock className="h-2.5 w-2.5" />
+                      ) : req.status === "approved" ? (
+                        <CheckCircle2 className="h-2.5 w-2.5" />
+                      ) : (
+                        <XCircle className="h-2.5 w-2.5" />
+                      )}
+                      {req.status}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs font-bold text-[#1a1a1a] truncate">
+                    {req.targetEntity}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[#616161] truncate">
+                    {req.summary} • by <strong>{req.requestedBy}</strong> (
+                    {formatShortDate(req.createdAt)})
+                  </div>
+                </Link>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setInspectReq(req)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-[#1a1a1a] cursor-pointer"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>Inspect</span>
+                  </button>
+                  <Link
+                    href={`/admin/approvals?inspect=${req.id}`}
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-[#d4181f] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                  >
+                    <span>Open</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Inline Dashboard Quick-Inspect Modal for Approval Requests */}
+      {inspectReq && (
+        <div
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+          onClick={() => setInspectReq(null)}
+        >
+          <div
+            className="animate-fade-scale w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-extrabold text-[#1a1a1a]">
+                    {inspectReq.requestNumber}
+                  </span>
+                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                    {inspectReq.actionType.replace(/_/g, " ")}
+                  </span>
+                </div>
+                <h3 className="mt-0.5 font-display text-sm font-extrabold text-[#1a1a1a]">
+                  {inspectReq.targetEntity}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInspectReq(null)}
+                className="rounded-lg p-1 text-slate-500 hover:bg-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3.5 text-xs max-h-[75vh] overflow-y-auto">
+              <p className="text-slate-700 font-medium">{inspectReq.summary}</p>
+              <div className="text-[11px] text-slate-500">
+                Submitted by <strong className="text-[#1a1a1a]">{inspectReq.requestedBy}</strong> •{" "}
+                {formatShortDate(inspectReq.createdAt)}
+              </div>
+
+              {inspectReq.actionType === "INVOICE_PRICE_OVERRIDE" && (
+                <div className="rounded-xl border border-red-200 bg-red-50/60 p-3.5 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[10px] font-bold uppercase text-slate-500">
+                      Requested Unit Price Change
+                    </div>
+                    <div className="mt-1 flex items-center gap-2">
+                      <span className="font-mono text-sm text-slate-400 line-through">
+                        {formatLKR(Number(inspectReq.payload.actualPriceLKR || 0))}
+                      </span>
+                      <span className="font-mono text-base font-extrabold text-[#d4181f]">
+                        → {formatLKR(Number(inspectReq.payload.requestedPriceLKR || 0))}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-right text-[11px] text-slate-600">
+                    <div>Invoice: <strong>{String(inspectReq.payload.invoiceNumber || "")}</strong></div>
+                    <div>Qty: <strong>{Number(inspectReq.payload.quantity || 1)}</strong></div>
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <div className="text-[10px] font-bold uppercase text-slate-500 mb-1">
+                  Proposed Change Payload
+                </div>
+                <pre className="max-h-52 overflow-auto rounded-xl bg-[#0f172a] p-3 font-mono text-[11px] text-slate-200">
+                  {JSON.stringify(inspectReq.payload, null, 2)}
+                </pre>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                <Link
+                  href={`/admin/approvals?inspect=${inspectReq.id}`}
+                  className="text-xs font-bold text-[#005bd3] hover:underline"
+                >
+                  Open in Full Approvals Page →
+                </Link>
+
+                {isSuperAdmin && inspectReq.status === "pending" ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={inspectBusy}
+                      onClick={() => handleDashboardReject(inspectReq)}
+                      className="inline-flex items-center gap-1 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-600 hover:text-white px-3.5 py-2 text-xs font-bold text-rose-800 cursor-pointer"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      <span>Reject</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={inspectBusy}
+                      onClick={() => handleDashboardApprove(inspectReq)}
+                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>Approve Live</span>
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setInspectReq(null)}
+                    className="rounded-xl bg-[#1a1a1a] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                  >
+                    Close
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

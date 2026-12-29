@@ -22,8 +22,13 @@ import {
   Sparkles,
   ExternalLink,
   Loader2,
+  Lock,
+  RotateCcw,
+  Crown,
+  ShieldAlert,
 } from "lucide-react";
 import { useStore, InvoiceMutationInput } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Invoice, InvoiceItem, PaymentMethod, PaymentStatus } from "@/lib/types";
 import {
   SRI_LANKA_DISTRICTS,
@@ -31,6 +36,8 @@ import {
   buildWhatsAppUrl,
   formatLKR,
   formatShortDate,
+  getReceiptViewerUrl,
+  isPdfReceiptUrl,
 } from "@/lib/utils";
 
 const BLANK_INVOICE: InvoiceMutationInput = {
@@ -50,14 +57,27 @@ const BLANK_INVOICE: InvoiceMutationInput = {
   items: [],
 };
 
+interface PriceOverrideModalState {
+  itemIndex: number;
+  item: InvoiceItem;
+  actualPriceLKR: number;
+  requestedPrice: string;
+  reason: string;
+  submitting: boolean;
+  error: string;
+}
+
 function AdminInvoicesContent() {
   const searchParams = useSearchParams();
+  const confirm = useConfirm();
   const {
+    isSuperAdmin,
     invoices,
     products,
     siteContent,
     createInvoice,
     updateInvoice,
+    requestInvoicePriceOverride,
     deleteInvoice,
     lookupCustomerByPhone,
     uploadPaymentReceipt,
@@ -68,9 +88,13 @@ function AdminInvoicesContent() {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingNumber, setEditingNumber] = useState<string>("");
+  const [initialPaymentStatus, setInitialPaymentStatus] = useState<PaymentStatus>("pending");
   const [form, setForm] = useState<InvoiceMutationInput>(BLANK_INVOICE);
   const [saving, setSaving] = useState(false);
   const [uploadingSlip, setUploadingSlip] = useState(false);
+
+  // Price override approval modal
+  const [overrideModal, setOverrideModal] = useState<PriceOverrideModalState | null>(null);
 
   // Catalog picker inside Billing Editor
   const [prodQuery, setProdQuery] = useState("");
@@ -93,6 +117,7 @@ function AdminInvoicesContent() {
   const openEdit = (inv: Invoice) => {
     setEditingId(inv.id);
     setEditingNumber(inv.invoiceNumber);
+    setInitialPaymentStatus(inv.paymentStatus);
     setForm({
       customerName: inv.customerName,
       customerPhone: inv.customerPhone,
@@ -124,6 +149,7 @@ function AdminInvoicesContent() {
   }) => {
     setEditingId(null);
     setEditingNumber("NEW INVOICE");
+    setInitialPaymentStatus("pending");
     setForm({
       ...BLANK_INVOICE,
       customerName: prefill?.name || "",
@@ -139,7 +165,6 @@ function AdminInvoicesContent() {
     setEditorOpen(true);
   };
 
-  // Handle ?edit=<id> or ?new=1&phone=... deep links
   useEffect(() => {
     const editId = searchParams.get("edit");
     if (editId && invoices.length > 0) {
@@ -184,7 +209,7 @@ function AdminInvoicesContent() {
     }
   };
 
-  // Matching catalog products by Item Code, SKU, or Name
+  // Matching catalog products for the main quick-add bar
   const matchedProducts = useMemo(() => {
     const q = prodQuery.trim().toLowerCase();
     if (!q) return products.slice(0, 8);
@@ -198,6 +223,23 @@ function AdminInvoicesContent() {
       )
       .slice(0, 10);
   }, [products, prodQuery]);
+
+  // Auto-fetch / live suggestions when typing Code or Name inside the Custom/Quick Row too!
+  const customRowSuggestions = useMemo(() => {
+    const codeQ = customItem.itemCode.trim().toLowerCase();
+    const nameQ = customItem.name.trim().toLowerCase();
+    if (!codeQ && !nameQ) return [];
+    return products
+      .filter((p) => {
+        const matchCode =
+          codeQ &&
+          ((p.itemCode || "").toLowerCase().includes(codeQ) ||
+            p.sku.toLowerCase().includes(codeQ));
+        const matchName = nameQ && p.name.toLowerCase().includes(nameQ);
+        return Boolean(matchCode || matchName);
+      })
+      .slice(0, 6);
+  }, [products, customItem.itemCode, customItem.name]);
 
   const addCatalogProduct = (p: (typeof products)[number]) => {
     setForm((prev) => {
@@ -218,17 +260,32 @@ function AdminInvoicesContent() {
         itemCode: p.itemCode || "",
         sku: p.sku,
         name: p.name,
-        quantity: 1,
+        quantity: Math.max(1, Number(customItem.quantity) || 1),
         unitPriceLKR: p.priceLKR,
-        totalLKR: p.priceLKR,
+        totalLKR: p.priceLKR * Math.max(1, Number(customItem.quantity) || 1),
       };
       return { ...prev, items: [...prev.items, newItem] };
     });
     setProdQuery("");
+    setCustomItem({ itemCode: "", name: "", quantity: 1, unitPriceLKR: 0 });
   };
 
   const addCustomLineItem = () => {
     if (!customItem.name.trim()) return;
+    // If customItem code exactly matches a single catalog product, enforce catalog pricing automatically!
+    const exactMatch = products.find(
+      (p) =>
+        customItem.itemCode.trim() &&
+        (p.itemCode.toLowerCase() === customItem.itemCode.trim().toLowerCase() ||
+          p.sku.toLowerCase() === customItem.itemCode.trim().toLowerCase()) &&
+        p.name.toLowerCase() === customItem.name.trim().toLowerCase()
+    );
+    if (exactMatch) {
+      addCatalogProduct(exactMatch);
+      setShowCustomRow(false);
+      return;
+    }
+
     const qty = Math.max(1, Math.round(Number(customItem.quantity) || 1));
     const unit = Math.max(0, Math.round(Number(customItem.unitPriceLKR) || 0));
     setForm((prev) => ({
@@ -271,6 +328,100 @@ function AdminInvoicesContent() {
     }));
   };
 
+  const openPriceOverrideModal = (idx: number) => {
+    const item = form.items[idx];
+    const catProd = item.productId ? products.find((p) => p.id === item.productId) : undefined;
+    const actualPriceLKR = item.originalPriceLKR ?? catProd?.priceLKR ?? item.unitPriceLKR;
+    setOverrideModal({
+      itemIndex: idx,
+      item,
+      actualPriceLKR,
+      requestedPrice: String(item.unitPriceLKR),
+      reason: "",
+      submitting: false,
+      error: "",
+    });
+  };
+
+  const handleSubmitPriceOverride = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!overrideModal) return;
+    const newPrice = Math.max(0, Math.round(Number(overrideModal.requestedPrice)));
+    if (Number.isNaN(newPrice) || newPrice === overrideModal.item.unitPriceLKR) {
+      setOverrideModal((m) =>
+        m ? { ...m, error: "Enter a new price different from the current price." } : null
+      );
+      return;
+    }
+    if (!isSuperAdmin && overrideModal.reason.trim().length < 3) {
+      setOverrideModal((m) =>
+        m ? { ...m, error: "Please enter a clear reason for Super Admin approval." } : null
+      );
+      return;
+    }
+
+    // If Super Admin editing a brand-new unsaved invoice, apply directly into form state with strikethrough
+    if (isSuperAdmin && !editingId) {
+      setForm((prev) => {
+        const next = [...prev.items];
+        const cur = next[overrideModal.itemIndex];
+        next[overrideModal.itemIndex] = {
+          ...cur,
+          originalPriceLKR:
+            overrideModal.actualPriceLKR !== newPrice ? overrideModal.actualPriceLKR : undefined,
+          unitPriceLKR: newPrice,
+          totalLKR: cur.quantity * newPrice,
+        };
+        return { ...prev, items: next };
+      });
+      setOverrideModal(null);
+      return;
+    }
+
+    // Ensure invoice & item are saved in DB first so approval has an exact invoiceId/itemId
+    setOverrideModal((m) => (m ? { ...m, submitting: true, error: "" } : null));
+    let targetInvoiceId = editingId;
+    let targetItemId = overrideModal.item.id;
+
+    if (!targetInvoiceId || !targetItemId) {
+      const saved = targetInvoiceId
+        ? await updateInvoice(targetInvoiceId, { ...form, deliveryFeeLKR: liveDelivery })
+        : await createInvoice({ ...form, deliveryFeeLKR: liveDelivery });
+      if (!saved) {
+        setOverrideModal((m) =>
+          m ? { ...m, submitting: false, error: "Please fill customer details & save invoice first." } : null
+        );
+        return;
+      }
+      targetInvoiceId = saved.id;
+      setEditingId(saved.id);
+      setEditingNumber(saved.invoiceNumber);
+      setForm((prev) => ({ ...prev, items: saved.items.map((it) => ({ ...it })) }));
+      const matched = saved.items[overrideModal.itemIndex];
+      targetItemId = matched?.id;
+    }
+
+    const res = await requestInvoicePriceOverride(targetInvoiceId!, {
+      itemId: targetItemId,
+      itemCode: overrideModal.item.itemCode,
+      itemName: overrideModal.item.name,
+      requestedPriceLKR: newPrice,
+      reason: overrideModal.reason.trim(),
+    });
+
+    if (!res.ok) {
+      setOverrideModal((m) =>
+        m ? { ...m, submitting: false, error: res.error || "Override request failed." } : null
+      );
+      return;
+    }
+
+    if (res.invoice) {
+      setForm((prev) => ({ ...prev, items: res.invoice!.items.map((it) => ({ ...it })) }));
+    }
+    setOverrideModal(null);
+  };
+
   // Live financial preview
   const liveSubtotal = useMemo(
     () => form.items.reduce((sum, i) => sum + i.quantity * i.unitPriceLKR, 0),
@@ -290,15 +441,95 @@ function AdminInvoicesContent() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.customerName.trim() || !form.customerPhone.trim() || form.items.length === 0) return;
+
+    let unpaidReason: string | undefined;
+
+    // Require confirmation when switching status to PAID or reverting PAID -> Unpaid!
+    if (editingId && initialPaymentStatus !== "paid" && form.paymentStatus === "paid") {
+      const ok = await confirm({
+        title: `Confirm Mark ${editingNumber} as PAID?`,
+        description: `Have you verified the bank/mobile transfer receipt or cash payment of ${formatLKR(
+          liveGrandTotal
+        )}? This will stamp the PDF invoice as PAID and sync the linked order.`,
+        confirmLabel: "Yes, Mark as PAID",
+        variant: "success",
+      });
+      if (!ok.confirmed) return;
+    } else if (editingId && initialPaymentStatus === "paid" && form.paymentStatus !== "paid") {
+      const res = await confirm({
+        title: `Revert ${editingNumber} to Unpaid / Pending?`,
+        description:
+          "Changing a PAID invoice back to unpaid requires an audit reason. This note will be recorded in the invoice history.",
+        confirmLabel: "Confirm Mark Unpaid",
+        variant: "warning",
+        requireReason: true,
+        reasonLabel: "Reason for Marking Unpaid *",
+        reasonPlaceholder: "e.g. Transfer reversed / wrong slip uploaded / cheque bounced...",
+      });
+      if (!res.confirmed) return;
+      unpaidReason = res.reason;
+    }
+
     setSaving(true);
     const saved = editingId
-      ? await updateInvoice(editingId, { ...form, deliveryFeeLKR: liveDelivery })
+      ? await updateInvoice(editingId, { ...form, deliveryFeeLKR: liveDelivery, unpaidReason })
       : await createInvoice({ ...form, deliveryFeeLKR: liveDelivery });
     setSaving(false);
     if (saved) {
       setEditingId(saved.id);
       setEditingNumber(saved.invoiceNumber);
+      setInitialPaymentStatus(saved.paymentStatus);
+      setForm((prev) => ({
+        ...prev,
+        notes: saved.notes || "",
+        items: saved.items.map((it) => ({ ...it })),
+      }));
     }
+  };
+
+  const handleQuickMarkPaid = async (inv: Invoice) => {
+    const res = await confirm({
+      title: `Mark ${inv.invoiceNumber} as PAID?`,
+      description: `Confirm you have verified payment of ${formatLKR(inv.totalLKR)} from ${
+        inv.customerName
+      }. The official PDF invoice and linked order will be marked PAID.`,
+      confirmLabel: "Confirm & Mark PAID",
+      variant: "success",
+    });
+    if (!res.confirmed) return;
+    await updateInvoice(inv.id, { paymentStatus: "paid" });
+  };
+
+  const handleQuickMarkUnpaid = async (inv: Invoice) => {
+    const res = await confirm({
+      title: `Mark ${inv.invoiceNumber} as Unpaid?`,
+      description: `This reverts ${inv.customerName}'s invoice (${formatLKR(
+        inv.totalLKR
+      )}) from PAID back to Payment Pending and logs your reason in the audit trail.`,
+      confirmLabel: "Revert to Unpaid",
+      variant: "warning",
+      requireReason: true,
+      reasonLabel: "Mandatory Reason *",
+      reasonPlaceholder: "e.g. Payment slip failed verification / marked paid by mistake / refunded...",
+    });
+    if (!res.confirmed) return;
+    await updateInvoice(inv.id, {
+      paymentStatus: "pending",
+      unpaidReason: res.reason,
+    });
+  };
+
+  const handleDeleteInvoice = async (inv: Invoice) => {
+    const res = await confirm({
+      title: `Delete Invoice ${inv.invoiceNumber}?`,
+      description: `This permanently deletes invoice ${inv.invoiceNumber} for ${inv.customerName} (${formatLKR(
+        inv.totalLKR
+      )}). This action cannot be undone.`,
+      confirmLabel: "Delete Permanently",
+      variant: "danger",
+    });
+    if (!res.confirmed) return;
+    await deleteInvoice(inv.id);
   };
 
   const handleUploadSlip = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -340,7 +571,6 @@ function AdminInvoicesContent() {
     });
   }, [invoices, tab, search]);
 
-  // Summary metrics
   const stats = useMemo(() => {
     const paidTotal = invoices
       .filter((i) => i.paymentStatus === "paid")
@@ -368,8 +598,8 @@ function AdminInvoicesContent() {
             Invoices &amp; Billing Studio
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Edit order invoices, swap or add catalog products by Item Code, apply discounts, verify
-            receipts, and generate official PAID / PENDING PDFs.
+            Edit order invoices, auto-pick catalog items by Item Code, request Super Admin price
+            overrides, verify receipts, and export PAID / PENDING PDFs.
           </p>
         </div>
         <button
@@ -524,23 +754,38 @@ function AdminInvoicesContent() {
                             : "PENDING"}
                         </span>
                         {inv.paymentReceiptUrl && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                            <Receipt className="h-3 w-3" /> Slip Attached
-                          </span>
+                          <a
+                            href={getReceiptViewerUrl(inv.paymentReceiptUrl)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 hover:underline"
+                          >
+                            <Receipt className="h-3 w-3" /> View Slip
+                          </a>
                         )}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
-                        {inv.paymentStatus !== "paid" && (
+                        {inv.paymentStatus !== "paid" ? (
                           <button
                             type="button"
-                            onClick={() => updateInvoice(inv.id, { paymentStatus: "paid" })}
-                            title="Mark Paid"
+                            onClick={() => handleQuickMarkPaid(inv)}
+                            title="Confirm & Mark Paid"
                             className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white cursor-pointer"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span>Mark Paid</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleQuickMarkUnpaid(inv)}
+                            title="Revert to Unpaid (Reason Required)"
+                            className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 text-[11px] font-bold text-amber-900 cursor-pointer"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            <span>Unpaid</span>
                           </button>
                         )}
                         <button
@@ -561,11 +806,7 @@ function AdminInvoicesContent() {
                         </a>
                         <button
                           type="button"
-                          onClick={() => {
-                            if (window.confirm(`Delete invoice ${inv.invoiceNumber}?`)) {
-                              deleteInvoice(inv.id);
-                            }
-                          }}
+                          onClick={() => handleDeleteInvoice(inv)}
                           title="Delete Invoice"
                           className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                         >
@@ -602,8 +843,8 @@ function AdminInvoicesContent() {
                     {editingId ? `Edit Invoice ${editingNumber}` : "Create New Customer Invoice"}
                   </h2>
                   <p className="text-[11px] text-[#616161]">
-                    Edit customer details, add/change products by Item Code, apply discounts &amp;
-                    export PAID or PENDING PDF.
+                    Auto-fetch catalog products by Item Code • Official prices are locked (override
+                    requires Super Admin approval).
                   </p>
                 </div>
               </div>
@@ -771,7 +1012,7 @@ function AdminInvoicesContent() {
                   </div>
                 </div>
 
-                {/* 2. Add Products by Item Code or Name */}
+                {/* 2. Add Products by Item Code or Name (Auto-Suggest + Locked Catalog Price) */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
@@ -794,15 +1035,15 @@ function AdminInvoicesContent() {
                       type="text"
                       value={prodQuery}
                       onChange={(e) => setProdQuery(e.target.value)}
-                      placeholder="Type Item Code (e.g. 01209, 01302) or Product Name to add..."
+                      placeholder="Type Item Code (e.g. 01209, 01257) or Product Name — auto-fetches official price..."
                       className="w-full rounded-lg border border-[#1a1a1a]/30 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:border-[#d4181f] focus:bg-white focus:outline-none"
                     />
                     {prodQuery.trim().length > 0 && (
                       <div className="absolute left-0 right-0 top-full z-30 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl divide-y divide-slate-100">
                         {matchedProducts.length === 0 ? (
                           <div className="p-3 text-xs text-slate-500">
-                            No catalog product matches &ldquo;{prodQuery}&rdquo;. You can add a
-                            custom line item above.
+                            No catalog product matches &ldquo;{prodQuery}&rdquo;. Click &ldquo;+ Add
+                            Custom Item / Service&rdquo; for non-catalog work.
                           </div>
                         ) : (
                           matchedProducts.map((p) => (
@@ -828,7 +1069,7 @@ function AdminInvoicesContent() {
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-slate-500">
-                                    Stock: {p.stock} • {p.brand}
+                                    Stock: {p.stock} • {p.brand} • Official Price Locked
                                   </div>
                                 </div>
                               </div>
@@ -845,75 +1086,136 @@ function AdminInvoicesContent() {
                     )}
                   </div>
 
-                  {/* Custom Line Item Form */}
+                  {/* Custom Line Item Form WITH Auto-Fetch Catalog Suggestions! */}
                   {showCustomRow && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-3 grid grid-cols-12 gap-2 items-end">
-                      <div className="col-span-3 sm:col-span-2">
-                        <label className="text-[10px] font-bold text-slate-600">Code</label>
-                        <input
-                          type="text"
-                          value={customItem.itemCode}
-                          onChange={(e) => setCustomItem({ ...customItem, itemCode: e.target.value })}
-                          placeholder="SRV-01"
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
-                        />
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-3 space-y-2.5">
+                      <div className="grid grid-cols-12 gap-2 items-end">
+                        <div className="col-span-3 sm:col-span-2">
+                          <label className="text-[10px] font-bold text-slate-600">Code</label>
+                          <input
+                            type="text"
+                            value={customItem.itemCode}
+                            onChange={(e) =>
+                              setCustomItem({ ...customItem, itemCode: e.target.value })
+                            }
+                            placeholder="01257 / SRV"
+                            className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+                          />
+                        </div>
+                        <div className="col-span-9 sm:col-span-5">
+                          <label className="text-[10px] font-bold text-slate-600">
+                            Item / Service Name *
+                          </label>
+                          <input
+                            type="text"
+                            value={customItem.name}
+                            onChange={(e) => setCustomItem({ ...customItem, name: e.target.value })}
+                            placeholder="Type code or name to auto-suggest..."
+                            className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                          />
+                        </div>
+                        <div className="col-span-4 sm:col-span-1">
+                          <label className="text-[10px] font-bold text-slate-600">Qty</label>
+                          <input
+                            type="number"
+                            min={1}
+                            value={customItem.quantity}
+                            onChange={(e) =>
+                              setCustomItem({ ...customItem, quantity: Number(e.target.value) })
+                            }
+                            className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+                          />
+                        </div>
+                        <div className="col-span-5 sm:col-span-2">
+                          <label className="text-[10px] font-bold text-slate-600">Price (LKR)</label>
+                          <input
+                            type="number"
+                            min={0}
+                            value={customItem.unitPriceLKR}
+                            onChange={(e) =>
+                              setCustomItem({
+                                ...customItem,
+                                unitPriceLKR: Number(e.target.value),
+                              })
+                            }
+                            className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+                          />
+                        </div>
+                        <div className="col-span-3 sm:col-span-2">
+                          <button
+                            type="button"
+                            onClick={addCustomLineItem}
+                            className="w-full rounded-lg bg-[#1a1a1a] py-1.5 text-xs font-bold text-white cursor-pointer"
+                          >
+                            Add
+                          </button>
+                        </div>
                       </div>
-                      <div className="col-span-9 sm:col-span-5">
-                        <label className="text-[10px] font-bold text-slate-600">Item / Service Name *</label>
-                        <input
-                          type="text"
-                          value={customItem.name}
-                          onChange={(e) => setCustomItem({ ...customItem, name: e.target.value })}
-                          placeholder="e.g. Custom PCB Soldering / Extra Cable"
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
-                        />
-                      </div>
-                      <div className="col-span-4 sm:col-span-1">
-                        <label className="text-[10px] font-bold text-slate-600">Qty</label>
-                        <input
-                          type="number"
-                          min={1}
-                          value={customItem.quantity}
-                          onChange={(e) =>
-                            setCustomItem({ ...customItem, quantity: Number(e.target.value) })
-                          }
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
-                        />
-                      </div>
-                      <div className="col-span-5 sm:col-span-2">
-                        <label className="text-[10px] font-bold text-slate-600">Price (LKR)</label>
-                        <input
-                          type="number"
-                          min={0}
-                          value={customItem.unitPriceLKR}
-                          onChange={(e) =>
-                            setCustomItem({ ...customItem, unitPriceLKR: Number(e.target.value) })
-                          }
-                          className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
-                        />
-                      </div>
-                      <div className="col-span-3 sm:col-span-2">
-                        <button
-                          type="button"
-                          onClick={addCustomLineItem}
-                          className="w-full rounded-lg bg-[#1a1a1a] py-1.5 text-xs font-bold text-white cursor-pointer"
-                        >
-                          Add
-                        </button>
-                      </div>
+
+                      {/* Instant Auto-Suggest Catalog Matches when typing Code or Name */}
+                      {customRowSuggestions.length > 0 && (
+                        <div className="rounded-lg border border-emerald-200 bg-white overflow-hidden divide-y divide-slate-100">
+                          <div className="bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 flex items-center justify-between">
+                            <span>Matching Catalog Products Found — Click to Auto-Add with Official Price</span>
+                            <span>{customRowSuggestions.length} match(es)</span>
+                          </div>
+                          {customRowSuggestions.map((p) => (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => {
+                                addCatalogProduct(p);
+                                setShowCustomRow(false);
+                              }}
+                              className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left hover:bg-emerald-50/50 cursor-pointer text-xs"
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="rounded bg-[#d4181f] px-1.5 py-0.2 font-mono text-[10px] font-bold text-white shrink-0">
+                                  #{p.itemCode}
+                                </span>
+                                <span className="font-bold text-[#1a1a1a] truncate">{p.name}</span>
+                              </div>
+                              <span className="inline-flex items-center gap-1.5 shrink-0 font-mono font-bold text-emerald-800">
+                                {formatLKR(p.priceLKR)}
+                                <PackagePlus className="h-3.5 w-3.5" />
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
+
+                  {/* Price Lock Policy Strip */}
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                    <Lock className="h-3.5 w-3.5 text-[#d4181f] shrink-0" />
+                    <span>
+                      {isSuperAdmin ? (
+                        <>
+                          <strong>Super Admin Mode:</strong> Catalog prices are protected by
+                          default. Click <strong>Override</strong> on any row to cut the actual
+                          price and print a new approved price.
+                        </>
+                      ) : (
+                        <>
+                          <strong>Price Protection Active:</strong> Catalog product prices are
+                          locked and cannot be typed manually. Click{" "}
+                          <strong>Req. Override</strong> on a row to request Super Admin approval.
+                        </>
+                      )}
+                    </span>
+                  </div>
 
                   {/* Editable Items Table */}
                   <div className="overflow-x-auto rounded-lg border border-slate-200">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
                         <tr className="bg-slate-100 text-[10px] font-bold uppercase text-slate-600">
-                          <th className="py-2 px-2.5 w-24">Item Code</th>
+                          <th className="py-2 px-2.5 w-20">Code</th>
                           <th className="py-2 px-2.5">Description</th>
-                          <th className="py-2 px-2.5 w-20 text-center">Qty</th>
-                          <th className="py-2 px-2.5 w-28 text-right">Unit (LKR)</th>
-                          <th className="py-2 px-2.5 w-28 text-right">Line Total</th>
+                          <th className="py-2 px-2.5 w-16 text-center">Qty</th>
+                          <th className="py-2 px-2.5 w-40 text-right">Unit Price (LKR)</th>
+                          <th className="py-2 px-2.5 w-24 text-right">Total</th>
                           <th className="py-2 px-2 w-8"></th>
                         </tr>
                       </thead>
@@ -921,67 +1223,131 @@ function AdminInvoicesContent() {
                         {form.items.length === 0 ? (
                           <tr>
                             <td colSpan={6} className="py-8 text-center text-slate-400">
-                              Search an Item Code above (e.g. 01209) or add a custom item to build
-                              this invoice.
+                              Search an Item Code above (e.g. 01209) to auto-add with official
+                              pricing.
                             </td>
                           </tr>
                         ) : (
-                          form.items.map((item, idx) => (
-                            <tr key={idx}>
-                              <td className="p-2">
-                                <input
-                                  type="text"
-                                  value={item.itemCode}
-                                  onChange={(e) =>
-                                    updateItemField(idx, { itemCode: e.target.value })
-                                  }
-                                  className="w-full rounded border border-slate-200 px-1.5 py-1 font-mono text-[11px] font-bold text-[#d4181f]"
-                                />
-                              </td>
-                              <td className="p-2">
-                                <input
-                                  type="text"
-                                  value={item.name}
-                                  onChange={(e) => updateItemField(idx, { name: e.target.value })}
-                                  className="w-full rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-[#1a1a1a]"
-                                />
-                              </td>
-                              <td className="p-2">
-                                <input
-                                  type="number"
-                                  min={1}
-                                  value={item.quantity}
-                                  onChange={(e) =>
-                                    updateItemField(idx, { quantity: Number(e.target.value) })
-                                  }
-                                  className="w-full rounded border border-slate-200 px-2 py-1 text-center font-mono text-xs font-bold"
-                                />
-                              </td>
-                              <td className="p-2">
-                                <input
-                                  type="number"
-                                  min={0}
-                                  value={item.unitPriceLKR}
-                                  onChange={(e) =>
-                                    updateItemField(idx, { unitPriceLKR: Number(e.target.value) })
-                                  }
-                                  className="w-full rounded border border-slate-200 px-2 py-1 text-right font-mono text-xs"
-                                />
-                              </td>
-                              <td className="p-2 text-right font-mono font-bold text-[#1a1a1a]">
-                                {formatLKR(item.quantity * item.unitPriceLKR)}
-                              </td>
-                              <td className="p-2 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => removeItem(idx)}
-                                  className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-                                >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                </button>
-                              </td>
-                            </tr>
-                          ))
+                          form.items.map((item, idx) => {
+                            const isCatalogItem = Boolean(item.productId);
+                            const hasOverride = Boolean(
+                              item.originalPriceLKR &&
+                                item.originalPriceLKR > 0 &&
+                                item.originalPriceLKR !== item.unitPriceLKR
+                            );
+                            return (
+                              <tr key={idx}>
+                                <td className="p-2">
+                                  {isCatalogItem ? (
+                                    <span className="inline-block rounded bg-red-50 border border-red-200 px-1.5 py-1 font-mono text-[11px] font-bold text-[#d4181f]">
+                                      {item.itemCode || item.sku}
+                                    </span>
+                                  ) : (
+                                    <input
+                                      type="text"
+                                      value={item.itemCode}
+                                      onChange={(e) =>
+                                        updateItemField(idx, { itemCode: e.target.value })
+                                      }
+                                      className="w-full rounded border border-slate-200 px-1.5 py-1 font-mono text-[11px] font-bold text-[#d4181f]"
+                                    />
+                                  )}
+                                </td>
+                                <td className="p-2">
+                                  {isCatalogItem ? (
+                                    <div className="font-semibold text-[#1a1a1a] leading-snug">
+                                      {item.name}
+                                    </div>
+                                  ) : (
+                                    <input
+                                      type="text"
+                                      value={item.name}
+                                      onChange={(e) =>
+                                        updateItemField(idx, { name: e.target.value })
+                                      }
+                                      className="w-full rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-[#1a1a1a]"
+                                    />
+                                  )}
+                                </td>
+                                <td className="p-2">
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    value={item.quantity}
+                                    onChange={(e) =>
+                                      updateItemField(idx, { quantity: Number(e.target.value) })
+                                    }
+                                    className="w-full rounded border border-slate-200 px-1.5 py-1 text-center font-mono text-xs font-bold"
+                                  />
+                                </td>
+                                <td className="p-2 text-right">
+                                  {isCatalogItem ? (
+                                    <div className="flex flex-col items-end gap-1">
+                                      <div className="flex items-center gap-1.5 font-mono">
+                                        {hasOverride && item.originalPriceLKR && (
+                                          <span className="text-[11px] text-slate-400 line-through">
+                                            {formatLKR(item.originalPriceLKR)}
+                                          </span>
+                                        )}
+                                        <span
+                                          className={`font-bold ${
+                                            hasOverride ? "text-[#d4181f]" : "text-[#1a1a1a]"
+                                          }`}
+                                        >
+                                          {formatLKR(item.unitPriceLKR)}
+                                        </span>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => openPriceOverrideModal(idx)}
+                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                          isSuperAdmin
+                                            ? "bg-amber-100 text-amber-900 hover:bg-amber-200"
+                                            : "bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900"
+                                        }`}
+                                      >
+                                        {isSuperAdmin ? (
+                                          <>
+                                            <Crown className="h-2.5 w-2.5" />
+                                            <span>Override</span>
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Lock className="h-2.5 w-2.5" />
+                                            <span>Req. Override</span>
+                                          </>
+                                        )}
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <input
+                                      type="number"
+                                      min={0}
+                                      value={item.unitPriceLKR}
+                                      onChange={(e) =>
+                                        updateItemField(idx, {
+                                          unitPriceLKR: Number(e.target.value),
+                                        })
+                                      }
+                                      className="w-full rounded border border-slate-200 px-2 py-1 text-right font-mono text-xs"
+                                    />
+                                  )}
+                                </td>
+                                <td className="p-2 text-right font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
+                                  {formatLKR(item.quantity * item.unitPriceLKR)}
+                                </td>
+                                <td className="p-2 text-center">
+                                  <button
+                                    type="button"
+                                    onClick={() => removeItem(idx)}
+                                    className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })
                         )}
                       </tbody>
                     </table>
@@ -1039,7 +1405,9 @@ function AdminInvoicesContent() {
                             ...form,
                             deliveryMethod: m,
                             deliveryFeeLKR:
-                              m === "pickup" ? 0 : form.deliveryFeeLKR || siteContent.deliveryRates.negombo,
+                              m === "pickup"
+                                ? 0
+                                : form.deliveryFeeLKR || siteContent.deliveryRates.negombo,
                           });
                         }}
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-semibold"
@@ -1050,13 +1418,13 @@ function AdminInvoicesContent() {
                     </div>
                   </div>
 
-                  {/* Payment Slip Attachment */}
+                  {/* Payment Slip Attachment — Uses ACL-Proof Signed Receipt Viewer */}
                   <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-2">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold text-slate-700">Payment Receipt</span>
                       {form.paymentReceiptUrl && (
                         <a
-                          href={form.paymentReceiptUrl}
+                          href={getReceiptViewerUrl(form.paymentReceiptUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-bold text-[#d4181f] hover:underline"
@@ -1065,13 +1433,24 @@ function AdminInvoicesContent() {
                         </a>
                       )}
                     </div>
-                    {form.paymentReceiptUrl && !form.paymentReceiptUrl.endsWith(".pdf") && (
-                      <img
-                        src={form.paymentReceiptUrl}
-                        alt="Receipt preview"
-                        className="h-24 w-full object-contain rounded border border-slate-200 bg-white"
-                      />
-                    )}
+                    {form.paymentReceiptUrl &&
+                      (isPdfReceiptUrl(form.paymentReceiptUrl) ? (
+                        <a
+                          href={getReceiptViewerUrl(form.paymentReceiptUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-[#b91c1c] hover:bg-red-100/70 transition"
+                        >
+                          <FileText className="h-5 w-5 shrink-0" />
+                          <span className="truncate">PDF Receipt Attached — Click to View</span>
+                        </a>
+                      ) : (
+                        <img
+                          src={getReceiptViewerUrl(form.paymentReceiptUrl)}
+                          alt="Receipt preview"
+                          className="h-24 w-full object-contain rounded border border-slate-200 bg-white"
+                        />
+                      ))}
                     <label className="block text-center rounded-lg border border-dashed border-slate-300 bg-white hover:border-[#1a1a1a] py-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
                       {uploadingSlip
                         ? "Uploading..."
@@ -1094,7 +1473,6 @@ function AdminInvoicesContent() {
                     Discounts, Delivery &amp; Total
                   </div>
 
-                  {/* Discount Type + Value */}
                   <div>
                     <label className="text-[11px] font-bold text-[#303030]">Discount</label>
                     <div className="mt-1 flex gap-1.5">
@@ -1135,7 +1513,6 @@ function AdminInvoicesContent() {
                     </div>
                   </div>
 
-                  {/* Delivery Charge */}
                   <div>
                     <label className="text-[11px] font-bold text-[#303030]">
                       Delivery Charge (LKR)
@@ -1152,7 +1529,6 @@ function AdminInvoicesContent() {
                     />
                   </div>
 
-                  {/* Notes */}
                   <div>
                     <label className="text-[11px] font-bold text-[#303030]">
                       Invoice Notes (Printed on PDF)
@@ -1209,6 +1585,132 @@ function AdminInvoicesContent() {
                     )}
                   </button>
                 </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* PRICE OVERRIDE / SUPER ADMIN APPROVAL REQUEST MODAL */}
+      {overrideModal && (
+        <div
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]"
+          onClick={() => setOverrideModal(null)}
+        >
+          <div
+            className="animate-fade-scale w-full max-w-md rounded-2xl border border-amber-200 bg-white shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 bg-amber-50/60 px-5 py-3.5">
+              <div className="flex items-center gap-2">
+                {isSuperAdmin ? (
+                  <Crown className="h-4 w-4 text-amber-600" />
+                ) : (
+                  <ShieldAlert className="h-4 w-4 text-amber-700" />
+                )}
+                <h3 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                  {isSuperAdmin
+                    ? "Super Admin Direct Price Override"
+                    : "Request Super Admin Price Override"}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOverrideModal(null)}
+                className="rounded-lg p-1 text-slate-500 hover:bg-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmitPriceOverride} className="p-5 space-y-3.5 text-xs">
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded bg-[#d4181f] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                    #{overrideModal.item.itemCode || overrideModal.item.sku}
+                  </span>
+                  <span className="font-bold text-[#1a1a1a] truncate">
+                    {overrideModal.item.name}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between pt-1 text-[11px]">
+                  <span className="text-slate-500">Actual Catalog Price:</span>
+                  <span className="font-mono font-bold text-slate-800">
+                    {formatLKR(overrideModal.actualPriceLKR)}
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-[#303030]">New Unit Price (LKR) *</label>
+                <input
+                  required
+                  autoFocus
+                  type="number"
+                  min={0}
+                  value={overrideModal.requestedPrice}
+                  onChange={(e) =>
+                    setOverrideModal({ ...overrideModal, requestedPrice: e.target.value, error: "" })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm font-bold focus:border-[#1a1a1a] focus:outline-none"
+                />
+                {Number(overrideModal.requestedPrice) > 0 &&
+                  Number(overrideModal.requestedPrice) !== overrideModal.actualPriceLKR && (
+                    <div className="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 text-[11px]">
+                      <span className="text-slate-500">Invoice &amp; PDF Display:</span>
+                      <span className="font-mono text-slate-400 line-through">
+                        {formatLKR(overrideModal.actualPriceLKR)}
+                      </span>
+                      <span className="font-mono font-extrabold text-[#d4181f]">
+                        {formatLKR(Number(overrideModal.requestedPrice))}
+                      </span>
+                    </div>
+                  )}
+              </div>
+
+              {!isSuperAdmin && (
+                <div>
+                  <label className="font-bold text-[#303030]">
+                    Reason for Super Admin Approval *
+                  </label>
+                  <textarea
+                    required
+                    rows={2}
+                    value={overrideModal.reason}
+                    onChange={(e) =>
+                      setOverrideModal({ ...overrideModal, reason: e.target.value, error: "" })
+                    }
+                    placeholder="e.g. Wholesale school bulk order special rate agreed with manager..."
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-[#1a1a1a] focus:outline-none"
+                  />
+                </div>
+              )}
+
+              {overrideModal.error && (
+                <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-700">
+                  {overrideModal.error}
+                </div>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setOverrideModal(null)}
+                  className="rounded-xl border border-slate-300 px-4 py-2 font-bold text-slate-700 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={overrideModal.submitting}
+                  className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-50 px-5 py-2 font-bold text-white cursor-pointer"
+                >
+                  {overrideModal.submitting
+                    ? "Processing..."
+                    : isSuperAdmin
+                    ? "Apply Price Override"
+                    : "Submit for Super Admin Approval"}
+                </button>
               </div>
             </form>
           </div>

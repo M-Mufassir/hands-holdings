@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { GlobalToast } from "@/components/ui/GlobalToast";
+import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";
 
 export const metadata: Metadata = {
-  title: "Hands Holding | Electronics, Lighting & Commercial Engineering — Negombo, Sri Lanka",
+  title: "Hands Holding | Electronics, Arduino, Lighting & AC Services — Negombo, Sri Lanka",
   description:
-    "Hands Holding (156/A Mirigama Road, Deen Junction, Negombo) — Your trusted destination for LED & Solar Lighting, Air Conditioners, Welding Tools, Arduino Robotics, Electronic Components, and Commercial Elevator, Escalator & HVAC Engineering across Sri Lanka, Maldives & U.A.E.",
+    "Hands Holding (156/A Mirigama Road, Deen Junction, Negombo) — Sri Lanka's online electronics hub for item-coded Arduino & ESP32 modules, sensors, solar controllers, LED lighting, welding tools, SHARP ACs, and certified AC & elevator servicing.",
   keywords: [
     "Hands Holding",
     "Negombo Electronics",
@@ -41,10 +42,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#e9eef5] text-[#0d1117] antialiased selection:bg-[#d4181f]/15 selection:text-[#d4181f]">
-        <StoreProvider>
-          {children}
-          <GlobalToast />
-        </StoreProvider>
+        <ConfirmDialogProvider>
+          <StoreProvider>
+            {children}
+            <GlobalToast />
+          </StoreProvider>
+        </ConfirmDialogProvider>
       </body>
     </html>
   );

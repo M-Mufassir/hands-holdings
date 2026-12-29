@@ -20,6 +20,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Customer, Invoice, Order } from "@/lib/types";
 import {
   SRI_LANKA_DISTRICTS,
@@ -29,6 +30,7 @@ import {
 } from "@/lib/utils";
 
 export default function AdminCustomersPage() {
+  const confirm = useConfirm();
   const {
     customers,
     saveCustomer,
@@ -432,11 +434,15 @@ export default function AdminCustomersPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={(e) => {
+                          onClick={async (e) => {
                             e.stopPropagation();
-                            if (window.confirm(`Remove customer "${c.name}"?`)) {
-                              deleteCustomer(c.id);
-                            }
+                            const res = await confirm({
+                              title: `Remove Customer "${c.name}"?`,
+                              description: `Are you sure you want to delete ${c.name} (${c.phone}) from the Customer CRM? Existing invoices will remain intact.`,
+                              confirmLabel: "Remove Customer",
+                              variant: "danger",
+                            });
+                            if (res.confirmed) deleteCustomer(c.id);
                           }}
                           className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                           title="Delete customer"

@@ -31,6 +31,7 @@ import {
   calculateDeliveryFee,
   estimateDeliveryETA,
   formatLKR,
+  getReceiptViewerUrl,
   isNegomboCodArea,
 } from "@/lib/utils";
 
@@ -289,7 +290,7 @@ export default function CheckoutPage() {
                   Payment Receipt Uploaded for Admin Verification
                 </span>
                 <a
-                  href={placedOrder.paymentReceiptUrl}
+                  href={getReceiptViewerUrl(placedOrder.paymentReceiptUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-[#d4181f] underline"
@@ -714,7 +715,7 @@ export default function CheckoutPage() {
                             Receipt Attached — Ready for Admin Verification
                           </div>
                           <a
-                            href={receiptUrl}
+                            href={getReceiptViewerUrl(receiptUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[11px] text-emerald-700 underline truncate block"

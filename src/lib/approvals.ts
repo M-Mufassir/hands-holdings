@@ -1,5 +1,13 @@
 import { prisma } from "./db";
-import { serializeApproval, serializeBanner, serializePopup, serializeProduct, serializeSiteSettings } from "./serializers";
+import {
+  serializeApproval,
+  serializeBanner,
+  serializeInvoice,
+  serializePopup,
+  serializeProduct,
+  serializeSiteSettings,
+} from "./serializers";
+import { recalculateCustomerMetrics } from "./customer-service";
 import { INITIAL_CHRISTMAS_POPUP, INITIAL_SITE_CONTENT } from "./seed-data";
 import type { ApprovalActionType, ApprovalRequest } from "./types";
 
@@ -227,6 +235,76 @@ export async function applyApprovalRequest(
       const bannerId = String(payload.bannerId || "");
       await prisma.promoBanner.delete({ where: { id: bannerId } });
       appliedResult = { deletedBannerId: bannerId };
+      break;
+    }
+
+    case "INVOICE_PRICE_OVERRIDE": {
+      const invoiceId = String(payload.invoiceId || "");
+      const itemId = payload.itemId ? String(payload.itemId) : null;
+      const itemCode = String(payload.itemCode || "");
+      const requestedPriceLKR = Math.max(0, Math.round(Number(payload.requestedPriceLKR) || 0));
+      const actualPriceLKR = Math.max(0, Math.round(Number(payload.actualPriceLKR) || 0));
+
+      const invoice = await prisma.invoice.findUnique({
+        where: { id: invoiceId },
+        include: { items: true },
+      });
+      if (!invoice) {
+        throw new Error("Target invoice no longer exists.");
+      }
+
+      const targetItem =
+        (itemId ? invoice.items.find((it) => it.id === itemId) : undefined) ||
+        invoice.items.find((it) => it.itemCode === itemCode);
+
+      if (!targetItem) {
+        throw new Error("Target line item was removed from the invoice.");
+      }
+
+      const origPrice = targetItem.originalPriceLKR ?? actualPriceLKR ?? targetItem.unitPriceLKR;
+      const newLineTotal = targetItem.quantity * requestedPriceLKR;
+
+      const updatedInvoice = await prisma.$transaction(async (tx) => {
+        await tx.invoiceItem.update({
+          where: { id: targetItem.id },
+          data: {
+            originalPriceLKR: origPrice !== requestedPriceLKR ? origPrice : null,
+            unitPriceLKR: requestedPriceLKR,
+            totalLKR: newLineTotal,
+          },
+        });
+
+        const freshItems = await tx.invoiceItem.findMany({ where: { invoiceId } });
+        const subtotalLKR = freshItems.reduce((sum, i) => sum + i.totalLKR, 0);
+        const discountLKR =
+          invoice.discountType === "percent"
+            ? Math.min(
+                subtotalLKR,
+                Math.round((subtotalLKR * Math.min(100, invoice.discountValue)) / 100)
+              )
+            : Math.min(subtotalLKR, Math.round(invoice.discountValue));
+        const totalLKR = Math.max(0, subtotalLKR - discountLKR + invoice.deliveryFeeLKR);
+
+        const inv = await tx.invoice.update({
+          where: { id: invoiceId },
+          data: { subtotalLKR, discountLKR, totalLKR },
+          include: { items: true, order: { select: { orderNumber: true } } },
+        });
+
+        if (inv.orderId) {
+          await tx.order.update({
+            where: { id: inv.orderId },
+            data: { subtotalLKR, discountLKR, totalLKR },
+          });
+        }
+        return inv;
+      });
+
+      if (updatedInvoice.customerId) {
+        await recalculateCustomerMetrics(updatedInvoice.customerId);
+      }
+
+      appliedResult = { invoice: serializeInvoice(updatedInvoice) };
       break;
     }
   }

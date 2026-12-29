@@ -20,6 +20,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { BrandIconKey, GalleryItem, MarqueeBrand, PromoBanner } from "@/lib/types";
 
@@ -39,6 +40,7 @@ const BRAND_ICON_OPTIONS: { key: BrandIconKey; label: string }[] = [
 ];
 
 export default function AdminContentPage() {
+  const confirm = useConfirm();
   const {
     hydrated,
     isSuperAdmin,
@@ -795,7 +797,17 @@ export default function AdminContentPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => deleteBanner(ban.id)}
+                        onClick={async () => {
+                          const ok = await confirm({
+                            title: `Delete Banner "${ban.title}"?`,
+                            description: isSuperAdmin
+                              ? "This removes the promotional banner immediately from the live storefront and cleans up its Cloudinary image."
+                              : "This submits a banner removal request for Super Admin Approval.",
+                            confirmLabel: isSuperAdmin ? "Delete Banner" : "Request Deletion",
+                            variant: "danger",
+                          });
+                          if (ok.confirmed) deleteBanner(ban.id);
+                        }}
                         className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -930,7 +942,16 @@ export default function AdminContentPage() {
                   <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
                   <button
                     type="button"
-                    onClick={() => deleteGalleryItem(item.id)}
+                    onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete Gallery Photo "${item.title}"?`,
+                        description:
+                          "This permanently removes this photo from the storefront Gallery and cleans up its uploaded Cloudinary image if present.",
+                        confirmLabel: "Delete Photo",
+                        variant: "danger",
+                      });
+                      if (ok.confirmed) deleteGalleryItem(item.id);
+                    }}
                     className="absolute right-2 top-2 rounded-lg bg-black/65 hover:bg-red-600 p-1.5 text-white cursor-pointer"
                     title="Delete photo"
                   >

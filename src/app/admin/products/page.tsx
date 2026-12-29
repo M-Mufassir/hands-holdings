@@ -15,6 +15,7 @@ import {
   Check,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Product, ProductStatus } from "@/lib/types";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { formatLKR, getDiscountPercent } from "@/lib/utils";
@@ -41,6 +42,7 @@ const EMPTY_FORM = {
 
 function AdminProductsContent() {
   const searchParams = useSearchParams();
+  const confirm = useConfirm();
   const {
     products,
     categories,
@@ -395,7 +397,15 @@ function AdminProductsContent() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => deleteProduct(p.id)}
+                          onClick={async () => {
+                            const res = await confirm({
+                              title: `Delete Product "${p.name}"?`,
+                              description: `This permanently deletes [${p.itemCode || p.sku}] ${p.name} from the catalog and removes its uploaded Cloudinary image if present.`,
+                              confirmLabel: "Delete Product",
+                              variant: "danger",
+                            });
+                            if (res.confirmed) deleteProduct(p.id);
+                          }}
                           className="rounded-lg p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                           title="Delete product"
                         >

@@ -19,13 +19,17 @@ import {
   UserCheck,
   ExternalLink,
   Edit3,
+  RotateCcw,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 import {
   buildWhatsAppUrl,
   formatLKR,
   formatShortDate,
+  getReceiptViewerUrl,
+  isPdfReceiptUrl,
   normalizePhoneNumber,
 } from "@/lib/utils";
 
@@ -41,11 +45,13 @@ const STATUS_TABS: { key: string; label: string }[] = [
 ];
 
 export default function AdminOrdersPage() {
+  const confirm = useConfirm();
   const {
     orders,
     customers,
     updateOrderStatus,
     updateOrderPaymentStatus,
+    updateInvoice,
     updateOrderDelivery,
     markOrderRead,
     markAllOrdersRead,
@@ -109,6 +115,49 @@ export default function AdminOrdersPage() {
       return true;
     });
   }, [orders, tab, search]);
+
+  const handleConfirmedPaymentChange = async (order: Order, nextStatus: PaymentStatus) => {
+    if (nextStatus === order.paymentStatus) return;
+
+    if (nextStatus === "paid") {
+      const ok = await confirm({
+        title: `Verify & Mark ${order.orderNumber} as PAID?`,
+        description: `Confirm payment of ${formatLKR(order.totalLKR)} from ${
+          order.customerName
+        } has been verified. The linked invoice will also be stamped PAID.`,
+        confirmLabel: "Confirm & Mark PAID",
+        variant: "success",
+      });
+      if (!ok.confirmed) return;
+      updateOrderPaymentStatus(order.id, "paid");
+      return;
+    }
+
+    if (order.paymentStatus === "paid") {
+      const res = await confirm({
+        title: `Revert ${order.orderNumber} to Unpaid?`,
+        description:
+          "Please provide a mandatory reason for reverting a PAID order back to unpaid/pending. This will be recorded on the linked invoice.",
+        confirmLabel: "Confirm Mark Unpaid",
+        variant: "warning",
+        requireReason: true,
+        reasonLabel: "Mandatory Reason *",
+        reasonPlaceholder: "e.g. Transfer slip invalid / bank reversal / marked by mistake...",
+      });
+      if (!res.confirmed) return;
+      if (order.invoiceId) {
+        await updateInvoice(order.invoiceId, {
+          paymentStatus: nextStatus,
+          unpaidReason: res.reason,
+        });
+      } else {
+        updateOrderPaymentStatus(order.id, nextStatus);
+      }
+      return;
+    }
+
+    updateOrderPaymentStatus(order.id, nextStatus);
+  };
 
   const handleSaveDelivery = (e: React.FormEvent) => {
     e.preventDefault();
@@ -459,19 +508,23 @@ export default function AdminOrdersPage() {
                   </span>
                 </div>
 
-                {/* Uploaded Receipt Thumbnail / Preview */}
+                {/* Uploaded Receipt Thumbnail / Preview (ACL-Proof Signed Viewer) */}
                 {selectedOrder.paymentReceiptUrl ? (
                   <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      {selectedOrder.paymentReceiptUrl.endsWith(".pdf") ? (
+                      {isPdfReceiptUrl(selectedOrder.paymentReceiptUrl) ? (
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#d4181f]">
                           <FileText className="h-6 w-6" />
                         </div>
                       ) : (
                         <img
-                          src={selectedOrder.paymentReceiptUrl}
+                          src={getReceiptViewerUrl(selectedOrder.paymentReceiptUrl)}
                           alt="Customer payment slip"
-                          onClick={() => setPreviewReceiptUrl(selectedOrder.paymentReceiptUrl!)}
+                          onClick={() =>
+                            setPreviewReceiptUrl(
+                              getReceiptViewerUrl(selectedOrder.paymentReceiptUrl)
+                            )
+                          }
                           className="h-14 w-14 shrink-0 rounded-lg object-cover border border-amber-300 bg-white cursor-zoom-in"
                         />
                       )}
@@ -482,28 +535,42 @@ export default function AdminOrdersPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            if (selectedOrder.paymentReceiptUrl?.endsWith(".pdf")) {
-                              window.open(selectedOrder.paymentReceiptUrl, "_blank");
+                            const viewerUrl = getReceiptViewerUrl(selectedOrder.paymentReceiptUrl);
+                            if (isPdfReceiptUrl(selectedOrder.paymentReceiptUrl)) {
+                              window.open(viewerUrl, "_blank", "noopener,noreferrer");
                             } else {
-                              setPreviewReceiptUrl(selectedOrder.paymentReceiptUrl!);
+                              setPreviewReceiptUrl(viewerUrl);
                             }
                           }}
                           className="inline-flex items-center gap-1 text-[11px] font-bold text-[#d4181f] hover:underline cursor-pointer mt-0.5"
                         >
                           <ExternalLink className="h-3 w-3" />
-                          <span>Inspect Full Receipt</span>
+                          <span>
+                            {isPdfReceiptUrl(selectedOrder.paymentReceiptUrl)
+                              ? "Open PDF Receipt"
+                              : "Inspect Full Receipt"}
+                          </span>
                         </button>
                       </div>
                     </div>
 
-                    {selectedOrder.paymentStatus !== "paid" && (
+                    {selectedOrder.paymentStatus !== "paid" ? (
                       <button
                         type="button"
-                        onClick={() => updateOrderPaymentStatus(selectedOrder.id, "paid")}
+                        onClick={() => handleConfirmedPaymentChange(selectedOrder, "paid")}
                         className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-xs cursor-pointer"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Verify &amp; Mark PAID</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmedPaymentChange(selectedOrder, "pending")}
+                        className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 cursor-pointer"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Mark Unpaid</span>
                       </button>
                     )}
                   </div>
@@ -542,8 +609,8 @@ export default function AdminOrdersPage() {
                     <select
                       value={selectedOrder.paymentStatus}
                       onChange={(e) =>
-                        updateOrderPaymentStatus(
-                          selectedOrder.id,
+                        handleConfirmedPaymentChange(
+                          selectedOrder,
                           e.target.value as PaymentStatus
                         )
                       }

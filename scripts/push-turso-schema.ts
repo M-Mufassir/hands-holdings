@@ -49,6 +49,14 @@ async function main() {
     executed++;
   }
 
+  // Idempotent additive column migrations for existing live Turso tables
+  const invItemCols = await client.execute('PRAGMA table_info("InvoiceItem")');
+  const hasOrigPrice = invItemCols.rows.some((r) => String(r.name) === "originalPriceLKR");
+  if (!hasOrigPrice) {
+    await client.execute('ALTER TABLE "InvoiceItem" ADD COLUMN "originalPriceLKR" INTEGER');
+    console.log('✓ Added missing column InvoiceItem.originalPriceLKR on Turso');
+  }
+
   // Verify live tables on Turso
   const tablesRes = await client.execute(
     "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"

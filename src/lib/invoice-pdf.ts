@@ -301,8 +301,11 @@ export async function generateInvoicePdfBuffer(
   // Render rows (cap gracefully so summary always fits neatly on A4)
   const itemsToRender = invoice.items.slice(0, 18);
   itemsToRender.forEach((item, index) => {
-    const nameLines = wrapText(item.name, 42).slice(0, 2);
-    const rowH = nameLines.length > 1 ? 30 : 22;
+    const nameLines = wrapText(item.name, 40).slice(0, 2);
+    const hasPriceOverride = Boolean(
+      item.originalPriceLKR && item.originalPriceLKR > 0 && item.originalPriceLKR !== item.unitPriceLKR
+    );
+    const rowH = nameLines.length > 1 || hasPriceOverride ? 32 : 22;
 
     if (index % 2 === 1) {
       setFill(248, 250, 252);
@@ -323,7 +326,24 @@ export async function generateInvoicePdfBuffer(
 
     setFill(15, 23, 42);
     textRight(String(item.quantity), colX.qty, cursorY + 14.5, 8.6, "F1");
-    textRight(fmtMoney(item.unitPriceLKR), colX.unit, cursorY + 14.5, 8.5, "F1");
+
+    if (hasPriceOverride && item.originalPriceLKR) {
+      // Draw actual price struck-through in slate + approved new price in bold crimson
+      const origStr = fmtMoney(item.originalPriceLKR);
+      const origW = approxWidth(origStr, 7.6, false);
+      setFill(148, 163, 184);
+      textRight(origStr, colX.unit, cursorY + 12.5, 7.6, "F1");
+      setStroke(185, 28, 28);
+      line(colX.unit - origW - 1, cursorY + 9.8, colX.unit + 1, cursorY + 9.8, 0.75);
+
+      setFill(185, 28, 28);
+      textRight(fmtMoney(item.unitPriceLKR), colX.unit, cursorY + 24.5, 8.7, "F2");
+    } else {
+      setFill(15, 23, 42);
+      textRight(fmtMoney(item.unitPriceLKR), colX.unit, cursorY + 14.5, 8.5, "F1");
+    }
+
+    setFill(15, 23, 42);
     textRight(fmtMoney(item.totalLKR), colX.total, cursorY + 14.5, 8.7, "F2");
 
     setStroke(226, 232, 240);

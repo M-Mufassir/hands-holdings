@@ -194,6 +194,7 @@ export function serializeInvoice(
       sku: item.sku,
       name: item.name,
       quantity: item.quantity,
+      originalPriceLKR: item.originalPriceLKR ?? undefined,
       unitPriceLKR: item.unitPriceLKR,
       totalLKR: item.totalLKR,
     })),

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getLiveAdminSession } from "@/lib/auth";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
 import { serializeInvoice } from "@/lib/serializers";
 import { recalculateCustomerMetrics, upsertCustomerProfile } from "@/lib/customer-service";
 
@@ -40,41 +40,106 @@ export async function PATCH(
     }
 
     const body = await req.json();
+    const superAdmin = isSuperAdmin(session);
 
-    // Recompute items if updated
+    // Recompute items with authoritative catalog price locking for ADMIN role
     const incomingItems = Array.isArray(body.items) ? body.items : null;
-    const nextItems = incomingItems
-      ? incomingItems.map(
-          (i: {
-            productId?: string;
-            itemCode?: string;
-            sku?: string;
-            name?: string;
-            quantity?: number;
-            unitPriceLKR?: number;
-          }) => {
-            const qty = Math.max(1, Math.round(Number(i.quantity) || 1));
-            const unit = Math.max(0, Math.round(Number(i.unitPriceLKR) || 0));
-            return {
-              productId: i.productId || null,
-              itemCode: (i.itemCode || "").trim(),
-              sku: (i.sku || "").trim(),
-              name: (i.name || "Item").trim(),
-              quantity: qty,
-              unitPriceLKR: unit,
-              totalLKR: qty * unit,
-            };
+    let nextItems: {
+      productId: string | null;
+      itemCode: string;
+      sku: string;
+      name: string;
+      quantity: number;
+      originalPriceLKR: number | null;
+      unitPriceLKR: number;
+      totalLKR: number;
+    }[];
+
+    if (incomingItems) {
+      const prodIds = incomingItems
+        .map((i: { productId?: string }) => i.productId)
+        .filter(Boolean) as string[];
+      const dbProducts = prodIds.length
+        ? await prisma.product.findMany({
+            where: { id: { in: prodIds } },
+            select: { id: true, priceLKR: true, itemCode: true, sku: true, name: true },
+          })
+        : [];
+      const prodMap = new Map(dbProducts.map((p) => [p.id, p]));
+      const existingById = new Map(existing.items.map((it) => [it.id, it]));
+      const existingByProd = new Map(
+        existing.items.filter((it) => it.productId).map((it) => [it.productId!, it])
+      );
+
+      nextItems = incomingItems.map(
+        (i: {
+          id?: string;
+          productId?: string;
+          itemCode?: string;
+          sku?: string;
+          name?: string;
+          quantity?: number;
+          originalPriceLKR?: number;
+          unitPriceLKR?: number;
+        }) => {
+          const qty = Math.max(1, Math.round(Number(i.quantity) || 1));
+          const requestedUnit = Math.max(0, Math.round(Number(i.unitPriceLKR) || 0));
+          const catProd = i.productId ? prodMap.get(i.productId) : undefined;
+          const prevItem =
+            (i.id ? existingById.get(i.id) : undefined) ||
+            (i.productId ? existingByProd.get(i.productId) : undefined);
+
+          let unit = requestedUnit;
+          let originalPriceLKR: number | null =
+            i.originalPriceLKR !== undefined && Number(i.originalPriceLKR) > 0
+              ? Math.round(Number(i.originalPriceLKR))
+              : prevItem?.originalPriceLKR ?? null;
+
+          if (catProd) {
+            if (!superAdmin) {
+              // Regular Admin cannot freely change catalog product price:
+              // Preserve already-approved overridden price on existing line, otherwise lock to catalog price
+              if (prevItem) {
+                unit = prevItem.unitPriceLKR;
+                originalPriceLKR = prevItem.originalPriceLKR;
+              } else {
+                unit = catProd.priceLKR;
+                originalPriceLKR = null;
+              }
+            } else {
+              // Super Admin can directly override price, preserving official price as strikethrough
+              unit = requestedUnit;
+              originalPriceLKR =
+                unit !== catProd.priceLKR ? prevItem?.originalPriceLKR ?? catProd.priceLKR : null;
+            }
+          } else if (originalPriceLKR === unit) {
+            originalPriceLKR = null;
           }
-        )
-      : existing.items.map((i) => ({
-          productId: i.productId,
-          itemCode: i.itemCode,
-          sku: i.sku,
-          name: i.name,
-          quantity: i.quantity,
-          unitPriceLKR: i.unitPriceLKR,
-          totalLKR: i.totalLKR,
-        }));
+
+          return {
+            productId: i.productId || null,
+            itemCode: (i.itemCode || catProd?.itemCode || "").trim(),
+            sku: (i.sku || catProd?.sku || "").trim(),
+            name: (i.name || catProd?.name || "Item").trim(),
+            quantity: qty,
+            originalPriceLKR,
+            unitPriceLKR: unit,
+            totalLKR: qty * unit,
+          };
+        }
+      );
+    } else {
+      nextItems = existing.items.map((i) => ({
+        productId: i.productId,
+        itemCode: i.itemCode,
+        sku: i.sku,
+        name: i.name,
+        quantity: i.quantity,
+        originalPriceLKR: i.originalPriceLKR,
+        unitPriceLKR: i.unitPriceLKR,
+        totalLKR: i.totalLKR,
+      }));
+    }
 
     if (nextItems.length === 0) {
       return NextResponse.json(
@@ -83,7 +148,7 @@ export async function PATCH(
       );
     }
 
-    const subtotalLKR = nextItems.reduce((sum: number, i: { totalLKR: number }) => sum + i.totalLKR, 0);
+    const subtotalLKR = nextItems.reduce((sum, i) => sum + i.totalLKR, 0);
     const discountType =
       body.discountType !== undefined
         ? body.discountType === "percent"
@@ -116,9 +181,13 @@ export async function PATCH(
     const customerPhone =
       body.customerPhone !== undefined ? String(body.customerPhone).trim() : existing.customerPhone;
     const customerEmail =
-      body.customerEmail !== undefined ? String(body.customerEmail).trim() || null : existing.customerEmail;
+      body.customerEmail !== undefined
+        ? String(body.customerEmail).trim() || null
+        : existing.customerEmail;
     const customerAddress =
-      body.customerAddress !== undefined ? String(body.customerAddress).trim() : existing.customerAddress;
+      body.customerAddress !== undefined
+        ? String(body.customerAddress).trim()
+        : existing.customerAddress;
     const district = body.district !== undefined ? String(body.district) : existing.district;
     const paymentMethod =
       body.paymentMethod !== undefined ? String(body.paymentMethod) : existing.paymentMethod;
@@ -128,9 +197,22 @@ export async function PATCH(
       body.paymentReceiptUrl !== undefined
         ? String(body.paymentReceiptUrl).trim() || null
         : existing.paymentReceiptUrl;
-    const notes = body.notes !== undefined ? String(body.notes).trim() || null : existing.notes;
 
-    // Upsert Customer if phone changed or wasn't linked yet
+    let notes = body.notes !== undefined ? String(body.notes).trim() || null : existing.notes;
+    // Append audit trail note whenever a PAID invoice is reverted to Unpaid / Pending
+    if (
+      existing.paymentStatus === "paid" &&
+      paymentStatus !== "paid" &&
+      body.unpaidReason &&
+      String(body.unpaidReason).trim()
+    ) {
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const entry = `[Marked Unpaid by ${session.username} on ${dateTag}: ${String(
+        body.unpaidReason
+      ).trim()}]`;
+      notes = notes ? `${notes}\n${entry}` : entry;
+    }
+
     const { customer } = await upsertCustomerProfile({
       name: customerName,
       phone: customerPhone,
@@ -172,7 +254,6 @@ export async function PATCH(
         },
       });
 
-      // Automatically sync key billing & payment changes back to linked Order
       if (inv.orderId) {
         await tx.order.update({
           where: { id: inv.orderId },

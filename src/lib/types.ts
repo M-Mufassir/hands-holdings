@@ -127,6 +127,7 @@ export interface InvoiceItem {
   sku: string;
   name: string;
   quantity: number;
+  originalPriceLKR?: number;
   unitPriceLKR: number;
   totalLKR: number;
 }
@@ -333,7 +334,8 @@ export type ApprovalActionType =
   | "BRAND_MARQUEE"
   | "PROMO_BANNER_CREATE"
   | "PROMO_BANNER_UPDATE"
-  | "PROMO_BANNER_DELETE";
+  | "PROMO_BANNER_DELETE"
+  | "INVOICE_PRICE_OVERRIDE";
 
 export type ApprovalStatus = "pending" | "approved" | "rejected";
 

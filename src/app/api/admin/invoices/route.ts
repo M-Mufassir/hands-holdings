@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getLiveAdminSession } from "@/lib/auth";
+import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
 import { serializeInvoice } from "@/lib/serializers";
 import { upsertCustomerProfile } from "@/lib/customer-service";
 
@@ -12,6 +12,7 @@ interface IncomingInvoiceItem {
   sku?: string;
   name: string;
   quantity: number;
+  originalPriceLKR?: number;
   unitPriceLKR: number;
 }
 
@@ -71,15 +72,45 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Fetch authoritative catalog prices so ADMIN role cannot manually alter catalog product prices
+    const productIds = rawItems.map((i) => i.productId).filter(Boolean) as string[];
+    const dbProducts = productIds.length
+      ? await prisma.product.findMany({
+          where: { id: { in: productIds } },
+          select: { id: true, priceLKR: true, itemCode: true, sku: true, name: true },
+        })
+      : [];
+    const prodMap = new Map(dbProducts.map((p) => [p.id, p]));
+    const superAdmin = isSuperAdmin(session);
+
     const cleanItems = rawItems.map((i) => {
       const qty = Math.max(1, Math.round(Number(i.quantity) || 1));
-      const unit = Math.max(0, Math.round(Number(i.unitPriceLKR) || 0));
+      const catProd = i.productId ? prodMap.get(i.productId) : undefined;
+      const requestedUnit = Math.max(0, Math.round(Number(i.unitPriceLKR) || 0));
+
+      let unit = requestedUnit;
+      let originalPriceLKR: number | null = null;
+
+      if (catProd) {
+        if (!superAdmin) {
+          // Strictly lock catalog product price for regular Admin
+          unit = catProd.priceLKR;
+        } else if (requestedUnit !== catProd.priceLKR) {
+          // Super Admin override preserves actual price for strikethrough display
+          originalPriceLKR = catProd.priceLKR;
+          unit = requestedUnit;
+        }
+      } else if (i.originalPriceLKR && i.originalPriceLKR !== unit) {
+        originalPriceLKR = Math.round(Number(i.originalPriceLKR));
+      }
+
       return {
         productId: i.productId || null,
-        itemCode: (i.itemCode || "").trim(),
-        sku: (i.sku || "").trim(),
-        name: (i.name || "Item").trim(),
+        itemCode: (i.itemCode || catProd?.itemCode || "").trim(),
+        sku: (i.sku || catProd?.sku || "").trim(),
+        name: (i.name || catProd?.name || "Item").trim(),
         quantity: qty,
+        originalPriceLKR,
         unitPriceLKR: unit,
         totalLKR: qty * unit,
       };

@@ -102,6 +102,7 @@ export interface InvoiceMutationInput {
   discountValue: number;
   deliveryFeeLKR: number;
   notes?: string;
+  unpaidReason?: string;
   items: InvoiceItem[];
 }
 
@@ -178,6 +179,16 @@ interface StoreContextValue {
 
   createInvoice: (input: InvoiceMutationInput) => Promise<Invoice | null>;
   updateInvoice: (id: string, patch: Partial<InvoiceMutationInput>) => Promise<Invoice | null>;
+  requestInvoicePriceOverride: (
+    invoiceId: string,
+    payload: {
+      itemId?: string;
+      itemCode?: string;
+      itemName?: string;
+      requestedPriceLKR: number;
+      reason?: string;
+    }
+  ) => Promise<{ ok: boolean; pendingApproval?: boolean; invoice?: Invoice; error?: string }>;
   deleteInvoice: (id: string) => Promise<boolean>;
 
   saveCustomer: (input: {
@@ -693,6 +704,62 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       } catch {
         showToast("Network error updating invoice.", "error");
         return null;
+      }
+    },
+    [showToast]
+  );
+
+  const requestInvoicePriceOverride = useCallback(
+    async (
+      invoiceId: string,
+      payload: {
+        itemId?: string;
+        itemCode?: string;
+        itemName?: string;
+        requestedPriceLKR: number;
+        reason?: string;
+      }
+    ): Promise<{ ok: boolean; pendingApproval?: boolean; invoice?: Invoice; error?: string }> => {
+      try {
+        const res = await fetch(`/api/admin/invoices/${invoiceId}/price-override`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.status === 202 && data.pendingApproval && data.approval) {
+          setApprovals((prev) => [data.approval, ...prev]);
+          showToast(
+            `Price override sent for Super Admin Approval (${data.approval.requestNumber})`,
+            "info"
+          );
+          return { ok: true, pendingApproval: true };
+        }
+        if (res.ok && data.invoice) {
+          const updatedInv = data.invoice as Invoice;
+          setInvoices((prev) => prev.map((inv) => (inv.id === invoiceId ? updatedInv : inv)));
+          if (updatedInv.orderId) {
+            setOrders((prev) =>
+              prev.map((o) =>
+                o.id === updatedInv.orderId
+                  ? {
+                      ...o,
+                      subtotalLKR: updatedInv.subtotalLKR,
+                      discountLKR: updatedInv.discountLKR,
+                      totalLKR: updatedInv.totalLKR,
+                    }
+                  : o
+              )
+            );
+          }
+          showToast("Approved price override applied to invoice!");
+          return { ok: true, invoice: updatedInv };
+        }
+        showToast(data.error || "Failed to process price override.", "error");
+        return { ok: false, error: data.error || "Failed to process price override." };
+      } catch {
+        showToast("Network error requesting price override.", "error");
+        return { ok: false, error: "Network error." };
       }
     },
     [showToast]
@@ -1236,6 +1303,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (data.deletedBannerId) {
           setBanners((prev) => prev.filter((b) => b.id !== data.deletedBannerId));
         }
+        if (data.invoice) {
+          const updatedInv = data.invoice as Invoice;
+          setInvoices((prev) => prev.map((inv) => (inv.id === updatedInv.id ? updatedInv : inv)));
+          if (updatedInv.orderId) {
+            setOrders((prev) =>
+              prev.map((o) =>
+                o.id === updatedInv.orderId
+                  ? {
+                      ...o,
+                      subtotalLKR: updatedInv.subtotalLKR,
+                      discountLKR: updatedInv.discountLKR,
+                      totalLKR: updatedInv.totalLKR,
+                    }
+                  : o
+              )
+            );
+          }
+        }
         showToast("Request approved and applied live!");
         return true;
       } catch {
@@ -1379,6 +1464,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     unreadOrdersCount,
     createInvoice,
     updateInvoice,
+    requestInvoicePriceOverride,
     deleteInvoice,
     saveCustomer,
     updateCustomer,
