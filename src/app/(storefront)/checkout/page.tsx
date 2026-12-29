@@ -354,7 +354,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-10">
+    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-8 sm:py-10">
       <Link
         href="/shop"
         className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0d1117] mb-5"

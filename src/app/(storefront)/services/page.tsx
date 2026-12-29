@@ -337,7 +337,7 @@ function ServicesContent() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#090d14] via-transparent to-transparent" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
+        <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
           {/* Prominent Interactive Division Switcher Toggle */}
           <div className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
@@ -480,7 +480,7 @@ function ServicesContent() {
       {/* VIEW A (DEFAULT): AIR CONDITIONING & ELECTRICAL SERVICES               */}
       {/* ===================================================================== */}
       {serviceMode === "ac" && (
-        <section id="ac-service" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+        <section id="ac-service" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-10">
           <div className="techno-card overflow-hidden rounded-3xl p-4 sm:p-7 lg:p-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
               <div className="lg:col-span-5">
@@ -564,7 +564,7 @@ function ServicesContent() {
       {/* ===================================================================== */}
       {serviceMode === "elevators" && (
         <>
-          <section id="solutions" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
+          <section id="solutions" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-9">
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
@@ -774,7 +774,7 @@ function ServicesContent() {
 
           {/* 4-Stage Delivery Process */}
           <section className="bg-techno-dark text-white py-10 sm:py-14 border-y border-white/10">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6">
               <div className="max-w-2xl mb-7 sm:mb-9">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-red-400">
                   How We Execute Elevator Projects
@@ -815,7 +815,7 @@ function ServicesContent() {
       )}
 
       {/* === SHARED SERVICE BOOKING & QUOTATION DESK (NEGOMBO / SRI LANKA) === */}
-      <section id="quote" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
+      <section id="quote" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <div>

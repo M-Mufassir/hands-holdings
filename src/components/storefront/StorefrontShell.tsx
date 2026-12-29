@@ -117,7 +117,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* === EYE-CATCHING HIGH-CONTRAST TOP PROMO & DUAL-HOTLINE UTILITY BAR === */}
       {siteContent.announcementEnabled && (
         <div className="relative bg-gradient-to-r from-[#0a0f1a] via-[#1c0c13] to-[#7c0d14] text-white border-b border-red-500/35 shadow-md">
-          <div className="mx-auto max-w-7xl px-3 sm:px-6 py-2">
+          <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-2">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
               {/* Promo Message + Bright Offer Pill */}
               <div className="flex items-center justify-between lg:justify-start gap-2.5 min-w-0">
@@ -191,7 +191,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Sticky Header — Sleek Metallic Frosted Techno Bar */}
       <header className="sticky top-0 z-50 border-b border-slate-300/85 bg-[#f7f9fc]/94 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
             <Link href="/" className="shrink-0">
               <HandsHoldingLogo variant="light" />
@@ -418,7 +418,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Modern Architectural Techno Footer (Negombo HQ — Online Electronics Focus) */}
       <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/60">
         <div className="border-b border-white/10">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 py-7 sm:py-8">
+          <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-3 sm:px-5 lg:px-8 py-7 sm:py-8">
             <div className="flex items-start gap-2.5 sm:gap-3">
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4181f]/15 text-[#f87171]">
                 <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -466,7 +466,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-4 sm:px-6 py-10 sm:py-12">
+        <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-10 sm:py-12">
           <div className="space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400">
@@ -606,7 +606,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-5 text-xs text-slate-500">
+          <div className="w-full max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 px-3 sm:px-5 lg:px-8 py-5 text-xs text-slate-500">
             <div>
               © {new Date().getFullYear()} {siteContent.storeName} (Pvt) Ltd — Negombo, Sri Lanka.
               All rights reserved.

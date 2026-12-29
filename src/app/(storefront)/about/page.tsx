@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#d4181f]/18 blur-[120px]" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <HandsHoldingLogo variant="dark" />
@@ -98,7 +98,7 @@ export default function AboutPage() {
 
       {/* Metrics */}
       <section className="bg-techno-stripes-light border-b border-slate-300/85 py-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
+        <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
             { num: "Negombo HQ", label: "156/A, Mirigama Rd, Deen Junction" },
@@ -116,7 +116,7 @@ export default function AboutPage() {
       </section>
 
       {/* Dual Business Pillars */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
+      <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#d4181f]">
@@ -175,7 +175,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values & Brands */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-14 sm:pb-16 space-y-10 sm:space-y-12">
+      <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pb-14 sm:pb-16 space-y-10 sm:space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {[
             {

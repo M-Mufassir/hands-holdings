@@ -128,7 +128,7 @@ export default function GalleryPage() {
           className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-sky-500/12 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-9 sm:pt-12 sm:pb-14">
+        <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-9 sm:pt-12 sm:pb-14">
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
             <div className="max-w-2xl">
@@ -363,7 +363,7 @@ export default function GalleryPage() {
 
       {/* === 2. STICKY GLASS FILTER DOCK (SINGLE-ROW SWIPEABLE ON MOBILE) === */}
       <div className="sticky top-[64px] sm:top-[72px] z-30 border-b border-slate-300/80 bg-[#e9eef5]/90 backdrop-blur-xl">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Horizontal swipeable pills — never wraps awkwardly on mobile */}
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5">
             {TABS.map((tab) => {
@@ -446,7 +446,7 @@ export default function GalleryPage() {
       </div>
 
       {/* === 3. MAIN INNOVATIVE GALLERY SHOWCASE === */}
-      <section className="mx-auto max-w-7xl px-3.5 sm:px-6 py-7 sm:py-11">
+      <section className="mx-auto max-w-[1800px] lg:px-8 px-3.5 sm:px-6 py-7 sm:py-11">
         {items.length === 0 ? (
           <div className="techno-card rounded-3xl p-10 text-center">
             <Camera className="mx-auto h-10 w-10 text-slate-400" />

@@ -43,7 +43,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-12">
       {/* Header */}
       <div className="max-w-2xl">
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">

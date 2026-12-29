@@ -66,7 +66,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
   if (layout === "list") {
     return (
-      <div className="techno-card group flex flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl p-3.5 sm:p-4">
+      <div className="techno-card group flex flex-col sm:flex-row gap-4 sm:gap-5 rounded-xl p-3.5 sm:p-4">
         <Link
           href={`/shop/${product.slug}`}
           className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl border border-slate-300/70"
@@ -241,7 +241,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   }
 
   return (
-    <div className="techno-card group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl sm:hover:-translate-y-1">
+    <div className="techno-card group relative flex flex-col overflow-hidden rounded-xl sm:hover:-translate-y-1">
       {/* Product Stage — Seamless Pure-White Studio Backdrop */}
       <div className="product-stage-bg relative aspect-square sm:aspect-[4/3] overflow-hidden border-b border-slate-100">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">

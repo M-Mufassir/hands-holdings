@@ -128,7 +128,7 @@ function ShopCatalogContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Item Code (01209), name, SKU..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#0d1117] focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#0d1117] focus:outline-none"
           />
         </div>
       </div>
@@ -142,7 +142,7 @@ function ShopCatalogContent() {
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition cursor-pointer ${
               selectedCategory === "all"
                 ? "bg-[#0d1117] text-white"
                 : "text-slate-700 hover:bg-slate-100"
@@ -158,7 +158,7 @@ function ShopCatalogContent() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat.slug
                     ? "bg-[#d4181f] text-white"
                     : "text-slate-700 hover:bg-slate-100"
@@ -243,7 +243,7 @@ function ShopCatalogContent() {
       <button
         type="button"
         onClick={resetFilters}
-        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 text-xs font-bold text-slate-700 transition cursor-pointer"
+        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2.5 text-xs font-bold text-slate-700 transition cursor-pointer"
       >
         <RotateCcw className="h-3.5 w-3.5" />
         <span>Reset All Filters</span>
@@ -252,9 +252,9 @@ function ShopCatalogContent() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-3 sm:px-6 py-5 sm:py-10">
-      {/* Blended Sleek Shop Header — Compact on Mobile so Products Appear Immediately */}
-      <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-slate-700/80 p-5 sm:p-10 text-white mb-5 sm:mb-7 shadow-xl">
+    <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-8">
+      {/* Crisp Architectural Shop Header — Slightly Curved Corners */}
+      <div className="bg-techno-dark relative overflow-hidden rounded-xl border border-slate-700/80 p-5 sm:p-8 text-white mb-5 shadow-lg">
         <div className="pointer-events-none absolute inset-0">
           <img
             src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
@@ -308,12 +308,12 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* Category Quick Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-3 sm:pb-4 mb-3 sm:mb-4">
+      {/* Category Quick Pills — Crisp Slightly Curved */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 sm:pb-4 mb-3 sm:mb-4">
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
-          className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
+          className={`shrink-0 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
             selectedCategory === "all"
               ? "bg-[#0d1117] text-white"
               : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
@@ -326,7 +326,7 @@ function ShopCatalogContent() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategory(cat.slug)}
-            className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
+            className={`shrink-0 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === cat.slug
                 ? "bg-[#d4181f] text-white"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
@@ -337,18 +337,18 @@ function ShopCatalogContent() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        {/* Desktop Sidebar — Independent Invisible Scroll */}
-        <aside className="hidden lg:block lg:col-span-3">
-          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain no-scrollbar rounded-2xl p-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+        {/* Desktop Sidebar — Independent Invisible Scroll & Crisp Slightly Curved Corners */}
+        <aside className="hidden lg:block lg:col-span-3 xl:col-span-2">
+          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain no-scrollbar rounded-lg p-4">
             {FilterPanel}
           </div>
         </aside>
 
         {/* Main Products Grid */}
-        <div className="lg:col-span-9">
+        <div className="lg:col-span-9 xl:col-span-10">
           {/* Toolbar */}
-          <div className="techno-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3.5 mb-5">
+          <div className="techno-card flex flex-wrap items-center justify-between gap-3 rounded-lg p-3 mb-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -425,7 +425,7 @@ function ShopCatalogContent() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
               {filteredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} layout="grid" />
               ))}
@@ -465,7 +465,7 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-20 text-center text-sm text-slate-500">
+        <div className="w-full max-w-[1800px] mx-auto px-4 py-20 text-center text-sm text-slate-500">
           Loading Hands Holding catalog...
         </div>
       }

@@ -65,7 +65,7 @@ export default function OffersPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
+    <div className="mx-auto max-w-[1800px] lg:px-8 px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
       {/* FULL UPLOADED PROMOTIONAL OFFER BANNER (Cleanly Blended, Zero Coupons) */}
       <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800/80 bg-[#0d1117] text-white shadow-2xl">
         {!christmasPopup.showOverlayText ? (

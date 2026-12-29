@@ -27,15 +27,13 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
-  ShoppingCart,
-  SlidersHorizontal,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
 import { BrandMarquee } from "@/components/storefront/BrandMarquee";
-import { buildProductWhatsAppMessage, buildWhatsAppUrl, formatLKR } from "@/lib/utils";
-import { Category, GalleryItem } from "@/lib/types";
+import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
+import { GalleryItem } from "@/lib/types";
 
 const CLOUDINARY_FLAGSHIP_BANNER =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp";
@@ -55,106 +53,90 @@ interface BentoDepartmentTheme {
   badgeClass: string;
   titleClass: string;
   skuClass: string;
-  drawerBarClass: string;
-  isDarkText: boolean;
+  isDarkSurface: boolean;
   miniCardLimit: number;
 }
 
+// Solid Brand-Matched Theme Palette (Obsidian, Charcoal Slate, Brand Crimson & Crisp White)
 const COLORFUL_BENTO_THEMES: BentoDepartmentTheme[] = [
   {
     slug: "arduino-boards",
     spanClass: "col-span-2 lg:col-span-4",
-    cardClass:
-      "bg-gradient-to-br from-[#0c1220] via-[#0f1d2e] to-[#0a2a36] border border-cyan-500/30 shadow-lg hover:border-cyan-400/70",
-    badgeClass: "bg-cyan-400/20 text-cyan-200 border border-cyan-400/30",
+    cardClass: "bg-[#0d1117] border border-slate-800 shadow-lg hover:border-[#d4181f]",
+    badgeClass: "bg-[#d4181f] text-white",
     titleClass: "text-white",
-    skuClass: "text-cyan-300/90",
-    drawerBarClass: "bg-cyan-500 text-slate-950",
-    isDarkText: false,
+    skuClass: "text-slate-400",
+    isDarkSurface: true,
     miniCardLimit: 3,
   },
   {
     slug: "sensors-modules",
     spanClass: "col-span-2 lg:col-span-4",
-    cardClass:
-      "bg-gradient-to-br from-indigo-50 via-white to-blue-100/90 border border-indigo-200/90 shadow-sm hover:border-indigo-400 hover:shadow-lg",
-    badgeClass: "bg-indigo-600 text-white",
-    titleClass: "text-indigo-950",
-    skuClass: "text-indigo-700/80",
-    drawerBarClass: "bg-indigo-600 text-white",
-    isDarkText: true,
+    cardClass: "bg-[#192130] border border-slate-700/80 shadow-lg hover:border-[#d4181f]",
+    badgeClass: "bg-white text-[#0d1117]",
+    titleClass: "text-white",
+    skuClass: "text-slate-300",
+    isDarkSurface: true,
     miniCardLimit: 3,
   },
   {
     slug: "displays-audio",
     spanClass: "col-span-1 lg:col-span-2",
-    cardClass:
-      "bg-gradient-to-br from-violet-50 via-white to-fuchsia-100/80 border border-violet-200/90 shadow-sm hover:border-violet-400 hover:shadow-lg",
-    badgeClass: "bg-violet-600 text-white",
-    titleClass: "text-violet-950",
-    skuClass: "text-violet-700/80",
-    drawerBarClass: "bg-violet-600 text-white",
-    isDarkText: true,
+    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#0d1117]",
+    badgeClass: "bg-[#0d1117] text-white",
+    titleClass: "text-[#0d1117]",
+    skuClass: "text-slate-500",
+    isDarkSurface: false,
     miniCardLimit: 2,
   },
   {
     slug: "soldering-welding-tools",
     spanClass: "col-span-1 lg:col-span-2",
-    cardClass:
-      "bg-gradient-to-br from-amber-50 via-white to-orange-100/85 border border-amber-300/80 shadow-sm hover:border-orange-400 hover:shadow-lg",
-    badgeClass: "bg-orange-600 text-white",
-    titleClass: "text-amber-950",
-    skuClass: "text-orange-700/85",
-    drawerBarClass: "bg-orange-600 text-white",
-    isDarkText: true,
+    cardClass: "bg-[#c8161d] border border-[#a81016] shadow-lg hover:border-white/60",
+    badgeClass: "bg-[#0d1117] text-white",
+    titleClass: "text-white",
+    skuClass: "text-red-100",
+    isDarkSurface: true,
     miniCardLimit: 2,
   },
   {
     slug: "motors-wheels",
     spanClass: "col-span-1 lg:col-span-2",
-    cardClass:
-      "bg-gradient-to-br from-emerald-50 via-white to-teal-100/85 border border-emerald-200/90 shadow-sm hover:border-emerald-400 hover:shadow-lg",
-    badgeClass: "bg-emerald-600 text-white",
-    titleClass: "text-emerald-950",
-    skuClass: "text-emerald-700/85",
-    drawerBarClass: "bg-emerald-600 text-white",
-    isDarkText: true,
+    cardClass: "bg-[#1e2636] border border-slate-700 shadow-md hover:border-[#d4181f]",
+    badgeClass: "bg-[#d4181f] text-white",
+    titleClass: "text-white",
+    skuClass: "text-slate-300",
+    isDarkSurface: true,
     miniCardLimit: 2,
   },
   {
     slug: "solar-pumps",
     spanClass: "col-span-1 lg:col-span-2",
-    cardClass:
-      "bg-gradient-to-br from-lime-50 via-white to-yellow-100/85 border border-lime-300/80 shadow-sm hover:border-lime-500 hover:shadow-lg",
-    badgeClass: "bg-lime-700 text-white",
-    titleClass: "text-lime-950",
-    skuClass: "text-lime-800/85",
-    drawerBarClass: "bg-lime-700 text-white",
-    isDarkText: true,
+    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#d4181f]",
+    badgeClass: "bg-[#c8161d] text-white",
+    titleClass: "text-[#0d1117]",
+    skuClass: "text-slate-500",
+    isDarkSurface: false,
     miniCardLimit: 2,
   },
   {
     slug: "led-solar-lighting",
     spanClass: "col-span-2 lg:col-span-4",
-    cardClass:
-      "bg-gradient-to-br from-sky-50 via-white to-cyan-100/85 border border-sky-200/90 shadow-sm hover:border-sky-400 hover:shadow-lg",
-    badgeClass: "bg-sky-600 text-white",
-    titleClass: "text-sky-950",
-    skuClass: "text-sky-700/85",
-    drawerBarClass: "bg-sky-600 text-white",
-    isDarkText: true,
+    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#0d1117]",
+    badgeClass: "bg-[#0d1117] text-white",
+    titleClass: "text-[#0d1117]",
+    skuClass: "text-slate-500",
+    isDarkSurface: false,
     miniCardLimit: 3,
   },
   {
     slug: "air-conditioning-fans",
     spanClass: "col-span-2 lg:col-span-4",
-    cardClass:
-      "bg-gradient-to-br from-[#a81016] via-[#c8161d] to-[#e02424] border border-red-400/40 shadow-lg hover:border-white/50",
-    badgeClass: "bg-white/20 text-white border border-white/25",
+    cardClass: "bg-[#b51218] border border-[#920d12] shadow-lg hover:border-white/50",
+    badgeClass: "bg-white text-[#b51218]",
     titleClass: "text-white",
-    skuClass: "text-red-100/90",
-    drawerBarClass: "bg-[#0e1116] text-white",
-    isDarkText: false,
+    skuClass: "text-red-100",
+    isDarkSurface: true,
     miniCardLimit: 3,
   },
 ];
@@ -175,8 +157,6 @@ export default function HomePage() {
     setChristmasModalOpen,
     banners,
     gallery,
-    addToCart,
-    createOrder,
   } = useStore();
 
   const [videoPaused, setVideoPaused] = useState(false);
@@ -191,7 +171,6 @@ export default function HomePage() {
   const [carouselHovered, setCarouselHovered] = useState(false);
   const pickedTrackRef = useRef<HTMLDivElement | null>(null);
 
-  const [drawerCategory, setDrawerCategory] = useState<Category | null>(null);
   const [galleryTab, setGalleryTab] = useState<string>("All");
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
@@ -353,13 +332,11 @@ export default function HomePage() {
         return {
           slug: cat.slug,
           spanClass: "col-span-2 lg:col-span-4",
-          cardClass:
-            "bg-gradient-to-br from-slate-50 via-white to-slate-100 border border-slate-200 shadow-sm hover:border-[#d4181f]",
-          badgeClass: "bg-slate-900 text-white",
+          cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#d4181f]",
+          badgeClass: "bg-[#0d1117] text-white",
           titleClass: "text-[#0a0e16]",
           skuClass: "text-slate-500",
-          drawerBarClass: "bg-[#0a0e16] text-white",
-          isDarkText: true,
+          isDarkSurface: false,
           miniCardLimit: 3,
           cat,
           count: catProducts.length,
@@ -369,11 +346,6 @@ export default function HomePage() {
 
     return [...mapped, ...extras];
   }, [categories, activeProducts]);
-
-  const drawerProducts = useMemo(() => {
-    if (!drawerCategory) return [];
-    return activeProducts.filter((p) => p.categorySlug === drawerCategory.slug).slice(0, 14);
-  }, [activeProducts, drawerCategory]);
 
   const filteredGallery = useMemo(() => {
     const list =
@@ -388,39 +360,6 @@ export default function HomePage() {
 
   const orderWaNum = siteContent.whatsappNumber || "94722022402";
   const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
-
-  const handleQuickDrawerWhatsApp = (prod: (typeof activeProducts)[number]) => {
-    const order = createOrder({
-      source: "whatsapp",
-      customerName: "WhatsApp Quick Inquiry",
-      phone: "Direct WhatsApp Chat",
-      address: "Confirming delivery via WhatsApp",
-      city: "Negombo",
-      district: "Negombo / Gampaha",
-      deliveryMethod: "delivery",
-      paymentMethod: "COD",
-      items: [
-        {
-          productId: prod.id,
-          itemCode: prod.itemCode,
-          sku: prod.sku,
-          name: prod.name,
-          image: prod.images[0],
-          priceLKR: prod.priceLKR,
-          quantity: 1,
-        },
-      ],
-      subtotalLKR: prod.priceLKR,
-      discountLKR: 0,
-      deliveryFeeLKR: siteContent.deliveryRates.negombo,
-      totalLKR: prod.priceLKR + siteContent.deliveryRates.negombo,
-    });
-    const url = buildWhatsAppUrl(
-      orderWaNum,
-      `${buildProductWhatsAppMessage(prod, 1, "Negombo / Gampaha", "delivery")}\n\nOrder Ref: ${order.orderNumber}`
-    );
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <div className="overflow-x-clip">
@@ -440,7 +379,7 @@ export default function HomePage() {
         </div>
 
         {/* Full-Width Content Container */}
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] lg:min-h-[540px] py-7 sm:py-10 lg:py-12">
             {/* LEFT COLUMN: Editorial Headline, Quick Intents, Live Search & CTAs */}
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
@@ -626,67 +565,85 @@ export default function HomePage() {
                 </button>
               </div>
 
-              {/* Floating Best Seller Spotlight Card */}
+              {/* Modern Dark Frosted HUD Spotlight Widget (Blended Natively Into Video) */}
               {currentSpotlight && (
-                <div className="mt-3 lg:mt-auto lg:ml-auto w-full lg:max-w-md">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/95 backdrop-blur-md p-2.5 sm:p-3 text-[#0e1116] shadow-2xl border border-white/80">
-                    <Link
-                      href={`/shop/${currentSpotlight.slug}`}
-                      className="flex items-center gap-3 min-w-0 flex-1 group"
-                    >
-                      <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-xl bg-white border border-slate-100 p-1">
-                        <img
-                          src={currentSpotlight.images[0]}
-                          alt={currentSpotlight.name}
-                          className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#d4181f]">
-                            {currentSpotlight.badge || "Best Seller"}
-                          </span>
-                          {currentSpotlight.itemCode && (
-                            <span className="font-mono text-[10px] font-bold text-slate-400">
-                              #{currentSpotlight.itemCode}
-                            </span>
-                          )}
-                        </div>
-                        <div className="font-display text-xs sm:text-sm font-bold text-[#0e1116] truncate group-hover:text-[#d4181f] transition">
-                          {currentSpotlight.name}
-                        </div>
-                        <div className="font-mono text-xs sm:text-sm font-extrabold text-[#0e1116] mt-0.5">
-                          {formatLKR(currentSpotlight.priceLKR)}
-                        </div>
-                      </div>
-                    </Link>
+                <div className="mt-3 lg:mt-auto lg:ml-auto w-full lg:max-w-[430px]">
+                  <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#090d14]/80 backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.65)] ring-1 ring-white/5">
+                    {/* Subtle Left Brand Crimson Accent Bar */}
+                    <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#d4181f] via-[#ff4d54] to-amber-400" />
 
-                    <div className="flex flex-col items-end gap-1.5 shrink-0 pr-1">
+                    <div className="flex items-center justify-between gap-3 pl-3.5 pr-3 py-2.5">
                       <Link
                         href={`/shop/${currentSpotlight.slug}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0e1116] hover:bg-[#d4181f] text-white transition"
+                        className="flex items-center gap-3 min-w-0 flex-1 group"
+                      >
+                        <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg bg-white p-1.5 shadow-md ring-1 ring-white/20">
+                          <img
+                            src={currentSpotlight.images[0]}
+                            alt={currentSpotlight.name}
+                            className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 rounded bg-[#d4181f]/90 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                              <span className="h-1 w-1 rounded-full bg-white animate-pulse" />
+                              {currentSpotlight.badge || "Featured"}
+                            </span>
+                            {currentSpotlight.itemCode && (
+                              <span className="font-mono text-[10px] font-bold text-slate-400">
+                                #{currentSpotlight.itemCode}
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-1 font-display text-xs sm:text-[13px] font-bold text-white truncate group-hover:text-red-300 transition">
+                            {currentSpotlight.name}
+                          </div>
+                          <div className="mt-0.5 flex items-baseline gap-2">
+                            <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-400">
+                              {formatLKR(currentSpotlight.priceLKR)}
+                            </span>
+                            {currentSpotlight.compareAtLKR &&
+                              currentSpotlight.compareAtLKR > currentSpotlight.priceLKR && (
+                                <span className="font-mono text-[10px] text-slate-400 line-through">
+                                  {formatLKR(currentSpotlight.compareAtLKR)}
+                                </span>
+                              )}
+                          </div>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href={`/shop/${currentSpotlight.slug}`}
+                        className="inline-flex items-center gap-1 shrink-0 rounded-lg bg-white/10 hover:bg-[#d4181f] border border-white/15 hover:border-[#d4181f] px-3 py-2 text-[11px] font-bold text-white transition"
                         aria-label="View spotlight product"
                       >
+                        <span>View</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
-                      {heroSpotlights.length > 1 && (
-                        <div className="flex items-center gap-1">
-                          {heroSpotlights.map((sp, i) => (
+                    </div>
+
+                    {/* Sleek Interactive Segmented HUD Progress Strip */}
+                    {heroSpotlights.length > 1 && (
+                      <div className="grid grid-cols-4 gap-1 px-3.5 pb-2">
+                        {heroSpotlights.map((sp, i) => {
+                          const active = i === spotlightIndex % heroSpotlights.length;
+                          return (
                             <button
                               key={sp.id}
                               type="button"
                               onClick={() => setSpotlightIndex(i)}
-                              aria-label={`Spotlight ${i + 1}`}
-                              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                i === spotlightIndex % heroSpotlights.length
-                                  ? "w-4 bg-[#d4181f]"
-                                  : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                              aria-label={`Spotlight ${i + 1}: ${sp.name}`}
+                              className={`h-1 rounded-full transition-all cursor-pointer ${
+                                active
+                                  ? "bg-[#d4181f]"
+                                  : "bg-white/20 hover:bg-white/40"
                               }`}
                             />
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -700,7 +657,7 @@ export default function HomePage() {
 
       {/* 3. KEY VALUE ASSURANCE BAR */}
       <section className="bg-techno-stripes-light border-b border-slate-300/70 py-5 sm:py-7">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-6">
+        <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
           {[
             {
               icon: Truck,
@@ -750,7 +707,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. "PICKED FOR YOU" — AUTO-SCROLLING ANIMATED SHOWCASE WITH FULL CART & WHATSAPP CARDS */}
-      <section className="mx-auto max-w-7xl px-3 sm:px-6 py-9 sm:py-12">
+      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 sm:mb-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0a0e16] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white">
@@ -864,9 +821,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. COLORFUL BENTO DEPARTMENTS WITH NESTED MINI-CARDS & SLIDE-DRAWER QUICK BROWSE */}
+      {/* 5. SOLID BRAND-MATCHED BENTO DEPARTMENTS WITH IN-CARD DARK SLIDE-UP EXPLANATION DRAWER */}
       <section className="bg-techno-stripes-light border-y border-slate-300/80 py-9 sm:py-13">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-md bg-red-100/90 border border-red-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#c4141b]">
@@ -876,20 +833,20 @@ export default function HomePage() {
                 Retail &amp; Wholesale Departments
               </h2>
               <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-                Click any department to open its live slide-drawer preview or explore the full
-                category.
+                Hover any department card to reveal full details inside, or click straight into the
+                catalog.
               </p>
             </div>
             <Link
               href="/shop"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:border-[#d4181f] hover:text-[#d4181f] px-4 py-2 text-xs font-bold text-[#0a0e16] shadow-2xs transition self-start sm:self-auto"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#d4181f] hover:text-[#d4181f] px-4 py-2 text-xs font-bold text-[#0a0e16] shadow-2xs transition self-start sm:self-auto"
             >
               <span>All Departments</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          {/* Colorful 2-Row Asymmetric Bento Grid with Inner Mini Product Cards + Hover Slide-Up Drawer Bar */}
+          {/* Solid Brand-Matched Bento Grid with Inner Mini Product Cards + Dark In-Card Hover Slide Drawer */}
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
             {bentoDepartments.map((dept) => {
               const {
@@ -901,29 +858,28 @@ export default function HomePage() {
                 badgeClass,
                 titleClass,
                 skuClass,
-                drawerBarClass,
-                isDarkText,
+                isDarkSurface,
               } = dept;
               const isWide = spanClass.includes("lg:col-span-4");
 
               return (
                 <div
                   key={cat.id}
-                  onClick={() => setDrawerCategory(cat)}
-                  role="button"
+                  onClick={() => router.push(`/shop?category=${cat.slug}`)}
+                  role="link"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setDrawerCategory(cat);
+                      router.push(`/shop?category=${cat.slug}`);
                     }
                   }}
-                  className={`${spanClass} ${cardClass} group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer min-h-[210px] sm:min-h-[235px]`}
+                  className={`${spanClass} ${cardClass} group relative flex flex-col justify-between overflow-hidden rounded-xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer min-h-[225px] sm:min-h-[245px]`}
                 >
-                  {/* Top Row: Tag Badge + SKU Count */}
+                  {/* Top Row: Solid Tag Badge + SKU Count */}
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${badgeClass}`}
+                      className={`rounded-md px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${badgeClass}`}
                     >
                       {cat.shortTag}
                     </span>
@@ -942,7 +898,7 @@ export default function HomePage() {
                     {isWide && (
                       <p
                         className={`mt-1 hidden sm:line-clamp-1 text-xs ${
-                          isDarkText ? "text-slate-600" : "text-white/75"
+                          isDarkSurface ? "text-white/75" : "text-slate-600"
                         }`}
                       >
                         {cat.description}
@@ -962,7 +918,7 @@ export default function HomePage() {
                         href={`/shop/${mini.slug}`}
                         onClick={(e) => e.stopPropagation()}
                         title={mini.name}
-                        className="group/mini flex flex-col items-center rounded-xl bg-white/95 hover:bg-white p-1.5 sm:p-2 border border-black/8 shadow-xs transition hover:scale-[1.03]"
+                        className="group/mini flex flex-col items-center rounded-lg bg-white p-1.5 sm:p-2 border border-slate-200/90 shadow-xs transition hover:border-[#d4181f]"
                       >
                         <div className="h-12 w-full sm:h-14 flex items-center justify-center overflow-hidden">
                           <img
@@ -984,22 +940,35 @@ export default function HomePage() {
                     ))}
                   </div>
 
-                  {/* Slide-Up Hover Drawer Action Ribbon */}
-                  <div
-                    className={`pointer-events-none sm:pointer-events-auto absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-4 py-2.5 text-[11px] font-extrabold shadow-lg translate-y-full group-hover:translate-y-0 transition-transform duration-300 ${drawerBarClass}`}
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <SlidersHorizontal className="h-3.5 w-3.5" />
-                      <span>Open Quick Slide Drawer</span>
-                    </span>
-                    <Link
-                      href={`/shop?category=${cat.slug}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 underline underline-offset-2"
-                    >
-                      <span>View All</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
+                  {/* IN-CARD DARK SLIDE-UP EXPLANATION DRAWER ON HOVER */}
+                  <div className="pointer-events-none group-hover:pointer-events-auto absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between bg-[#090d14]/95 backdrop-blur-md border-t border-white/15 px-4 py-4 text-white shadow-[0_-12px_30px_rgba(0,0,0,0.45)] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#ff5a60]">
+                          {cat.shortTag} · {count} Items Ready
+                        </span>
+                        <span className="h-1 w-8 rounded-full bg-white/25" />
+                      </div>
+                      <h4 className="font-display text-xs sm:text-sm font-extrabold text-white leading-snug">
+                        {cat.name}
+                      </h4>
+                      <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-3">
+                        {cat.description}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+                      <span className="text-[10px] font-semibold text-emerald-400">
+                        In Stock · Island Delivery
+                      </span>
+                      <Link
+                        href={`/shop?category=${cat.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-md bg-[#d4181f] hover:bg-[#b51218] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                      >
+                        <span>Explore</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -1010,7 +979,7 @@ export default function HomePage() {
 
       {/* 6. SPECIAL OFFERS SPOTLIGHT (Hidden Globally When Offers Are Paused / On Hold) */}
       {offersLive && (
-        <section className="mx-auto max-w-7xl px-3 sm:px-6 py-8 sm:py-11">
+        <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-11">
           <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#e8c56b]/45 bg-[#0a1d17] text-white shadow-2xl">
             <img
               src={christmasPopup.bannerImage || CLOUDINARY_OFFER_FALLBACK}
@@ -1093,7 +1062,7 @@ export default function HomePage() {
       )}
 
       {/* 7. INSIDE HANDS HOLDING SHOWROOM STORY (Restored Rich Layout + Clean Polish) */}
-      <section className="mx-auto max-w-7xl px-3 sm:px-6 py-8 sm:py-11">
+      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-11">
         <div className="techno-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-2xl sm:rounded-3xl p-5 sm:p-9">
           <div className="lg:col-span-6 space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100/90 border border-red-200 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#c4141b]">
@@ -1190,7 +1159,7 @@ export default function HomePage() {
 
       {/* 8. FULL-WIDTH DARK NEGOMBO AC SERVICING & LIFT SUPPORT SPOTLIGHT */}
       <section className="bg-techno-dark border-y-2 border-[#d4181f]/50 text-white py-11 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
@@ -1303,7 +1272,7 @@ export default function HomePage() {
       {/* 9. ADMIN-MANAGED PROMOTIONAL BANNERS */}
       {activeMidBanners.length > 0 && (
         <section className="bg-techno-stripes-light border-b border-slate-300/80 py-9 sm:py-11">
-          <div className="mx-auto max-w-7xl px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {activeMidBanners.map((banner) => (
               <div
                 key={banner.id}
@@ -1344,7 +1313,7 @@ export default function HomePage() {
       )}
 
       {/* 10. MODERNIZED SHOWROOM, PRODUCTS & ENGINEERING GALLERY (BENTO GRID + LIGHTBOX) */}
-      <section className="mx-auto max-w-7xl px-3 sm:px-6 py-9 sm:py-12">
+      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-7">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-md bg-red-100/90 border border-red-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#c4141b]">
@@ -1436,7 +1405,7 @@ export default function HomePage() {
       </section>
 
       {/* 11. FINAL DELIVERY & WHATSAPP CTA BAND */}
-      <section className="mx-auto max-w-7xl px-3 sm:px-6 pb-4">
+      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pb-4">
         <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#d4181f]/45 p-6 sm:p-11 text-white shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div className="lg:col-span-8 space-y-2.5">
@@ -1482,118 +1451,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* INTERACTIVE DEPARTMENT QUICK-BROWSE SLIDE DRAWER */}
-      {drawerCategory && (
-        <div
-          className="fixed inset-0 z-[108] flex justify-end bg-black/55 backdrop-blur-[2px]"
-          onClick={() => setDrawerCategory(null)}
-        >
-          <div
-            className="animate-slide-right flex h-full w-full max-w-md flex-col bg-white shadow-2xl border-l border-slate-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Drawer Header */}
-            <div className="bg-[#0a0e16] px-5 py-4 text-white flex items-start justify-between gap-3">
-              <div>
-                <span className="inline-block rounded-full bg-[#d4181f] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  {drawerCategory.shortTag} · {drawerProducts.length} Items
-                </span>
-                <h3 className="mt-1.5 font-display text-lg font-extrabold leading-snug">
-                  {drawerCategory.name}
-                </h3>
-                <p className="mt-0.5 text-[11px] text-slate-300 line-clamp-2">
-                  {drawerCategory.description}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawerCategory(null)}
-                className="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white cursor-pointer shrink-0"
-                aria-label="Close department drawer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Scrollable Products Inside Department Drawer */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#f7f8fa]">
-              {drawerProducts.map((prod) => (
-                <div
-                  key={prod.id}
-                  className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-2xs hover:border-[#d4181f]/50 transition"
-                >
-                  <Link
-                    href={`/shop/${prod.slug}`}
-                    onClick={() => setDrawerCategory(null)}
-                    className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white border border-slate-100 p-1.5"
-                  >
-                    <img
-                      src={prod.images[0]}
-                      alt={prod.name}
-                      className="h-full w-full object-contain mix-blend-multiply"
-                    />
-                  </Link>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      {prod.itemCode && (
-                        <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
-                          #{prod.itemCode}
-                        </span>
-                      )}
-                      <span className="text-[10px] font-bold text-[#d4181f] truncate">
-                        {prod.brand}
-                      </span>
-                    </div>
-                    <Link
-                      href={`/shop/${prod.slug}`}
-                      onClick={() => setDrawerCategory(null)}
-                      className="mt-0.5 block font-display text-xs font-bold text-[#0a0e16] hover:text-[#d4181f] line-clamp-1"
-                    >
-                      {prod.name}
-                    </Link>
-                    <div className="mt-1 flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-extrabold text-[#0a0e16]">
-                        {formatLKR(prod.priceLKR)}
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => addToCart(prod.id, 1, true)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#0a0e16] hover:bg-[#d4181f] px-2.5 py-1 text-[10px] font-bold text-white transition cursor-pointer"
-                        >
-                          <ShoppingCart className="h-3 w-3" />
-                          <span>Add</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleQuickDrawerWhatsApp(prod)}
-                          title="Order on WhatsApp"
-                          className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white transition cursor-pointer"
-                        >
-                          <MessageCircle className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Drawer Footer CTA */}
-            <div className="border-t border-slate-200 bg-white p-4">
-              <Link
-                href={`/shop?category=${drawerCategory.slug}`}
-                onClick={() => setDrawerCategory(null)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] py-3 text-xs font-extrabold text-white shadow-md transition"
-              >
-                <span>Open Full {drawerCategory.name} Catalog</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Gallery Lightbox Modal */}
       {lightboxItem && (
