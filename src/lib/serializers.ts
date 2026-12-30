@@ -13,6 +13,7 @@ import type {
   OfferCampaign as PrismaOfferCampaign,
   SiteSettings as PrismaSettings,
   ApprovalRequest as PrismaApproval,
+  CustomerReview as PrismaReview,
 } from "@prisma/client";
 import type {
   ApprovalActionType,
@@ -20,6 +21,7 @@ import type {
   ApprovalStatus,
   Category,
   Customer,
+  CustomerReview,
   DeliveryMethod,
   GalleryItem,
   InquiryStatus,
@@ -38,6 +40,8 @@ import type {
   ProductStatus,
   PromoBanner,
   RequestType,
+  ReviewSource,
+  ReviewStatus,
   ServiceInquiry,
   ServiceType,
   SiteContent,
@@ -401,5 +405,22 @@ export function serializeApproval(a: PrismaApproval): ApprovalRequest {
     reviewNote: a.reviewNote ?? undefined,
     createdAt: a.createdAt.toISOString(),
     reviewedAt: a.reviewedAt ? a.reviewedAt.toISOString() : undefined,
+  };
+}
+
+export function serializeReview(r: PrismaReview): CustomerReview {
+  return {
+    id: r.id,
+    authorName: r.authorName,
+    authorRole: r.authorRole || "Verified Customer",
+    rating: Math.min(5, Math.max(1, r.rating || 5)),
+    comment: r.comment,
+    source: (r.source === "google" ? "google" : "website") as ReviewSource,
+    status: (r.status === "approved" || r.status === "rejected"
+      ? r.status
+      : "pending") as ReviewStatus,
+    featured: Boolean(r.featured),
+    reviewedBy: r.reviewedBy ?? undefined,
+    createdAt: r.createdAt.toISOString(),
   };
 }

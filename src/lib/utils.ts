@@ -119,7 +119,7 @@ export function buildProductWhatsAppMessage(
     `🧾 *Items Subtotal:* ${formatLKR(total)}`,
     `🚚 *Delivery Option:* ${
       deliveryMethod === "pickup"
-        ? "Negombo Store Pickup (156/A Mirigama Rd — Free)"
+        ? "Negombo Store Pickup (156/1 Mirigama Rd — Free)"
         : `Delivery to ${district} (Delivery charges apply)`
     }`,
     ``,
@@ -198,7 +198,7 @@ export function buildOrderWhatsAppMessage(
     `📞 *Mobile:* ${order.phone}`,
     `🚚 *Fulfillment:* ${
       order.deliveryMethod === "pickup"
-        ? "Showroom Pickup (156/A Mirigama Rd, Negombo)"
+        ? "Showroom Pickup (156/1 Mirigama Rd, Negombo)"
         : `Delivery to ${order.address}, ${order.city} (${order.district})`
     }`,
     order.deliveryDate ? `📅 *Preferred Date:* ${order.deliveryDate}` : "",

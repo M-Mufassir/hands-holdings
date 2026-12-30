@@ -25,6 +25,7 @@ import {
   FileText,
   Users,
   RefreshCw,
+  Star,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
@@ -41,6 +42,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     unreadOrdersCount,
     unreadInquiriesCount,
     pendingApprovalsCount,
+    pendingReviewsCount,
     orders,
     invoices,
     customers,
@@ -89,6 +91,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     { label: "Customers CRM", href: "/admin/customers", icon: Users, badge: 0 },
     { label: "Products", href: "/admin/products", icon: Package, badge: 0 },
     { label: "Service Requests", href: "/admin/inquiries", icon: Wrench, badge: unreadInquiriesCount },
+    { label: "Reviews", href: "/admin/reviews", icon: Star, badge: pendingReviewsCount },
     { label: "Approvals", href: "/admin/approvals", icon: CheckSquare, badge: pendingApprovalsCount },
   ];
 

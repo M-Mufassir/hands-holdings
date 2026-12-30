@@ -343,7 +343,7 @@ export default function AdminSettingsPage() {
 
             <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-3.5">
               <label className="text-xs font-extrabold text-sky-900">
-                AC &amp; Lift Service WhatsApp (International, no +)
+                Hotline WhatsApp (International, no +)
               </label>
               <input
                 type="text"
@@ -353,13 +353,13 @@ export default function AdminSettingsPage() {
                 className="mt-1.5 w-full rounded-lg border border-sky-300 bg-white px-3 py-2 font-mono text-xs font-bold"
               />
               <p className="mt-1 text-[11px] text-sky-800">
-                Default: <strong>072 204 2204</strong> — routes all AC servicing &amp; lift repair
-                inquiries.
+                Default: <strong>072 204 2204</strong> — powers the public Hotline, Social WhatsApp
+                card &amp; AC/Lift service inquiries.
               </p>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#303030]">Hotline Number</label>
+              <label className="text-xs font-bold text-[#303030]">HQ Contact Number</label>
               <input
                 type="text"
                 value={form.secondaryPhone}
@@ -368,7 +368,7 @@ export default function AdminSettingsPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Display Service Phone</label>
+              <label className="text-xs font-bold text-[#303030]">Display Hotline Number</label>
               <input
                 type="text"
                 value={form.servicePhone}
@@ -703,7 +703,7 @@ export default function AdminSettingsPage() {
                   </label>
                 </div>
                 <p className="text-[10px] text-emerald-800">
-                  Redirects silently to your Orders WhatsApp channel without displaying raw digits.
+                  Links directly to your public Hotline WhatsApp (072 204 2204).
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -718,7 +718,7 @@ export default function AdminSettingsPage() {
                         },
                       })
                     }
-                    placeholder="Direct Orders Desk"
+                    placeholder="Hotline WhatsApp"
                     className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
                   />
                   <input
@@ -733,7 +733,7 @@ export default function AdminSettingsPage() {
                         },
                       })
                     }
-                    placeholder="Tap to Order Instantly"
+                    placeholder="072 204 2204 • Quick Support"
                     className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
                   />
                 </div>

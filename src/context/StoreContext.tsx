@@ -19,6 +19,7 @@ import {
   Category,
   ChristmasPopupConfig,
   Customer,
+  CustomerReview,
   GalleryItem,
   Invoice,
   InvoiceItem,
@@ -40,6 +41,7 @@ import {
   INITIAL_GALLERY,
   INITIAL_OFFERS,
   INITIAL_PRODUCTS,
+  INITIAL_REVIEWS,
   INITIAL_SITE_CONTENT,
 } from "@/lib/seed-data";
 
@@ -143,6 +145,8 @@ interface StoreContextValue {
   offers: OfferDeal[];
   banners: PromoBanner[];
   gallery: GalleryItem[];
+  reviews: CustomerReview[];
+  pendingReviewsCount: number;
   siteContent: SiteContent;
 
   // UI overlays
@@ -264,6 +268,32 @@ interface StoreContextValue {
   addGalleryItem: (item: Omit<GalleryItem, "id">) => void;
   deleteGalleryItem: (id: string) => void;
 
+  // Customer Reviews (Public submit -> Pending; Admin approve/reject/add/delete)
+  submitPublicReview: (input: {
+    authorName: string;
+    authorRole?: string;
+    rating: number;
+    comment: string;
+  }) => Promise<{ ok: boolean; error?: string; message?: string }>;
+  addAdminReview: (input: {
+    authorName: string;
+    authorRole?: string;
+    rating: number;
+    comment: string;
+    source?: "google" | "website";
+    featured?: boolean;
+  }) => Promise<boolean>;
+  updateReview: (
+    id: string,
+    patch: Partial<
+      Pick<
+        CustomerReview,
+        "authorName" | "authorRole" | "rating" | "comment" | "source" | "status" | "featured"
+      >
+    >
+  ) => Promise<boolean>;
+  deleteReview: (id: string) => Promise<boolean>;
+
   // Approvals & Admin Team (Super Admin)
   approveRequest: (id: string, reviewNote?: string) => Promise<boolean>;
   rejectRequest: (id: string, reviewNote?: string) => Promise<boolean>;
@@ -307,6 +337,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [offers] = useState<OfferDeal[]>(INITIAL_OFFERS);
   const [banners, setBanners] = useState<PromoBanner[]>(INITIAL_BANNERS);
   const [gallery, setGallery] = useState<GalleryItem[]>(INITIAL_GALLERY);
+  const [reviews, setReviews] = useState<CustomerReview[]>(INITIAL_REVIEWS);
   const [siteContent, setSiteContent] = useState<SiteContent>(INITIAL_SITE_CONTENT);
 
   const [cartOpen, setCartOpen] = useState(false);
@@ -358,6 +389,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (Array.isArray(data.products)) setProducts(data.products);
       if (Array.isArray(data.banners)) setBanners(data.banners);
       if (Array.isArray(data.gallery)) setGallery(data.gallery);
+      if (Array.isArray(data.reviews)) setReviews(data.reviews);
       if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
       if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
       if (data.siteContent) setSiteContent(data.siteContent);
@@ -387,6 +419,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
       if (Array.isArray(data.banners)) setBanners(data.banners);
       if (Array.isArray(data.gallery)) setGallery(data.gallery);
+      if (Array.isArray(data.reviews)) setReviews(data.reviews);
       if (data.christmasPopup) setChristmasPopup(data.christmasPopup);
       if (Array.isArray(data.offerCampaigns)) setOfferCampaigns(data.offerCampaigns);
       if (data.siteContent) setSiteContent(data.siteContent);
@@ -1285,6 +1318,127 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  // Customer Reviews (Public Submission -> Admin Approval Workflow)
+  const submitPublicReview = useCallback(
+    async (input: {
+      authorName: string;
+      authorRole?: string;
+      rating: number;
+      comment: string;
+    }): Promise<{ ok: boolean; error?: string; message?: string }> => {
+      try {
+        const res = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Could not submit review.", "error");
+          return { ok: false, error: data.error || "Could not submit review." };
+        }
+        showToast("Review submitted! It will appear live once approved by Admin.", "info");
+        return { ok: true, message: data.message };
+      } catch {
+        showToast("Network error submitting review.", "error");
+        return { ok: false, error: "Network error submitting review." };
+      }
+    },
+    [showToast]
+  );
+
+  const addAdminReview = useCallback(
+    async (input: {
+      authorName: string;
+      authorRole?: string;
+      rating: number;
+      comment: string;
+      source?: "google" | "website";
+      featured?: boolean;
+    }): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/admin/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...input, status: "approved" }),
+        });
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+          showToast("Review published live!");
+          return true;
+        }
+        showToast(data.error || "Failed to add review.", "error");
+        return false;
+      } catch {
+        showToast("Network error adding review.", "error");
+        return false;
+      }
+    },
+    [showToast]
+  );
+
+  const updateReview = useCallback(
+    async (
+      id: string,
+      patch: Partial<
+        Pick<
+          CustomerReview,
+          "authorName" | "authorRole" | "rating" | "comment" | "source" | "status" | "featured"
+        >
+      >
+    ): Promise<boolean> => {
+      try {
+        const res = await fetch(`/api/admin/reviews/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+          if (patch.status === "approved") showToast("Review approved & published live!");
+          else if (patch.status === "rejected") showToast("Review rejected.", "info");
+          else showToast("Review updated.");
+          return true;
+        }
+        showToast(data.error || "Failed to update review.", "error");
+        return false;
+      } catch {
+        showToast("Network error updating review.", "error");
+        return false;
+      }
+    },
+    [showToast]
+  );
+
+  const deleteReview = useCallback(
+    async (id: string): Promise<boolean> => {
+      try {
+        const res = await fetch(`/api/admin/reviews/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+          showToast("Review deleted.", "info");
+          return true;
+        }
+        showToast(data.error || "Failed to delete review.", "error");
+        return false;
+      } catch {
+        showToast("Network error deleting review.", "error");
+        return false;
+      }
+    },
+    [showToast]
+  );
+
+  const pendingReviewsCount = useMemo(
+    () => reviews.filter((r) => r.status === "pending").length,
+    [reviews]
+  );
+
   // Offer Banner & Popup (RBAC-aware)
   const updateChristmasPopup = useCallback(
     async (patch: Partial<ChristmasPopupConfig>) => {
@@ -1815,6 +1969,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     offers,
     banners,
     gallery,
+    reviews,
+    pendingReviewsCount,
     siteContent,
     cartOpen,
     setCartOpen,
@@ -1875,6 +2031,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     deleteBanner,
     addGalleryItem,
     deleteGalleryItem,
+    submitPublicReview,
+    addAdminReview,
+    updateReview,
+    deleteReview,
     approveRequest,
     rejectRequest,
     withdrawApproval,

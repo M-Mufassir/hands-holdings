@@ -298,3 +298,17 @@ model ApprovalRequest {
   createdAt     DateTime  @default(now())
   reviewedAt    DateTime?
 }
+
+model CustomerReview {
+  id         String   @id @default(cuid())
+  authorName String
+  authorRole String   @default("Verified Customer")
+  rating     Int      @default(5)
+  comment    String
+  source     String   @default("website") // "google" | "website"
+  status     String   @default("pending") // "approved" | "pending" | "rejected"
+  featured   Boolean  @default(false)
+  reviewedBy String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

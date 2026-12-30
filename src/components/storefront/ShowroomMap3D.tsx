@@ -855,7 +855,7 @@ export function ShowroomMap3D({
                   <span>30-min Express Pickup</span>
                 </span>
                 <span className="font-mono text-slate-300">
-                  Hotline: <strong className="text-white">{hotlinePhone}</strong>
+                  HQ Contact: <strong className="text-white">{hotlinePhone}</strong>
                 </span>
               </div>
 
@@ -885,7 +885,7 @@ export function ShowroomMap3D({
               </div>
 
               <div className="flex items-center justify-between pt-0.5 border-t border-white/10 text-[10px] text-slate-400">
-                <span>Service Desk: {servicePhone}</span>
+                <span>Hotline: {servicePhone}</span>
                 <a
                   href={livePinUrl}
                   target="_blank"

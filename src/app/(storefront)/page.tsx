@@ -688,7 +688,7 @@ export default function HomePage() {
             {
               icon: Wind,
               title: "AC & Lift Servicing",
-              desc: "Certified Negombo technicians on Service Desk 072 204 2204.",
+              desc: "Certified Negombo technicians on Hotline 072 204 2204.",
               accent: "text-sky-800 bg-sky-100/90 border-sky-200",
             },
           ].map((feat) => (
@@ -1129,7 +1129,7 @@ export default function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
                 <Phone className="h-4 w-4 text-[#d4181f] shrink-0" />
-                Service: {siteContent.servicePhone || "072 204 2204"} · Hotline:{" "}
+                Hotline: {siteContent.servicePhone || "072 204 2204"} · HQ Contact:{" "}
                 {siteContent.secondaryPhone}
               </span>
             </div>
@@ -1188,7 +1188,7 @@ export default function HomePage() {
                 {[
                   "SHARP Split AC supply, full copper-pipe installation & chemical servicing",
                   "Inverter AC PCB diagnostics, gas refilling & genuine replacement spares",
-                  "Dedicated Service Hotline & WhatsApp: 072 204 2204 (separate from Shop Orders)",
+                  "Dedicated Hotline & WhatsApp: 072 204 2204 (fast AC & Lift technician dispatch)",
                   "Elevator, escalator & dumbwaiter installation & maintenance (toggle on Services page)",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
@@ -1224,7 +1224,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Service WA: 072 204 2204</span>
+                  <span>Hotline WA: 072 204 2204</span>
                 </a>
               </div>
             </div>

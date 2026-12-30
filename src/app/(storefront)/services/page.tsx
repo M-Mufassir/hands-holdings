@@ -455,7 +455,7 @@ function ServicesContent() {
                     { val: "Same-Day", lbl: "Negombo Dispatch" },
                     { val: "R32 / R410A", lbl: "Genuine Gas Refill" },
                     { val: "Inverter PCB", lbl: "Expert Diagnostics" },
-                    { val: "072 204 2204", lbl: "Dedicated Service WA" },
+                    { val: "072 204 2204", lbl: "Hotline WhatsApp" },
                   ]
                 : [
                     { val: "EN-81", lbl: "Safety Standard" },
@@ -693,7 +693,7 @@ function ServicesContent() {
                       className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-[#16a34a] border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Service WA: 072 204 2204</span>
+                      <span>Hotline WA: 072 204 2204</span>
                     </a>
                   </div>
                 </div>
@@ -845,13 +845,13 @@ function ServicesContent() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-[#0d1117]">
-                    Dedicated Service WhatsApp
+                    Hotline WhatsApp
                   </div>
                   <div className="font-mono text-sm font-extrabold text-sky-700 mt-0.5">
                     072 204 2204
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">
-                    Hotline: {siteContent.secondaryPhone}
+                    HQ Contact: {siteContent.secondaryPhone}
                   </div>
                 </div>
               </div>
@@ -912,7 +912,7 @@ function ServicesContent() {
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3 text-sm font-bold text-white"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Send to Service WA (072 204 2204)</span>
+                      <span>Send to Hotline WA (072 204 2204)</span>
                     </a>
                     <button
                       type="button"

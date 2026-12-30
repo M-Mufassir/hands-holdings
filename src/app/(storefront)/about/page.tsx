@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
+import { BrandLogoMark } from "@/components/storefront/BrandMarquee";
 
 export default function AboutPage() {
   const { siteContent } = useStore();
@@ -162,7 +163,7 @@ export default function AboutPage() {
               {[
                 "Rapid Negombo AC chemical wash, R32/R410A gas charging & SHARP installs",
                 "Elevator, escalator & dumbwaiter servicing available via our Service Desk",
-                "Dedicated Service Desk (072 204 2204), Showroom Hotline (031 22 85288) & instant WhatsApp ordering",
+                "Dedicated Hotline (072 204 2204), HQ Contact (031 22 85288) & instant WhatsApp ordering",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -202,31 +203,90 @@ export default function AboutPage() {
           ))}
         </div>
 
-        {/* Trusted Partner Brands */}
-        <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 text-center">
-          <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-5">
-            Brands Stocked &amp; Supported by {siteContent.storeName}
+        {/* Modern Illuminated Dark-Techno Brands Ecosystem Showcase (Synced Live With Admin Brands) */}
+        <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-700/80 p-5 sm:p-8 lg:p-10 text-white shadow-2xl">
+          {/* Ambient Glow Accents */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#d4181f]/18 blur-[100px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-sky-500/12 blur-[100px]"
+          />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#ff7a82]/35 bg-[#d4181f]/15 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ffb4b8]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d54] animate-pulse" />
+                <span>Authorized &amp; Stocked Hardware Ecosystem</span>
+              </div>
+              <h2 className="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Brands Stocked &amp; Supported by{" "}
+                <span className="bg-gradient-to-r from-[#ff5e66] via-[#ffb4b8] to-white bg-clip-text text-transparent">
+                  {siteContent.storeName}
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+                Every board, module, luminaire, welder, and SHARP unit is sourced from verified
+                manufacturers and bench-tested at our Negombo HQ. Click any brand to shop stock.
+              </p>
+            </div>
+
+            <Link
+              href="/shop"
+              className="shrink-0 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 hover:bg-[#d4181f] hover:border-[#d4181f] px-4 py-2.5 text-xs font-bold text-white transition self-start md:self-auto"
+            >
+              <span>Explore Full Catalog</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
-            {[
-              "SHARP",
-              "AKRA Green Energy",
-              "BIXTON Lighting",
-              "AKKO STAR",
-              "PIPESTATION",
-              "DOCREATE",
-              "ABSBIY Industrial",
-              "STMicroelectronics",
-              "Arduino STEM",
-              "Hongfa Relays",
-            ].map((brand) => (
-              <span
-                key={brand}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 sm:px-4 py-2 font-display text-xs sm:text-sm font-bold text-slate-700"
-              >
-                {brand}
-              </span>
-            ))}
+
+          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            {(siteContent.brandMarquee || [])
+              .filter((b) => b.active)
+              .map((brand) => (
+                <Link
+                  key={brand.id}
+                  href={`/shop?q=${encodeURIComponent(brand.name)}`}
+                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 hover:border-[#ff7a82]/55 bg-gradient-to-br from-white/[0.06] via-[#0e1525]/92 to-[#090d14]/95 p-3 sm:p-4 transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-black/30 flex items-center gap-3"
+                >
+                  {/* Brand Ambient Accent Glow on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-6 -bottom-6 h-20 w-20 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-45"
+                    style={{ backgroundColor: brand.accentColor || "#d4181f" }}
+                  />
+
+                  <div
+                    className="relative flex h-12 min-w-[56px] sm:h-14 sm:min-w-[68px] shrink-0 items-center justify-center rounded-xl border border-white/15 bg-[#0b101b] px-2.5 py-2 shadow-inner transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      boxShadow: `0 0 22px -6px ${brand.accentColor || "#d4181f"}77`,
+                    }}
+                  >
+                    <BrandLogoMark
+                      iconKey={brand.iconKey}
+                      color={brand.accentColor || "#d4181f"}
+                      customUrl={brand.customIconUrl}
+                      name={brand.name}
+                      compact
+                    />
+                  </div>
+
+                  <div className="relative min-w-0 flex-1">
+                    <div className="font-display text-xs sm:text-sm font-extrabold text-white truncate group-hover:text-[#ffd6d8] transition-colors">
+                      {brand.name}
+                    </div>
+                    <div className="mt-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400 truncate">
+                      {brand.category}
+                    </div>
+                    <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-bold text-[#ff8b92] opacity-80 group-hover:opacity-100 transition">
+                      <span>View Stock</span>
+                      <ArrowRight className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
           </div>
         </div>
       </section>

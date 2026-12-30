@@ -14,6 +14,7 @@ import {
   serializeOrder,
   serializePopup,
   serializeProduct,
+  serializeReview,
   serializeSiteSettings,
 } from "@/lib/serializers";
 import { ensureInitialOfferCampaign } from "@/lib/offer-service";
@@ -50,6 +51,7 @@ export async function GET() {
       settings,
       approvals,
       adminUsers,
+      reviews,
     ] = await Promise.all([
       prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
       prisma.product.findMany({ orderBy: { createdAt: "desc" } }),
@@ -86,6 +88,9 @@ export async function GET() {
             orderBy: { createdAt: "asc" },
           })
         : Promise.resolve([]),
+      prisma.customerReview
+        .findMany({ orderBy: [{ createdAt: "desc" }] })
+        .catch(() => []),
     ]);
 
     return NextResponse.json(
@@ -108,6 +113,7 @@ export async function GET() {
         offerCampaigns: offerCampaigns.map(serializeOfferCampaign),
         siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
         approvals: approvals.map(serializeApproval),
+        reviews: reviews.map(serializeReview),
         adminUsers: adminUsers.map((u) => ({
           id: u.id,
           username: u.username,

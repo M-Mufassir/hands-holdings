@@ -12,6 +12,7 @@ import {
   INITIAL_INQUIRIES,
   INITIAL_ORDERS,
   INITIAL_PRODUCTS,
+  INITIAL_REVIEWS,
   INITIAL_SITE_CONTENT,
 } from "../src/lib/seed-data";
 import { normalizePhoneNumber } from "../src/lib/utils";
@@ -455,6 +456,31 @@ async function main() {
   });
 
   console.log("  ✓ Seeded Site Settings & synced Negombo delivery defaults");
+
+  // 11. Customer & Google Maps Reviews (idempotent seed if empty)
+  const existingReviewCount = await prisma.customerReview.count();
+  if (existingReviewCount === 0) {
+    for (const rev of INITIAL_REVIEWS) {
+      await prisma.customerReview.create({
+        data: {
+          id: rev.id,
+          authorName: rev.authorName,
+          authorRole: rev.authorRole,
+          rating: rev.rating,
+          comment: rev.comment,
+          source: rev.source,
+          status: rev.status,
+          featured: rev.featured,
+          reviewedBy: rev.reviewedBy ?? null,
+          createdAt: new Date(rev.createdAt),
+        },
+      });
+    }
+    console.log(`  ✓ Seeded ${INITIAL_REVIEWS.length} customer & Google Maps review previews`);
+  } else {
+    console.log(`  • Reviews already present (${existingReviewCount} records)`);
+  }
+
   console.log("Database seed completed successfully!");
 }
 

@@ -455,3 +455,19 @@ export interface AdminAccountInfo {
   role: AdminRole;
   createdAt: string;
 }
+
+export type ReviewSource = "google" | "website";
+export type ReviewStatus = "approved" | "pending" | "rejected";
+
+export interface CustomerReview {
+  id: string;
+  authorName: string;
+  authorRole: string;
+  rating: number;
+  comment: string;
+  source: ReviewSource;
+  status: ReviewStatus;
+  featured: boolean;
+  reviewedBy?: string;
+  createdAt: string;
+}

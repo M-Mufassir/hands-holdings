@@ -29,6 +29,7 @@ import { CartDrawer } from "./CartDrawer";
 import { ChristmasOfferPopup } from "./ChristmasOfferPopup";
 import { QuickViewModal } from "./QuickViewModal";
 import { CookieConsentBanner } from "./CookieConsentBanner";
+import { CustomerReviewsStrip } from "./CustomerReviewsStrip";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -72,6 +73,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const [waWidgetOpen, setWaWidgetOpen] = useState(false);
   const [devModalOpen, setDevModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showTopUtilityBar, setShowTopUtilityBar] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -79,6 +81,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       const y = window.scrollY || 0;
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      setShowTopUtilityBar(y > 70);
       setShowScrollTop(y > 340);
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
     };
@@ -152,338 +155,349 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
-      {/* === EYE-CATCHING HIGH-CONTRAST TOP PROMO & DUAL-HOTLINE UTILITY BAR === */}
-      {siteContent.announcementEnabled && (
-        <div className="relative bg-gradient-to-r from-[#0a0f1a] via-[#1c0c13] to-[#7c0d14] text-white border-b border-red-500/35 shadow-md">
-          <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-2">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
-              {/* Promo Message + Bright Offer Pill */}
-              <div className="flex items-center justify-between lg:justify-start gap-2.5 min-w-0">
+      {/* Sticky Header Stack: Main Navbar + Scroll-Revealed Ultra-Compact Utility Bar */}
+      <div className="sticky top-0 z-50">
+        {/* === SCROLL-REVEAL COMPACT TOP UTILITY BAR (Hidden at Page Top, Appears Smoothly on Scroll Down) === */}
+        {siteContent.announcementEnabled && (
+          <div
+            aria-hidden={!showTopUtilityBar}
+            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#0a0f1a] via-[#1c0c13] to-[#7c0d14] text-white ${showTopUtilityBar
+                ? "max-h-14 sm:max-h-12 opacity-100 border-b border-red-500/35 shadow-sm"
+                : "max-h-0 opacity-0 border-b-0 pointer-events-none"
+              }`}
+          >
+            <div className="w-full max-w-[1800px] mx-auto px-2.5 sm:px-5 lg:px-8 py-1 sm:py-1.5">
+              <div className="flex items-center justify-between gap-2">
+                {/* Promo Message (Compact on Desktop/Tablet; Offer pill visible on Mobile) */}
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 border border-amber-300/40">
-                    <Sparkles className="h-3 w-3 text-amber-300" />
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-bold tracking-wide text-white truncate">
-                    {topBarMessage}
-                  </span>
+                  <div className="hidden lg:flex items-center gap-1.5 min-w-0">
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-400/20 border border-amber-300/40">
+                      <Sparkles className="h-2.5 w-2.5 text-amber-300" />
+                    </span>
+                    <span className="text-[11px] font-bold tracking-wide text-white truncate">
+                      {topBarMessage}
+                    </span>
+                  </div>
+
+                  {offersLive && (
+                    <button
+                      type="button"
+                      onClick={() => setChristmasModalOpen(true)}
+                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400 hover:bg-amber-300 px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10.5px] font-extrabold text-[#0d1117] shadow-xs transition cursor-pointer"
+                    >
+                      <Gift className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                      <span>{siteContent.announcementCta || "Offers"}</span>
+                    </button>
+                  )}
                 </div>
 
-                {offersLive && (
-                  <button
-                    type="button"
-                    onClick={() => setChristmasModalOpen(true)}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400 hover:bg-amber-300 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-[#0d1117] shadow-sm transition cursor-pointer"
+                {/* Compact Single-Row Contact Pills: Order WA, Hotline (072 204 2204) & HQ Contact (031 22 85288) */}
+                <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 overflow-x-auto no-scrollbar ml-auto">
+                  <a
+                    href={buildWhatsAppUrl(
+                      orderWaNum,
+                      "Hello Hands Holding! I would like to place an electronics order."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-extrabold text-white shadow-xs transition"
                   >
-                    <Gift className="h-3 w-3" />
-                    <span>{siteContent.announcementCta || "View Offers"}</span>
-                  </button>
-                )}
-              </div>
+                    <MessageCircle className="h-3 w-3 shrink-0 text-[#ffd6d8]" />
+                    <span className="sm:hidden">Order WA</span>
+                    <span className="hidden sm:inline">Order on WhatsApp</span>
+                  </a>
 
-              {/* High-Visibility Clickable Order Redirect, Service & Hotline Pills */}
-              <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
-                <a
-                  href={buildWhatsAppUrl(
-                    orderWaNum,
-                    "Hello Hands Holding Orders Desk! I would like to place an electronics order."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-white shadow-sm transition"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#ffd6d8]" />
-                  <span>Order on WhatsApp</span>
-                </a>
+                  <a
+                    href={buildWhatsAppUrl(
+                      serviceWaNum,
+                      "Hello Hands Holding Hotline! I would like assistance."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-extrabold text-white transition"
+                  >
+                    <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#ff8b92]" />
+                    <span className="uppercase tracking-wider text-[8.5px] sm:text-[9.5px] text-[#ffc4c8]">
+                      Hotline:
+                    </span>
+                    <span className="font-mono tracking-tight text-white">
+                      {servicePhoneDisplay}
+                    </span>
+                  </a>
 
-                <a
-                  href={buildWhatsAppUrl(
-                    serviceWaNum,
-                    "Hello Hands Holding Service Desk! I need AC / Lift servicing assistance."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-white shadow-sm transition"
-                >
-                  <Wrench className="h-3.5 w-3.5 shrink-0 text-[#ff8b92]" />
-                  <span className="uppercase tracking-wider text-[9px] sm:text-[10px] text-[#ffc4c8]">
-                    Service:
-                  </span>
-                  <span className="font-mono tracking-tight text-white">{servicePhoneDisplay}</span>
-                </a>
-
-                <a
-                  href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-white transition"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#ffb4b8] shrink-0" />
-                  <span className="uppercase tracking-wider text-[9px] sm:text-[10px] text-slate-200">
-                    Hotline:
-                  </span>
-                  <span className="font-mono">{siteContent.secondaryPhone}</span>
-                </a>
+                  <a
+                    href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                    className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/25 px-2.5 py-1 text-[11px] font-extrabold text-white transition"
+                  >
+                    <Phone className="h-3 w-3 text-[#ffb4b8] shrink-0" />
+                    <span className="uppercase tracking-wider text-[9.5px] text-slate-200">
+                      HQ Contact:
+                    </span>
+                    <span className="font-mono">{siteContent.secondaryPhone}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Main Sticky Header — Sleek Metallic Frosted Techno Bar */}
-      <header className="sticky top-0 z-50 border-b border-slate-300/85 bg-[#f7f9fc]/94 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
-        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
-            <Link href="/" className="shrink-0">
-              <HandsHoldingLogo variant="light" />
-            </Link>
+        {/* Main Navbar — Sleek Metallic Frosted Techno Bar */}
+        <header className="border-b border-slate-300/85 bg-[#f7f9fc]/94 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
+          <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+            <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
+              <Link href="/" className="shrink-0">
+                <HandsHoldingLogo variant="light" />
+              </Link>
 
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-              {visibleNavLinks.map((item) => {
-                const active =
-                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition whitespace-nowrap ${
-                      active
-                        ? "bg-red-50 text-[#d4181f]"
-                        : "text-slate-700 hover:bg-slate-100 hover:text-[#0d1117]"
+              <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+                {visibleNavLinks.map((item) => {
+                  const active =
+                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition whitespace-nowrap ${active
+                          ? "bg-red-50 text-[#d4181f]"
+                          : "text-slate-700 hover:bg-slate-100 hover:text-[#0d1117]"
+                        }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="relative hidden 2xl:block w-60">
+                  <form onSubmit={handleSearchSubmit} className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onFocus={() => setSearchFocused(true)}
+                      onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search Code (01209), Arduino..."
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                    />
+                  </form>
+
+                  {searchFocused && searchQuery.trim().length > 0 && (
+                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl z-50">
+                      {searchResults.length > 0 ? (
+                        <div className="divide-y divide-slate-100">
+                          {searchResults.map((p) => (
+                            <Link
+                              key={p.id}
+                              href={`/shop/${p.slug}`}
+                              onClick={() => setSearchQuery("")}
+                              className="flex items-center gap-3 p-3 hover:bg-slate-50 transition"
+                            >
+                              <img
+                                src={p.images[0]}
+                                alt={p.name}
+                                className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-semibold text-[#0d1117] truncate">
+                                  {p.name}
+                                </div>
+                                <div className="text-[10px] font-mono text-slate-400">
+                                  {p.itemCode ? `#${p.itemCode} • ` : ""}{p.sku} • {p.brand}
+                                </div>
+                              </div>
+                              <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
+                                {formatLKR(p.priceLKR)}
+                              </div>
+                            </Link>
+                          ))}
+                          <button
+                            type="button"
+                            onMouseDown={handleSearchSubmit}
+                            className="flex w-full items-center justify-center gap-1.5 bg-slate-50 py-2.5 text-xs font-bold text-[#0d1117] hover:bg-slate-100 cursor-pointer"
+                          >
+                            <span>All results for &ldquo;{searchQuery}&rdquo;</span>
+                            <ChevronRight className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="p-4 text-center text-xs text-slate-500">
+                          No matching products found.
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen((v) => !v);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`2xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${searchOpen
+                      ? "border-[#0d1117] bg-[#0d1117] text-white"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                     }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+                  aria-label="Search catalog"
+                >
+                  {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
+                </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="relative hidden 2xl:block w-60">
-                <form onSubmit={handleSearchSubmit} className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onFocus={() => setSearchFocused(true)}
-                    onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search Code (01209), Arduino..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
-                  />
+                <button
+                  type="button"
+                  onClick={() => setCartOpen(true)}
+                  className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+                  aria-label="Open shopping cart"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span className="hidden sm:inline">Cart</span>
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white/20 px-1.5 font-mono text-[11px] font-bold">
+                    {cartCount}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen((o) => !o);
+                    setSearchOpen(false);
+                  }}
+                  className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  aria-label="Toggle navigation menu"
+                >
+                  {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Expandable Clean Search Bar */}
+          {searchOpen && (
+            <div className="2xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
+              <div className="mx-auto max-w-2xl relative">
+                <form onSubmit={handleSearchSubmit} className="flex gap-2">
+                  <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      autoFocus
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+                  >
+                    Search
+                  </button>
                 </form>
 
-                {searchFocused && searchQuery.trim().length > 0 && (
-                  <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl z-50">
+                {searchQuery.trim().length > 0 && (
+                  <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
                     {searchResults.length > 0 ? (
-                      <div className="divide-y divide-slate-100">
-                        {searchResults.map((p) => (
-                          <Link
-                            key={p.id}
-                            href={`/shop/${p.slug}`}
-                            onClick={() => setSearchQuery("")}
-                            className="flex items-center gap-3 p-3 hover:bg-slate-50 transition"
-                          >
-                            <img
-                              src={p.images[0]}
-                              alt={p.name}
-                              className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <div className="text-xs font-semibold text-[#0d1117] truncate">
-                                {p.name}
-                              </div>
-                              <div className="text-[10px] font-mono text-slate-400">
-                                {p.itemCode ? `#${p.itemCode} • ` : ""}{p.sku} • {p.brand}
-                              </div>
-                            </div>
-                            <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
-                              {formatLKR(p.priceLKR)}
-                            </div>
-                          </Link>
-                        ))}
-                        <button
-                          type="button"
-                          onMouseDown={handleSearchSubmit}
-                          className="flex w-full items-center justify-center gap-1.5 bg-slate-50 py-2.5 text-xs font-bold text-[#0d1117] hover:bg-slate-100 cursor-pointer"
+                      searchResults.map((p) => (
+                        <Link
+                          key={p.id}
+                          href={`/shop/${p.slug}`}
+                          onClick={() => {
+                            setSearchQuery("");
+                            setSearchOpen(false);
+                          }}
+                          className="flex items-center gap-3 p-2.5 hover:bg-slate-50"
                         >
-                          <span>All results for &ldquo;{searchQuery}&rdquo;</span>
-                          <ChevronRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                          <img
+                            src={p.images[0]}
+                            alt={p.name}
+                            className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-bold text-[#0d1117] truncate">{p.name}</div>
+                            <div className="font-mono text-[10px] text-slate-400">{p.sku}</div>
+                          </div>
+                          <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
+                            {formatLKR(p.priceLKR)}
+                          </div>
+                        </Link>
+                      ))
                     ) : (
-                      <div className="p-4 text-center text-xs text-slate-500">
+                      <div className="p-3 text-center text-xs text-slate-500">
                         No matching products found.
                       </div>
                     )}
                   </div>
                 )}
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchOpen((v) => !v);
-                  setMobileMenuOpen(false);
-                }}
-                className={`2xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${
-                  searchOpen
-                    ? "border-[#0d1117] bg-[#0d1117] text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-                }`}
-                aria-label="Search catalog"
-              >
-                {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
-                className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
-                aria-label="Open shopping cart"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                <span className="hidden sm:inline">Cart</span>
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white/20 px-1.5 font-mono text-[11px] font-bold">
-                  {cartCount}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen((o) => !o);
-                  setSearchOpen(false);
-                }}
-                className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
-                aria-label="Toggle navigation menu"
-              >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
             </div>
-          </div>
-        </div>
+          )}
 
-        {/* Expandable Clean Search Bar */}
-        {searchOpen && (
-          <div className="2xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
-            <div className="mx-auto max-w-2xl relative">
-              <form onSubmit={handleSearchSubmit} className="flex gap-2">
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    autoFocus
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-[#0d1117] focus:bg-white focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
-                >
-                  Search
-                </button>
-              </form>
-
-              {searchQuery.trim().length > 0 && (
-                <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
-                  {searchResults.length > 0 ? (
-                    searchResults.map((p) => (
-                      <Link
-                        key={p.id}
-                        href={`/shop/${p.slug}`}
-                        onClick={() => {
-                          setSearchQuery("");
-                          setSearchOpen(false);
-                        }}
-                        className="flex items-center gap-3 p-2.5 hover:bg-slate-50"
-                      >
-                        <img
-                          src={p.images[0]}
-                          alt={p.name}
-                          className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold text-[#0d1117] truncate">{p.name}</div>
-                          <div className="font-mono text-[10px] text-slate-400">{p.sku}</div>
-                        </div>
-                        <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
-                          {formatLKR(p.priceLKR)}
-                        </div>
-                      </Link>
-                    ))
-                  ) : (
-                    <div className="p-3 text-center text-xs text-slate-500">
-                      No matching products found.
-                    </div>
-                  )}
-                </div>
-              )}
+          {/* Mobile / Tablet Slide-down Nav */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {visibleNavLinks.map((item) => {
+                  const active =
+                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold ${active
+                          ? "bg-red-50 text-[#d4181f]"
+                          : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
-
-        {/* Mobile / Tablet Slide-down Nav */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {visibleNavLinks.map((item) => {
-                const active =
-                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
-                      active
-                        ? "bg-red-50 text-[#d4181f]"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </header>
+          )}
+        </header>
+      </div>
 
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
       {/* Modern Architectural Techno Footer (Negombo HQ — Online Electronics Focus) */}
       <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/70">
-        {/* Top Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
+        {/* Sliding Customer & Google Maps Reviews Preview Showcase + Write Review Modal */}
+        <CustomerReviewsStrip />
+
+        {/* Compact Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
         {activeSocialCount > 0 && (
-          <div className="border-b border-white/10 bg-gradient-to-b from-white/[0.025] to-transparent">
-            <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-7 sm:py-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                <div className="inline-flex items-center gap-2.5">
-                  <span className="relative flex h-2.5 w-2.5">
+          <div className="border-b border-white/10 bg-gradient-to-b from-white/[0.02] to-transparent">
+            <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3">
+                <div className="inline-flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6b72] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d4181f]" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#d4181f]" />
                   </span>
-                  <span className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-white">
+                  <span className="font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-white">
                     {socialConfig.heading || `Connect With ${siteContent.storeName}`}
                   </span>
                 </div>
-                <p className="text-[11px] sm:text-xs text-slate-400">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-400">
                   {socialConfig.subheading}
                 </p>
               </div>
 
               <div
-                className={`grid grid-cols-1 sm:grid-cols-2 ${
-                  activeSocialCount === 1
-                    ? "lg:grid-cols-1 max-w-md"
+                className={`grid grid-cols-2 ${activeSocialCount === 1
+                    ? "sm:grid-cols-1 max-w-xs"
                     : activeSocialCount === 2
-                      ? "lg:grid-cols-2"
+                      ? "sm:grid-cols-2 max-w-xl"
                       : activeSocialCount === 3
-                        ? "lg:grid-cols-3"
-                        : "lg:grid-cols-4"
-                } gap-3.5 sm:gap-4`}
+                        ? "sm:grid-cols-3"
+                        : "sm:grid-cols-4"
+                  } gap-2 sm:gap-2.5 lg:gap-3`}
               >
                 {/* Facebook */}
                 {socialConfig.facebook?.enabled && (
@@ -491,24 +505,24 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.facebook.url || "https://www.facebook.com/handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#1877F2]/30 bg-gradient-to-br from-[#1877F2]/16 via-[#0f172a]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3b82f6]/80 hover:shadow-[0_14px_34px_-10px_rgba(24,119,242,0.55)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-[#1877F2]/30 bg-gradient-to-br from-[#1877F2]/16 via-[#0f172a]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#3b82f6]/80 hover:shadow-[0_10px_24px_-8px_rgba(24,119,242,0.5)]"
                   >
-                    <div className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1877F2] to-[#0b5ed7] text-white shadow-lg shadow-[#1877F2]/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1877F2] to-[#0b5ed7] text-white shadow-md shadow-[#1877F2]/35 transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
+                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
                           {socialConfig.facebook.label || "Facebook"}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-blue-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-xs font-semibold text-blue-300/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-blue-300/90 truncate">
                         {socialConfig.facebook.handle}
                       </div>
-                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
                         {socialConfig.facebook.subtitle}
                       </div>
                     </div>
@@ -521,64 +535,68 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.instagram.url || "https://www.instagram.com/handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-pink-500/30 bg-gradient-to-br from-[#dd2a7b]/16 via-[#1a1124]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-pink-400/80 hover:shadow-[0_14px_34px_-10px_rgba(221,42,123,0.55)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-pink-500/30 bg-gradient-to-br from-[#dd2a7b]/16 via-[#1a1124]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-pink-400/80 hover:shadow-[0_10px_24px_-8px_rgba(221,42,123,0.5)]"
                   >
                     <div
-                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-lg shadow-pink-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-md shadow-pink-600/35 transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
                       style={{ animationDelay: "0.45s" }}
                     >
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.12a5.88 5.88 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.38 5.88 5.88 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84ZM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z" />
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
                           {socialConfig.instagram.label || "Instagram"}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-pink-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-pink-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-xs font-semibold text-pink-300/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-pink-300/90 truncate">
                         {socialConfig.instagram.handle}
                       </div>
-                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
                         {socialConfig.instagram.subtitle}
                       </div>
                     </div>
                   </a>
                 )}
 
-                {/* WhatsApp (Silently Redirects to Orders Desk — Number Hidden) */}
+                {/* WhatsApp (Connected to Hotline WhatsApp 072 204 2204) */}
                 {socialConfig.whatsapp?.enabled && (
                   <a
                     href={buildWhatsAppUrl(
-                      orderWaNum,
-                      `Hello ${siteContent.storeName}! I'd like to inquire about products or place an order.`
+                      serviceWaNum,
+                      `Hello ${siteContent.storeName} Hotline! I would like to inquire about products or services.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/16 via-[#0c1d18]/90 to-[#090d14]/95 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#25D366]/80 hover:shadow-[0_14px_34px_-10px_rgba(37,211,102,0.5)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/16 via-[#0c1d18]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#25D366]/80 hover:shadow-[0_10px_24px_-8px_rgba(37,211,102,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-emerald-600/40 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-md shadow-emerald-600/35 transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6"
                       style={{ animationDelay: "0.9s" }}
                     >
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c-.01 5.45-4.45 9.87-9.91 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
                           {socialConfig.whatsapp.label || "WhatsApp"}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-xs font-semibold text-emerald-300/90 truncate">
-                        {socialConfig.whatsapp.handle}
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-emerald-300/90 truncate">
+                        {socialConfig.whatsapp.handle === "Direct Orders Desk"
+                          ? "Hotline WhatsApp"
+                          : socialConfig.whatsapp.handle || "Hotline WhatsApp"}
                       </div>
-                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
-                        {socialConfig.whatsapp.subtitle}
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
+                        {socialConfig.whatsapp.subtitle === "Tap to Order Instantly"
+                          ? `${servicePhoneDisplay} • Quick Support`
+                          : socialConfig.whatsapp.subtitle}
                       </div>
                     </div>
                   </a>
@@ -590,13 +608,13 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.tiktok.url || "https://www.tiktok.com/@handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-4 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-[#00f2ea]/12 via-[#180d1a]/90 to-[#ff0050]/12 px-4 py-4 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff0050]/70 hover:shadow-[0_14px_34px_-10px_rgba(255,0,80,0.45)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-cyan-400/25 bg-gradient-to-br from-[#00f2ea]/12 via-[#180d1a]/90 to-[#ff0050]/12 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff0050]/70 hover:shadow-[0_10px_24px_-8px_rgba(255,0,80,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-13 w-13 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0b0f17] border border-white/15 shadow-[0_0_20px_-4px_rgba(0,242,234,0.45),0_0_20px_-4px_rgba(255,0,80,0.45)] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#0b0f17] border border-white/15 shadow-[0_0_14px_-4px_rgba(0,242,234,0.45),0_0_14px_-4px_rgba(255,0,80,0.45)] transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
                       style={{ animationDelay: "1.35s" }}
                     >
-                      <svg className="h-7 w-7 sm:h-8 sm:w-8" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5" viewBox="0 0 24 24" aria-hidden="true">
                         <path
                           d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
                           fill="#00f2ea"
@@ -614,16 +632,16 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-sm sm:text-base font-extrabold text-white transition-colors duration-300 group-hover:text-[#ffd6d8]">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
                           {socialConfig.tiktok.label || "TikTok"}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-cyan-300 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-xs font-semibold text-cyan-200/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-cyan-200/90 truncate">
                         {socialConfig.tiktok.handle}
                       </div>
-                      <div className="mt-1 text-[10px] font-medium uppercase tracking-wider text-slate-400 group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
                         {socialConfig.tiktok.subtitle}
                       </div>
                     </div>
@@ -635,31 +653,31 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Main 4-Column Footer Directory with Theme-Matched Crimson-White Hover Effects */}
-        <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-10 sm:py-12">
-          {/* Column 1: Brand + 2 Theme-Matched Public Numbers (Service & Hotline Only) */}
+        <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-9 sm:py-11">
+          {/* Column 1: Brand + Compact Theme-Matched Hotline & HQ Contact Buttons */}
           <div className="group/col space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400 transition-colors duration-300 group-hover/col:text-[#f8d7da]/90">
               {siteContent.footerAbout}
             </p>
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row flex-wrap gap-2.5 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-0.5">
               <a
                 href={buildWhatsAppUrl(
                   serviceWaNum,
-                  "Hello Hands Holding Service Desk! I'd like to book AC / Lift servicing."
+                  "Hello Hands Holding Hotline! I would like assistance."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#d4181f]/45 bg-gradient-to-r from-[#280e14] via-[#17121c] to-[#111927] hover:border-[#ff7a82] hover:from-[#3d1119] hover:to-[#1a131c] px-3.5 py-2.5 text-xs font-bold shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(212,24,31,0.5)]"
+                className="group inline-flex items-center gap-2 rounded-lg border border-[#d4181f]/45 bg-gradient-to-r from-[#280e14] via-[#17121c] to-[#111927] hover:border-[#ff7a82] hover:from-[#3d1119] hover:to-[#1a131c] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.5)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4181f] to-[#ff6b72] text-white shadow-xs">
-                  <Wrench className="h-3.5 w-3.5" />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#d4181f] to-[#ff6b72] text-white shadow-xs">
+                  <MessageCircle className="h-3 w-3" />
                 </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#ff9ca0]">
-                    Service
+                <span className="flex flex-col leading-tight min-w-0">
+                  <span className="text-[8.5px] font-extrabold uppercase tracking-widest text-[#ff9ca0]">
+                    Hotline
                   </span>
-                  <span className="font-mono text-xs font-extrabold text-white group-hover:text-[#ffd6d8] transition-colors">
+                  <span className="font-mono text-[11px] font-extrabold text-white group-hover:text-[#ffd6d8] transition-colors truncate">
                     {servicePhoneDisplay}
                   </span>
                 </span>
@@ -667,16 +685,16 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
               <a
                 href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
-                className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-gradient-to-r from-[#19121a] via-[#131722] to-[#1e1015] hover:border-[#ff7a82]/80 hover:from-[#321017] hover:to-[#18141e] px-3.5 py-2.5 text-xs font-bold shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_-6px_rgba(212,24,31,0.45)]"
+                className="group inline-flex items-center gap-2 rounded-lg border border-white/15 bg-gradient-to-r from-[#19121a] via-[#131722] to-[#1e1015] hover:border-[#ff7a82]/80 hover:from-[#321017] hover:to-[#18141e] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.45)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/12 border border-[#ff7a82]/40 text-[#ffb4b8] group-hover:bg-[#d4181f] group-hover:text-white transition-colors">
-                  <Phone className="h-3.5 w-3.5" />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/12 border border-[#ff7a82]/40 text-[#ffb4b8] group-hover:bg-[#d4181f] group-hover:text-white transition-colors">
+                  <Phone className="h-3 w-3" />
                 </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-300 group-hover:text-[#ff9ca0] transition-colors">
-                    Hotline
+                <span className="flex flex-col leading-tight min-w-0">
+                  <span className="text-[8.5px] font-extrabold uppercase tracking-widest text-slate-300 group-hover:text-[#ff9ca0] transition-colors">
+                    HQ Contact
                   </span>
-                  <span className="font-mono text-xs font-extrabold text-white group-hover:text-[#ffd6d8] transition-colors">
+                  <span className="font-mono text-[11px] font-extrabold text-white group-hover:text-[#ffd6d8] transition-colors truncate">
                     {siteContent.secondaryPhone}
                   </span>
                 </span>
@@ -692,11 +710,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             <div className="mt-2 h-0.5 w-7 rounded-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-white/80 transition-all duration-300 group-hover/col:w-14" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
+                { label: "Robotics & Electronics", href: "/shop?category=robotics-electronics" },
+                { label: "Arduino & Micro Controllers", href: "/shop?category=arduino-boards" },
                 { label: "LED & Solar Lighting", href: "/shop?category=led-solar-lighting" },
-                { label: "Air Conditioners & Ceiling Fans", href: "/shop?category=air-conditioning-fans" },
                 { label: "Spot Welders & Soldering Gear", href: "/shop?category=soldering-welding-tools" },
-                { label: "Arduino, ESP32 & Robotics Kits", href: "/shop?category=arduino-robotics" },
-                { label: "ICs, Transistors & Components", href: "/shop?category=electronic-components" },
+                { label: "Air Conditioners & Ceiling Fans", href: "/shop?category=air-conditioning-fans" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -769,14 +787,14 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                   <a
                     href={buildWhatsAppUrl(
                       serviceWaNum,
-                      "Hello Hands Holding Service Desk! I need AC / Lift servicing assistance."
+                      "Hello Hands Holding Hotline! I would like assistance."
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-1.5 transition-transform duration-200 hover:translate-x-1"
                   >
                     <span className="rounded bg-[#d4181f]/25 border border-[#ff7a82]/35 px-1.5 py-0.5 font-sans text-[10px] font-extrabold uppercase tracking-wider text-[#ffb4b8] group-hover:bg-[#d4181f] group-hover:text-white transition-colors">
-                      Service
+                      Hotline
                     </span>
                     <span className="footer-hover-blend font-bold">{servicePhoneDisplay}</span>
                   </a>
@@ -785,7 +803,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     className="group flex items-center gap-1.5 transition-transform duration-200 hover:translate-x-1"
                   >
                     <span className="rounded bg-white/10 border border-white/20 px-1.5 py-0.5 font-sans text-[10px] font-extrabold uppercase tracking-wider text-slate-200 group-hover:border-[#ff7a82]/60 group-hover:text-[#ffd6d8] transition-colors">
-                      Hotline
+                      HQ Contact
                     </span>
                     <span className="footer-hover-blend font-bold">
                       {siteContent.secondaryPhone}
@@ -970,11 +988,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           onClick={handleScrollToTop}
           aria-label="Scroll back to top"
           title="Back to top"
-          className={`group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0b101b]/92 hover:bg-[#d4181f] text-white shadow-xl shadow-black/35 ring-1 ring-white/15 hover:ring-[#ff7a82] backdrop-blur-md transition-all duration-300 cursor-pointer ${
-            showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
+          className={`group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0b101b]/92 hover:bg-[#d4181f] text-white shadow-xl shadow-black/35 ring-1 ring-white/15 hover:ring-[#ff7a82] backdrop-blur-md transition-all duration-300 cursor-pointer ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
               ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
               : "opacity-0 translate-y-3 scale-90 pointer-events-none"
-          }`}
+            }`}
         >
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
@@ -1014,7 +1031,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 </div>
                 <div>
                   <div className="text-sm font-bold leading-tight">Hands Holding Direct</div>
-                  <div className="text-[11px] text-emerald-200">Choose Orders or Service Desk</div>
+                  <div className="text-[11px] text-emerald-200">Choose Orders or Hotline</div>
                 </div>
               </div>
               <button
@@ -1056,10 +1073,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               >
                 <div>
                   <div className="text-xs font-extrabold text-sky-950">
-                    AC Repair &amp; Lift Services
+                    Hotline &amp; AC / Lift Support
                   </div>
                   <div className="font-mono text-[11px] font-bold text-sky-700">
-                    WhatsApp: {servicePhoneDisplay}
+                    Hotline WhatsApp: {servicePhoneDisplay}
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-sky-700 shrink-0" />
@@ -1085,11 +1102,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#0b101b]/92 active:scale-95 text-white shadow-lg shadow-black/35 ring-1 ring-white/20 backdrop-blur-md transition-all duration-300 cursor-pointer ${
-          showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#0b101b]/92 active:scale-95 text-white shadow-lg shadow-black/35 ring-1 ring-white/20 backdrop-blur-md transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-3 scale-90 pointer-events-none"
-        }`}
+          }`}
       >
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
@@ -1121,24 +1137,21 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Navigation Bar */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 grid border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)] ${
-          offersLive ? "grid-cols-5" : "grid-cols-4"
-        }`}
+        className={`fixed bottom-0 left-0 right-0 z-40 grid border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)] ${offersLive ? "grid-cols-5" : "grid-cols-4"
+          }`}
       >
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
-            pathname === "/" ? "text-[#d4181f]" : "text-slate-500"
-          }`}
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname === "/" ? "text-[#d4181f]" : "text-slate-500"
+            }`}
         >
           <Home className="h-4 w-4 mb-0.5" />
           <span>Home</span>
         </Link>
         <Link
           href="/shop"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
-            pathname.startsWith("/shop") ? "text-[#d4181f]" : "text-slate-500"
-          }`}
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/shop") ? "text-[#d4181f]" : "text-slate-500"
+            }`}
         >
           <Store className="h-4 w-4 mb-0.5" />
           <span>Shop</span>
@@ -1146,9 +1159,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         {offersLive && (
           <Link
             href="/offers"
-            className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
-              pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
-            }`}
+            className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
+              }`}
           >
             <Gift className="h-4 w-4 mb-0.5" />
             <span>Offers</span>
@@ -1156,9 +1168,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         )}
         <Link
           href="/services"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${
-            pathname.startsWith("/services") ? "text-[#d4181f]" : "text-slate-500"
-          }`}
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/services") ? "text-[#d4181f]" : "text-slate-500"
+            }`}
         >
           <Wrench className="h-4 w-4 mb-0.5" />
           <span>Services</span>

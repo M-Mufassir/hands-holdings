@@ -6,6 +6,7 @@ import {
   serializeGallery,
   serializePopup,
   serializeProduct,
+  serializeReview,
   serializeSiteSettings,
 } from "@/lib/serializers";
 import {
@@ -14,6 +15,7 @@ import {
   INITIAL_CHRISTMAS_POPUP,
   INITIAL_GALLERY,
   INITIAL_PRODUCTS,
+  INITIAL_REVIEWS,
   INITIAL_SITE_CONTENT,
 } from "@/lib/seed-data";
 
@@ -21,20 +23,27 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const [categories, products, banners, gallery, popup, settings] = await Promise.all([
-      prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
-      prisma.product.findMany({
-        where: { status: "active" },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.promoBanner.findMany({
-        where: { active: true },
-        orderBy: { sortOrder: "asc" },
-      }),
-      prisma.galleryItem.findMany({ orderBy: { createdAt: "desc" } }),
-      prisma.offerPopupConfig.findUnique({ where: { id: "default" } }),
-      prisma.siteSettings.findUnique({ where: { id: "default" } }),
-    ]);
+    const [categories, products, banners, gallery, popup, settings, approvedReviews] =
+      await Promise.all([
+        prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
+        prisma.product.findMany({
+          where: { status: "active" },
+          orderBy: { createdAt: "desc" },
+        }),
+        prisma.promoBanner.findMany({
+          where: { active: true },
+          orderBy: { sortOrder: "asc" },
+        }),
+        prisma.galleryItem.findMany({ orderBy: { createdAt: "desc" } }),
+        prisma.offerPopupConfig.findUnique({ where: { id: "default" } }),
+        prisma.siteSettings.findUnique({ where: { id: "default" } }),
+        prisma.customerReview
+          .findMany({
+            where: { status: "approved" },
+            orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+          })
+          .catch(() => []),
+      ]);
 
     const serializedPopup = popup ? serializePopup(popup) : INITIAL_CHRISTMAS_POPUP;
     const offersEnabled = Boolean(serializedPopup.enabled);
@@ -50,6 +59,7 @@ export async function GET() {
         gallery: gallery.length ? gallery.map(serializeGallery) : INITIAL_GALLERY,
         christmasPopup: serializedPopup,
         siteContent: settings ? serializeSiteSettings(settings) : INITIAL_SITE_CONTENT,
+        reviews: approvedReviews.length > 0 ? approvedReviews.map(serializeReview) : INITIAL_REVIEWS,
       },
       {
         status: 200,

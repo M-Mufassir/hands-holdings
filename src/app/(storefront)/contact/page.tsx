@@ -126,19 +126,19 @@ export default function ContactPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
             <Phone className="h-5 w-5" />
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Service &amp; Hotline</h3>
+          <h3 className="font-display text-sm font-bold text-[#0d1117]">Hotline &amp; HQ Contact</h3>
           <div className="font-mono text-xs text-slate-700 space-y-1.5">
             <div>
               <a
                 href={buildWhatsAppUrl(
                   siteContent.serviceWhatsappNumber || "94722042204",
-                  "Hello Hands Holding Service Desk! I need AC / Lift servicing assistance."
+                  "Hello Hands Holding Hotline! I would like assistance."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-[#b91c1c] hover:text-[#d4181f] transition"
               >
-                Service: {siteContent.servicePhone || "072 204 2204"}
+                Hotline: {siteContent.servicePhone || "072 204 2204"}
               </a>
             </div>
             <div>
@@ -146,7 +146,7 @@ export default function ContactPage() {
                 href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
                 className="font-bold text-slate-900 hover:text-[#d4181f] transition"
               >
-                Hotline: {siteContent.secondaryPhone}
+                HQ Contact: {siteContent.secondaryPhone}
               </a>
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function ContactPage() {
                   <MessageCircle className="h-4 w-4" />
                   <span>
                     {subject.includes("AC") || subject.includes("Elevator")
-                      ? "Service WhatsApp (072 204 2204)"
+                      ? "Hotline WhatsApp (072 204 2204)"
                       : "Order on WhatsApp"}
                   </span>
                 </a>
