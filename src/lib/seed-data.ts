@@ -1,6 +1,7 @@
 import {
   Category,
   ChristmasPopupConfig,
+  CustomerReview,
   GalleryItem,
   MarqueeBrand,
   OfferDeal,
@@ -562,7 +563,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
     tag: "OFFICIAL FLAGSHIP SHOWROOM • NEGOMBO",
     title: "Hands Holding — Electronics, Arduino & Robotics Wholesale",
     subtitle:
-      "100+ verified Arduino boards, sensors, solar controllers, soldering tools & wholesale supply at 156/A Mirigama Road, Negombo.",
+      "100+ verified Arduino boards, sensors, solar controllers, soldering tools & wholesale supply at 156/1 Mirigama Road, Negombo.",
     ctaText: "Browse Store",
     ctaLink: "/shop",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
@@ -661,7 +662,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     title: "Hands Holding Official Electronics Hub",
     category: "Showroom & Arrivals",
     caption:
-      "Electronic components, Arduino & robotics, precision tools & wholesale supply at 156/A Mirigama Road, Negombo.",
+      "Electronic components, Arduino & robotics, precision tools & wholesale supply at 156/1 Mirigama Road, Negombo.",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
   },
   {
@@ -1011,8 +1012,8 @@ export const INITIAL_SOCIAL_LINKS = {
   whatsapp: {
     enabled: true,
     label: "WhatsApp",
-    handle: "Direct Orders Desk",
-    subtitle: "Tap to Order Instantly",
+    handle: "Hotline WhatsApp",
+    subtitle: "072 204 2204 • Quick Support",
   },
   tiktok: {
     enabled: true,
@@ -1156,4 +1157,85 @@ export const ADMIN_IMAGE_LIBRARY = [
   { label: "Catalog [01224]: Arduino Starter Kit Box", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530846/hands-holding/seed/products/catalog/01224-arduino-starter-kit.webp" },
   { label: "Catalog [01618]: 30A Solar Controller", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01618-30a-solar-controller.webp" },
   { label: "Catalog [01615]: Silicone Soldering Mat", url: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530854/hands-holding/seed/products/catalog/01615-silicone-soldering-mat.webp" },
+];
+
+export const INITIAL_REVIEWS: CustomerReview[] = [
+  {
+    id: "rev-google-1",
+    authorName: "Kasun Perera",
+    authorRole: "Google Review • Negombo",
+    rating: 5,
+    comment:
+      "Best electronics and robotics shop in Negombo. Found Arduino UNO, ESP32-S3, and ultrasonic sensors all indexed with item codes so pickup took less than 5 minutes. Very helpful technical staff!",
+    source: "google",
+    status: "approved",
+    featured: true,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-12-18T10:15:00Z",
+  },
+  {
+    id: "rev-google-2",
+    authorName: "Nuwan Fernando",
+    authorRole: "Google Review • Seeduwa",
+    rating: 5,
+    comment:
+      "Purchased a SHARP 12,000 BTU Split AC and booked their installation crew. Clean copper piping, proper vacuuming, and super polite Negombo technicians. Highly recommended for AC sales and servicing.",
+    source: "google",
+    status: "approved",
+    featured: true,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-12-14T14:30:00Z",
+  },
+  {
+    id: "rev-google-3",
+    authorName: "Tharindu Silva",
+    authorRole: "Google Review • Kochchikade",
+    rating: 5,
+    comment:
+      "Ordered 8000W spot welder, soldering mat, and BIXTON LED bulbs via WhatsApp and got same-day Negombo COD delivery. Genuine parts with clear pricing and official invoice.",
+    source: "google",
+    status: "approved",
+    featured: true,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-12-10T09:20:00Z",
+  },
+  {
+    id: "rev-google-4",
+    authorName: "Dilshan Jayawardena",
+    authorRole: "Google Review • Colombo",
+    rating: 5,
+    comment:
+      "Ordered 37-in-1 Arduino sensor kits and L298N motor drivers for our university robotics project. Everything arrived safely in Colombo the very next day via courier, carefully packed and tested.",
+    source: "google",
+    status: "approved",
+    featured: false,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-12-06T16:45:00Z",
+  },
+  {
+    id: "rev-google-5",
+    authorName: "Roshan Mendis",
+    authorRole: "Google Review • Katunayake",
+    rating: 5,
+    comment:
+      "Called their Hotline for an urgent AC chemical wash and R32 gas top-up at our office. Technicians arrived right on time, checked inverter PCB currents, and restored cooling immediately.",
+    source: "google",
+    status: "approved",
+    featured: false,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-12-02T11:10:00Z",
+  },
+  {
+    id: "rev-google-6",
+    authorName: "Ayesha De Silva",
+    authorRole: "Google Review • Ja-Ela",
+    rating: 5,
+    comment:
+      "Picked up AKRA solar ceiling lights and LED bulbs from their Deen Junction showroom. Friendly guidance on wattage and genuine warranties — easily our go-to electrical shop around Negombo.",
+    source: "google",
+    status: "approved",
+    featured: false,
+    reviewedBy: "SuperAdmin",
+    createdAt: "2026-11-28T13:05:00Z",
+  },
 ];
