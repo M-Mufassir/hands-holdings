@@ -11,6 +11,8 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
+  parentId?: string | null;
+  sortOrder?: number;
   description: string;
   shortTag: string;
   image: string;
@@ -349,6 +351,26 @@ export interface MapCoordsConfig {
   plusCode: string;
 }
 
+export type BadgeColorTone = "crimson" | "obsidian" | "amber" | "indigo" | "emerald" | "violet";
+
+export interface ProductBadgeOption {
+  id: string;
+  label: string;
+  tone: BadgeColorTone;
+  active: boolean;
+}
+
+export interface ProductSettingsConfig {
+  badges: ProductBadgeOption[];
+  warrantyPresets: string[];
+  defaultWarranty: string;
+  defaultSkuPrefix: string;
+  defaultStock: number;
+  defaultStatus: ProductStatus;
+  lowStockThreshold: number;
+  brandPresets: string[];
+}
+
 export interface SiteContent {
   announcementEnabled: boolean;
   announcementText: string;
@@ -389,6 +411,7 @@ export interface SiteContent {
   socialLinks: SocialLinksConfig;
   invoiceConfig: InvoiceTemplateConfig;
   mapCoords: MapCoordsConfig;
+  productSettings: ProductSettingsConfig;
 }
 
 export type ApprovalActionType =

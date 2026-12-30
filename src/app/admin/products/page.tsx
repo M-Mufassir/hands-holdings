@@ -15,12 +15,28 @@ import {
   Star,
   Check,
   ExternalLink,
+  Package,
+  FolderTree,
+  Sliders,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { CategoryTreeManager } from "@/components/admin/CategoryTreeManager";
+import { ProductSettingsPanel } from "@/components/admin/ProductSettingsPanel";
 import { Product, ProductStatus } from "@/lib/types";
 import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { formatLKR, getDiscountPercent } from "@/lib/utils";
+import {
+  flattenCategoryTree,
+  getCategoryPathLabel,
+  getDescendantCategorySlugs,
+  resolveBadgeClass,
+} from "@/lib/category-tree";
+
+type ProductsTab = "catalog" | "categories" | "settings";
+
+const DEFAULT_IMG =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp";
 
 const EMPTY_FORM = {
   itemCode: "",
@@ -37,7 +53,7 @@ const EMPTY_FORM = {
   warranty: "1 Year Official Warranty",
   shortDescription: "",
   description: "",
-  imageUrl: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp",
+  imageUrl: DEFAULT_IMG,
   specsText: "Warranty: 1 Year\nAvailability: Negombo Showroom & Island Delivery",
 };
 
@@ -47,6 +63,7 @@ function AdminProductsContent() {
   const {
     products,
     categories,
+    siteContent,
     christmasPopup,
     addProduct,
     updateProduct,
@@ -55,6 +72,14 @@ function AdminProductsContent() {
     uploadMedia,
   } = useStore();
 
+  const productSettings = siteContent.productSettings;
+  const activeBadges = useMemo(
+    () => (productSettings?.badges || []).filter((b) => b.active),
+    [productSettings]
+  );
+  const flatCategories = useMemo(() => flattenCategoryTree(categories), [categories]);
+
+  const [activeTab, setActiveTab] = useState<ProductsTab>("catalog");
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -63,26 +88,50 @@ function AdminProductsContent() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [showGalleryPicker, setShowGalleryPicker] = useState(false);
-
-  useEffect(() => {
-    if (searchParams.get("new") === "1") {
-      openCreateModal();
-    }
-  }, [searchParams]);
+  const [uploadingImg, setUploadingImg] = useState(false);
 
   const openCreateModal = () => {
     const codeNum = `0${Math.floor(1800 + Math.random() * 8000)}`;
+    const prefix = productSettings?.defaultSkuPrefix || "HH-";
+    const defaultCategorySlug =
+      flatCategories.find((c) => c.slug === "arduino")?.slug ||
+      flatCategories[0]?.slug ||
+      "arduino-boards";
+    const defaultBadge = activeBadges[0]?.label || "";
     setEditingId(null);
     setForm({
       ...EMPTY_FORM,
       itemCode: codeNum,
-      sku: `HH-${codeNum}`,
+      sku: `${prefix}${codeNum}`,
+      categorySlug: defaultCategorySlug,
+      stock: productSettings?.defaultStock ?? 20,
+      status: productSettings?.defaultStatus || "active",
+      warranty: productSettings?.defaultWarranty || "1 Year Official Warranty",
+      badge: defaultBadge,
     });
     setEditorOpen(true);
   };
 
+  useEffect(() => {
+    const tabParam = searchParams.get("tab");
+    if (tabParam === "categories" || tabParam === "settings" || tabParam === "catalog") {
+      setActiveTab(tabParam);
+    }
+    if (searchParams.get("new") === "1") {
+      setActiveTab("catalog");
+      openCreateModal();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
   const openEditModal = (product: Product) => {
     setEditingId(product.id);
+    const cleanedBadge =
+      product.badge === "Special Offer" ||
+      product.badge === "Christmas Deal" ||
+      product.badge === "2 Year Warranty"
+        ? ""
+        : product.badge || "";
     setForm({
       itemCode: product.itemCode || "",
       name: product.name,
@@ -93,21 +142,16 @@ function AdminProductsContent() {
       compareAtLKR: product.compareAtLKR || 0,
       stock: product.stock,
       status: product.status,
-      badge:
-        product.badge === "Special Offer" || product.badge === "Christmas Deal"
-          ? ""
-          : product.badge || "",
+      badge: cleanedBadge,
       featured: product.featured,
       warranty: product.warranty,
       shortDescription: product.shortDescription,
       description: product.description,
-      imageUrl: product.images[0] || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp",
+      imageUrl: product.images[0] || DEFAULT_IMG,
       specsText: product.specs.map((s) => `${s.label}: ${s.value}`).join("\n"),
     });
     setEditorOpen(true);
   };
-
-  const [uploadingImg, setUploadingImg] = useState(false);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -134,6 +178,7 @@ function AdminProductsContent() {
         return { label: label.trim(), value: rest.join(":").trim() || "Included" };
       });
 
+    const lowThreshold = productSettings?.lowStockThreshold ?? 5;
     const payload = {
       itemCode: form.itemCode.trim(),
       name: form.name.trim(),
@@ -141,21 +186,22 @@ function AdminProductsContent() {
       categorySlug: form.categorySlug,
       brand: form.brand.trim() || "Hands Holding",
       priceLKR: Number(form.priceLKR) || 0,
-      compareAtLKR: Number(form.compareAtLKR) > Number(form.priceLKR) ? Number(form.compareAtLKR) : undefined,
+      compareAtLKR:
+        Number(form.compareAtLKR) > Number(form.priceLKR) ? Number(form.compareAtLKR) : undefined,
       stock: Math.max(0, Number(form.stock) || 0),
       status: form.status,
       availability:
         Number(form.stock) === 0
           ? ("pre_order" as const)
-          : Number(form.stock) <= 5
-          ? ("low_stock" as const)
-          : ("in_stock" as const),
+          : Number(form.stock) <= lowThreshold
+            ? ("low_stock" as const)
+            : ("in_stock" as const),
       badge: form.badge,
       featured: form.featured,
-      warranty: form.warranty.trim() || "Genuine Hands Holding Warranty",
+      warranty: form.warranty.trim() || productSettings?.defaultWarranty || "Genuine Warranty",
       shortDescription: form.shortDescription.trim() || form.name.trim(),
       description: form.description.trim() || form.shortDescription.trim() || form.name.trim(),
-      images: [form.imageUrl.trim() || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"],
+      images: [form.imageUrl.trim() || DEFAULT_IMG],
       specs,
       rating: 4.8,
       reviewCount: 14,
@@ -169,10 +215,16 @@ function AdminProductsContent() {
     setEditorOpen(false);
   };
 
+  // Selecting a Parent Category filters all products in that Parent + all its Children & Sub-Children!
+  const activeFilterSlugs = useMemo(() => {
+    if (catFilter === "all") return null;
+    return getDescendantCategorySlugs(categories, catFilter);
+  }, [categories, catFilter]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
-      if (catFilter !== "all" && p.categorySlug !== catFilter) return false;
+      if (activeFilterSlugs && !activeFilterSlugs.has(p.categorySlug)) return false;
       if (statusFilter !== "all" && p.status !== statusFilter) return false;
       if (
         q &&
@@ -187,231 +239,317 @@ function AdminProductsContent() {
       }
       return true;
     });
-  }, [products, search, catFilter, statusFilter]);
+  }, [products, search, activeFilterSlugs, statusFilter]);
 
   const previewDiscount = getDiscountPercent(Number(form.priceLKR), Number(form.compareAtLKR));
+  const lowThreshold = productSettings?.lowStockThreshold ?? 5;
+
+  // Ensure an existing custom badge on a product remains selectable while editing even if disabled
+  const modalBadgeOptions = useMemo(() => {
+    const labels = activeBadges.map((b) => b.label);
+    if (form.badge && !labels.includes(form.badge)) {
+      return [...labels, form.badge];
+    }
+    return labels;
+  }, [activeBadges, form.badge]);
 
   return (
     <div className="space-y-5">
-      {/* Header */}
+      {/* Header + Primary Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Products &amp; Catalog Design
+            Products, Categories &amp; Catalog Settings
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Add new products, customize pricing, badges, imagery, and stock — live on the storefront.
+            Manage products, multi-level category trees, design badges (For Orders, On Request &amp;
+            more), warranties, and storefront catalog defaults.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2.5 text-xs font-bold text-white shadow-xs cursor-pointer self-start"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Add Product</span>
-        </button>
+        {activeTab === "catalog" && (
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition cursor-pointer self-start"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Add Product</span>
+          </button>
+        )}
       </div>
 
-      {/* Product Table Card */}
-      <div className="rounded-xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
-        <div className="border-b border-[#ebebeb] p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {[
-              { k: "all", l: `All (${products.length})` },
-              { k: "active", l: "Active" },
-              { k: "draft", l: "Draft" },
-            ].map((t) => (
-              <button
-                key={t.k}
-                type="button"
-                onClick={() => setStatusFilter(t.k)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                  statusFilter === t.k
-                    ? "bg-[#1a1a1a] text-white"
-                    : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
+      {/* Integrated Products Workspace Tabs */}
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#e3e3e3] bg-white p-1.5 shadow-2xs w-fit">
+        {[
+          {
+            id: "catalog" as const,
+            label: "Products Catalog",
+            count: products.length,
+            icon: Package,
+          },
+          {
+            id: "categories" as const,
+            label: "Categories & Tree",
+            count: categories.length,
+            icon: FolderTree,
+          },
+          {
+            id: "settings" as const,
+            label: "Product Settings",
+            count: activeBadges.length,
+            icon: Sliders,
+          },
+        ].map((t) => {
+          const Icon = t.icon;
+          const active = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                active
+                  ? "bg-[#1a1a1a] text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-[#1a1a1a]"
+              }`}
+            >
+              <Icon className={`h-3.5 w-3.5 ${active ? "text-[#ff7a82]" : "text-slate-500"}`} />
+              <span>{t.label}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${
+                  active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600"
                 }`}
               >
-                {t.l}
-              </button>
-            ))}
+                {t.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-            <select
-              value={catFilter}
-              onChange={(e) => setCatFilter(e.target.value)}
-              className="rounded-lg border border-[#d4d4d4] bg-[#fafafa] px-2.5 py-1.5 text-xs font-semibold"
-            >
-              <option value="all">All Categories</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.slug}>
-                  {c.name}
-                </option>
+      {/* TAB 2: Multi-Level Categories Manager */}
+      {activeTab === "categories" && <CategoryTreeManager />}
+
+      {/* TAB 3: Product Settings Panel */}
+      {activeTab === "settings" && <ProductSettingsPanel />}
+
+      {/* TAB 1: Products Table */}
+      {activeTab === "catalog" && (
+        <div className="rounded-xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
+          <div className="border-b border-[#ebebeb] p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { k: "all", l: `All (${products.length})` },
+                { k: "active", l: "Active" },
+                { k: "draft", l: "Draft" },
+              ].map((t) => (
+                <button
+                  key={t.k}
+                  type="button"
+                  onClick={() => setStatusFilter(t.k)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                    statusFilter === t.k
+                      ? "bg-[#1a1a1a] text-white"
+                      : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
+                  }`}
+                >
+                  {t.l}
+                </button>
               ))}
-            </select>
+
+              <select
+                value={catFilter}
+                onChange={(e) => setCatFilter(e.target.value)}
+                className="rounded-lg border border-[#d4d4d4] bg-[#fafafa] px-2.5 py-1.5 text-xs font-semibold max-w-[260px]"
+              >
+                <option value="all">All Categories (Tree)</option>
+                {flatCategories.map((c) => (
+                  <option key={c.id} value={c.slug}>
+                    {c.indentLabel}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="relative w-full lg:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Item Code (01209), title, SKU..."
+                className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              />
+            </div>
           </div>
 
-          <div className="relative w-full lg:w-64">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Item Code (01209), title, SKU..."
-              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
-                <th className="py-3 px-4">Item Code</th>
-                <th className="py-3 px-4">Product</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Inventory</th>
-                <th className="py-3 px-4">Price (LKR)</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#f1f2f4] text-xs">
-              {filtered.map((p) => {
-                const cat = categories.find((c) => c.slug === p.categorySlug);
-                return (
-                  <tr key={p.id} className="hover:bg-[#fafafa] transition">
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="inline-block rounded-md bg-slate-900 px-2 py-1 font-mono text-[11px] font-extrabold text-white">
-                        {p.itemCode || "-"}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-3 min-w-[240px]">
-                        <img
-                          src={p.images[0]}
-                          alt={p.name}
-                          className="h-11 w-11 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1 shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-bold text-[#1a1a1a] line-clamp-1">{p.name}</span>
-                            {christmasPopup.enabled && p.christmasDeal && (
-                              <Link
-                                href="/admin/offers"
-                                title="Managed in Special Offers Manager"
-                                className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-900 hover:bg-emerald-200 transition"
-                              >
-                                <Sparkles className="h-2.5 w-2.5" />
-                                <span>Active Offer</span>
-                              </Link>
-                            )}
-                          </div>
-                          <div className="font-mono text-[11px] text-[#616161]">
-                            {p.sku} • {p.brand}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+                  <th className="py-3 px-4">Item Code</th>
+                  <th className="py-3 px-4">Product</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4">Inventory</th>
+                  <th className="py-3 px-4">Price (LKR)</th>
+                  <th className="py-3 px-4">Category Path</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f1f2f4] text-xs">
+                {filtered.map((p) => {
+                  const categoryPath = getCategoryPathLabel(categories, p.categorySlug);
+                  const displayBadge =
+                    p.badge && p.badge !== "2 Year Warranty" ? p.badge : "";
+                  return (
+                    <tr key={p.id} className="hover:bg-[#fafafa] transition">
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <span className="inline-block rounded-md bg-slate-900 px-2 py-1 font-mono text-[11px] font-extrabold text-white">
+                          {p.itemCode || "-"}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="flex items-center gap-3 min-w-[240px]">
+                          <img
+                            src={p.images[0]}
+                            alt={p.name}
+                            className="h-11 w-11 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1 shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-bold text-[#1a1a1a] line-clamp-1">
+                                {p.name}
+                              </span>
+                              {displayBadge && (
+                                <span
+                                  className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide ${resolveBadgeClass(
+                                    displayBadge,
+                                    productSettings?.badges
+                                  )}`}
+                                >
+                                  {displayBadge}
+                                </span>
+                              )}
+                              {christmasPopup.enabled && p.christmasDeal && (
+                                <Link
+                                  href="/admin/offers"
+                                  title="Managed in Special Offers Manager"
+                                  className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-900 hover:bg-emerald-200 transition"
+                                >
+                                  <Sparkles className="h-2.5 w-2.5" />
+                                  <span>Active Offer</span>
+                                </Link>
+                              )}
+                            </div>
+                            <div className="font-mono text-[11px] text-[#616161]">
+                              {p.sku} • {p.brand}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateProduct(p.id, {
-                            status: p.status === "active" ? "draft" : "active",
-                          })
-                        }
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
-                          p.status === "active"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-slate-200 text-slate-700"
-                        }`}
-                      >
-                        {p.status}
-                      </button>
-                    </td>
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#e3e3e3] bg-white px-1.5 py-0.5">
+                      </td>
+                      <td className="py-3 px-4">
                         <button
                           type="button"
                           onClick={() =>
-                            updateProduct(p.id, { stock: Math.max(0, p.stock - 1) })
+                            updateProduct(p.id, {
+                              status: p.status === "active" ? "draft" : "active",
+                            })
                           }
-                          className="px-1 text-slate-500 hover:text-black font-bold cursor-pointer"
-                        >
-                          -
-                        </button>
-                        <span
-                          className={`min-w-[28px] text-center font-mono font-bold ${
-                            p.stock <= 5 ? "text-[#d4181f]" : "text-[#1a1a1a]"
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
+                            p.status === "active"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-slate-200 text-slate-700"
                           }`}
                         >
-                          {p.stock}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => updateProduct(p.id, { stock: p.stock + 1 })}
-                          className="px-1 text-slate-500 hover:text-black font-bold cursor-pointer"
-                        >
-                          +
+                          {p.status}
                         </button>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="font-mono font-bold text-[#1a1a1a]">
-                        {formatLKR(p.priceLKR)}
-                      </div>
-                      {p.compareAtLKR && p.compareAtLKR > p.priceLKR && (
-                        <div className="font-mono text-[10px] text-slate-400 line-through">
-                          {formatLKR(p.compareAtLKR)}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#e3e3e3] bg-white px-1.5 py-0.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateProduct(p.id, { stock: Math.max(0, p.stock - 1) })
+                            }
+                            className="px-1 text-slate-500 hover:text-black font-bold cursor-pointer"
+                          >
+                            -
+                          </button>
+                          <span
+                            className={`min-w-[28px] text-center font-mono font-bold ${
+                              p.stock <= lowThreshold ? "text-[#d4181f]" : "text-[#1a1a1a]"
+                            }`}
+                          >
+                            {p.stock}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateProduct(p.id, { stock: p.stock + 1 })}
+                            className="px-1 text-slate-500 hover:text-black font-bold cursor-pointer"
+                          >
+                            +
+                          </button>
                         </div>
-                      )}
-                    </td>
-                    <td className="py-3 px-4 text-[#4a4a4a] whitespace-nowrap">
-                      {cat?.name || p.categorySlug}
-                    </td>
-                    <td className="py-3 px-4 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(p)}
-                          className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-black cursor-pointer"
-                          title="Edit product"
-                        >
-                          <Edit3 className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => duplicateProduct(p.id)}
-                          className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-black cursor-pointer"
-                          title="Duplicate product"
-                        >
-                          <Copy className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            const res = await confirm({
-                              title: `Delete Product "${p.name}"?`,
-                              description: `This permanently deletes [${p.itemCode || p.sku}] ${p.name} from the catalog and removes its uploaded Cloudinary image if present.`,
-                              confirmLabel: "Delete Product",
-                              variant: "danger",
-                            });
-                            if (res.confirmed) deleteProduct(p.id);
-                          }}
-                          className="rounded-lg p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
-                          title="Delete product"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <div className="font-mono font-bold text-[#1a1a1a]">
+                          {formatLKR(p.priceLKR)}
+                        </div>
+                        {p.compareAtLKR && p.compareAtLKR > p.priceLKR && (
+                          <div className="font-mono text-[10px] text-slate-400 line-through">
+                            {formatLKR(p.compareAtLKR)}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 text-[#4a4a4a] max-w-[230px]">
+                        <span className="block truncate font-medium" title={categoryPath}>
+                          {categoryPath}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(p)}
+                            className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-black cursor-pointer"
+                            title="Edit product"
+                          >
+                            <Edit3 className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => duplicateProduct(p.id)}
+                            className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-black cursor-pointer"
+                            title="Duplicate product"
+                          >
+                            <Copy className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const res = await confirm({
+                                title: `Delete Product "${p.name}"?`,
+                                description: `This permanently deletes [${p.itemCode || p.sku}] ${p.name} from the catalog and removes its uploaded Cloudinary image if present.`,
+                                confirmLabel: "Delete Product",
+                                variant: "danger",
+                              });
+                              if (res.confirmed) deleteProduct(p.id);
+                            }}
+                            className="rounded-lg p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                            title="Delete product"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Shopify-Style Full Product & Design Editor Modal */}
       {editorOpen && (
@@ -460,7 +598,7 @@ function AdminProductsContent() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="text-xs font-bold text-[#d4181f]">Item Code *</label>
                       <input
@@ -486,25 +624,53 @@ function AdminProductsContent() {
                       <label className="text-xs font-bold text-[#303030]">Brand</label>
                       <input
                         type="text"
+                        list="hh-brand-presets"
                         value={form.brand}
                         onChange={(e) => setForm({ ...form, brand: e.target.value })}
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
                       />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-[#303030]">Category</label>
-                      <select
-                        value={form.categorySlug}
-                        onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
-                        className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
-                      >
-                        {categories.map((c) => (
-                          <option key={c.id} value={c.slug}>
-                            {c.name}
-                          </option>
+                      <datalist id="hh-brand-presets">
+                        {(productSettings?.brandPresets || []).map((b) => (
+                          <option key={b} value={b} />
                         ))}
-                      </select>
+                      </datalist>
                     </div>
+                  </div>
+
+                  {/* Hierarchical Category Picker */}
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-bold text-[#303030]">
+                        Category (Parent › Child › Sub-Child)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditorOpen(false);
+                          setActiveTab("categories");
+                        }}
+                        className="text-[11px] font-bold text-[#005bd3] hover:underline cursor-pointer"
+                      >
+                        Manage Categories →
+                      </button>
+                    </div>
+                    <select
+                      value={form.categorySlug}
+                      onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
+                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-medium"
+                    >
+                      {flatCategories.map((c) => (
+                        <option key={c.id} value={c.slug}>
+                          {c.indentLabel}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      Path:{" "}
+                      <span className="font-semibold text-slate-700">
+                        {getCategoryPathLabel(categories, form.categorySlug)}
+                      </span>
+                    </p>
                   </div>
 
                   <div>
@@ -531,9 +697,22 @@ function AdminProductsContent() {
 
                 {/* Pricing & Inventory */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3.5">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#616161]">
-                    Pricing, Inventory &amp; Merchandising
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                      Pricing, Inventory &amp; Merchandising
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditorOpen(false);
+                        setActiveTab("settings");
+                      }}
+                      className="text-[11px] font-bold text-[#005bd3] hover:underline cursor-pointer"
+                    >
+                      Customize Badges &amp; Presets →
+                    </button>
                   </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="text-xs font-bold text-[#303030]">Price (LKR) *</label>
@@ -578,13 +757,14 @@ function AdminProductsContent() {
                       <select
                         value={form.badge}
                         onChange={(e) => setForm({ ...form, badge: e.target.value })}
-                        className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                        className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-semibold"
                       >
                         <option value="">No Badge</option>
-                        <option value="New Arrival">New Arrival</option>
-                        <option value="Best Seller">Best Seller</option>
-                        <option value="2 Year Warranty">2 Year Warranty</option>
-                        <option value="Wholesale Available">Wholesale Available</option>
+                        {modalBadgeOptions.map((label) => (
+                          <option key={label} value={label}>
+                            {label}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div>
@@ -604,10 +784,16 @@ function AdminProductsContent() {
                       <label className="text-xs font-bold text-[#303030]">Warranty Label</label>
                       <input
                         type="text"
+                        list="hh-warranty-presets"
                         value={form.warranty}
                         onChange={(e) => setForm({ ...form, warranty: e.target.value })}
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
                       />
+                      <datalist id="hh-warranty-presets">
+                        {(productSettings?.warrantyPresets || []).map((w) => (
+                          <option key={w} value={w} />
+                        ))}
+                      </datalist>
                     </div>
                   </div>
 
@@ -698,7 +884,11 @@ function AdminProductsContent() {
                           }`}
                           title={img.label}
                         >
-                          <img src={img.url} alt={img.label} className="h-full w-full object-contain" />
+                          <img
+                            src={img.url}
+                            alt={img.label}
+                            className="h-full w-full object-contain"
+                          />
                           {form.imageUrl === img.url && (
                             <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
                               <Check className="h-2.5 w-2.5" />
@@ -718,17 +908,16 @@ function AdminProductsContent() {
                   <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div className="relative aspect-[4/3] bg-slate-50 border-b border-slate-100">
                       <img
-                        src={form.imageUrl || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-led-bulbs-pack.webp"}
+                        src={form.imageUrl || DEFAULT_IMG}
                         alt="Preview"
                         className="h-full w-full object-contain p-3"
                       />
                       {form.badge && (
                         <span
-                          className={`absolute left-2.5 top-2.5 rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase text-white ${
-                            form.badge.toLowerCase().includes("christmas")
-                              ? "bg-emerald-900"
-                              : "bg-[#d4181f]"
-                          }`}
+                          className={`absolute left-2.5 top-2.5 rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase shadow-xs ${resolveBadgeClass(
+                            form.badge,
+                            productSettings?.badges
+                          )}`}
                         >
                           {form.badge}
                         </span>
@@ -765,20 +954,20 @@ function AdminProductsContent() {
                   </div>
                 </div>
 
-                {/* Save Footer inside column */}
-                <div className="flex justify-end gap-2 pt-2">
+                {/* Save Footer */}
+                <div className="flex items-center justify-end gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => setEditorOpen(false)}
-                    className="rounded-lg border border-[#d4d4d4] bg-white px-4 py-2.5 text-xs font-bold text-[#303030] cursor-pointer"
+                    className="rounded-xl border border-[#d4d4d4] bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+                    className="rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
                   >
-                    {editingId ? "Save & Publish Changes" : "Publish Product Live"}
+                    {editingId ? "Save Changes Live" : "Publish Product Live"}
                   </button>
                 </div>
               </div>
@@ -792,7 +981,11 @@ function AdminProductsContent() {
 
 export default function AdminProductsPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-xs text-slate-500">Loading products...</div>}>
+    <Suspense
+      fallback={
+        <div className="p-6 text-xs text-slate-500">Loading Products &amp; Catalog...</div>
+      }
+    >
       <AdminProductsContent />
     </Suspense>
   );

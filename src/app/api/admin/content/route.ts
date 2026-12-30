@@ -86,6 +86,9 @@ export async function PUT(req: NextRequest) {
             plusCode: String(body.mapCoords.plusCode ?? base.mapCoords.plusCode),
           }
         : base.mapCoords,
+      productSettings: body.productSettings
+        ? { ...base.productSettings, ...body.productSettings }
+        : base.productSettings,
     };
 
     // ADMIN edits to Logo, Main Store Settings, Hero Content, or Brand Marquee require Super Admin approval
@@ -161,6 +164,7 @@ export async function PUT(req: NextRequest) {
       socialLinksJson: JSON.stringify(mergedObj.socialLinks),
       invoiceConfigJson: JSON.stringify(mergedObj.invoiceConfig),
       mapCoordsJson: JSON.stringify(mergedObj.mapCoords),
+      productSettingsJson: JSON.stringify(mergedObj.productSettings),
     };
 
     const saved = await prisma.siteSettings.upsert({

@@ -20,6 +20,7 @@ model Category {
   id          String  @id
   name        String
   slug        String  @unique
+  parentId    String?
   description String
   shortTag    String
   image       String
@@ -278,6 +279,7 @@ model SiteSettings {
   socialLinksJson       String   @default("{}")
   invoiceConfigJson     String   @default("{}")
   mapCoordsJson         String   @default("{}")
+  productSettingsJson   String   @default("{}")
   updatedAt             DateTime @updatedAt
 }
 

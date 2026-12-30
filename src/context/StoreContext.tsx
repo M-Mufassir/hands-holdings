@@ -28,6 +28,7 @@ import {
   OrderStatus,
   PaymentStatus,
   Product,
+  ProductSettingsConfig,
   PromoBanner,
   ServiceInquiry,
   SiteContent,
@@ -217,12 +218,31 @@ interface StoreContextValue {
   ) => void;
   unreadInquiriesCount: number;
 
-  // Admin Products CRUD
+  // Admin Products & Categories CRUD
   addProduct: (product: Omit<Product, "id" | "createdAt" | "slug"> & { slug?: string }) => void;
   updateProduct: (id: string, patch: Partial<Product>) => void;
   updateOfferProduct: (id: string, patch: Partial<Product>) => Promise<boolean>;
   deleteProduct: (id: string) => void;
   duplicateProduct: (id: string) => void;
+  addCategory: (input: {
+    name: string;
+    slug?: string;
+    parentId?: string | null;
+    description?: string;
+    shortTag?: string;
+    image?: string;
+    featured?: boolean;
+    sortOrder?: number;
+  }) => Promise<{ ok: boolean; error?: string; category?: Category }>;
+  updateCategory: (
+    id: string,
+    patch: Partial<Category>
+  ) => Promise<{ ok: boolean; error?: string; category?: Category }>;
+  deleteCategory: (
+    id: string,
+    reassignToSlug?: string
+  ) => Promise<{ ok: boolean; error?: string; reassignedProducts?: number }>;
+  updateProductSettings: (settings: ProductSettingsConfig) => Promise<boolean>;
 
   // Admin Content, Popup, Offer Campaigns, Banners, Gallery (RBAC-aware: ADMIN -> Approval Queue, SUPER_ADMIN -> Live)
   updateSiteContent: (patch: Partial<SiteContent>) => Promise<void>;
@@ -1143,6 +1163,128 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  // Admin Category Tree CRUD (Parent -> Child -> Sub-Child)
+  const addCategory = useCallback(
+    async (input: {
+      name: string;
+      slug?: string;
+      parentId?: string | null;
+      description?: string;
+      shortTag?: string;
+      image?: string;
+      featured?: boolean;
+      sortOrder?: number;
+    }): Promise<{ ok: boolean; error?: string; category?: Category }> => {
+      try {
+        const res = await fetch("/api/admin/categories", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Failed to create category.", "error");
+          return { ok: false, error: data.error || "Failed to create category." };
+        }
+        if (Array.isArray(data.categories)) setCategories(data.categories);
+        showToast(`Category "${data.category?.name || input.name}" created!`);
+        return { ok: true, category: data.category };
+      } catch {
+        showToast("Network error creating category.", "error");
+        return { ok: false, error: "Network error creating category." };
+      }
+    },
+    [showToast]
+  );
+
+  const updateCategory = useCallback(
+    async (
+      id: string,
+      patch: Partial<Category>
+    ): Promise<{ ok: boolean; error?: string; category?: Category }> => {
+      try {
+        const res = await fetch(`/api/admin/categories/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Failed to update category.", "error");
+          return { ok: false, error: data.error || "Failed to update category." };
+        }
+        if (Array.isArray(data.categories)) setCategories(data.categories);
+        // Refresh admin products if slug changed so product list reflects updated categorySlug
+        if (patch.slug) {
+          refreshAdminData();
+        }
+        showToast(`Category "${data.category?.name || ""}" updated!`);
+        return { ok: true, category: data.category };
+      } catch {
+        showToast("Network error updating category.", "error");
+        return { ok: false, error: "Network error updating category." };
+      }
+    },
+    [showToast, refreshAdminData]
+  );
+
+  const deleteCategory = useCallback(
+    async (
+      id: string,
+      reassignToSlug?: string
+    ): Promise<{ ok: boolean; error?: string; reassignedProducts?: number }> => {
+      try {
+        const qs = reassignToSlug ? `?reassignToSlug=${encodeURIComponent(reassignToSlug)}` : "";
+        const res = await fetch(`/api/admin/categories/${encodeURIComponent(id)}${qs}`, {
+          method: "DELETE",
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Failed to delete category.", "error");
+          return { ok: false, error: data.error || "Failed to delete category." };
+        }
+        if (Array.isArray(data.categories)) setCategories(data.categories);
+        if (data.reassignedProducts > 0) {
+          refreshAdminData();
+        }
+        showToast(
+          data.reassignedProducts > 0
+            ? `Category deleted (${data.reassignedProducts} products safely moved to ${data.reassignedTo || "parent"}).`
+            : "Category deleted."
+        );
+        return { ok: true, reassignedProducts: data.reassignedProducts };
+      } catch {
+        showToast("Network error deleting category.", "error");
+        return { ok: false, error: "Network error deleting category." };
+      }
+    },
+    [showToast, refreshAdminData]
+  );
+
+  const updateProductSettings = useCallback(
+    async (settings: ProductSettingsConfig): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/admin/product-settings", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(settings),
+        });
+        const data = await res.json();
+        if (res.ok && data.siteContent) {
+          setSiteContent(data.siteContent);
+          showToast("Product settings & badges saved live!");
+          return true;
+        }
+        showToast(data.error || "Failed to save product settings.", "error");
+        return false;
+      } catch {
+        showToast("Network error saving product settings.", "error");
+        return false;
+      }
+    },
+    [showToast]
+  );
+
   // Offer Banner & Popup (RBAC-aware)
   const updateChristmasPopup = useCallback(
     async (patch: Partial<ChristmasPopupConfig>) => {
@@ -1716,6 +1858,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateOfferProduct,
     deleteProduct,
     duplicateProduct,
+    addCategory,
+    updateCategory,
+    deleteCategory,
+    updateProductSettings,
     updateSiteContent,
     updateChristmasPopup,
     createOfferCampaign,

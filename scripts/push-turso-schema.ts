@@ -60,6 +60,13 @@ async function main() {
     console.log('✓ Added missing column InvoiceItem.originalPriceLKR on Turso');
   }
 
+  const catCols = await client.execute('PRAGMA table_info("Category")');
+  const existingCatColNames = new Set(catCols.rows.map((r) => String(r.name)));
+  if (!existingCatColNames.has("parentId")) {
+    await client.execute('ALTER TABLE "Category" ADD COLUMN "parentId" TEXT');
+    console.log('✓ Added missing column Category.parentId on Turso');
+  }
+
   const settingsCols = await client.execute('PRAGMA table_info("SiteSettings")');
   const existingSettingsColNames = new Set(settingsCols.rows.map((r) => String(r.name)));
   const additiveSiteColumns: Array<[string, string]> = [
@@ -69,6 +76,7 @@ async function main() {
     ["socialLinksJson", `TEXT NOT NULL DEFAULT '{}'`],
     ["invoiceConfigJson", `TEXT NOT NULL DEFAULT '{}'`],
     ["mapCoordsJson", `TEXT NOT NULL DEFAULT '{}'`],
+    ["productSettingsJson", `TEXT NOT NULL DEFAULT '{}'`],
   ];
   for (const [colName, colDef] of additiveSiteColumns) {
     if (!existingSettingsColNames.has(colName)) {

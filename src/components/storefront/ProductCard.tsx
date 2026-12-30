@@ -11,6 +11,7 @@ import {
   formatLKR,
   getDiscountPercent,
 } from "@/lib/utils";
+import { resolveBadgeClass } from "@/lib/category-tree";
 
 interface ProductCardProps {
   product: Product;
@@ -21,7 +22,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   const { addToCart, setQuickViewProduct, siteContent, christmasPopup, createOrder } = useStore();
   const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
   const offersLive = Boolean(christmasPopup.enabled);
-  const rawBadge = product.badge || "";
+  const rawBadge = product.badge === "2 Year Warranty" ? "" : product.badge || "";
   const isOfferBadge =
     rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
   const visibleBadge = isOfferBadge
@@ -29,6 +30,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       ? rawBadge
       : ""
     : rawBadge || (offersLive && product.christmasDeal ? "Special Offer" : "");
+  const badgeColorClass = resolveBadgeClass(visibleBadge, siteContent.productSettings?.badges);
 
   const handleWhatsAppClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -77,7 +79,9 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             className="h-full w-full object-contain p-2.5 transition duration-500 group-hover:scale-105"
           />
           {visibleBadge && (
-            <span className="absolute left-2.5 top-2.5 rounded-md bg-[#d4181f] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+            <span
+              className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow ${badgeColorClass}`}
+            >
               {visibleBadge}
             </span>
           )}
@@ -178,7 +182,9 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
               -{discountPct}%
             </span>
           ) : visibleBadge ? (
-            <span className="absolute left-2 top-2 rounded-md bg-[#0e1116] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+            <span
+              className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${badgeColorClass}`}
+            >
               {visibleBadge}
             </span>
           ) : null}
@@ -256,14 +262,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         {/* Badges */}
         {visibleBadge && (
           <span
-            className={`absolute left-2 top-2 sm:left-3 sm:top-3 inline-flex items-center rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white shadow-md max-w-[68%] truncate ${
-              visibleBadge.toLowerCase().includes("christmas") ||
-              visibleBadge.toLowerCase().includes("offer")
-                ? "bg-gradient-to-r from-[#0c3b2e] to-[#15803d] border border-[#e8c56b]/50"
-                : visibleBadge.toLowerCase().includes("new")
-                ? "bg-[#d4181f]"
-                : "bg-[#0a0e16]"
-            }`}
+            className={`absolute left-2 top-2 sm:left-3 sm:top-3 inline-flex items-center rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow-md max-w-[68%] truncate ${badgeColorClass}`}
           >
             {visibleBadge}
           </span>

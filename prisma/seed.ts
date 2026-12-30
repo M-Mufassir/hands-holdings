@@ -72,7 +72,7 @@ async function main() {
     where: { id: { in: DEPRECATED_CATEGORY_IDS } },
   });
 
-  // 3. Categories (8 authentic departments)
+  // 3. Categories (hierarchical multi-level tree: Parent -> Child -> Sub-Child)
   for (let i = 0; i < INITIAL_CATEGORIES.length; i++) {
     const cat = INITIAL_CATEGORIES[i];
     await prisma.category.upsert({
@@ -80,21 +80,23 @@ async function main() {
       update: {
         name: cat.name,
         slug: cat.slug,
+        parentId: cat.parentId ?? null,
         description: cat.description,
         shortTag: cat.shortTag,
         image: cat.image,
         featured: cat.featured,
-        sortOrder: i,
+        sortOrder: cat.sortOrder ?? i,
       },
       create: {
         id: cat.id,
         name: cat.name,
         slug: cat.slug,
+        parentId: cat.parentId ?? null,
         description: cat.description,
         shortTag: cat.shortTag,
         image: cat.image,
         featured: cat.featured,
-        sortOrder: i,
+        sortOrder: cat.sortOrder ?? i,
       },
     });
   }
@@ -448,6 +450,7 @@ async function main() {
       socialLinksJson: JSON.stringify(INITIAL_SITE_CONTENT.socialLinks),
       invoiceConfigJson: JSON.stringify(INITIAL_SITE_CONTENT.invoiceConfig),
       mapCoordsJson: JSON.stringify(INITIAL_SITE_CONTENT.mapCoords),
+      productSettingsJson: JSON.stringify(INITIAL_SITE_CONTENT.productSettings),
     },
   });
 

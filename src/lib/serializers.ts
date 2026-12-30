@@ -58,6 +58,8 @@ export function serializeCategory(c: PrismaCategory): Category {
     id: c.id,
     name: c.name,
     slug: c.slug,
+    parentId: c.parentId ?? null,
+    sortOrder: c.sortOrder,
     description: c.description,
     shortTag: c.shortTag,
     image: c.image,
@@ -297,6 +299,10 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
   const rawSocial = safeParseJson<Partial<SiteContent["socialLinks"]>>(s.socialLinksJson, {});
   const rawInvoice = safeParseJson<Partial<SiteContent["invoiceConfig"]>>(s.invoiceConfigJson, {});
   const rawCoords = safeParseJson<Partial<SiteContent["mapCoords"]>>(s.mapCoordsJson, {});
+  const rawProdSettings = safeParseJson<Partial<SiteContent["productSettings"]>>(
+    s.productSettingsJson,
+    {}
+  );
 
   const socialLinks: SiteContent["socialLinks"] = {
     heading: rawSocial.heading || INITIAL_SITE_CONTENT.socialLinks.heading,
@@ -322,6 +328,23 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
         ? rawCoords.lng
         : INITIAL_SITE_CONTENT.mapCoords.lng,
     plusCode: rawCoords.plusCode || INITIAL_SITE_CONTENT.mapCoords.plusCode,
+  };
+
+  const productSettings: SiteContent["productSettings"] = {
+    ...INITIAL_SITE_CONTENT.productSettings,
+    ...rawProdSettings,
+    badges:
+      Array.isArray(rawProdSettings.badges) && rawProdSettings.badges.length > 0
+        ? rawProdSettings.badges
+        : INITIAL_SITE_CONTENT.productSettings.badges,
+    warrantyPresets:
+      Array.isArray(rawProdSettings.warrantyPresets) && rawProdSettings.warrantyPresets.length > 0
+        ? rawProdSettings.warrantyPresets
+        : INITIAL_SITE_CONTENT.productSettings.warrantyPresets,
+    brandPresets:
+      Array.isArray(rawProdSettings.brandPresets) && rawProdSettings.brandPresets.length > 0
+        ? rawProdSettings.brandPresets
+        : INITIAL_SITE_CONTENT.productSettings.brandPresets,
   };
 
   return {
@@ -359,6 +382,7 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     socialLinks,
     invoiceConfig,
     mapCoords,
+    productSettings,
   };
 }
 

@@ -10,10 +10,21 @@ import {
   X,
   Sparkles,
   RotateCcw,
+  ChevronRight,
+  ChevronDown,
+  FolderOpen,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { formatLKR } from "@/lib/utils";
+import {
+  CategoryTreeNode,
+  buildCategoryTree,
+  getAggregatedProductCount,
+  getAncestorCategoryIds,
+  getCategoryBreadcrumb,
+  getDescendantCategorySlugs,
+} from "@/lib/category-tree";
 
 function ShopCatalogContent() {
   const searchParams = useSearchParams();
@@ -36,8 +47,27 @@ function ShopCatalogContent() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
+  // Build hierarchical Parent -> Child -> Sub-Child category tree
+  const categoryTree = useMemo(() => buildCategoryTree(categories), [categories]);
+
+  // Track which parent/child nodes are expanded in the sidebar tree
+  const [expandedCatIds, setExpandedCatIds] = useState<Set<string>>(() => {
+    const initial = new Set<string>();
+    const firstRoot = categoryTree[0];
+    if (firstRoot) initial.add(firstRoot.id);
+    if (initialCategory !== "all") {
+      for (const ancId of getAncestorCategoryIds(categories, initialCategory)) {
+        initial.add(ancId);
+      }
+      const match = categories.find((c) => c.slug === initialCategory);
+      if (match) initial.add(match.id);
+    }
+    return initial;
+  });
+
   useEffect(() => {
-    setSelectedCategory(searchParams.get("category") || "all");
+    const nextCat = searchParams.get("category") || "all";
+    setSelectedCategory(nextCat);
     if (searchParams.get("q") !== null) {
       setSearchQuery(searchParams.get("q") || "");
     }
@@ -46,10 +76,67 @@ function ShopCatalogContent() {
     }
   }, [searchParams]);
 
+  // Auto-expand ancestor chain whenever selectedCategory or categories update
+  useEffect(() => {
+    if (selectedCategory === "all") return;
+    const ancestors = getAncestorCategoryIds(categories, selectedCategory);
+    const activeNode = categories.find((c) => c.slug === selectedCategory);
+    setExpandedCatIds((prev) => {
+      const next = new Set(prev);
+      for (const id of ancestors) next.add(id);
+      if (activeNode) next.add(activeNode.id);
+      return next;
+    });
+  }, [selectedCategory, categories]);
+
+  const toggleExpandCategory = (id: string) => {
+    setExpandedCatIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleSelectCategory = (slug: string, catId?: string, hasChildren?: boolean) => {
+    setSelectedCategory(slug);
+    if (catId && hasChildren) {
+      setExpandedCatIds((prev) => new Set([...prev, catId]));
+    }
+  };
+
   const activeProducts = useMemo(
     () => products.filter((p) => p.status === "active"),
     [products]
   );
+
+  // Selected category + ALL its descendants (Parent matches Child + Sub-Child items!)
+  const selectedCategorySlugSet = useMemo(() => {
+    if (selectedCategory === "all") return null;
+    return getDescendantCategorySlugs(categories, selectedCategory);
+  }, [categories, selectedCategory]);
+
+  const activeBreadcrumb = useMemo(() => {
+    if (selectedCategory === "all") return [];
+    return getCategoryBreadcrumb(categories, selectedCategory);
+  }, [categories, selectedCategory]);
+
+  // Determine active top-level root node & contextual sub-categories to display in the top drilldown bar
+  const activeRootId = activeBreadcrumb[0]?.id || null;
+  const contextualSubCategories = useMemo(() => {
+    if (selectedCategory === "all") return [];
+    const selectedNode = categories.find((c) => c.slug === selectedCategory);
+    if (!selectedNode) return [];
+    const directChildren = categories.filter((c) => c.parentId === selectedNode.id);
+    if (directChildren.length > 0) {
+      return directChildren;
+    }
+    // If leaf category selected, show its siblings so shoppers can jump quickly between sibling leaf categories
+    if (selectedNode.parentId) {
+      return categories.filter((c) => c.parentId === selectedNode.parentId);
+    }
+    return [];
+  }, [categories, selectedCategory]);
 
   const allBrands = useMemo(
     () => Array.from(new Set(activeProducts.map((p) => p.brand))).sort(),
@@ -59,7 +146,7 @@ function ShopCatalogContent() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = activeProducts.filter((p) => {
-      if (selectedCategory !== "all" && p.categorySlug !== selectedCategory) return false;
+      if (selectedCategorySlugSet && !selectedCategorySlugSet.has(p.categorySlug)) return false;
       if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
       if (p.priceLKR > maxPrice) return false;
       if (onlyInStock && p.stock <= 0) return false;
@@ -88,7 +175,7 @@ function ShopCatalogContent() {
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
   }, [
     activeProducts,
-    selectedCategory,
+    selectedCategorySlugSet,
     selectedBrands,
     maxPrice,
     onlyInStock,
@@ -114,6 +201,91 @@ function ShopCatalogContent() {
     setSortBy("featured");
   };
 
+  // Recursive Expandable Tree Item renderer for Desktop Sidebar & Mobile Drawer
+  const renderSidebarCategoryNode = (node: CategoryTreeNode) => {
+    const hasChildren = node.children.length > 0;
+    const isExpanded = expandedCatIds.has(node.id);
+    const isExactSelected = selectedCategory === node.slug;
+    const isAncestorOfSelected =
+      !isExactSelected && activeBreadcrumb.some((b) => b.id === node.id);
+    const count = getAggregatedProductCount(categories, activeProducts, node.slug);
+
+    return (
+      <div key={node.id} className="space-y-0.5">
+        <div
+          className={`group flex items-center gap-1 rounded-lg transition ${
+            isExactSelected
+              ? "bg-[#d4181f] text-white shadow-xs"
+              : isAncestorOfSelected
+                ? "bg-red-50/90 text-[#b91c1c] ring-1 ring-red-200/80"
+                : "text-slate-700 hover:bg-slate-100"
+          }`}
+        >
+          {hasChildren ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleExpandCategory(node.id);
+              }}
+              aria-label={isExpanded ? `Collapse ${node.name}` : `Expand ${node.name}`}
+              className={`flex h-7 w-6 shrink-0 items-center justify-center rounded-md transition cursor-pointer ${
+                isExactSelected
+                  ? "text-white/90 hover:bg-white/15"
+                  : isAncestorOfSelected
+                    ? "text-[#d4181f] hover:bg-red-100"
+                    : "text-slate-400 hover:text-slate-800"
+              }`}
+            >
+              {isExpanded ? (
+                <ChevronDown className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronRight className="h-3.5 w-3.5" />
+              )}
+            </button>
+          ) : (
+            <span className="w-3 shrink-0" />
+          )}
+
+          <button
+            type="button"
+            onClick={() => handleSelectCategory(node.slug, node.id, hasChildren)}
+            className="flex flex-1 items-center justify-between gap-1.5 py-2 pr-2.5 text-left cursor-pointer min-w-0"
+          >
+            <span
+              className={`truncate ${
+                node.depth === 0
+                  ? "text-xs font-bold"
+                  : node.depth === 1
+                    ? "text-[11.5px] font-semibold"
+                    : "text-[11px] font-medium"
+              }`}
+            >
+              {node.name}
+            </span>
+            <span
+              className={`font-mono text-[10px] shrink-0 ${
+                isExactSelected
+                  ? "text-white/90 font-bold"
+                  : isAncestorOfSelected
+                    ? "text-[#b91c1c] font-bold"
+                    : "text-slate-400"
+              }`}
+            >
+              {count}
+            </span>
+          </button>
+        </div>
+
+        {hasChildren && isExpanded && (
+          <div className="ml-3 pl-2 border-l-2 border-slate-200/90 space-y-0.5 py-0.5">
+            {node.children.map((child) => renderSidebarCategoryNode(child))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   const FilterPanel = (
     <div className="space-y-6">
       {/* Search inside shop */}
@@ -133,73 +305,72 @@ function ShopCatalogContent() {
         </div>
       </div>
 
-      {/* Categories */}
+      {/* Expandable Multi-Level Categories Tree */}
       <div>
-        <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Categories
-        </label>
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Categories
+          </label>
+          {categoryTree.some((r) => r.children.length > 0) && (
+            <button
+              type="button"
+              onClick={() => {
+                if (expandedCatIds.size > 0) setExpandedCatIds(new Set());
+                else setExpandedCatIds(new Set(categories.map((c) => c.id)));
+              }}
+              className="text-[10px] font-bold text-slate-400 hover:text-[#d4181f] transition cursor-pointer"
+            >
+              {expandedCatIds.size > 0 ? "Collapse" : "Expand All"}
+            </button>
+          )}
+        </div>
+
         <div className="mt-2.5 space-y-1">
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
               selectedCategory === "all"
                 ? "bg-[#0d1117] text-white"
                 : "text-slate-700 hover:bg-slate-100"
             }`}
           >
             <span>All Departments</span>
-            <span className="font-mono text-[11px] opacity-75">{activeProducts.length}</span>
+            <span className="font-mono text-[11px] opacity-80">{activeProducts.length}</span>
           </button>
-          {categories.map((cat) => {
-            const count = activeProducts.filter((p) => p.categorySlug === cat.slug).length;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition cursor-pointer ${
-                  selectedCategory === cat.slug
-                    ? "bg-[#d4181f] text-white"
-                    : "text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                <span className="truncate pr-2">{cat.name}</span>
-                <span className="font-mono text-[11px] opacity-75">{count}</span>
-              </button>
-            );
-          })}
+
+          {categoryTree.map((rootNode) => renderSidebarCategoryNode(rootNode))}
         </div>
       </div>
 
       {/* Special Toggles */}
       <div className="space-y-2.5 border-t border-slate-200 pt-5">
+        <label className="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={onlyInStock}
+            onChange={(e) => setOnlyInStock(e.target.checked)}
+            className="h-4 w-4 rounded accent-[#d4181f]"
+          />
+          <span>In Stock Ready to Ship</span>
+        </label>
         {offersLive && (
-          <label className="flex items-center gap-2.5 cursor-pointer">
+          <label className="flex items-center gap-2.5 text-xs font-semibold text-emerald-800 cursor-pointer">
             <input
               type="checkbox"
               checked={onlyChristmas}
               onChange={(e) => setOnlyChristmas(e.target.checked)}
               className="h-4 w-4 rounded accent-[#0c3b2e]"
             />
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-              <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
+            <span className="inline-flex items-center gap-1">
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
               Special Offers Only
             </span>
           </label>
         )}
-        <label className="flex items-center gap-2.5 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={onlyInStock}
-            onChange={(e) => setOnlyInStock(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#0d1117]"
-          />
-          <span className="text-xs font-semibold text-slate-700">In Stock Ready to Ship</span>
-        </label>
       </div>
 
-      {/* Max Price Slider */}
+      {/* Max Price */}
       <div className="border-t border-slate-200 pt-5">
         <div className="flex items-center justify-between text-xs">
           <span className="font-bold uppercase tracking-wider text-slate-500">Max Price</span>
@@ -315,37 +486,126 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* Category Quick Pills — Crisp Slightly Curved */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 sm:pb-4 mb-3 sm:mb-4">
-        <button
-          type="button"
-          onClick={() => setSelectedCategory("all")}
-          className={`shrink-0 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
-            selectedCategory === "all"
-              ? "bg-[#0d1117] text-white"
-              : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-          }`}
-        >
-          All Categories
-        </button>
-        {categories.map((cat) => (
+      {/* Top-Level Parent Category Quick Pills + Contextual Expandable Sub-Category Strip */}
+      <div className="space-y-2.5 mb-4">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <button
-            key={cat.id}
             type="button"
-            onClick={() => setSelectedCategory(cat.slug)}
+            onClick={() => setSelectedCategory("all")}
             className={`shrink-0 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
-              selectedCategory === cat.slug
-                ? "bg-[#d4181f] text-white"
+              selectedCategory === "all"
+                ? "bg-[#0d1117] text-white shadow-xs"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
             }`}
           >
-            {cat.name}
+            All Categories
           </button>
-        ))}
+          {categoryTree.map((rootNode) => {
+            const active = activeRootId === rootNode.id;
+            const rootCount = getAggregatedProductCount(categories, activeProducts, rootNode.slug);
+            return (
+              <button
+                key={rootNode.id}
+                type="button"
+                onClick={() =>
+                  handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0)
+                }
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? "bg-[#d4181f] text-white shadow-xs"
+                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                <span>{rootNode.name}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    active ? "text-white/85" : "text-slate-400"
+                  }`}
+                >
+                  {rootCount}
+                </span>
+                {rootNode.children.length > 0 && (
+                  <ChevronDown
+                    className={`h-3 w-3 transition-transform ${active ? "rotate-180" : ""}`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Dynamic Drilldown Breadcrumb & Expandable Child / Sub-Child Strip */}
+        {activeBreadcrumb.length > 0 && (
+          <div className="rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2.5 shadow-2xs space-y-2">
+            {/* Clickable Hierarchy Breadcrumb */}
+            <div className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-slate-500">
+              <FolderOpen className="h-3.5 w-3.5 text-[#d4181f] mr-0.5 shrink-0" />
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className="hover:text-[#0d1117] cursor-pointer"
+              >
+                All
+              </button>
+              {activeBreadcrumb.map((crumb, idx) => {
+                const isLast = idx === activeBreadcrumb.length - 1;
+                return (
+                  <React.Fragment key={crumb.id}>
+                    <ChevronRight className="h-3 w-3 text-slate-400 shrink-0" />
+                    <button
+                      type="button"
+                      onClick={() => handleSelectCategory(crumb.slug, crumb.id, true)}
+                      className={`cursor-pointer transition ${
+                        isLast
+                          ? "font-extrabold text-[#d4181f]"
+                          : "hover:text-[#0d1117]"
+                      }`}
+                    >
+                      {crumb.name}
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            {/* Child / Sub-Child Chips */}
+            {contextualSubCategories.length > 0 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                {contextualSubCategories.map((sub) => {
+                  const isSubSelected = selectedCategory === sub.slug;
+                  const subChildrenExist = categories.some((c) => c.parentId === sub.id);
+                  const subCount = getAggregatedProductCount(categories, activeProducts, sub.slug);
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => handleSelectCategory(sub.slug, sub.id, subChildrenExist)}
+                      className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                        isSubSelected
+                          ? "bg-[#0d1117] text-white"
+                          : "bg-slate-100 hover:bg-red-50 hover:text-[#d4181f] text-slate-700"
+                      }`}
+                    >
+                      <span>{sub.name}</span>
+                      <span
+                        className={`font-mono text-[10px] ${
+                          isSubSelected ? "text-slate-300" : "text-slate-400"
+                        }`}
+                      >
+                        {subCount}
+                      </span>
+                      {subChildrenExist && <ChevronRight className="h-3 w-3 opacity-70" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-        {/* Desktop Sidebar — Independent Invisible Scroll & Crisp Slightly Curved Corners */}
+        {/* Desktop Sidebar — Independent Invisible Scroll & Expandable Category Tree */}
         <aside className="hidden lg:block lg:col-span-3 xl:col-span-2">
           <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain no-scrollbar rounded-lg p-4">
             {FilterPanel}
@@ -363,7 +623,7 @@ function ShopCatalogContent() {
                 className="inline-flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 cursor-pointer"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>Filters</span>
+                <span>Filters &amp; Tree</span>
               </button>
               <span className="text-xs sm:text-sm font-medium text-slate-600">
                 Showing <strong className="text-[#0d1117]">{filteredProducts.length}</strong> of{" "}
@@ -419,10 +679,9 @@ function ShopCatalogContent() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0d1117] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+                className="mt-5 rounded-xl bg-[#0d1117] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Reset Filters</span>
+                Reset All Filters
               </button>
             </div>
           ) : viewMode === "list" ? (
@@ -432,7 +691,7 @@ function ShopCatalogContent() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
               {filteredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} layout="grid" />
               ))}
@@ -444,18 +703,19 @@ function ShopCatalogContent() {
       {/* Mobile Filter Drawer */}
       {mobileFilterOpen && (
         <div
-          className="fixed inset-0 z-[95] flex justify-start bg-black/55 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-[100] flex justify-end bg-black/60 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileFilterOpen(false)}
         >
           <div
-            className="h-full w-80 max-w-[85vw] overflow-y-auto bg-white p-5 shadow-2xl"
+            className="animate-slide-right h-full w-full max-w-xs bg-white p-5 overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-5">
-              <h3 className="font-display text-base font-bold text-[#0d1117]">Filter Products</h3>
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+              <span className="font-display text-base font-extrabold">Filter &amp; Categories</span>
               <button
+                type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer"
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -472,7 +732,7 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="w-full max-w-[1800px] mx-auto px-4 py-20 text-center text-sm text-slate-500">
+        <div className="mx-auto max-w-[1800px] px-4 py-16 text-center text-sm text-slate-500">
           Loading Hands Holding catalog...
         </div>
       }

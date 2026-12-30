@@ -47,20 +47,63 @@ export const INITIAL_BRAND_MARQUEE: MarqueeBrand[] = [
 ];
 
 export const INITIAL_CATEGORIES: Category[] = [
+  // === LEVEL 0: PARENT CATEGORIES ===
+  {
+    id: "cat-parent-robotics",
+    name: "Robotics & Electronics",
+    slug: "robotics-electronics",
+    parentId: null,
+    sortOrder: 0,
+    description:
+      "Complete robotics & electronics ecosystem — microcontrollers, Arduino, ESP32, sensors, displays, motors & IoT components.",
+    shortTag: "Core Hub",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
+    featured: true,
+  },
+  // Level 1 under Robotics & Electronics
   {
     id: "cat-arduino-boards",
-    name: "Arduino, ESP32 & Dev Boards",
+    name: "Micro Controllers & Dev Boards",
     slug: "arduino-boards",
+    parentId: "cat-parent-robotics",
+    sortOrder: 1,
     description:
       "Arduino UNO R3 DIP/SMD, Mega 2560, Nano, Pro Mini, NodeMCU ESP8266, ESP32-S3/C3, SIM800L GSM & Starter Kits.",
     shortTag: "Official Codes",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
     featured: true,
   },
+  // Level 2 under Micro Controllers & Dev Boards (2-Step Nested Example!)
+  {
+    id: "cat-sub-arduino",
+    name: "Arduino",
+    slug: "arduino",
+    parentId: "cat-arduino-boards",
+    sortOrder: 2,
+    description:
+      "Arduino UNO R3 DIP/SMD, Arduino Nano, Mega 2560, Pro Mini & official ATmega328P development boards.",
+    shortTag: "Arduino",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
+    featured: false,
+  },
+  {
+    id: "cat-sub-esp32",
+    name: "ESP32 & Wireless IoT",
+    slug: "esp32-wifi",
+    parentId: "cat-arduino-boards",
+    sortOrder: 3,
+    description:
+      "ESP32 Dual-Core Wi-Fi/BLE boards, NodeMCU ESP8266, SIM800L GSM modules & wireless microcontrollers.",
+    shortTag: "Wi-Fi & IoT",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp",
+    featured: false,
+  },
   {
     id: "cat-sensors-modules",
     name: "Sensors & Robotics Modules",
     slug: "sensors-modules",
+    parentId: "cat-parent-robotics",
+    sortOrder: 4,
     description:
       "DHT11/22, Ultrasonic HC-SR04, PIR, MQ Gas, RFID RC522, Relays, Bluetooth, L298N Drivers, Buck/Boost & TP4056.",
     shortTag: "35+ Modules",
@@ -71,6 +114,8 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-displays-audio",
     name: "Displays, Keypads & Sound",
     slug: "displays-audio",
+    parentId: "cat-parent-robotics",
+    sortOrder: 5,
     description:
       "0.96\" OLED, 1602 LCD, 2.4\" Color TFT Touch, MAX7219 Dot Matrix, I2S Mic/Amp, Keypads, IR Remotes & Buzzers.",
     shortTag: "OLED & LCD",
@@ -81,16 +126,34 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-motors-wheels",
     name: "Motors, Servos & Wheels",
     slug: "motors-wheels",
+    parentId: "cat-parent-robotics",
+    sortOrder: 6,
     description:
       "SG90 & MG995 Metal Servos, 28BYJ-48 Stepper, BO Gear Motors, Robot Wheels, and 130 / 380 / 550 / 775 DC Motors.",
     shortTag: "Robotics Drive",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530835/hands-holding/seed/products/catalog/01196-sg90-micro-servo.webp",
     featured: true,
   },
+
+  // === LEVEL 0: SOLAR & LIGHTING ===
+  {
+    id: "cat-parent-solar-lighting",
+    name: "Solar & Electrical Lighting",
+    slug: "solar-electrical-lighting",
+    parentId: null,
+    sortOrder: 7,
+    description:
+      "Solar charge controllers, mini solar panels, DC pumps, AKRA solar ceiling lights & BIXTON high-lumen LED lighting.",
+    shortTag: "Solar & LED",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
+    featured: true,
+  },
   {
     id: "cat-solar-pumps",
     name: "Solar Controllers & Pumps",
     slug: "solar-pumps",
+    parentId: "cat-parent-solar-lighting",
+    sortOrder: 8,
     description:
       "10A/20A/30A PWM LCD Solar Charge Controllers, Mini Solar Panels, 12V Diaphragm & Submersible DC Water Pumps.",
     shortTag: "Solar & DC",
@@ -98,9 +161,25 @@ export const INITIAL_CATEGORIES: Category[] = [
     featured: true,
   },
   {
+    id: "cat-lighting",
+    name: "LED & Solar Lighting",
+    slug: "led-solar-lighting",
+    parentId: "cat-parent-solar-lighting",
+    sortOrder: 9,
+    description:
+      "Energy-saving AKRA & BIXTON LED bulbs and AKRA 50W remote-controlled solar ceiling fixtures.",
+    shortTag: "LED & Solar",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
+    featured: true,
+  },
+
+  // === LEVEL 0: TOOLS & WELDING ===
+  {
     id: "cat-tools",
     name: "Soldering, Welding & Lab Tools",
     slug: "soldering-welding-tools",
+    parentId: null,
+    sortOrder: 10,
     description:
       "8000W & DOCREATE Spot Welders, Silicone Soldering Mat, PCB Clamps, Micrometers, Breadboards, Wires & Strippers.",
     shortTag: "Pro Bench",
@@ -108,19 +187,25 @@ export const INITIAL_CATEGORIES: Category[] = [
     featured: true,
   },
   {
-    id: "cat-lighting",
-    name: "LED & Solar Lighting",
-    slug: "led-solar-lighting",
+    id: "cat-sub-welders",
+    name: "Spot Welders & Soldering",
+    slug: "spot-welders-soldering",
+    parentId: "cat-tools",
+    sortOrder: 11,
     description:
-      "Energy-saving AKRA & BIXTON LED bulbs and AKRA 50W remote-controlled solar ceiling fixtures with 2-year warranty.",
-    shortTag: "2-Yr Warranty",
-    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
-    featured: true,
+      "High-power battery pack spot welders, DOCREATE handheld welders, soldering stations & precision rework gear.",
+    shortTag: "Welding",
+    image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530857/hands-holding/seed/products/tools/pulse-spot-welder-8000w.webp",
+    featured: false,
   },
+
+  // === LEVEL 0: AIR CONDITIONING & FANS ===
   {
     id: "cat-ac-cooling",
     name: "Air Conditioning & Fans",
     slug: "air-conditioning-fans",
+    parentId: null,
+    sortOrder: 12,
     description:
       "SHARP 12,000 BTU Split Air Conditioners, AKKO STAR 56\" ceiling fans & PIPESTATION Turbo MAP+ HVAC brazing torches.",
     shortTag: "Install Ready",
@@ -366,7 +451,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
     stock: 185,
     status: "active",
     availability: "in_stock",
-    badge: "2 Year Warranty",
+    badge: "Best Seller",
     featured: false,
     christmasDeal: true,
     warranty: "2 Years Official Warranty",
@@ -397,7 +482,7 @@ const FLAGSHIP_RETAIL_PRODUCTS: Product[] = [
     stock: 140,
     status: "active",
     availability: "in_stock",
-    badge: "2 Year Warranty",
+    badge: "Wholesale Available",
     featured: false,
     christmasDeal: false,
     warranty: "2 Years Warranty",
@@ -954,6 +1039,47 @@ export const INITIAL_MAP_COORDS = {
   plusCode: "6V83+V9 Negombo",
 };
 
+export const INITIAL_PRODUCT_SETTINGS = {
+  badges: [
+    { id: "bdg-new-arrival", label: "New Arrival", tone: "crimson" as const, active: true },
+    { id: "bdg-best-seller", label: "Best Seller", tone: "obsidian" as const, active: true },
+    { id: "bdg-for-orders", label: "For Orders", tone: "amber" as const, active: true },
+    { id: "bdg-on-request", label: "On Request", tone: "indigo" as const, active: true },
+    {
+      id: "bdg-wholesale",
+      label: "Wholesale Available",
+      tone: "emerald" as const,
+      active: true,
+    },
+  ],
+  warrantyPresets: [
+    "No Warranty (Tested Before Dispatch)",
+    "1 Month Testing Warranty",
+    "6 Months Warranty",
+    "1 Year Official Warranty",
+    "2 Years Replacement Warranty",
+    "5 Years Compressor & 1 Year Unit Warranty",
+  ],
+  defaultWarranty: "1 Year Official Warranty",
+  defaultSkuPrefix: "HH-",
+  defaultStock: 20,
+  defaultStatus: "active" as const,
+  lowStockThreshold: 5,
+  brandPresets: [
+    "Hands Holding",
+    "Arduino",
+    "Espressif",
+    "AKRA",
+    "BIXTON",
+    "SHARP",
+    "DOCREATE",
+    "AKKO STAR",
+    "ABSBIY",
+    "UNI-T",
+    "Mean Well",
+  ],
+};
+
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementEnabled: true,
   announcementText:
@@ -1004,6 +1130,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   socialLinks: INITIAL_SOCIAL_LINKS,
   invoiceConfig: INITIAL_INVOICE_CONFIG,
   mapCoords: INITIAL_MAP_COORDS,
+  productSettings: INITIAL_PRODUCT_SETTINGS,
 };
 
 export const ADMIN_IMAGE_LIBRARY = [

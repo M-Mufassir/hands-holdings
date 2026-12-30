@@ -26,6 +26,7 @@ import {
   getDiscountPercent,
   isNegomboCodArea,
 } from "@/lib/utils";
+import { resolveBadgeClass } from "@/lib/category-tree";
 
 export function QuickViewModal() {
   const {
@@ -180,7 +181,12 @@ export function QuickViewModal() {
                 className="h-full w-full object-contain p-3"
               />
               {visibleBadge && (
-                <span className="absolute left-3 top-3 rounded-lg bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">
+                <span
+                  className={`absolute left-3 top-3 rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow ${resolveBadgeClass(
+                    visibleBadge,
+                    siteContent.productSettings?.badges
+                  )}`}
+                >
                   {visibleBadge}
                 </span>
               )}

@@ -33,6 +33,7 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
 import { BrandMarquee } from "@/components/storefront/BrandMarquee";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
+import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { GalleryItem } from "@/lib/types";
 
 const CLOUDINARY_FLAGSHIP_BANNER =
@@ -311,12 +312,13 @@ export default function HomePage() {
     el.scrollBy({ left: dir * 315, behavior: "smooth" });
   };
 
-  // Colorful Bento Departments with real nested mini-products
+  // Colorful Bento Departments with real nested mini-products (aggregates child & sub-child categories!)
   const bentoDepartments = useMemo(() => {
     const mapped = COLORFUL_BENTO_THEMES.map((cfg) => {
       const cat = categories.find((c) => c.slug === cfg.slug);
       if (!cat) return null;
-      const catProducts = activeProducts.filter((p) => p.categorySlug === cat.slug);
+      const slugSet = getDescendantCategorySlugs(categories, cat.slug);
+      const catProducts = activeProducts.filter((p) => slugSet.has(p.categorySlug));
       return {
         ...cfg,
         cat,

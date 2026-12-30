@@ -256,6 +256,7 @@ export async function applyApprovalRequest(
         socialLinksJson: JSON.stringify(payload.socialLinks || base.socialLinks),
         invoiceConfigJson: JSON.stringify(payload.invoiceConfig || base.invoiceConfig),
         mapCoordsJson: JSON.stringify(payload.mapCoords || base.mapCoords),
+        productSettingsJson: JSON.stringify(payload.productSettings || base.productSettings),
       };
       const saved = await prisma.siteSettings.upsert({
         where: { id: "default" },

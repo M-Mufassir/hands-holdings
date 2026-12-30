@@ -30,6 +30,7 @@ import {
   getDiscountPercent,
   isNegomboCodArea,
 } from "@/lib/utils";
+import { getCategoryBreadcrumb, resolveBadgeClass } from "@/lib/category-tree";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -76,7 +77,6 @@ export default function ProductDetailPage() {
     );
   }
 
-  const category = categories.find((c) => c.slug === product.categorySlug);
   const related = products
     .filter((p) => p.id !== product.id && p.status === "active")
     .sort(
@@ -197,17 +197,17 @@ export default function ProductDetailPage() {
         <Link href="/shop" className="hover:text-[#0d1117]">
           Shop
         </Link>
-        {category && (
-          <>
+        {getCategoryBreadcrumb(categories, product.categorySlug).map((crumb) => (
+          <React.Fragment key={crumb.id}>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
-              href={`/shop?category=${category.slug}`}
+              href={`/shop?category=${crumb.slug}`}
               className="hover:text-[#0d1117]"
             >
-              {category.name}
+              {crumb.name}
             </Link>
-          </>
-        )}
+          </React.Fragment>
+        ))}
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="text-[#0d1117] font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
@@ -223,7 +223,12 @@ export default function ProductDetailPage() {
               className="h-full w-full object-contain"
             />
             {visibleBadge && (
-              <span className="absolute left-5 top-5 rounded-xl bg-[#d4181f] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow">
+              <span
+                className={`absolute left-5 top-5 rounded-xl px-3 py-1.5 text-xs font-bold uppercase tracking-wider shadow ${resolveBadgeClass(
+                  visibleBadge,
+                  siteContent.productSettings?.badges
+                )}`}
+              >
                 {visibleBadge}
               </span>
             )}
