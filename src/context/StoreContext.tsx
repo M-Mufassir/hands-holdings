@@ -1366,7 +1366,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           });
         }
         showToast(
-          `Confirmed quote saved for ${data.order?.orderNumber || "order"} — customer slip upload unlocked!`
+          `Prices saved for ${data.order?.orderNumber || "order"} — official invoice ready to share on WhatsApp!`
         );
         return { ok: true, order: data.order, invoice: data.invoice };
       } catch {

@@ -396,8 +396,8 @@ function AdminProductsContent() {
                 <strong>
                   {products.filter((p) => p.priceOnRequest).length} of {products.length}
                 </strong>{" "}
-                products set to <strong>Price on Request</strong> (customers request quote → Admin
-                sets price → slip upload).
+                products set to <strong>Price on Request</strong> (customers submit Request to Buy →
+                Admin enters prices by hand in POS Billing &amp; contacts via WhatsApp/Call).
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -800,8 +800,9 @@ function AdminProductsContent() {
                         Price on Request (Hide Fixed Price on Storefront)
                       </div>
                       <p className="text-[11px] text-amber-900/85">
-                        Enable when the exact price isn&apos;t confirmed yet — customers request a
-                        quote first, then proceed to bank slip upload after you quote them.
+                        Enable when the exact price isn&apos;t published yet — customers submit a
+                        Request to Buy, and staff enter unit prices by hand in POS Billing after
+                        contacting them via WhatsApp or call.
                       </p>
                     </div>
                     <input

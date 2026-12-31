@@ -132,11 +132,10 @@ export function CartDrawer() {
             </div>
             <div>
               <h2 className="font-display text-base font-bold text-[#0d1117]">
-                {hasQuoteItems ? "Your Price Request Cart" : "Your Shopping Cart"}
+                Your Request Cart
               </h2>
               <p className="text-xs text-slate-500">
-                {cartDetails.reduce((s, i) => s + i.quantity, 0)} items •{" "}
-                {hasQuoteItems ? "Quote → Slip Upload Flow" : "Island-Wide Delivery"}
+                {cartDetails.reduce((s, i) => s + i.quantity, 0)} items • No Upfront Payment Needed
               </p>
             </div>
           </div>
@@ -348,13 +347,13 @@ export function CartDrawer() {
         {cartDetails.length > 0 && (
           <div className="border-t border-slate-200 bg-white p-4 sm:p-5 space-y-3">
             {hasQuoteItems ? (
-              <div className="rounded-xl border border-amber-300/80 bg-amber-50/75 p-3 space-y-1 text-xs">
-                <div className="font-extrabold text-amber-950">
-                  Admin Price Quote → Online Slip Upload
+              <div className="rounded-xl border border-violet-200 bg-violet-50/75 p-3 space-y-1 text-xs">
+                <div className="font-extrabold text-violet-950">
+                  Quick Request — We Contact You Soon
                 </div>
-                <p className="text-[11px] text-amber-900/90 leading-relaxed">
-                  Submit your request with zero upfront payment. Hands Holding will confirm exact
-                  item prices &amp; send your direct slip-upload link right away.
+                <p className="text-[11px] text-violet-900/90 leading-relaxed">
+                  Submit your items with zero online payment. Our Negombo team will call or message
+                  you on WhatsApp to confirm pricing, payment &amp; send your official invoice.
                 </p>
               </div>
             ) : (
@@ -390,11 +389,9 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={() => setCartOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff2e54] via-[#d91a1a] to-[#9333ea] hover:brightness-110 px-4 py-3.5 text-sm font-bold text-white shadow-md transition"
               >
-                <span>
-                  {hasQuoteItems ? "Submit Price Request & Continue" : "Checkout & Arrange Delivery"}
-                </span>
+                <span>Proceed to Request to Buy</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <button
@@ -403,7 +400,7 @@ export function CartDrawer() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>{hasQuoteItems ? "Request Quote via WhatsApp" : "Order Cart via WhatsApp"}</span>
+                <span>Send Cart via WhatsApp</span>
               </button>
             </div>
           </div>

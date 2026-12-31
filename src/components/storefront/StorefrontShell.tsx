@@ -748,7 +748,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             <div className="mt-2 h-0.5 w-7 rounded-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-white/80 transition-all duration-300 group-hover/col:w-14" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                { label: "Track Quote / Upload Payment Slip", href: "/quote" },
+                { label: "Track Order Status", href: "/quote" },
                 { label: "AC Service, Gas Refill & Repair", href: "/services" },
                 { label: "Elevator & Lift Services", href: "/services?mode=elevators" },
                 { label: "Showroom & Product Gallery", href: "/gallery" },

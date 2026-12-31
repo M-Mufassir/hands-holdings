@@ -17,12 +17,11 @@ import {
   CheckCircle2,
   Receipt,
   UserCheck,
-  ExternalLink,
   Edit3,
   RotateCcw,
   Sparkles,
-  Copy,
   Send,
+  Plus,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
@@ -33,21 +32,17 @@ import {
   buildWhatsAppUrl,
   formatLKR,
   formatShortDate,
-  getReceiptViewerUrl,
-  isPdfReceiptUrl,
   normalizePhoneNumber,
 } from "@/lib/utils";
 
 const STATUS_TABS: { key: string; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "quotes", label: "Price Requests" },
-  { key: "verify", label: "Verify Payment Slips" },
-  { key: "quote_sent", label: "Quote Sent" },
-  { key: "pending", label: "Pending" },
+  { key: "all", label: "All Requests" },
+  { key: "quotes", label: "Needs Pricing" },
+  { key: "pending", label: "New / Pending" },
   { key: "confirmed", label: "Confirmed" },
   { key: "out_for_delivery", label: "Out for Delivery" },
-  { key: "delivered", label: "Delivered" },
-  { key: "whatsapp", label: "WhatsApp Orders" },
+  { key: "delivered", label: "Completed / Delivered" },
+  { key: "whatsapp", label: "WhatsApp Direct" },
   { key: "cancelled", label: "Cancelled" },
 ];
 
@@ -65,13 +60,11 @@ export default function AdminOrdersPage() {
     updateOrderDelivery,
     markOrderRead,
     markAllOrdersRead,
-    showToast,
   } = useStore();
 
   const [tab, setTab] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
-  const [previewReceiptUrl, setPreviewReceiptUrl] = useState<string | null>(null);
 
   const selectedOrder: Order | null = useMemo(
     () => orders.find((o) => o.id === selectedOrderId) || null,
@@ -123,11 +116,13 @@ export default function AdminOrdersPage() {
     const q = search.trim().toLowerCase();
     return orders.filter((o) => {
       if (tab === "quotes") {
-        if (o.orderStatus !== "quote_requested" && o.paymentStatus !== "awaiting_quote") {
+        if (
+          o.orderStatus !== "quote_requested" &&
+          o.paymentStatus !== "awaiting_quote" &&
+          o.totalLKR > 0
+        ) {
           return false;
         }
-      } else if (tab === "verify") {
-        if (o.paymentStatus !== "slip_uploaded") return false;
       } else if (tab === "whatsapp") {
         if (o.source !== "whatsapp") return false;
       } else if (tab !== "all" && o.orderStatus !== tab) {
@@ -228,9 +223,11 @@ export default function AdminOrdersPage() {
   };
 
   const quoteRequestsCount = orders.filter(
-    (o) => o.orderStatus === "quote_requested" || o.paymentStatus === "awaiting_quote"
+    (o) =>
+      o.orderStatus === "quote_requested" ||
+      o.paymentStatus === "awaiting_quote" ||
+      (o.totalLKR <= 0 && o.orderStatus !== "cancelled")
   ).length;
-  const slipPendingCount = orders.filter((o) => o.paymentStatus === "slip_uploaded").length;
 
   const handleSaveAndSendQuote = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -264,20 +261,27 @@ export default function AdminOrdersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Orders, Receipt Verification &amp; Delivery
+            Customer Requests &amp; POS Delivery Desk
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Verify uploaded bank/mobile transfer receipts, view Item Codes, manage Negombo &amp;
-            island-wide deliveries, and generate PAID/PENDING PDF invoices.
+            View incoming purchase requests, contact customers via Call or WhatsApp, enter prices by
+            hand, mark payment received, and share official PDF invoices.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start">
           <Link
+            href="/admin/invoices?new=1"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>New POS Bill (WhatsApp / Walk-In)</span>
+          </Link>
+          <Link
             href="/admin/invoices"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <FileText className="h-3.5 w-3.5" />
-            <span>Open Billing Studio</span>
+            <span>POS Billing</span>
           </Link>
           <button
             type="button"
@@ -317,11 +321,6 @@ export default function AdminOrdersPage() {
                     {quoteRequestsCount}
                   </span>
                 )}
-                {t.key === "verify" && slipPendingCount > 0 && (
-                  <span className="rounded-full bg-amber-400 px-1.5 py-0.2 font-mono text-[10px] font-bold text-slate-950">
-                    {slipPendingCount}
-                  </span>
-                )}
               </button>
             ))}
           </HorizontalScrollArea>
@@ -347,7 +346,7 @@ export default function AdminOrdersPage() {
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Items (Codes)</th>
                 <th className="py-3 px-4">Total</th>
-                <th className="py-3 px-4">Payment &amp; Slip</th>
+                <th className="py-3 px-4">Payment</th>
                 <th className="py-3 px-4">Fulfillment</th>
                 <th className="py-3 px-4">Delivery</th>
                 <th className="py-3 px-4 text-right">Action</th>
@@ -437,23 +436,13 @@ export default function AdminOrdersPage() {
                         )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="flex flex-col items-start gap-1">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${paymentBadge(
-                              ord.paymentStatus
-                            )}`}
-                          >
-                            {ord.paymentMethod === "BANK_TRANSFER" ? "BANK" : ord.paymentMethod} •{" "}
-                            {ord.paymentStatus === "slip_uploaded"
-                              ? "VERIFY SLIP"
-                              : ord.paymentStatus}
-                          </span>
-                          {ord.paymentReceiptUrl && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
-                              <Receipt className="h-3 w-3" /> Slip Attached
-                            </span>
-                          )}
-                        </div>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${paymentBadge(
+                            ord.paymentStatus
+                          )}`}
+                        >
+                          {ord.paymentStatus === "paid" ? "PAID (Received)" : "Not Paid Yet"}
+                        </span>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <span
@@ -497,7 +486,7 @@ export default function AdminOrdersPage() {
         </div>
       </div>
 
-      {/* Order, Payment Slip & Invoice Inspector Drawer */}
+      {/* Purchase Request, Hand Pricing & Invoice Inspector Drawer */}
       {selectedOrder && (
         <div
           className="fixed inset-0 z-[100] flex justify-end bg-black/50 backdrop-blur-[1px]"
@@ -572,14 +561,40 @@ export default function AdminOrdersPage() {
                         </span>
                       </div>
                     </div>
+                    {/* Direct 1-Click Contact Strip (Call or WhatsApp Customer) */}
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                      <a
+                        href={`tel:${selectedOrder.phone.replace(/[^\d+]/g, "")}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-emerald-400" />
+                        <span>Call Customer</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          selectedOrder.phone.replace(/[^\d]/g, "").length >= 9
+                            ? selectedOrder.phone.replace(/[^\d]/g, "").startsWith("0")
+                              ? `94${selectedOrder.phone.replace(/[^\d]/g, "").slice(1)}`
+                              : selectedOrder.phone.replace(/[^\d]/g, "")
+                            : "94722022402",
+                          `Hello ${selectedOrder.customerName}! 👋 This is Hands Holding Negombo regarding your purchase request ${selectedOrder.orderNumber}.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>WhatsApp Customer</span>
+                      </a>
+                    </div>
                   </div>
                 );
               })()}
 
-              {/* PRICE-ON-REQUEST QUOTE BUILDER & CUSTOMER SLIP LINK GENERATOR */}
+              {/* QUICK HAND-ENTERED PRICING & BILLING CARD */}
               {(selectedOrder.isPriceRequest ||
+                selectedOrder.totalLKR <= 0 ||
                 selectedOrder.orderStatus === "quote_requested" ||
-                selectedOrder.orderStatus === "quote_sent" ||
                 selectedOrder.paymentStatus === "awaiting_quote") && (
                 <form
                   onSubmit={handleSaveAndSendQuote}
@@ -588,26 +603,17 @@ export default function AdminOrdersPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 font-display text-sm font-extrabold text-amber-950">
                       <Sparkles className="h-4 w-4 text-[#d4181f]" />
-                      <span>
-                        {selectedOrder.paymentStatus === "awaiting_quote"
-                          ? "Set Official Prices & Unlock Customer Slip Upload"
-                          : "Confirmed Quote & Customer Slip Upload Link"}
-                      </span>
+                      <span>Enter Item Prices by Hand &amp; Finalize Bill</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const link = `${
-                          typeof window !== "undefined" ? window.location.origin : "https://handsholding.lk"
-                        }/quote/${selectedOrder.orderNumber}`;
-                        navigator.clipboard?.writeText(link);
-                        showToast("Customer Quote & Slip Upload link copied!");
-                      }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[10.5px] font-bold text-slate-700 cursor-pointer"
-                    >
-                      <Copy className="h-3 w-3" />
-                      <span>Copy Customer Link</span>
-                    </button>
+                    {selectedOrder.invoiceId && (
+                      <Link
+                        href={`/admin/invoices?edit=${selectedOrder.invoiceId}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[10.5px] font-bold text-slate-700"
+                      >
+                        <Edit3 className="h-3 w-3" />
+                        <span>Full POS Editor</span>
+                      </Link>
+                    )}
                   </div>
 
                   {/* Per-Item Unit Price Inputs */}
@@ -716,21 +722,17 @@ export default function AdminOrdersPage() {
                           >
                             <Send className="h-3.5 w-3.5" />
                             <span>
-                              {savingQuote
-                                ? "Saving Quote..."
-                                : selectedOrder.paymentStatus === "awaiting_quote"
-                                ? "Confirm Quote & Unlock Slip Upload"
-                                : "Update Confirmed Quote"}
+                              {savingQuote ? "Saving Prices..." : "Save Prices & Update Invoice"}
                             </span>
                           </button>
 
-                          {selectedOrder.paymentStatus !== "awaiting_quote" && (
+                          {selectedOrder.totalLKR > 0 && (
                             <a
                               href={buildWhatsAppUrl(
                                 selectedOrder.phone.replace(/[^\d]/g, "").length >= 9
-                                  ? selectedOrder.phone.startsWith("0")
-                                    ? `94${selectedOrder.phone.slice(1)}`
-                                    : selectedOrder.phone
+                                  ? selectedOrder.phone.replace(/[^\d]/g, "").startsWith("0")
+                                    ? `94${selectedOrder.phone.replace(/[^\d]/g, "").slice(1)}`
+                                    : selectedOrder.phone.replace(/[^\d]/g, "")
                                   : "94722022402",
                                 buildConfirmedQuoteWhatsAppMessage(
                                   selectedOrder,
@@ -745,7 +747,7 @@ export default function AdminOrdersPage() {
                               className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
                             >
                               <MessageCircle className="h-3.5 w-3.5" />
-                              <span>WhatsApp Quote + Slip Link</span>
+                              <span>Share Invoice on WhatsApp</span>
                             </a>
                           )}
                         </div>
@@ -755,141 +757,70 @@ export default function AdminOrdersPage() {
                 </form>
               )}
 
-              {/* Payment Receipt Verification Panel */}
+              {/* Simple Payment Received Toggle & Official Invoice Actions */}
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="font-bold text-[#1a1a1a] text-sm flex items-center gap-1.5">
                     <Receipt className="h-4 w-4 text-[#d4181f]" />
-                    <span>Payment Verification &amp; Invoice</span>
+                    <span>Payment Received &amp; Invoice</span>
                   </div>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${paymentBadge(
                       selectedOrder.paymentStatus
                     )}`}
                   >
-                    {selectedOrder.paymentStatus === "slip_uploaded"
-                      ? "Pending Verification"
-                      : selectedOrder.paymentStatus}
+                    {selectedOrder.paymentStatus === "paid" ? "PAID (Received)" : "Not Paid Yet"}
                   </span>
                 </div>
 
-                {/* Uploaded Receipt Thumbnail / Preview (ACL-Proof Signed Viewer) */}
-                {selectedOrder.paymentReceiptUrl ? (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {isPdfReceiptUrl(selectedOrder.paymentReceiptUrl) ? (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#d4181f]">
-                          <FileText className="h-6 w-6" />
-                        </div>
-                      ) : (
-                        <img
-                          src={getReceiptViewerUrl(selectedOrder.paymentReceiptUrl)}
-                          alt="Customer payment slip"
-                          onClick={() =>
-                            setPreviewReceiptUrl(
-                              getReceiptViewerUrl(selectedOrder.paymentReceiptUrl)
-                            )
-                          }
-                          className="h-14 w-14 shrink-0 rounded-lg object-cover border border-amber-300 bg-white cursor-zoom-in"
-                        />
-                      )}
-                      <div className="min-w-0 text-xs">
-                        <div className="font-bold text-[#1a1a1a]">
-                          Customer Transfer Slip Attached
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const viewerUrl = getReceiptViewerUrl(selectedOrder.paymentReceiptUrl);
-                            if (isPdfReceiptUrl(selectedOrder.paymentReceiptUrl)) {
-                              window.open(viewerUrl, "_blank", "noopener,noreferrer");
-                            } else {
-                              setPreviewReceiptUrl(viewerUrl);
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#d4181f] hover:underline cursor-pointer mt-0.5"
-                        >
-                          <ExternalLink className="h-3 w-3" />
-                          <span>
-                            {isPdfReceiptUrl(selectedOrder.paymentReceiptUrl)
-                              ? "Open PDF Receipt"
-                              : "Inspect Full Receipt"}
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                {/* Simple 2-Button Payment Received Switch */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleConfirmedPaymentChange(selectedOrder, "paid")}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+                      selectedOrder.paymentStatus === "paid"
+                        ? "border-emerald-600 bg-emerald-600 text-white shadow-sm"
+                        : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                    }`}
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    <span>Payment Received</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleConfirmedPaymentChange(selectedOrder, "pending")}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+                      selectedOrder.paymentStatus !== "paid"
+                        ? "border-amber-500 bg-amber-50 text-amber-950"
+                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Not Paid Yet</span>
+                  </button>
+                </div>
 
-                    {selectedOrder.paymentStatus !== "paid" ? (
-                      <button
-                        type="button"
-                        onClick={() => handleConfirmedPaymentChange(selectedOrder, "paid")}
-                        className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white shadow-xs cursor-pointer"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>Verify &amp; Mark PAID</span>
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleConfirmedPaymentChange(selectedOrder, "pending")}
-                        className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 cursor-pointer"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                        <span>Mark Unpaid</span>
-                      </button>
-                    )}
-                  </div>
-                ) : (
-                  <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600">
-                    No receipt uploaded on website yet (customer may send slip via WhatsApp 072 202
-                    2402 or pay cash on Negombo COD).
-                  </div>
-                )}
-
-                {/* Status Selectors */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
-                      Fulfillment Stage
-                    </label>
-                    <select
-                      value={selectedOrder.orderStatus}
-                      onChange={(e) =>
-                        updateOrderStatus(selectedOrder.id, e.target.value as OrderStatus)
-                      }
-                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
-                    >
-                      <option value="quote_requested">Price Requested</option>
-                      <option value="quote_sent">Quote Sent (Awaiting Pay)</option>
-                      <option value="pending">Pending Review</option>
-                      <option value="confirmed">Confirmed</option>
-                      <option value="packed">Packed &amp; Ready</option>
-                      <option value="out_for_delivery">Out for Delivery</option>
-                      <option value="delivered">Delivered / Picked Up</option>
-                      <option value="cancelled">Cancelled</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
-                      Payment Status ({selectedOrder.paymentMethod})
-                    </label>
-                    <select
-                      value={selectedOrder.paymentStatus}
-                      onChange={(e) =>
-                        handleConfirmedPaymentChange(
-                          selectedOrder,
-                          e.target.value as PaymentStatus
-                        )
-                      }
-                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
-                    >
-                      <option value="awaiting_quote">Awaiting Admin Quote</option>
-                      <option value="pending">Payment Pending</option>
-                      <option value="slip_uploaded">Slip Uploaded (Verify)</option>
-                      <option value="partial">Partially Paid</option>
-                      <option value="paid">PAID &amp; Verified</option>
-                    </select>
-                  </div>
+                {/* Fulfillment Stage Selector */}
+                <div>
+                  <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    Fulfillment Stage
+                  </label>
+                  <select
+                    value={selectedOrder.orderStatus}
+                    onChange={(e) =>
+                      updateOrderStatus(selectedOrder.id, e.target.value as OrderStatus)
+                    }
+                    className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
+                  >
+                    <option value="quote_requested">Needs Pricing</option>
+                    <option value="pending">Pending Review</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="packed">Packed &amp; Ready</option>
+                    <option value="out_for_delivery">Out for Delivery</option>
+                    <option value="delivered">Delivered / Picked Up</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
                 </div>
 
                 {/* Invoice PDF & Studio Actions */}
@@ -910,7 +841,7 @@ export default function AdminOrdersPage() {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[#1a1a1a] bg-white hover:bg-[#1a1a1a] hover:text-white px-3.5 py-2 text-xs font-bold text-[#1a1a1a] transition"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
-                      <span>Edit Products / Discount in Billing Studio</span>
+                      <span>Edit Bill &amp; Prices in POS</span>
                     </Link>
                   </div>
                 )}
@@ -1081,36 +1012,6 @@ export default function AdminOrdersPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Fullscreen Payment Receipt Lightbox */}
-      {previewReceiptUrl && (
-        <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
-          onClick={() => setPreviewReceiptUrl(null)}
-        >
-          <div
-            className="relative max-w-2xl w-full rounded-2xl bg-white p-3 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 px-2">
-              <span className="text-xs font-bold text-[#1a1a1a]">
-                Uploaded Bank / Mobile Payment Slip
-              </span>
-              <button
-                onClick={() => setPreviewReceiptUrl(null)}
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <img
-              src={previewReceiptUrl}
-              alt="Payment receipt"
-              className="max-h-[78vh] w-full object-contain rounded-xl bg-slate-50"
-            />
           </div>
         </div>
       )}

@@ -129,7 +129,7 @@ export function buildProductWhatsAppMessage(
     }`,
     ``,
     onRequest
-      ? `Please share the confirmed price so I can proceed with payment/slip upload. Thank you!`
+      ? `Please let me know the price and availability so we can arrange the order. Thank you!`
       : `Please confirm availability and delivery schedule. Thank you!`,
   ]
     .filter(Boolean)
@@ -187,12 +187,10 @@ export function buildOrderWhatsAppMessage(
     })
     .join("\n");
 
-  const quotePortalLink = originUrl ? `${originUrl}/quote/${order.orderNumber}` : "";
-
   if (awaitingQuote) {
     return [
       `Hello Hands Holding! 📋`,
-      `Price Quote Request: *${order.orderNumber}*`,
+      `Purchase Request: *${order.orderNumber}*`,
       ``,
       `👤 *Customer:* ${order.customerName}`,
       `📞 *Mobile:* ${order.phone}`,
@@ -206,33 +204,24 @@ export function buildOrderWhatsAppMessage(
       `*Requested Items:*`,
       itemLines,
       ``,
-      `Please confirm the item prices & delivery charge so I can upload my payment slip and complete the order.`,
-      quotePortalLink ? `🔗 *Quote & Slip Upload Link:* ${quotePortalLink}` : "",
+      `Please let me know the availability, total pricing & delivery details. Thank you!`,
     ]
       .filter(Boolean)
       .join("\n");
   }
 
   const statusLabel =
-    order.paymentStatus === "paid"
-      ? "PAID"
-      : order.paymentStatus === "slip_uploaded"
-      ? "PAYMENT PENDING VERIFICATION (Receipt Uploaded)"
-      : "PAYMENT PENDING";
-
-  const receiptLink = order.paymentReceiptUrl
-    ? getReceiptViewerUrl(order.paymentReceiptUrl, { originUrl })
-    : "";
+    order.paymentStatus === "paid" ? "PAID" : "ORDER REQUEST RECEIVED";
 
   const invoicePdfLink =
-    order.invoiceId && originUrl
+    order.invoiceId && originUrl && order.totalLKR > 0
       ? `${originUrl}/api/invoices/${order.invoiceId}/pdf`
       : "";
 
   return [
     `Hello Hands Holding! 🛍️`,
-    `New Order: *${order.orderNumber}*`,
-    order.invoiceNumber ? `🧾 *Invoice Ref:* ${order.invoiceNumber} (*${statusLabel}*)` : `📌 *Status:* ${statusLabel}`,
+    `New Purchase Request: *${order.orderNumber}*`,
+    order.invoiceNumber ? `🧾 *Invoice Ref:* ${order.invoiceNumber} (*${statusLabel}*)` : "",
     ``,
     `👤 *Customer:* ${order.customerName}`,
     `📞 *Mobile:* ${order.phone}`,
@@ -242,36 +231,14 @@ export function buildOrderWhatsAppMessage(
         : `Delivery to ${order.address}, ${order.city} (${order.district})`
     }`,
     order.deliveryDate ? `📅 *Preferred Date:* ${order.deliveryDate}` : "",
-    `💳 *Payment Method:* ${
-      order.paymentMethod === "BANK_TRANSFER"
-        ? "Online Bank / Mobile Transfer"
-        : order.paymentMethod === "COD"
-        ? "Cash on Delivery (Negombo Area)"
-        : order.paymentMethod
-    }`,
     ``,
-    `*Ordered Items:*`,
+    `*Requested Items:*`,
     itemLines,
     ``,
-    `Subtotal: ${formatLKR(order.subtotalLKR)}`,
-    order.discountLKR > 0
-      ? `Discount${order.promoCode ? ` (${order.promoCode})` : ""}: -${formatLKR(order.discountLKR)}`
-      : "",
-    `Delivery Charge: ${
-      order.deliveryMethod === "pickup"
-        ? "Rs. 0 (Showroom Pickup)"
-        : order.deliveryFeeLKR === 0
-        ? "FREE"
-        : formatLKR(order.deliveryFeeLKR)
-    }`,
-    `✅ *Grand Total: ${formatLKR(order.totalLKR)}*`,
+    order.totalLKR > 0 ? `✅ *Estimated Total: ${formatLKR(order.totalLKR)}*` : "",
+    invoicePdfLink ? `📄 *Invoice PDF:* ${invoicePdfLink}` : "",
     ``,
-    receiptLink ? `📎 *Payment Receipt Uploaded:* ${receiptLink}` : "",
-    invoicePdfLink ? `📄 *Invoice PDF (${statusLabel}):* ${invoicePdfLink}` : "",
-    quotePortalLink ? `🔗 *Order / Slip Portal:* ${quotePortalLink}` : "",
-    order.paymentMethod === "BANK_TRANSFER" && !receiptLink
-      ? `📎 *Note:* I will attach my bank/mobile transfer receipt right here for verification.`
-      : "",
+    `Please confirm availability & delivery details. Thank you!`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -279,9 +246,10 @@ export function buildOrderWhatsAppMessage(
 
 export function buildConfirmedQuoteWhatsAppMessage(
   order: Order,
-  bankDetails: { bankName: string; branch: string; accountName: string; accountNumber: string },
+  _bankDetails: { bankName: string; branch: string; accountName: string; accountNumber: string },
   originUrl?: string
 ): string {
+  void _bankDetails;
   const itemLines = order.items
     .map((item, idx) => {
       const codeTag = item.itemCode ? `Code: ${item.itemCode}` : item.sku;
@@ -291,16 +259,15 @@ export function buildConfirmedQuoteWhatsAppMessage(
     })
     .join("\n");
 
-  const quotePortalLink = originUrl ? `${originUrl}/quote/${order.orderNumber}` : "";
   const pdfLink =
     order.invoiceId && originUrl ? `${originUrl}/api/invoices/${order.invoiceId}/pdf` : "";
 
   return [
     `Hello ${order.customerName}! 👋`,
-    `*HANDS HOLDING — CONFIRMED PRICE QUOTATION*`,
+    `*HANDS HOLDING — OFFICIAL BILL / INVOICE*`,
     `🔖 *Ref:* ${order.orderNumber}${order.invoiceNumber ? ` | *Invoice:* ${order.invoiceNumber}` : ""}`,
     ``,
-    `*Confirmed Prices:*`,
+    `*Items & Confirmed Prices:*`,
     itemLines,
     ``,
     `Subtotal: ${formatLKR(order.subtotalLKR)}`,
@@ -308,17 +275,10 @@ export function buildConfirmedQuoteWhatsAppMessage(
     `Delivery Charge: ${
       order.deliveryMethod === "pickup" ? "Rs. 0 (Showroom Pickup)" : formatLKR(order.deliveryFeeLKR)
     }`,
-    `💰 *Total Payable: ${formatLKR(order.totalLKR)}*`,
+    `💰 *Net Total: ${formatLKR(order.totalLKR)}*`,
+    `📌 *Payment Status:* ${order.paymentStatus === "paid" ? "PAYMENT RECEIVED (PAID)" : "PAYMENT PENDING"}`,
     ``,
-    `🏦 *Bank Transfer Details:*`,
-    `${bankDetails.bankName} (${bankDetails.branch})`,
-    `Account Name: ${bankDetails.accountName}`,
-    `Account No: ${bankDetails.accountNumber}`,
-    ``,
-    quotePortalLink
-      ? `📤 *Proceed & Upload Payment Slip Online:*\n${quotePortalLink}`
-      : "",
-    pdfLink ? `📄 *Download Official Quotation PDF:*\n${pdfLink}` : "",
+    pdfLink ? `📄 *Download Official Invoice PDF:*\n${pdfLink}` : "",
     ``,
     `Thank you for choosing Hands Holding Negombo!`,
   ]

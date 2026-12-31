@@ -923,7 +923,7 @@ function AdminSettingsInner() {
           <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a] border-b border-slate-100 pb-3">
               <Building className="h-4 w-4 text-indigo-600" />
-              <span>Bank Transfer Account (Shown at Checkout &amp; Quote Slip Upload Portal)</span>
+              <span>Bank Transfer Account (Shown on Official Invoices &amp; Reference)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>

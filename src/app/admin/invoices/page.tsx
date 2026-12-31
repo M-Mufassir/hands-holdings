@@ -16,11 +16,9 @@ import {
   UserPlus,
   Percent,
   Banknote,
-  Receipt,
   Save,
   PackagePlus,
   Sparkles,
-  ExternalLink,
   Loader2,
   Lock,
   RotateCcw,
@@ -38,8 +36,6 @@ import {
   buildWhatsAppUrl,
   formatLKR,
   formatShortDate,
-  getReceiptViewerUrl,
-  isPdfReceiptUrl,
 } from "@/lib/utils";
 
 const BLANK_INVOICE: InvoiceMutationInput = {
@@ -49,7 +45,7 @@ const BLANK_INVOICE: InvoiceMutationInput = {
   customerAddress: "",
   district: "Negombo / Gampaha",
   deliveryMethod: "delivery",
-  paymentMethod: "BANK_TRANSFER",
+  paymentMethod: "COD",
   paymentStatus: "pending",
   paymentReceiptUrl: "",
   discountType: "fixed",
@@ -87,10 +83,9 @@ function AdminInvoicesContent() {
     requestInvoicePriceOverride,
     deleteInvoice,
     lookupCustomerByPhone,
-    uploadPaymentReceipt,
   } = useStore();
 
-  const [tab, setTab] = useState<"all" | "verify" | "pending" | "paid">("all");
+  const [tab, setTab] = useState<"all" | "pending" | "paid">("all");
   const [search, setSearch] = useState("");
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -98,7 +93,6 @@ function AdminInvoicesContent() {
   const [initialPaymentStatus, setInitialPaymentStatus] = useState<PaymentStatus>("pending");
   const [form, setForm] = useState<InvoiceMutationInput>(BLANK_INVOICE);
   const [saving, setSaving] = useState(false);
-  const [uploadingSlip, setUploadingSlip] = useState(false);
 
   // Price override approval modal
   const [overrideModal, setOverrideModal] = useState<PriceOverrideModalState | null>(null);
@@ -262,14 +256,16 @@ function AdminInvoicesContent() {
         };
         return { ...prev, items: next };
       }
+      const qty = Math.max(1, Number(customItem.quantity) || 1);
+      const initialUnit = Boolean(p.priceOnRequest) || p.priceLKR <= 0 ? 0 : p.priceLKR;
       const newItem: InvoiceItem = {
         productId: p.id,
         itemCode: p.itemCode || "",
         sku: p.sku,
         name: p.name,
-        quantity: Math.max(1, Number(customItem.quantity) || 1),
-        unitPriceLKR: p.priceLKR,
-        totalLKR: p.priceLKR * Math.max(1, Number(customItem.quantity) || 1),
+        quantity: qty,
+        unitPriceLKR: initialUnit,
+        totalLKR: initialUnit * qty,
       };
       return { ...prev, items: [...prev.items, newItem] };
     });
@@ -454,24 +450,24 @@ function AdminInvoicesContent() {
     // Require confirmation when switching status to PAID or reverting PAID -> Unpaid!
     if (editingId && initialPaymentStatus !== "paid" && form.paymentStatus === "paid") {
       const ok = await confirm({
-        title: `Confirm Mark ${editingNumber} as PAID?`,
-        description: `Have you verified the bank/mobile transfer receipt or cash payment of ${formatLKR(
+        title: `Confirm Payment Received for ${editingNumber}?`,
+        description: `Mark ${formatLKR(
           liveGrandTotal
-        )}? This will stamp the PDF invoice as PAID and sync the linked order.`,
-        confirmLabel: "Yes, Mark as PAID",
+        )} as PAID? The official PDF invoice and linked customer request will be stamped PAID.`,
+        confirmLabel: "Yes, Payment Received",
         variant: "success",
       });
       if (!ok.confirmed) return;
     } else if (editingId && initialPaymentStatus === "paid" && form.paymentStatus !== "paid") {
       const res = await confirm({
-        title: `Revert ${editingNumber} to Unpaid / Pending?`,
+        title: `Revert ${editingNumber} to Not Paid Yet?`,
         description:
-          "Changing a PAID invoice back to unpaid requires an audit reason. This note will be recorded in the invoice history.",
+          "Changing a PAID bill back to unpaid requires a brief reason for your records.",
         confirmLabel: "Confirm Mark Unpaid",
         variant: "warning",
         requireReason: true,
         reasonLabel: "Reason for Marking Unpaid *",
-        reasonPlaceholder: "e.g. Transfer reversed / wrong slip uploaded / cheque bounced...",
+        reasonPlaceholder: "e.g. Payment reversed / marked paid by mistake / refunded...",
       });
       if (!res.confirmed) return;
       unpaidReason = res.reason;
@@ -517,7 +513,7 @@ function AdminInvoicesContent() {
       variant: "warning",
       requireReason: true,
       reasonLabel: "Mandatory Reason *",
-      reasonPlaceholder: "e.g. Payment slip failed verification / marked paid by mistake / refunded...",
+      reasonPlaceholder: "e.g. Payment not received yet / marked paid by mistake / refunded...",
     });
     if (!res.confirmed) return;
     await updateInvoice(inv.id, {
@@ -539,28 +535,10 @@ function AdminInvoicesContent() {
     await deleteInvoice(inv.id);
   };
 
-  const handleUploadSlip = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingSlip(true);
-    const uploaded = await uploadPaymentReceipt(file);
-    setUploadingSlip(false);
-    if (uploaded?.url) {
-      setForm((prev) => ({
-        ...prev,
-        paymentReceiptUrl: uploaded.url,
-        paymentStatus: prev.paymentStatus === "pending" ? "slip_uploaded" : prev.paymentStatus,
-      }));
-    }
-    e.target.value = "";
-  };
-
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return invoices.filter((inv) => {
-      if (tab === "verify" && inv.paymentStatus !== "slip_uploaded") return false;
-      if (tab === "pending" && inv.paymentStatus !== "pending" && inv.paymentStatus !== "partial")
-        return false;
+      if (tab === "pending" && inv.paymentStatus === "paid") return false;
       if (tab === "paid" && inv.paymentStatus !== "paid") return false;
       if (
         q &&
@@ -585,15 +563,13 @@ function AdminInvoicesContent() {
     const pendingTotal = invoices
       .filter((i) => i.paymentStatus !== "paid")
       .reduce((s, i) => s + i.totalLKR, 0);
-    const verifyCount = invoices.filter((i) => i.paymentStatus === "slip_uploaded").length;
-    return { paidTotal, pendingTotal, verifyCount, count: invoices.length };
+    const unpaidCount = invoices.filter((i) => i.paymentStatus !== "paid").length;
+    return { paidTotal, pendingTotal, unpaidCount, count: invoices.length };
   }, [invoices]);
 
   const badgeStyle = (st: PaymentStatus) => {
     if (st === "paid") return "bg-emerald-100 text-emerald-800 border-emerald-200";
-    if (st === "slip_uploaded") return "bg-amber-100 text-amber-900 border-amber-300";
-    if (st === "partial") return "bg-blue-100 text-blue-800 border-blue-200";
-    return "bg-red-50 text-[#b91c1c] border-red-200";
+    return "bg-amber-50 text-amber-900 border-amber-300";
   };
 
   return (
@@ -602,11 +578,11 @@ function AdminInvoicesContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Invoices &amp; Billing Studio
+            POS Billing, Inventory &amp; Invoices
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
-            Edit order invoices, auto-pick catalog items by Item Code, request Super Admin price
-            overrides, verify receipts, and export PAID / PENDING PDFs.
+            Enter hand-typed prices on unpriced items, create quick POS bills for direct WhatsApp or
+            walk-in sales (auto-deducts stock), mark Payment Received, and share PDF invoices.
           </p>
         </div>
         <button
@@ -615,32 +591,34 @@ function AdminInvoicesContent() {
           className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-4 py-2.5 text-xs font-bold text-white shadow-sm cursor-pointer self-start"
         >
           <Plus className="h-4 w-4" />
-          <span>Create New Invoice</span>
+          <span>New POS Bill (WhatsApp / Walk-In)</span>
         </button>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-[#616161]">Total Invoices</div>
+          <div className="text-[11px] font-bold uppercase text-[#616161]">Total POS Bills</div>
           <div className="mt-1 font-mono text-2xl font-extrabold text-[#1a1a1a]">{stats.count}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-emerald-800">Collected (PAID)</div>
+          <div className="text-[11px] font-bold uppercase text-emerald-800">
+            Payment Received (PAID)
+          </div>
           <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-900">
             {formatLKR(stats.paidTotal)}
           </div>
         </div>
         <div className="rounded-xl border border-red-200 bg-red-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-[#b91c1c]">Pending Collection</div>
+          <div className="text-[11px] font-bold uppercase text-[#b91c1c]">Not Paid Yet</div>
           <div className="mt-1 font-mono text-2xl font-extrabold text-[#b91c1c]">
             {formatLKR(stats.pendingTotal)}
           </div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-amber-900">Slips to Verify</div>
+          <div className="text-[11px] font-bold uppercase text-amber-900">Open Unpaid Bills</div>
           <div className="mt-1 font-mono text-2xl font-extrabold text-amber-900">
-            {stats.verifyCount}
+            {stats.unpaidCount}
           </div>
         </div>
       </div>
@@ -650,10 +628,9 @@ function AdminInvoicesContent() {
         <div className="border-b border-[#ebebeb] p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1">
             {[
-              { k: "all" as const, l: `All (${invoices.length})` },
-              { k: "verify" as const, l: `Verify Slips (${stats.verifyCount})` },
-              { k: "pending" as const, l: "Payment Pending" },
-              { k: "paid" as const, l: "Paid Invoices" },
+              { k: "all" as const, l: `All Bills (${invoices.length})` },
+              { k: "pending" as const, l: `Not Paid Yet (${stats.unpaidCount})` },
+              { k: "paid" as const, l: `Payment Received (${invoices.length - stats.unpaidCount})` },
             ].map((t) => (
               <button
                 key={t.k}
@@ -746,31 +723,13 @@ function AdminInvoicesContent() {
                       {formatLKR(inv.totalLKR)}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <div className="flex flex-col items-start gap-1">
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeStyle(
-                            inv.paymentStatus
-                          )}`}
-                        >
-                          {inv.paymentStatus === "slip_uploaded"
-                            ? "VERIFY SLIP"
-                            : inv.paymentStatus === "paid"
-                            ? "PAID"
-                            : inv.paymentStatus === "partial"
-                            ? "PARTIAL"
-                            : "PENDING"}
-                        </span>
-                        {inv.paymentReceiptUrl && (
-                          <a
-                            href={getReceiptViewerUrl(inv.paymentReceiptUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 hover:underline"
-                          >
-                            <Receipt className="h-3 w-3" /> View Slip
-                          </a>
-                        )}
-                      </div>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeStyle(
+                          inv.paymentStatus
+                        )}`}
+                      >
+                        {inv.paymentStatus === "paid" ? "PAID (Received)" : "Not Paid Yet"}
+                      </span>
                     </td>
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
@@ -811,6 +770,24 @@ function AdminInvoicesContent() {
                           <Download className="h-3.5 w-3.5" />
                           <span>PDF</span>
                         </a>
+                        {inv.customerPhone && (
+                          <a
+                            href={buildWhatsAppUrl(
+                              inv.customerPhone,
+                              buildInvoiceWhatsAppMessage(
+                                inv,
+                                typeof window !== "undefined" ? window.location.origin : ""
+                              )
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Share Invoice Summary on Customer WhatsApp"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-2.5 py-1.5 text-[11px] font-bold text-white"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            <span className="hidden xl:inline">WhatsApp</span>
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDeleteInvoice(inv)}
@@ -855,11 +832,11 @@ function AdminInvoicesContent() {
                 </div>
                 <div>
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-[#1a1a1a]">
-                    {editingId ? `Edit Invoice ${editingNumber}` : "Create New Customer Invoice"}
+                    {editingId ? `Edit POS Bill ${editingNumber}` : "New POS Bill (WhatsApp / Walk-In)"}
                   </h2>
                   <p className="text-[11px] text-[#616161]">
-                    Auto-fetch catalog products by Item Code • Official prices are locked (override
-                    requires Super Admin approval).
+                    Pick products by Item Code, type unit prices by hand for unpriced items, mark
+                    Payment Received &amp; share PDF invoice.
                   </p>
                 </div>
               </div>
@@ -1097,13 +1074,18 @@ function AdminInvoicesContent() {
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-slate-500">
-                                    Stock: {p.stock} • {p.brand} • Official Price Locked
+                                    Stock: {p.stock} • {p.brand} •{" "}
+                                    {p.priceOnRequest || p.priceLKR <= 0
+                                      ? "Enter Price by Hand"
+                                      : "Catalog Price"}
                                   </div>
                                 </div>
                               </div>
                               <div className="flex items-center gap-2 shrink-0">
                                 <span className="font-mono text-xs font-bold text-[#1a1a1a]">
-                                  {formatLKR(p.priceLKR)}
+                                  {p.priceOnRequest || p.priceLKR <= 0
+                                    ? "Enter Price"
+                                    : formatLKR(p.priceLKR)}
                                 </span>
                                 <PackagePlus className="h-4 w-4 text-emerald-600" />
                               </div>
@@ -1214,23 +1196,13 @@ function AdminInvoicesContent() {
                     </div>
                   )}
 
-                  {/* Price Lock Policy Strip */}
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                    <Lock className="h-3.5 w-3.5 text-[#d4181f] shrink-0" />
+                  {/* POS Pricing Info Strip */}
+                  <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-900">
+                    <Sparkles className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                     <span>
-                      {isSuperAdmin ? (
-                        <>
-                          <strong>Super Admin Mode:</strong> Catalog prices are protected by
-                          default. Click <strong>Override</strong> on any row to cut the actual
-                          price and print a new approved price.
-                        </>
-                      ) : (
-                        <>
-                          <strong>Price Protection Active:</strong> Catalog product prices are
-                          locked and cannot be typed manually. Click{" "}
-                          <strong>Req. Override</strong> on a row to request Super Admin approval.
-                        </>
-                      )}
+                      <strong>POS Hand Pricing Ready:</strong> For any product without a fixed
+                      published price (<em>Price on Request</em>), simply type the agreed unit price
+                      by hand directly below (or use the Tablet Touch Pad).
                     </span>
                   </div>
 
@@ -1251,13 +1223,20 @@ function AdminInvoicesContent() {
                         {form.items.length === 0 ? (
                           <tr>
                             <td colSpan={6} className="py-8 text-center text-slate-400">
-                              Search an Item Code above (e.g. 01209) to auto-add with official
-                              pricing.
+                              Search an Item Code above (e.g. 01209) or add a custom item to start
+                              this POS bill.
                             </td>
                           </tr>
                         ) : (
                           form.items.map((item, idx) => {
                             const isCatalogItem = Boolean(item.productId);
+                            const catProd = item.productId
+                              ? products.find((p) => p.id === item.productId)
+                              : undefined;
+                            const allowDirectHandPrice =
+                              !isCatalogItem ||
+                              Boolean(catProd?.priceOnRequest) ||
+                              (catProd?.priceLKR ?? 0) <= 0;
                             const hasOverride = Boolean(
                               item.originalPriceLKR &&
                                 item.originalPriceLKR > 0 &&
@@ -1309,7 +1288,31 @@ function AdminInvoicesContent() {
                                   />
                                 </td>
                                 <td className="p-2 text-right">
-                                  {isCatalogItem ? (
+                                  {allowDirectHandPrice ? (
+                                    <div className="flex flex-col items-end gap-0.5">
+                                      <input
+                                        type="number"
+                                        min={0}
+                                        value={item.unitPriceLKR}
+                                        onChange={(e) =>
+                                          updateItemField(idx, {
+                                            unitPriceLKR: Number(e.target.value),
+                                          })
+                                        }
+                                        placeholder="Enter Rs."
+                                        className={`w-full rounded border px-2 py-1 text-right font-mono text-xs font-bold focus:outline-none ${
+                                          item.unitPriceLKR <= 0
+                                            ? "border-amber-400 bg-amber-50/80 text-amber-950 focus:border-[#d4181f]"
+                                            : "border-emerald-300 bg-white text-[#1a1a1a] focus:border-[#1a1a1a]"
+                                        }`}
+                                      />
+                                      {item.unitPriceLKR <= 0 && (
+                                        <span className="text-[9.5px] font-bold text-amber-700">
+                                          Type price by hand
+                                        </span>
+                                      )}
+                                    </div>
+                                  ) : (
                                     <div className="flex flex-col items-end gap-1">
                                       <div className="flex items-center gap-1.5 font-mono">
                                         {hasOverride && item.originalPriceLKR && (
@@ -1347,18 +1350,6 @@ function AdminInvoicesContent() {
                                         )}
                                       </button>
                                     </div>
-                                  ) : (
-                                    <input
-                                      type="number"
-                                      min={0}
-                                      value={item.unitPriceLKR}
-                                      onChange={(e) =>
-                                        updateItemField(idx, {
-                                          unitPriceLKR: Number(e.target.value),
-                                        })
-                                      }
-                                      className="w-full rounded border border-slate-200 px-2 py-1 text-right font-mono text-xs"
-                                    />
                                   )}
                                 </td>
                                 <td className="p-2 text-right font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
@@ -1383,30 +1374,40 @@ function AdminInvoicesContent() {
                 </div>
               </div>
 
-              {/* RIGHT 4 COLS: Payment Status, Receipt, Discounts, Totals & Save */}
+              {/* RIGHT 4 COLS: Payment Status, Discounts, Totals & Save */}
               <div className="lg:col-span-4 space-y-4">
-                {/* Payment & Fulfillment Controls */}
+                {/* Simple Payment Received & Fulfillment Controls */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#616161]">
-                    Payment Status &amp; Receipt
+                    Payment Received &amp; Fulfillment
                   </div>
 
-                  <div>
-                    <label className="text-[11px] font-bold text-[#303030]">
-                      Invoice Payment Stamp
-                    </label>
-                    <select
-                      value={form.paymentStatus}
-                      onChange={(e) =>
-                        setForm({ ...form, paymentStatus: e.target.value as PaymentStatus })
-                      }
-                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
+                  {/* Simple 2-Button Payment Status Toggle */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, paymentStatus: "paid" })}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border-2 px-2.5 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+                        form.paymentStatus === "paid"
+                          ? "border-emerald-600 bg-emerald-600 text-white shadow-sm"
+                          : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                      }`}
                     >
-                      <option value="pending">PAYMENT PENDING</option>
-                      <option value="slip_uploaded">PENDING VERIFICATION (Slip Uploaded)</option>
-                      <option value="partial">PARTIALLY PAID</option>
-                      <option value="paid">PAID &amp; VERIFIED</option>
-                    </select>
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      <span>Payment Received</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, paymentStatus: "pending" })}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border-2 px-2.5 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+                        form.paymentStatus !== "paid"
+                          ? "border-amber-500 bg-amber-50 text-amber-950"
+                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      }`}
+                    >
+                      <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                      <span>Not Paid Yet</span>
+                    </button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
@@ -1419,8 +1420,8 @@ function AdminInvoicesContent() {
                         }
                         className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs font-semibold"
                       >
-                        <option value="BANK_TRANSFER">Bank / Mobile</option>
                         <option value="COD">Cash / COD</option>
+                        <option value="BANK_TRANSFER">Bank / Mobile Transfer</option>
                       </select>
                     </div>
                     <div>
@@ -1444,54 +1445,6 @@ function AdminInvoicesContent() {
                         <option value="pickup">Negombo Pickup</option>
                       </select>
                     </div>
-                  </div>
-
-                  {/* Payment Slip Attachment — Uses ACL-Proof Signed Receipt Viewer */}
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-2">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-700">Payment Receipt</span>
-                      {form.paymentReceiptUrl && (
-                        <a
-                          href={getReceiptViewerUrl(form.paymentReceiptUrl)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-bold text-[#d4181f] hover:underline"
-                        >
-                          <ExternalLink className="h-3 w-3" /> Open Slip
-                        </a>
-                      )}
-                    </div>
-                    {form.paymentReceiptUrl &&
-                      (isPdfReceiptUrl(form.paymentReceiptUrl) ? (
-                        <a
-                          href={getReceiptViewerUrl(form.paymentReceiptUrl)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-[#b91c1c] hover:bg-red-100/70 transition"
-                        >
-                          <FileText className="h-5 w-5 shrink-0" />
-                          <span className="truncate">PDF Receipt Attached — Click to View</span>
-                        </a>
-                      ) : (
-                        <img
-                          src={getReceiptViewerUrl(form.paymentReceiptUrl)}
-                          alt="Receipt preview"
-                          className="h-24 w-full object-contain rounded border border-slate-200 bg-white"
-                        />
-                      ))}
-                    <label className="block text-center rounded-lg border border-dashed border-slate-300 bg-white hover:border-[#1a1a1a] py-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
-                      {uploadingSlip
-                        ? "Uploading..."
-                        : form.paymentReceiptUrl
-                        ? "Replace Receipt File"
-                        : "Attach WhatsApp / Bank Receipt"}
-                      <input
-                        type="file"
-                        accept="image/*,.pdf"
-                        onChange={handleUploadSlip}
-                        className="hidden"
-                      />
-                    </label>
                   </div>
                 </div>
 

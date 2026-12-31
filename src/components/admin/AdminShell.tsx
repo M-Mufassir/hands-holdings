@@ -82,22 +82,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const pendingVerificationCount = orders.filter((o) => o.paymentStatus === "slip_uploaded").length;
+  const unpaidInvoicesCount = invoices.filter((i) => i.paymentStatus !== "paid").length;
 
   const primaryNav = [
     { label: "Dashboard", href: "/admin", icon: Home, badge: 0, iconColor: "text-rose-400" },
     {
-      label: "Orders & Delivery",
+      label: "Requests & Delivery",
       href: "/admin/orders",
       icon: ShoppingBag,
       badge: unreadOrdersCount,
       iconColor: "text-emerald-400",
     },
     {
-      label: "Invoices & Billing",
+      label: "POS Billing & Invoices",
       href: "/admin/invoices",
       icon: FileText,
-      badge: pendingVerificationCount,
+      badge: unpaidInvoicesCount,
       iconColor: "text-violet-400",
     },
     {

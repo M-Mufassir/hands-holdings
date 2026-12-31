@@ -72,12 +72,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Fetch authoritative catalog prices so ADMIN role cannot manually alter catalog product prices
+    // Fetch authoritative catalog details — allow hand-entered prices on unpriced / priceOnRequest items
     const productIds = rawItems.map((i) => i.productId).filter(Boolean) as string[];
     const dbProducts = productIds.length
       ? await prisma.product.findMany({
           where: { id: { in: productIds } },
-          select: { id: true, priceLKR: true, itemCode: true, sku: true, name: true },
+          select: {
+            id: true,
+            priceLKR: true,
+            priceOnRequest: true,
+            stock: true,
+            itemCode: true,
+            sku: true,
+            name: true,
+          },
         })
       : [];
     const prodMap = new Map(dbProducts.map((p) => [p.id, p]));
@@ -92,8 +100,13 @@ export async function POST(req: NextRequest) {
       let originalPriceLKR: number | null = null;
 
       if (catProd) {
-        if (!superAdmin) {
-          // Strictly lock catalog product price for regular Admin
+        const handPricingAllowed = Boolean(catProd.priceOnRequest) || catProd.priceLKR <= 0;
+        if (handPricingAllowed) {
+          // Product has no fixed published price -> allow Admin & Super Admin to enter price by hand
+          unit = requestedUnit;
+          originalPriceLKR = null;
+        } else if (!superAdmin) {
+          // Fixed catalog product price remains protected for regular Admin
           unit = catProd.priceLKR;
         } else if (requestedUnit !== catProd.priceLKR) {
           // Super Admin override preserves actual price for strikethrough display
@@ -128,9 +141,12 @@ export async function POST(req: NextRequest) {
       deliveryMethod === "pickup" ? 0 : Math.max(0, Math.round(Number(body.deliveryFeeLKR) || 0));
     const totalLKR = Math.max(0, subtotalLKR - discountLKR + deliveryFeeLKR);
 
+    const cleanCustomerName = body.customerName.trim();
+    const cleanCustomerPhone = body.customerPhone.trim();
+
     const { customer, isExistingCustomer } = await upsertCustomerProfile({
-      name: body.customerName.trim(),
-      phone: body.customerPhone.trim(),
+      name: cleanCustomerName,
+      phone: cleanCustomerPhone,
       email: body.customerEmail?.trim() || null,
       address: body.customerAddress?.trim() || "",
       district: body.district || "Negombo / Gampaha",
@@ -139,37 +155,53 @@ export async function POST(req: NextRequest) {
     });
 
     const count = await prisma.invoice.count();
-    const invoiceNumber = `INV-2026-${1043 + count}-${Math.floor(10 + Math.random() * 89)}`;
+    const invoiceNumber = `INV-2027-${1043 + count}-${Math.floor(10 + Math.random() * 89)}`;
 
-    const created = await prisma.invoice.create({
-      data: {
-        invoiceNumber,
-        customerId: customer?.id ?? null,
-        customerName: body.customerName.trim(),
-        customerPhone: body.customerPhone.trim(),
-        customerEmail: body.customerEmail?.trim() || null,
-        customerAddress: body.customerAddress?.trim() || "",
-        district: body.district || "Negombo / Gampaha",
-        deliveryMethod,
-        paymentMethod: body.paymentMethod || "BANK_TRANSFER",
-        paymentStatus: body.paymentStatus || "pending",
-        paymentReceiptUrl: body.paymentReceiptUrl?.trim() || null,
-        subtotalLKR,
-        discountType,
-        discountValue,
-        discountLKR,
-        deliveryFeeLKR,
-        totalLKR,
-        notes: body.notes?.trim() || null,
-        issuedBy: session.username,
-        items: {
-          create: cleanItems,
+    const created = await prisma.$transaction(async (tx) => {
+      const inv = await tx.invoice.create({
+        data: {
+          invoiceNumber,
+          customerId: customer?.id ?? null,
+          customerName: cleanCustomerName,
+          customerPhone: cleanCustomerPhone,
+          customerEmail: body.customerEmail?.trim() || null,
+          customerAddress: body.customerAddress?.trim() || "",
+          district: body.district || "Negombo / Gampaha",
+          deliveryMethod,
+          paymentMethod: body.paymentMethod || "COD",
+          paymentStatus: body.paymentStatus === "paid" ? "paid" : "pending",
+          paymentReceiptUrl: null,
+          subtotalLKR,
+          discountType,
+          discountValue,
+          discountLKR,
+          deliveryFeeLKR,
+          totalLKR,
+          notes: body.notes?.trim() || null,
+          issuedBy: session.username,
+          items: {
+            create: cleanItems,
+          },
         },
-      },
-      include: {
-        items: true,
-        order: { select: { orderNumber: true } },
-      },
+        include: {
+          items: true,
+          order: { select: { orderNumber: true } },
+        },
+      });
+
+      // Deduct inventory stock for linked catalog products on new POS bills (clamped safely at 0)
+      for (const item of cleanItems) {
+        if (!item.productId) continue;
+        const catProd = prodMap.get(item.productId);
+        if (!catProd) continue;
+        const nextStock = Math.max(0, (catProd.stock || 0) - item.quantity);
+        await tx.product.update({
+          where: { id: item.productId },
+          data: { stock: nextStock },
+        });
+      }
+
+      return inv;
     });
 
     return NextResponse.json(

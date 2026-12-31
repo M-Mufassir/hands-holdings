@@ -50,29 +50,7 @@ export async function POST(req: NextRequest) {
 
     const deliveryMethod = body.deliveryMethod === "pickup" ? "pickup" : "delivery";
     const district = body.district || "Negombo / Gampaha";
-    const paymentMethod = (body.paymentMethod || "BANK_TRANSFER").toUpperCase();
-
-    // Enforce Card Payment = Coming Soon
-    if (paymentMethod === "CARD") {
-      return NextResponse.json(
-        {
-          error:
-            "Online Card Payment is coming soon. Please choose Online Bank / Mobile Transfer or Cash on Delivery (Negombo area only).",
-        },
-        { status: 400 }
-      );
-    }
-
-    // Enforce COD strictly restricted to Negombo area for courier deliveries
-    if (deliveryMethod === "delivery" && paymentMethod === "COD" && !isNegomboCodArea(district)) {
-      return NextResponse.json(
-        {
-          error:
-            "Cash on Delivery (COD) is available only in the Negombo area. Please select Bank / Mobile Transfer for deliveries outside Negombo.",
-        },
-        { status: 400 }
-      );
-    }
+    const paymentMethod = (body.paymentMethod || (isNegomboCodArea(district) ? "COD" : "BANK_TRANSFER")).toUpperCase();
 
     // Pull authoritative Delivery Rates from DB
     const settingsRow = await prisma.siteSettings.findUnique({ where: { id: "default" } });

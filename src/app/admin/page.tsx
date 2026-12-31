@@ -25,6 +25,7 @@ import {
   Lock,
   Scissors,
   Play,
+  FileText,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
@@ -194,6 +195,13 @@ export default function AdminOverviewPage() {
             >
               <ImageIcon className="h-3.5 w-3.5 text-[#ff8f8f]" />
               <span>Page Content Studio</span>
+            </Link>
+            <Link
+              href="/admin/invoices?new=1"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-600/90 hover:bg-emerald-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-lg shadow-black/35 transition"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>New POS Bill</span>
             </Link>
             <Link
               href="/admin/products?new=1"

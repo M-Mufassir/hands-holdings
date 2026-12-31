@@ -298,8 +298,8 @@ export default function ProductDetailPage() {
                     <span>Price on Request</span>
                   </div>
                   <p className="text-[11px] font-medium text-amber-900/90">
-                    Submit a quick quote request — Hands Holding confirms exact pricing &amp; sends
-                    your online slip upload link.
+                    Add to Cart or submit a quick Request to Buy — our Negombo team will contact you
+                    shortly via WhatsApp or phone call with confirmed pricing &amp; delivery.
                   </p>
                 </div>
               ) : (
@@ -434,54 +434,31 @@ export default function ProductDetailPage() {
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-900 space-y-2">
                   <div className="font-bold text-sm">
-                    {isPriceOnRequest ? "Price Request Logged: " : "Order Request Logged: "}
+                    Request Received — Ref:{" "}
                     <span className="font-mono">{submittedOrder.orderNumber}</span>
                   </div>
                   <p>
-                    {isPriceOnRequest
-                      ? "Your price request is now in our Admin queue. Once we confirm the exact price, open your personal Quote Portal below to upload your payment slip or confirm delivery."
-                      : "Your order has been received by our Negombo dispatch team. An invoice (Payment Pending) has been generated for your records."}
+                    Thank you! Your request has been sent to our Negombo desk. We will contact you
+                    soon via WhatsApp or phone call to confirm pricing, payment &amp; delivery and
+                    share your official invoice.
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    <Link
-                      href={`/quote/${submittedOrder.orderNumber}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d1117] hover:bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white transition"
-                    >
-                      {isPriceOnRequest ? "Open Quote & Slip Portal →" : "Track Order & Slip →"}
-                    </Link>
-                    {!isPriceOnRequest && submittedOrder.invoiceId && (
-                      <a
-                        href={`/api/invoices/${submittedOrder.invoiceId}/pdf?download=1`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white"
-                      >
-                        Download Invoice PDF (Payment Pending)
-                      </a>
-                    )}
-                  </div>
                 </div>
               </div>
             )}
 
-            {/* Express Order Drawer inside Product Page */}
+            {/* Express Request Drawer inside Product Page */}
             {showExpressForm && (
               <form
                 onSubmit={handleExpressOrderSubmit}
                 className="rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-3"
               >
                 <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                  {isPriceOnRequest
-                    ? "Instant Price Request (Admin Confirms Price → Upload Slip)"
-                    : codAllowed
-                    ? "Direct Express Order — COD (Negombo Area)"
-                    : "Direct Express Order — Bank Transfer (COD is Negombo Only)"}
+                  Quick Request to Buy — We Will Contact You Soon
                 </div>
-                {!codAllowed && (
-                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                    Cash on Delivery is available only in the Negombo area. For {district}, please
-                    use full Checkout to upload your bank/mobile transfer slip, or submit here to
-                    receive a Pending Invoice PDF.
-                  </p>
-                )}
+                <p className="text-[11px] text-slate-600 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                  No upfront payment required. Leave your details and our Negombo team will call or
+                  WhatsApp you to confirm pricing &amp; arrange delivery.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <input
                     required

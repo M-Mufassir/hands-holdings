@@ -62,7 +62,14 @@ export async function PATCH(
       const dbProducts = prodIds.length
         ? await prisma.product.findMany({
             where: { id: { in: prodIds } },
-            select: { id: true, priceLKR: true, itemCode: true, sku: true, name: true },
+            select: {
+              id: true,
+              priceLKR: true,
+              priceOnRequest: true,
+              itemCode: true,
+              sku: true,
+              name: true,
+            },
           })
         : [];
       const prodMap = new Map(dbProducts.map((p) => [p.id, p]));
@@ -96,9 +103,13 @@ export async function PATCH(
               : prevItem?.originalPriceLKR ?? null;
 
           if (catProd) {
-            if (!superAdmin) {
-              // Regular Admin cannot freely change catalog product price:
-              // Preserve already-approved overridden price on existing line, otherwise lock to catalog price
+            const handPricingAllowed = Boolean(catProd.priceOnRequest) || catProd.priceLKR <= 0;
+            if (handPricingAllowed) {
+              // Unpriced / Price-on-Request item: allow Admin & Super Admin to enter unit price by hand
+              unit = requestedUnit;
+              originalPriceLKR = null;
+            } else if (!superAdmin) {
+              // Fixed published catalog product price stays protected for regular Admin
               if (prevItem) {
                 unit = prevItem.unitPriceLKR;
                 originalPriceLKR = prevItem.originalPriceLKR;
@@ -255,9 +266,21 @@ export async function PATCH(
       });
 
       if (inv.orderId) {
+        const linkedOrder = await tx.order.findUnique({
+          where: { id: inv.orderId },
+          select: { orderStatus: true },
+        });
+        const nextOrderStatus =
+          inv.totalLKR > 0 &&
+          (linkedOrder?.orderStatus === "quote_requested" ||
+            linkedOrder?.orderStatus === "quote_sent")
+            ? "confirmed"
+            : linkedOrder?.orderStatus;
+
         await tx.order.update({
           where: { id: inv.orderId },
           data: {
+            ...(nextOrderStatus ? { orderStatus: nextOrderStatus } : {}),
             paymentStatus: inv.paymentStatus,
             paymentMethod: inv.paymentMethod,
             paymentReceiptUrl: inv.paymentReceiptUrl,

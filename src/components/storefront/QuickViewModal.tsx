@@ -229,14 +229,12 @@ export function QuickViewModal() {
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
                 <h3 className="font-display text-2xl font-bold text-[#0d1117]">
-                  {isPriceOnRequest ? "Price Request Received!" : "Order Received!"}
+                  Request Received — We Will Contact You Soon!
                 </h3>
                 <p className="text-sm text-slate-600">
                   Reference <strong className="font-mono text-[#0d1117]">{orderedRef.orderNumber}</strong> has
-                  been sent directly to Hands Holding.{" "}
-                  {isPriceOnRequest
-                    ? "Once our team sets your exact price, open your Quote Link below to upload your payment slip or confirm Negombo COD."
-                    : "Our Negombo team will confirm delivery shortly."}
+                  been sent directly to Hands Holding. Our Negombo team will contact you shortly via
+                  WhatsApp or phone call to confirm pricing, payment, and delivery.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2.5 pt-2 justify-center">
                   <Link
@@ -244,16 +242,8 @@ export function QuickViewModal() {
                     onClick={resetAndClose}
                     className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-sm font-semibold text-white"
                   >
-                    {isPriceOnRequest ? "Open Quote & Slip Upload Page" : "Track Order / Upload Slip"}
+                    View Request Status
                   </Link>
-                  {!isPriceOnRequest && orderedRef.invoiceId && (
-                    <a
-                      href={`/api/invoices/${orderedRef.invoiceId}/pdf?download=1`}
-                      className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0d1117]"
-                    >
-                      Download Invoice PDF
-                    </a>
-                  )}
                   <button
                     onClick={resetAndClose}
                     className="rounded-xl bg-[#0d1117] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
@@ -283,7 +273,7 @@ export function QuickViewModal() {
                     {isPriceOnRequest ? (
                       <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-950">
                         <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                        <span>Price on Request — Official Quote Before Payment</span>
+                        <span>Price on Request — Request to Buy &amp; We&apos;ll Contact You</span>
                       </div>
                     ) : (
                       <>
@@ -381,24 +371,19 @@ export function QuickViewModal() {
                     </div>
                   </div>
 
-                  {/* Express 1-Step Order Form (Direct to Admin) */}
+                  {/* Quick 1-Step Request-to-Buy Form (Direct to Admin) */}
                   {expressMode && (
                     <form
                       onSubmit={handleExpressOrder}
                       className="mt-4 rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-2.5"
                     >
                       <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                        {isPriceOnRequest
-                          ? "Request Official Price Quote (No Payment Yet)"
-                          : codEligible
-                          ? "Express Cash-on-Delivery (Negombo Area)"
-                          : "Express Bank Transfer Order (COD is Negombo Only)"}
+                        Quick Request to Buy — We Will Contact You Soon
                       </div>
-                      {!codEligible && (
-                        <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                          Cash on Delivery is available only in the Negombo area. Please pay via Bank/Mobile Transfer or go to full Checkout to upload your receipt.
-                        </p>
-                      )}
+                      <p className="text-[11px] text-slate-600 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                        No online payment needed now. Enter your contact details and our Negombo team
+                        will reach out via WhatsApp or call with pricing &amp; delivery details.
+                      </p>
                       <input
                         required
                         type="text"
@@ -430,11 +415,7 @@ export function QuickViewModal() {
                         disabled={submitting}
                         className="w-full rounded-xl bg-[#d4181f] py-2.5 text-xs font-bold text-white hover:bg-[#b51218] disabled:opacity-60 cursor-pointer"
                       >
-                        {submitting
-                          ? "Submitting..."
-                          : isPriceOnRequest
-                          ? "Submit Price Request (Free Quote)"
-                          : `Confirm Express Order (${formatLKR(subtotal + deliveryFee)})`}
+                        {submitting ? "Submitting Request..." : "Submit Request to Buy"}
                       </button>
                     </form>
                   )}
@@ -452,7 +433,7 @@ export function QuickViewModal() {
                       className="flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
                     >
                       <ShoppingCart className="h-4 w-4" />
-                      <span>{isPriceOnRequest ? "Add to Quote" : "Add to Cart"}</span>
+                      <span>Add to Cart</span>
                     </button>
                     <button
                       type="button"
@@ -460,7 +441,7 @@ export function QuickViewModal() {
                       className="flex items-center justify-center gap-2 rounded-xl border border-[#d4181f] bg-red-50/50 hover:bg-[#d4181f] text-[#d4181f] hover:text-white px-4 py-3 text-sm font-bold transition cursor-pointer"
                     >
                       <Zap className="h-4 w-4" />
-                      <span>{isPriceOnRequest ? "Instant Quote" : "Express Order"}</span>
+                      <span>Request to Buy</span>
                     </button>
                   </div>
 
@@ -470,9 +451,7 @@ export function QuickViewModal() {
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>
-                      {isPriceOnRequest ? "Ask Price via WhatsApp Direct" : "Order via WhatsApp Direct"}
-                    </span>
+                    <span>Request via WhatsApp Direct</span>
                   </button>
 
                   <Link
