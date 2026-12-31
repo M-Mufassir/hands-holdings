@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact & 3D Location Map — 156/1 Mirigama Rd, Deen Junction, Negombo",
   description:
-    "Visit Hands Holding at 156/1 Mirigama Road, Deen Junction, Negombo (Plus Code 6V83+V9). Explore our 3D showroom map, call Hotline 072 204 2204 or HQ Contact 031 22 85288, or message us on WhatsApp.",
+    "Visit Hands Holding at 156/1 Mirigama Road, Deen Junction, Negombo (Plus Code 6V83+V9). Explore our 3D showroom map, call Hotline 072 204 2204 or Contact 031 22 85288, or message us on WhatsApp.",
   path: "/contact",
   keywords: [
     "Hands Holding contact",

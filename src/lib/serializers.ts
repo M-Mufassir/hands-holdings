@@ -24,6 +24,7 @@ import type {
   CustomerReview,
   DeliveryMethod,
   GalleryItem,
+  HomepageDepartmentCard,
   InquiryStatus,
   Invoice,
   MarqueeBrand,
@@ -46,7 +47,11 @@ import type {
   ServiceType,
   SiteContent,
 } from "./types";
-import { INITIAL_BRAND_MARQUEE, INITIAL_SITE_CONTENT } from "./seed-data";
+import {
+  INITIAL_BRAND_MARQUEE,
+  INITIAL_HOMEPAGE_DEPARTMENTS,
+  INITIAL_SITE_CONTENT,
+} from "./seed-data";
 
 function safeParseJson<T>(raw: string | null | undefined, fallback: T): T {
   if (!raw) return fallback;
@@ -307,6 +312,10 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     s.productSettingsJson,
     {}
   );
+  const parsedDepartments = safeParseJson<HomepageDepartmentCard[]>(
+    s.homepageDepartmentsJson,
+    []
+  );
 
   const socialLinks: SiteContent["socialLinks"] = {
     heading: rawSocial.heading || INITIAL_SITE_CONTENT.socialLinks.heading,
@@ -387,6 +396,8 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     invoiceConfig,
     mapCoords,
     productSettings,
+    homepageDepartments:
+      parsedDepartments.length > 0 ? parsedDepartments : INITIAL_HOMEPAGE_DEPARTMENTS,
   };
 }
 

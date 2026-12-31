@@ -102,7 +102,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
-            { num: "Negombo HQ", label: siteContent.address },
+            { num: "Negombo", label: siteContent.address },
             { num: "25 Districts", label: "Island-Wide Express Courier Coverage" },
             { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines" },
           ].map((m) => (
@@ -163,7 +163,7 @@ export default function AboutPage() {
               {[
                 "Rapid Negombo AC chemical wash, R32/R410A gas charging & SHARP installs",
                 "Elevator, escalator & dumbwaiter servicing available via our Service Desk",
-                "Dedicated Hotline (072 204 2204), HQ Contact (031 22 85288) & instant WhatsApp ordering",
+                "Dedicated Hotline (072 204 2204), Contact (031 22 85288) & instant WhatsApp ordering",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -229,7 +229,7 @@ export default function AboutPage() {
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
                 Every board, module, luminaire, welder, and SHARP unit is sourced from verified
-                manufacturers and bench-tested at our Negombo HQ. Click any brand to shop stock.
+                manufacturers and bench-tested at our Negombo Showroom. Click any brand to shop stock.
               </p>
             </div>
 

@@ -59,7 +59,7 @@ interface ShowroomMap3DProps {
 const NEARBY_LANDMARKS = [
   {
     id: "hq",
-    label: "Hands Holding HQ",
+    label: "Hands Holding Negombo",
     eta: "Deen Junction",
     lng: SHOWROOM_COORDS.lng,
     lat: SHOWROOM_COORDS.lat,
@@ -184,7 +184,7 @@ function createShowroomBuildingGeoJSON(lat: number, lng: number) {
     features: [
       {
         type: "Feature" as const,
-        properties: { height: 12, base: 0, name: "Hands Holding Showroom HQ" },
+        properties: { height: 12, base: 0, name: "Hands Holding Negombo Showroom" },
         geometry: {
           type: "Polygon" as const,
           coordinates: [
@@ -224,13 +224,13 @@ function createBranded3DMarkerElement(onClick: () => void): HTMLDivElement {
   root.className = "hh-3d-marker-wrap";
   root.setAttribute("role", "button");
   root.setAttribute("tabindex", "0");
-  root.setAttribute("aria-label", "Hands Holding Showroom HQ — Deen Junction, Negombo");
+  root.setAttribute("aria-label", "Hands Holding Negombo Showroom — Deen Junction, Negombo");
 
   root.innerHTML = `
     <div style="margin-bottom:8px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(9,13,20,0.92);border:1px solid rgba(255,122,130,0.55);box-shadow:0 8px 20px rgba(0,0,0,0.45);backdrop-filter:blur(10px);white-space:nowrap;">
       <span style="width:7px;height:7px;border-radius:999px;background:#22c55e;box-shadow:0 0 8px #22c55e;display:inline-block;"></span>
       <span style="font-family:var(--font-display),sans-serif;font-size:11px;font-weight:800;letter-spacing:0.06em;color:#ffffff;">HANDS HOLDING</span>
-      <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ff9ca0;padding-left:4px;border-left:1px solid rgba(255,255,255,0.2);">HQ</span>
+      <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ff9ca0;padding-left:4px;border-left:1px solid rgba(255,255,255,0.2);">NEGOMBO</span>
     </div>
     <div class="hh-3d-stage">
       <div class="hh-3d-medallion">
@@ -716,7 +716,7 @@ export function ShowroomMap3D({
       {mode === "google" ? (
         <div className="relative h-full w-full">
           <iframe
-            title="Hands Holding Negombo HQ — Verified Google Maps Location"
+            title="Hands Holding Negombo Showroom — Verified Google Maps Location"
             src={liveEmbedUrl}
             className="h-full w-full border-0"
             loading="lazy"
@@ -743,7 +743,7 @@ export function ShowroomMap3D({
                 />
               </div>
               <p className="mt-3 text-xs font-bold tracking-wider uppercase text-slate-300">
-                Loading 3D Negombo HQ Map…
+                Loading 3D Negombo Showroom Map…
               </p>
             </div>
           )}
@@ -769,7 +769,7 @@ export function ShowroomMap3D({
                     Hands Holding
                   </h3>
                   <span className="shrink-0 rounded-md bg-[#d4181f]/25 border border-[#ff7a82]/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#ffb4b8]">
-                    HQ
+                    Negombo
                   </span>
                 </div>
                 {openStatus ? (
@@ -855,7 +855,7 @@ export function ShowroomMap3D({
                   <span>30-min Express Pickup</span>
                 </span>
                 <span className="font-mono text-slate-300">
-                  HQ Contact: <strong className="text-white">{hotlinePhone}</strong>
+                  Contact: <strong className="text-white">{hotlinePhone}</strong>
                 </span>
               </div>
 
@@ -961,8 +961,8 @@ export function ShowroomMap3D({
                 type="button"
                 onClick={handleRecenter}
                 className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center text-slate-200 hover:bg-white/12 hover:text-[#ff9ca0] transition cursor-pointer border-b border-white/10"
-                title="Fly Back to Hands Holding HQ"
-                aria-label="Recenter map on Hands Holding HQ"
+                title="Fly Back to Hands Holding Negombo"
+                aria-label="Recenter map on Hands Holding Negombo"
               >
                 <LocateFixed className="h-4 w-4" />
               </button>

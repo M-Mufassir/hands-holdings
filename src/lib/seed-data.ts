@@ -3,6 +3,7 @@ import {
   ChristmasPopupConfig,
   CustomerReview,
   GalleryItem,
+  HomepageDepartmentCard,
   MarqueeBrand,
   OfferDeal,
   Order,
@@ -1030,7 +1031,7 @@ export const INITIAL_INVOICE_CONFIG = {
   taglineLine2: "Authorized to Provide Installation, Maintenance of Air Conditioners.",
   defaultSalesPerson: "Hands Holding Desk",
   termsLine1: "Goods sold are tested prior to dispatch. Keep this invoice for warranty claims.",
-  termsLine2: "Cash on Delivery available in Negombo area only. Bank transfers verified by Negombo HQ.",
+  termsLine2: "Cash on Delivery available in Negombo area only. Bank transfers verified by Negombo Showroom.",
   footerNote: "Thank you for choosing Hands Holding.",
 };
 
@@ -1080,6 +1081,113 @@ export const INITIAL_PRODUCT_SETTINGS = {
     "Mean Well",
   ],
 };
+
+export const INITIAL_HOMEPAGE_DEPARTMENTS: HomepageDepartmentCard[] = [
+  {
+    id: "dept-arduino",
+    categorySlug: "arduino-boards",
+    title: "Arduino, ESP32 & Starter Kits",
+    shortTag: "Arduino & ESP32",
+    description:
+      "Arduino UNO R3, Mega 2560, Nano, ESP32-S3 dual Type-C, Raspberry Pi accessories & STEM robotics starter kits indexed by Item Code.",
+    colorTheme: "crimson-ember",
+    size: "wide",
+    redirectUrl: "/shop?category=arduino-boards",
+    active: true,
+    sortOrder: 0,
+  },
+  {
+    id: "dept-sensors",
+    categorySlug: "sensors-modules",
+    title: "Sensors, RFID & IoT Modules",
+    shortTag: "Sensors & IoT",
+    description:
+      "Ultrasonic, DHT11, MQ gas, RFID RC522, GPS, Bluetooth HC-05, relays, gyroscopes & 37-in-1 maker kits ready for dispatch.",
+    colorTheme: "cyber-cyan",
+    size: "wide",
+    redirectUrl: "/shop?category=sensors-modules",
+    active: true,
+    sortOrder: 1,
+  },
+  {
+    id: "dept-displays",
+    categorySlug: "displays-audio",
+    title: "LCD, OLED & Audio",
+    shortTag: "Displays",
+    description:
+      "16x2 I2C LCD, 0.96\" OLED panels, TFT touch screens, PAM8403 amplifiers, DFPlayer Mini & buzzers.",
+    colorTheme: "royal-violet",
+    size: "compact",
+    redirectUrl: "/shop?category=displays-audio",
+    active: true,
+    sortOrder: 2,
+  },
+  {
+    id: "dept-welding",
+    categorySlug: "soldering-welding-tools",
+    title: "Welding & Repair Tools",
+    shortTag: "Tools & Lab",
+    description:
+      "8000W battery spot welders, DOCREATE handheld welders, USB digital soldering irons, silicone mats & ABSBIY precision strippers.",
+    colorTheme: "amber-solar",
+    size: "compact",
+    redirectUrl: "/shop?category=soldering-welding-tools",
+    active: true,
+    sortOrder: 3,
+  },
+  {
+    id: "dept-motors",
+    categorySlug: "motors-wheels",
+    title: "Motors, Drivers & Chassis",
+    shortTag: "Robotics Motion",
+    description:
+      "SG90/MG996R servos, N20 & TT geared motors, L298N drivers, 2WD/4WD smart car kits & robotics wheels.",
+    colorTheme: "emerald-volt",
+    size: "compact",
+    redirectUrl: "/shop?category=motors-wheels",
+    active: true,
+    sortOrder: 4,
+  },
+  {
+    id: "dept-solar-pumps",
+    categorySlug: "solar-pumps",
+    title: "Solar, Pumps & Power",
+    shortTag: "Power & Solar",
+    description:
+      "30A solar charge controllers, buck/boost DC converters, 18650 BMS boards, mini submersible pumps & battery holders.",
+    colorTheme: "teal-matrix",
+    size: "compact",
+    redirectUrl: "/shop?category=solar-pumps",
+    active: true,
+    sortOrder: 5,
+  },
+  {
+    id: "dept-lighting",
+    categorySlug: "led-solar-lighting",
+    title: "LED & Solar Lighting",
+    shortTag: "AKRA & BIXTON",
+    description:
+      "AKRA 50W remote solar ceiling lights, BIXTON LED bulb series, filament lamps & energy-efficient indoor/outdoor lighting.",
+    colorTheme: "cobalt-tech",
+    size: "wide",
+    redirectUrl: "/shop?category=led-solar-lighting",
+    active: true,
+    sortOrder: 6,
+  },
+  {
+    id: "dept-cooling",
+    categorySlug: "air-conditioning-fans",
+    title: "Air Conditioners & Fans",
+    shortTag: "SHARP & AKKO",
+    description:
+      "SHARP 12,000 BTU split AC complete packages, AKKO STAR 56\" heavy-duty ceiling fans & PIPESTATION HVAC torches.",
+    colorTheme: "rose-plasma",
+    size: "wide",
+    redirectUrl: "/shop?category=air-conditioning-fans",
+    active: true,
+    sortOrder: 7,
+  },
+];
 
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementEnabled: true,
@@ -1132,6 +1240,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   invoiceConfig: INITIAL_INVOICE_CONFIG,
   mapCoords: INITIAL_MAP_COORDS,
   productSettings: INITIAL_PRODUCT_SETTINGS,
+  homepageDepartments: INITIAL_HOMEPAGE_DEPARTMENTS,
 };
 
 export const ADMIN_IMAGE_LIBRARY = [

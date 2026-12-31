@@ -70,7 +70,7 @@ export default function ContactPage() {
             </span>
           </div>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-            Contact {siteContent.storeName} — Negombo HQ
+            Contact {siteContent.storeName} — Negombo Showroom
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
             Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D
@@ -126,7 +126,7 @@ export default function ContactPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
             <Phone className="h-5 w-5" />
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Hotline &amp; HQ Contact</h3>
+          <h3 className="font-display text-sm font-bold text-[#0d1117]">Hotline &amp; Contact</h3>
           <div className="font-mono text-xs text-slate-700 space-y-1.5">
             <div>
               <a
@@ -146,7 +146,7 @@ export default function ContactPage() {
                 href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
                 className="font-bold text-slate-900 hover:text-[#d4181f] transition"
               >
-                HQ Contact: {siteContent.secondaryPhone}
+                Contact: {siteContent.secondaryPhone}
               </a>
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function ContactPage() {
             <div>{displayDomain}</div>
             <div className="inline-flex items-center gap-1 text-emerald-700 font-semibold pt-1">
               <Globe2 className="h-3.5 w-3.5" />
-              Negombo HQ • Island-Wide SL Delivery
+              Negombo Showroom • Island-Wide SL Delivery
             </div>
           </div>
         </div>

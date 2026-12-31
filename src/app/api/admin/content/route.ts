@@ -89,6 +89,9 @@ export async function PUT(req: NextRequest) {
       productSettings: body.productSettings
         ? { ...base.productSettings, ...body.productSettings }
         : base.productSettings,
+      homepageDepartments: Array.isArray(body.homepageDepartments)
+        ? body.homepageDepartments
+        : base.homepageDepartments,
     };
 
     // ADMIN edits to Logo, Main Store Settings, Hero Content, or Brand Marquee require Super Admin approval
@@ -107,6 +110,10 @@ export async function PUT(req: NextRequest) {
         actionType = "BRAND_MARQUEE";
         targetEntity = "Homepage Electronics Brands Marquee";
         summary = `Update scrolling electronics brands (${mergedObj.brandMarquee.length} brands configured)`;
+      } else if (body.homepageDepartments !== undefined) {
+        actionType = "HOMEPAGE_DEPARTMENTS";
+        targetEntity = "Homepage Retail & Wholesale Departments";
+        summary = `Update homepage department cards (${mergedObj.homepageDepartments.length} cards configured)`;
       } else if (
         body.heroVideo !== undefined ||
         body.heroTitle !== undefined ||
@@ -165,6 +172,7 @@ export async function PUT(req: NextRequest) {
       invoiceConfigJson: JSON.stringify(mergedObj.invoiceConfig),
       mapCoordsJson: JSON.stringify(mergedObj.mapCoords),
       productSettingsJson: JSON.stringify(mergedObj.productSettings),
+      homepageDepartmentsJson: JSON.stringify(mergedObj.homepageDepartments),
     };
 
     const saved = await prisma.siteSettings.upsert({

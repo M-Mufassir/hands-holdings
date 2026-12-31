@@ -27,6 +27,8 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
+  Info,
+  ArrowUpRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -34,7 +36,9 @@ import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
 import { BrandMarquee } from "@/components/storefront/BrandMarquee";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { getDescendantCategorySlugs } from "@/lib/category-tree";
-import { GalleryItem } from "@/lib/types";
+import { resolveDepartmentTheme } from "@/lib/department-themes";
+import { INITIAL_HOMEPAGE_DEPARTMENTS } from "@/lib/seed-data";
+import { BadgeColorTone, GalleryItem } from "@/lib/types";
 
 const CLOUDINARY_FLAGSHIP_BANNER =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp";
@@ -47,100 +51,72 @@ const CLOUDINARY_AC_SERVICE =
 const CLOUDINARY_ELEVATOR_SERVICE =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp";
 
-interface BentoDepartmentTheme {
-  slug: string;
-  spanClass: string;
-  cardClass: string;
-  badgeClass: string;
-  titleClass: string;
-  skuClass: string;
-  isDarkSurface: boolean;
-  miniCardLimit: number;
-}
-
-// Solid Brand-Matched Theme Palette (Obsidian, Charcoal Slate, Brand Crimson & Crisp White)
-const COLORFUL_BENTO_THEMES: BentoDepartmentTheme[] = [
+// Color-coded styles for dynamic Admin Product Design Badge filter toggles
+const BADGE_TOGGLE_STYLES: Record<
+  BadgeColorTone,
   {
-    slug: "arduino-boards",
-    spanClass: "col-span-2 lg:col-span-4",
-    cardClass: "bg-[#0d1117] border border-slate-800 shadow-lg hover:border-[#d4181f]",
-    badgeClass: "bg-[#d4181f] text-white",
-    titleClass: "text-white",
-    skuClass: "text-slate-400",
-    isDarkSurface: true,
-    miniCardLimit: 3,
+    active: string;
+    inactive: string;
+    dot: string;
+    countActive: string;
+    countInactive: string;
+  }
+> = {
+  crimson: {
+    active:
+      "border-[#d4181f] bg-gradient-to-r from-[#d4181f] to-[#b11218] text-white shadow-[0_8px_20px_-6px_rgba(212,24,31,0.65)]",
+    inactive:
+      "border-red-200 bg-red-50/80 text-[#b91c1c] hover:border-red-400 hover:bg-red-100/80",
+    dot: "bg-[#d4181f]",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-red-200/75 text-[#991b1b]",
   },
-  {
-    slug: "sensors-modules",
-    spanClass: "col-span-2 lg:col-span-4",
-    cardClass: "bg-[#192130] border border-slate-700/80 shadow-lg hover:border-[#d4181f]",
-    badgeClass: "bg-white text-[#0d1117]",
-    titleClass: "text-white",
-    skuClass: "text-slate-300",
-    isDarkSurface: true,
-    miniCardLimit: 3,
+  obsidian: {
+    active:
+      "border-[#0a0e16] bg-gradient-to-r from-[#0a0e16] to-[#1e293b] text-white shadow-[0_8px_20px_-6px_rgba(10,14,22,0.55)]",
+    inactive:
+      "border-slate-300 bg-slate-100/90 text-[#0a0e16] hover:border-slate-500 hover:bg-slate-200/75",
+    dot: "bg-[#0a0e16]",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-slate-300/80 text-[#0a0e16]",
   },
-  {
-    slug: "displays-audio",
-    spanClass: "col-span-1 lg:col-span-2",
-    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#0d1117]",
-    badgeClass: "bg-[#0d1117] text-white",
-    titleClass: "text-[#0d1117]",
-    skuClass: "text-slate-500",
-    isDarkSurface: false,
-    miniCardLimit: 2,
+  amber: {
+    active:
+      "border-amber-500 bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-[0_8px_20px_-6px_rgba(245,158,11,0.6)]",
+    inactive:
+      "border-amber-300 bg-amber-50/85 text-amber-900 hover:border-amber-500 hover:bg-amber-100/85",
+    dot: "bg-amber-500",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-amber-200/80 text-amber-950",
   },
-  {
-    slug: "soldering-welding-tools",
-    spanClass: "col-span-1 lg:col-span-2",
-    cardClass: "bg-[#c8161d] border border-[#a81016] shadow-lg hover:border-white/60",
-    badgeClass: "bg-[#0d1117] text-white",
-    titleClass: "text-white",
-    skuClass: "text-red-100",
-    isDarkSurface: true,
-    miniCardLimit: 2,
+  indigo: {
+    active:
+      "border-indigo-600 bg-gradient-to-r from-indigo-600 to-blue-700 text-white shadow-[0_8px_20px_-6px_rgba(79,70,229,0.55)]",
+    inactive:
+      "border-indigo-200 bg-indigo-50/85 text-indigo-900 hover:border-indigo-400 hover:bg-indigo-100/85",
+    dot: "bg-indigo-600",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-indigo-200/80 text-indigo-950",
   },
-  {
-    slug: "motors-wheels",
-    spanClass: "col-span-1 lg:col-span-2",
-    cardClass: "bg-[#1e2636] border border-slate-700 shadow-md hover:border-[#d4181f]",
-    badgeClass: "bg-[#d4181f] text-white",
-    titleClass: "text-white",
-    skuClass: "text-slate-300",
-    isDarkSurface: true,
-    miniCardLimit: 2,
+  emerald: {
+    active:
+      "border-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-[0_8px_20px_-6px_rgba(16,185,129,0.55)]",
+    inactive:
+      "border-emerald-200 bg-emerald-50/85 text-emerald-900 hover:border-emerald-400 hover:bg-emerald-100/85",
+    dot: "bg-emerald-600",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-emerald-200/80 text-emerald-950",
   },
-  {
-    slug: "solar-pumps",
-    spanClass: "col-span-1 lg:col-span-2",
-    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#d4181f]",
-    badgeClass: "bg-[#c8161d] text-white",
-    titleClass: "text-[#0d1117]",
-    skuClass: "text-slate-500",
-    isDarkSurface: false,
-    miniCardLimit: 2,
+  violet: {
+    active:
+      "border-violet-600 bg-gradient-to-r from-violet-600 to-purple-700 text-white shadow-[0_8px_20px_-6px_rgba(139,92,246,0.55)]",
+    inactive:
+      "border-violet-200 bg-violet-50/85 text-violet-900 hover:border-violet-400 hover:bg-violet-100/85",
+    dot: "bg-violet-600",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-violet-200/80 text-violet-950",
   },
-  {
-    slug: "led-solar-lighting",
-    spanClass: "col-span-2 lg:col-span-4",
-    cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#0d1117]",
-    badgeClass: "bg-[#0d1117] text-white",
-    titleClass: "text-[#0d1117]",
-    skuClass: "text-slate-500",
-    isDarkSurface: false,
-    miniCardLimit: 3,
-  },
-  {
-    slug: "air-conditioning-fans",
-    spanClass: "col-span-2 lg:col-span-4",
-    cardClass: "bg-[#b51218] border border-[#920d12] shadow-lg hover:border-white/50",
-    badgeClass: "bg-white text-[#b51218]",
-    titleClass: "text-white",
-    skuClass: "text-red-100",
-    isDarkSurface: true,
-    miniCardLimit: 3,
-  },
-];
+};
 
 const HERO_INTENT_PILLS = [
   { label: "Build a robot", href: "/shop?category=arduino-boards", primary: true },
@@ -165,9 +141,9 @@ export default function HomePage() {
   const [heroFocused, setHeroFocused] = useState(false);
   const [spotlightIndex, setSpotlightIndex] = useState(0);
 
-  const [productTab, setProductTab] = useState<"featured" | "offers" | "new" | "bestsellers">(
-    "featured"
-  );
+  // "featured" | "offers" | `badge:<badgeLabel>`
+  const [productFilter, setProductFilter] = useState<string>("featured");
+  const [mobileDrawerDeptId, setMobileDrawerDeptId] = useState<string | null>(null);
   const [autoScrollEnabled, setAutoScrollEnabled] = useState(true);
   const [carouselHovered, setCarouselHovered] = useState(false);
   const pickedTrackRef = useRef<HTMLDivElement | null>(null);
@@ -232,24 +208,49 @@ export default function HomePage() {
     router.push(`/shop?q=${encodeURIComponent(q)}`);
   };
 
-  const effectiveProductTab =
-    productTab === "offers" && (!offersLive || offerProducts.length === 0)
-      ? "featured"
-      : productTab;
+  // Active Product Design Badges configured in Admin → Products → Product Settings
+  const configuredBadges = useMemo(() => {
+    const raw = siteContent.productSettings?.badges || [];
+    return raw.filter((b) => b.active);
+  }, [siteContent.productSettings]);
+
+  const getProductsForBadge = (badgeLabel: string) => {
+    const target = badgeLabel.trim().toLowerCase();
+    return activeProducts.filter((p) => {
+      const b = (p.badge || "").trim().toLowerCase();
+      if (!b) return false;
+      if (b === target) return true;
+      if (target === "new arrival" && b.includes("new")) return true;
+      if (target === "best seller" && b.includes("best")) return true;
+      if (target === "for orders" && b.includes("for order")) return true;
+      if (target === "on request" && b.includes("request")) return true;
+      if (target === "wholesale available" && b.includes("wholesale")) return true;
+      return false;
+    });
+  };
+
+  const effectiveProductFilter = useMemo(() => {
+    if (productFilter === "offers" && (!offersLive || offerProducts.length === 0)) {
+      return "featured";
+    }
+    if (productFilter.startsWith("badge:")) {
+      const label = productFilter.slice(6);
+      const exists = configuredBadges.some(
+        (b) => b.label.toLowerCase() === label.toLowerCase()
+      );
+      if (!exists) return "featured";
+    }
+    return productFilter;
+  }, [productFilter, offersLive, offerProducts.length, configuredBadges]);
 
   const displayedProducts = useMemo(() => {
-    if (effectiveProductTab === "offers") {
-      return offerProducts.slice(0, 12);
+    if (effectiveProductFilter === "offers") {
+      return offerProducts.slice(0, 14);
     }
-    if (effectiveProductTab === "new") {
-      return activeProducts
-        .filter((p) => p.badge?.toLowerCase().includes("new"))
-        .concat(activeProducts)
-        .filter((v, idx, arr) => arr.findIndex((x) => x.id === v.id) === idx)
-        .slice(0, 12);
-    }
-    if (effectiveProductTab === "bestsellers") {
-      return [...activeProducts].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 12);
+    if (effectiveProductFilter.startsWith("badge:")) {
+      const badgeLabel = effectiveProductFilter.slice(6);
+      const matched = getProductsForBadge(badgeLabel);
+      return matched.slice(0, 14);
     }
     const topPriority = [
       "01209",
@@ -272,7 +273,14 @@ export default function HomePage() {
       (p) => p.featured && !priorityItems.some((pi) => pi.id === p.id)
     );
     return [...priorityItems, ...rest].slice(0, 12);
-  }, [activeProducts, offerProducts, effectiveProductTab]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeProducts, offerProducts, effectiveProductFilter]);
+
+  useEffect(() => {
+    if (pickedTrackRef.current) {
+      pickedTrackRef.current.scrollLeft = 0;
+    }
+  }, [effectiveProductFilter]);
 
   // Duplicated items for buttery seamless infinite horizontal auto-scroll
   const loopedProducts = useMemo(() => {
@@ -312,42 +320,46 @@ export default function HomePage() {
     el.scrollBy({ left: dir * 315, behavior: "smooth" });
   };
 
-  // Colorful Bento Departments with real nested mini-products (aggregates child & sub-child categories!)
+  // Admin-Controlled Vibrant Multi-Color Bento Departments (with aggregated child & sub-child SKUs + proper redirects)
   const bentoDepartments = useMemo(() => {
-    const mapped = COLORFUL_BENTO_THEMES.map((cfg) => {
-      const cat = categories.find((c) => c.slug === cfg.slug);
-      if (!cat) return null;
-      const slugSet = getDescendantCategorySlugs(categories, cat.slug);
-      const catProducts = activeProducts.filter((p) => slugSet.has(p.categorySlug));
-      return {
-        ...cfg,
-        cat,
-        count: catProducts.length,
-        previewProducts: catProducts.slice(0, cfg.miniCardLimit),
-      };
-    }).filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const sourceCards =
+      siteContent.homepageDepartments && siteContent.homepageDepartments.length > 0
+        ? siteContent.homepageDepartments
+        : INITIAL_HOMEPAGE_DEPARTMENTS;
 
-    const extras = categories
-      .filter((c) => !COLORFUL_BENTO_THEMES.some((b) => b.slug === c.slug))
-      .map((cat) => {
-        const catProducts = activeProducts.filter((p) => p.categorySlug === cat.slug);
+    return [...sourceCards]
+      .filter((d) => d.active !== false)
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+      .map((dept) => {
+        const theme = resolveDepartmentTheme(dept.colorTheme);
+        const linkedCat = categories.find((c) => c.slug === dept.categorySlug);
+        const slugSet = dept.categorySlug
+          ? getDescendantCategorySlugs(categories, dept.categorySlug)
+          : new Set<string>();
+        const catProducts = dept.categorySlug
+          ? activeProducts.filter((p) => slugSet.has(p.categorySlug))
+          : activeProducts.slice(0, 3);
+        const childCats = linkedCat
+          ? categories.filter((c) => c.parentId === linkedCat.id).slice(0, 3)
+          : [];
+        const isWide = dept.size === "wide";
+        const miniLimit = isWide ? 3 : 2;
+        const targetHref =
+          (dept.redirectUrl || "").trim() ||
+          (dept.categorySlug ? `/shop?category=${encodeURIComponent(dept.categorySlug)}` : "/shop");
+
         return {
-          slug: cat.slug,
-          spanClass: "col-span-2 lg:col-span-4",
-          cardClass: "bg-white border border-slate-300 shadow-sm hover:border-[#d4181f]",
-          badgeClass: "bg-[#0d1117] text-white",
-          titleClass: "text-[#0a0e16]",
-          skuClass: "text-slate-500",
-          isDarkSurface: false,
-          miniCardLimit: 3,
-          cat,
+          ...dept,
+          theme,
+          isWide,
+          spanClass: isWide ? "col-span-2 lg:col-span-4" : "col-span-1 lg:col-span-2",
           count: catProducts.length,
-          previewProducts: catProducts.slice(0, 3),
+          previewProducts: catProducts.slice(0, miniLimit),
+          childCats,
+          targetHref,
         };
       });
-
-    return [...mapped, ...extras];
-  }, [categories, activeProducts]);
+  }, [siteContent.homepageDepartments, categories, activeProducts]);
 
   const filteredGallery = useMemo(() => {
     const list =
@@ -532,7 +544,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] font-medium text-slate-400">
                 <span>5,000+ electronics SKUs</span>
                 <span className="text-slate-600">·</span>
-                <span>Negombo HQ</span>
+                <span>Negombo Showroom</span>
                 <span className="text-slate-600">·</span>
                 <span>2-year warranty</span>
                 <span className="text-slate-600">·</span>
@@ -663,97 +675,189 @@ export default function HomePage() {
       {/* 2. SEAMLESS ENLARGED SCROLLING ELECTRONICS BRANDS MARQUEE */}
       <BrandMarquee brands={siteContent.brandMarquee} />
 
-      {/* 3. KEY VALUE ASSURANCE BAR */}
-      <section className="bg-techno-stripes-light border-b border-slate-300/70 py-5 sm:py-7">
-        <div className="w-full max-w-[1800px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
+      {/* 3. MODERN INTERACTIVE BENTO CAPABILITY STRIP (Hardware Glass-Techno Architecture) */}
+      <section className="relative overflow-hidden border-b border-slate-800/80 bg-[#0b101b] py-5 sm:py-7 text-white">
+        {/* Subtle micro-grid + ambient red/cyan top aura */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 h-44 w-72 rounded-full bg-[#d4181f]/18 blur-[95px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-1/4 h-44 w-72 rounded-full bg-cyan-500/14 blur-[95px]"
+        />
+
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
           {[
             {
+              index: "01",
               icon: Truck,
+              eyebrow: "DISPATCH LIVE",
               title: "Island-Wide Delivery",
-              desc: "Same-day Negombo dispatch & 1–3 day courier across Sri Lanka.",
-              accent: "text-[#d4181f] bg-red-100/90 border-red-200",
+              desc: "Same-day Negombo COD & 1–3 day tracked courier across all 25 districts.",
+              cta: "Shop Catalog",
+              href: "/shop",
+              external: false,
+              rail: "from-[#ff6b72] via-[#d4181f] to-transparent",
+              dot: "bg-[#ff4d57] shadow-[0_0_8px_#ff4d57]",
+              iconBox:
+                "bg-gradient-to-br from-[#d4181f]/30 to-[#ff4d57]/10 border-[#ff6b72]/40 text-[#ff8b92]",
+              hoverBorder: "hover:border-[#ff6b72]/65 hover:shadow-[0_14px_34px_-14px_rgba(212,24,31,0.55)]",
+              glow: "rgba(212, 24, 31, 0.28)",
+              eyebrowColor: "text-[#ff9ca0]",
             },
             {
+              index: "02",
               icon: MessageCircle,
+              eyebrow: "INSTANT DESK",
               title: "Orders WhatsApp",
-              desc: "Direct SKU ordering & instant stock help via WhatsApp.",
-              accent: "text-emerald-700 bg-emerald-100/90 border-emerald-200",
+              desc: "Send Item Codes or project parts lists directly to our Negombo order desk.",
+              cta: "Order Now",
+              href: buildWhatsAppUrl(
+                siteContent.whatsappNumber,
+                "Hello Hands Holding! I'd like to inquire about ordering electronics parts."
+              ),
+              external: true,
+              rail: "from-emerald-300 via-emerald-500 to-transparent",
+              dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
+              iconBox:
+                "bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border-emerald-400/40 text-emerald-300",
+              hoverBorder: "hover:border-emerald-400/65 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.5)]",
+              glow: "rgba(16, 185, 129, 0.26)",
+              eyebrowColor: "text-emerald-300",
             },
             {
+              index: "03",
               icon: ShieldCheck,
+              eyebrow: "5,000+ SKUS",
               title: "Genuine Electronics",
-              desc: "Arduino, ESP32, SHARP, AKRA, BIXTON & 5,000+ warranted parts.",
-              accent: "text-slate-900 bg-slate-200/90 border-slate-300",
+              desc: "Bench-tested Arduino, ESP32, SHARP, AKRA & BIXTON stock with warranties.",
+              cta: "Explore Parts",
+              href: "/shop",
+              external: false,
+              rail: "from-amber-300 via-orange-500 to-transparent",
+              dot: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
+              iconBox:
+                "bg-gradient-to-br from-amber-500/30 to-orange-500/10 border-amber-400/40 text-amber-300",
+              hoverBorder: "hover:border-amber-400/65 hover:shadow-[0_14px_34px_-14px_rgba(245,158,11,0.45)]",
+              glow: "rgba(245, 158, 11, 0.24)",
+              eyebrowColor: "text-amber-300",
             },
             {
+              index: "04",
               icon: Wind,
+              eyebrow: "HOTLINE 072 204 2204",
               title: "AC & Lift Servicing",
-              desc: "Certified Negombo technicians on Hotline 072 204 2204.",
-              accent: "text-sky-800 bg-sky-100/90 border-sky-200",
+              desc: "Certified Negombo HVAC gas refills, PCB repairs & elevator maintenance.",
+              cta: "Book Service",
+              href: "/services",
+              external: false,
+              rail: "from-cyan-300 via-sky-500 to-transparent",
+              dot: "bg-cyan-400 shadow-[0_0_8px_#22d3ee]",
+              iconBox:
+                "bg-gradient-to-br from-cyan-500/30 to-sky-500/10 border-cyan-400/40 text-cyan-300",
+              hoverBorder: "hover:border-cyan-400/65 hover:shadow-[0_14px_34px_-14px_rgba(6,182,212,0.5)]",
+              glow: "rgba(6, 182, 212, 0.26)",
+              eyebrowColor: "text-cyan-300",
             },
-          ].map((feat) => (
-            <div
-              key={feat.title}
-              className="techno-card flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 rounded-xl sm:rounded-2xl p-3 sm:p-4"
-            >
-              <div
-                className={`flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border ${feat.accent}`}
+          ].map((feat) => {
+            const cardInner = (
+              <>
+                {/* Top Laser Accent Beam */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${feat.rail}`}
+                />
+                {/* Hover Radial Corner Glow */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -bottom-10 h-28 w-28 rounded-full opacity-35 blur-2xl transition-opacity duration-300 group-hover:opacity-85"
+                  style={{ background: feat.glow }}
+                />
+                {/* Subtle Architectural Index Number */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-2.5 font-mono text-lg sm:text-2xl font-black tracking-tighter text-white/[0.06] group-hover:text-white/[0.13] transition-colors select-none"
+                >
+                  {feat.index}
+                </span>
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div
+                    className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border backdrop-blur-md transition-transform duration-300 group-hover:scale-110 ${feat.iconBox}`}
+                  >
+                    <feat.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider ${feat.eyebrowColor}`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${feat.dot}`} />
+                    <span className="truncate max-w-[92px] sm:max-w-none">{feat.eyebrow}</span>
+                  </span>
+                </div>
+
+                <div className="relative z-10 mt-3 sm:mt-3.5">
+                  <h3 className="font-display text-[13px] sm:text-[15px] font-extrabold tracking-tight text-white group-hover:text-white">
+                    {feat.title}
+                  </h3>
+                  <p className="mt-1 text-[11px] sm:text-xs text-slate-300/85 leading-relaxed line-clamp-2">
+                    {feat.desc}
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10.5px] sm:text-[11px] font-bold text-slate-300 group-hover:text-white transition-colors">
+                  <span>{feat.cta}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </>
+            );
+
+            const cls = `group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-white/[0.07] via-[#111829]/90 to-[#0a0f1a]/95 p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${feat.hoverBorder}`;
+
+            return feat.external ? (
+              <a
+                key={feat.title}
+                href={feat.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cls}
               >
-                <feat.icon className="h-4 w-4 sm:h-5 sm:w-5" />
-              </div>
-              <div>
-                <h3 className="font-display text-xs sm:text-sm font-extrabold text-[#0a0e16]">
-                  {feat.title}
-                </h3>
-                <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-                  {feat.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+                {cardInner}
+              </a>
+            ) : (
+              <Link key={feat.title} href={feat.href} className={cls}>
+                {cardInner}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* 4. "PICKED FOR YOU" — AUTO-SCROLLING ANIMATED SHOWCASE WITH FULL CART & WHATSAPP CARDS */}
+      {/* 4. "PICKED FOR YOU" — AUTO-SCROLLING SHOWCASE WITH DYNAMIC COLORED ADMIN BADGE FILTER TOGGLES */}
       <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 sm:mb-6">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0a0e16] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white">
-              <Sparkles className="h-3 w-3 text-amber-400" />
-              <span>Picked For You</span>
-            </span>
-            <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0a0e16]">
-              Top Electronics, Robotics, Lighting &amp; Tools
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {[
-                { key: "featured", label: "Featured" },
-                ...(offersLive && offerProducts.length > 0
-                  ? [{ key: "offers", label: `Special Offers (${offerProducts.length})` }]
-                  : []),
-                { key: "new", label: "New Arrivals" },
-                { key: "bestsellers", label: "Best Sellers" },
-              ].map((t) => (
-                <button
-                  key={t.key}
-                  type="button"
-                  onClick={() => setProductTab(t.key as typeof productTab)}
-                  className={`shrink-0 rounded-xl border px-3 sm:px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    effectiveProductTab === t.key
-                      ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-sm"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:text-[#0a0e16]"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
+        <div className="flex flex-col gap-4 mb-5 sm:mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0a0e16] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+                <Sparkles className="h-3 w-3 text-amber-400" />
+                <span>Picked For You</span>
+              </span>
+              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0a0e16]">
+                Top Electronics, Robotics, Lighting &amp; Tools
+              </h2>
             </div>
 
             {/* Carousel Controls: Auto-Scroll Play/Pause + Prev/Next */}
-            <div className="hidden sm:flex items-center gap-1.5 pl-1">
+            <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setAutoScrollEnabled((v) => !v)}
@@ -785,39 +889,144 @@ export default function HomePage() {
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Auto-Scrolling Seamless Horizontal Track (Hover/Touch Pauses Instantly) */}
-        <div
-          className="relative -mx-3 sm:mx-0"
-          onMouseEnter={() => setCarouselHovered(true)}
-          onMouseLeave={() => setCarouselHovered(false)}
-          onTouchStart={() => setCarouselHovered(true)}
-          onTouchEnd={() => setTimeout(() => setCarouselHovered(false), 3000)}
-        >
-          {/* Subtle Left/Right Edge Fades on Desktop */}
-          <div className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#f3f4f6] to-transparent" />
-          <div className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#f3f4f6] to-transparent" />
+          {/* Colored Toggle Filter Bar — Synced Live With Admin Product Design Badges */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+            {/* Default Featured Toggle */}
+            <button
+              type="button"
+              onClick={() => setProductFilter("featured")}
+              className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition-all duration-200 cursor-pointer ${
+                effectiveProductFilter === "featured"
+                  ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-md shadow-slate-900/25"
+                  : "border-slate-300 bg-white text-slate-700 hover:border-slate-500 hover:text-[#0a0e16]"
+              }`}
+            >
+              <Sparkles
+                className={`h-3 w-3 ${
+                  effectiveProductFilter === "featured" ? "text-amber-400" : "text-slate-500"
+                }`}
+              />
+              <span>All Featured</span>
+            </button>
 
-          <div
-            ref={pickedTrackRef}
-            className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar px-3 sm:px-2 py-2"
-          >
-            {loopedProducts.map((product, idx) => (
-              <div
-                key={`${product.id}-${idx}`}
-                className="w-[235px] sm:w-[285px] shrink-0 flex flex-col"
+            {/* Live Special Offers Toggle (Only when Offer Campaign is active) */}
+            {offersLive && offerProducts.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setProductFilter("offers")}
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition-all duration-200 cursor-pointer ${
+                  effectiveProductFilter === "offers"
+                    ? "border-[#e8c56b] bg-gradient-to-r from-[#0c3b2e] to-[#15803d] text-white shadow-md shadow-emerald-900/30"
+                    : "border-emerald-300 bg-emerald-50/90 text-emerald-900 hover:border-emerald-500"
+                }`}
               >
-                <ProductCard product={product} layout="grid" />
-              </div>
-            ))}
+                <Gift className="h-3 w-3 text-amber-400" />
+                <span>Special Offers</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] font-extrabold ${
+                    effectiveProductFilter === "offers"
+                      ? "bg-white/20 text-[#f8df9b]"
+                      : "bg-emerald-200/80 text-emerald-950"
+                  }`}
+                >
+                  {offerProducts.length}
+                </span>
+              </button>
+            )}
+
+            {/* Dynamic Colored Toggle Buttons Imported Directly From Admin Product Design Badges */}
+            {configuredBadges.map((badge) => {
+              const filterKey = `badge:${badge.label}`;
+              const isSelected = effectiveProductFilter === filterKey;
+              const toneStyle = BADGE_TOGGLE_STYLES[badge.tone] || BADGE_TOGGLE_STYLES.obsidian;
+              const matchCount = getProductsForBadge(badge.label).length;
+
+              return (
+                <button
+                  key={badge.id}
+                  type="button"
+                  onClick={() => setProductFilter(isSelected ? "featured" : filterKey)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition-all duration-200 cursor-pointer active:scale-95 ${
+                    isSelected ? toneStyle.active : toneStyle.inactive
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full shrink-0 transition-transform ${
+                      isSelected ? "bg-white scale-110 shadow-[0_0_6px_#fff]" : toneStyle.dot
+                    }`}
+                  />
+                  <span>{badge.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] font-extrabold ${
+                      isSelected ? toneStyle.countActive : toneStyle.countInactive
+                    }`}
+                  >
+                    {matchCount}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
+        {/* Auto-Scrolling Seamless Horizontal Track (Hover/Touch Pauses Instantly) */}
+        {displayedProducts.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 px-6 py-10 text-center space-y-2.5">
+            <p className="font-display text-sm sm:text-base font-extrabold text-[#0a0e16]">
+              No products currently tagged &ldquo;{effectiveProductFilter.replace(/^badge:/, "")}&rdquo;
+            </p>
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
+              Items tagged with this Product Design Badge in your Admin catalog will appear here
+              automatically.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setProductFilter("featured")}
+                className="rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+              >
+                Show All Featured
+              </button>
+              <Link
+                href="/shop"
+                className="rounded-xl border border-slate-300 bg-white hover:border-[#0a0e16] px-4 py-2 text-xs font-bold text-[#0a0e16] transition"
+              >
+                Browse Full Shop →
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div
+            className="relative -mx-3 sm:mx-0"
+            onMouseEnter={() => setCarouselHovered(true)}
+            onMouseLeave={() => setCarouselHovered(false)}
+            onTouchStart={() => setCarouselHovered(true)}
+            onTouchEnd={() => setTimeout(() => setCarouselHovered(false), 3000)}
+          >
+            {/* Subtle Left/Right Edge Fades on Desktop */}
+            <div className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#e9eef5] to-transparent" />
+            <div className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#e9eef5] to-transparent" />
+
+            <div
+              ref={pickedTrackRef}
+              className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar px-3 sm:px-2 py-2"
+            >
+              {loopedProducts.map((product, idx) => (
+                <div
+                  key={`${product.id}-${idx}`}
+                  className="w-[235px] sm:w-[285px] shrink-0 flex flex-col"
+                >
+                  <ProductCard product={product} layout="grid" />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-slate-500">
-            Hover or swipe any card to pause • Every item supports Add to Cart &amp; instant WhatsApp
-            ordering
+            Hover or swipe any card to pause • Colored filters sync live with Product Design Badges
           </span>
           <Link
             href="/shop"
@@ -829,7 +1038,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SOLID BRAND-MATCHED BENTO DEPARTMENTS WITH IN-CARD DARK SLIDE-UP EXPLANATION DRAWER */}
+      {/* 5. ADMIN-CONTROLLED MULTI-COLOR BENTO DEPARTMENTS WITH MOBILE-ANIMATED & HOVER DRAWER */}
       <section className="bg-techno-stripes-light border-y border-slate-300/80 py-9 sm:py-13">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
@@ -841,137 +1050,218 @@ export default function HomePage() {
                 Retail &amp; Wholesale Departments
               </h2>
               <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-                Hover any department card to reveal full details inside, or click straight into the
-                catalog.
+                Hover on desktop or tap <span className="font-semibold text-[#0a0e16]">Details</span>{" "}
+                on mobile to inspect inside, or click straight into the catalog.
               </p>
             </div>
             <Link
               href="/shop"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:border-[#d4181f] hover:text-[#d4181f] px-4 py-2 text-xs font-bold text-[#0a0e16] shadow-2xs transition self-start sm:self-auto"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:border-[#d4181f] hover:text-[#d4181f] px-4 py-2 text-xs font-bold text-[#0a0e16] shadow-2xs transition self-start sm:self-auto"
             >
               <span>All Departments</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          {/* Solid Brand-Matched Bento Grid with Inner Mini Product Cards + Dark In-Card Hover Slide Drawer */}
+          {/* Multi-Color Gradient Bento Grid + Nested Mini Product Cards + Responsive Hover & Tap Slide Drawer */}
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
             {bentoDepartments.map((dept) => {
               const {
-                cat,
+                theme,
+                isWide,
+                spanClass,
                 count,
                 previewProducts,
-                spanClass,
-                cardClass,
-                badgeClass,
-                titleClass,
-                skuClass,
-                isDarkSurface,
+                childCats,
+                targetHref,
               } = dept;
-              const isWide = spanClass.includes("lg:col-span-4");
+              const isMobileDrawerOpen = mobileDrawerDeptId === dept.id;
 
               return (
                 <div
-                  key={cat.id}
-                  onClick={() => router.push(`/shop?category=${cat.slug}`)}
+                  key={dept.id}
+                  onClick={() => router.push(targetHref)}
                   role="link"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      router.push(`/shop?category=${cat.slug}`);
+                      router.push(targetHref);
                     }
                   }}
-                  className={`${spanClass} ${cardClass} group relative flex flex-col justify-between overflow-hidden rounded-xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer min-h-[225px] sm:min-h-[245px]`}
+                  className={`${spanClass} ${theme.cardBg} ${theme.borderClass} group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 sm:p-5 text-white transition-all duration-300 hover:-translate-y-1.5 active:scale-[0.99] cursor-pointer min-h-[220px] sm:min-h-[255px]`}
                 >
-                  {/* Top Row: Solid Tag Badge + SKU Count */}
-                  <div className="flex items-center justify-between gap-2">
+                  {/* Top Luminous Gradient Rail */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r ${theme.topAccentBar}`}
+                  />
+
+                  {/* Subtle Architectural Grid & Corner Ambient Glow */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-3xl opacity-55 transition-all duration-500 group-hover:opacity-95 group-hover:scale-125"
+                    style={{ background: theme.orbColor }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-[0.08]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.65) 1px, transparent 0)",
+                      backgroundSize: "18px 18px",
+                    }}
+                  />
+
+                  {/* Top Row: Vibrant Tag Pill + SKU Count + Mobile Info Toggle */}
+                  <div className="relative z-10 flex items-center justify-between gap-1.5">
                     <span
-                      className={`rounded-md px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${badgeClass}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${theme.badgeClass}`}
                     >
-                      {cat.shortTag}
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/90 shrink-0" />
+                      <span className="truncate">{dept.shortTag}</span>
                     </span>
-                    <span className={`font-mono text-[11px] font-bold shrink-0 ${skuClass}`}>
-                      {count} SKUs
-                    </span>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] sm:text-[10.5px] font-bold ${theme.skuBadgeClass}`}
+                      >
+                        {count} SKUs
+                      </span>
+                      {/* Mobile / Touch Tap-to-Reveal Details Button */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setMobileDrawerDeptId((cur) => (cur === dept.id ? null : dept.id));
+                        }}
+                        aria-label={isMobileDrawerOpen ? "Close department details" : `View ${dept.title} details`}
+                        className="lg:hidden flex h-6 w-6 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white hover:bg-white/20 transition cursor-pointer"
+                      >
+                        {isMobileDrawerOpen ? (
+                          <X className="h-3 w-3" />
+                        ) : (
+                          <Info className="h-3 w-3" />
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Department Heading */}
-                  <div className="mt-2.5">
-                    <h3
-                      className={`font-display text-sm sm:text-lg font-extrabold leading-snug ${titleClass}`}
-                    >
-                      {cat.name}
+                  <div className="relative z-10 mt-2.5">
+                    <h3 className="font-display text-sm sm:text-lg font-extrabold leading-snug text-white tracking-tight flex items-center justify-between gap-2">
+                      <span className="line-clamp-2 sm:line-clamp-1">{dept.title}</span>
+                      <ArrowUpRight className="hidden sm:block h-4 w-4 shrink-0 text-white/55 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                     </h3>
                     {isWide && (
-                      <p
-                        className={`mt-1 hidden sm:line-clamp-1 text-xs ${
-                          isDarkSurface ? "text-white/75" : "text-slate-600"
-                        }`}
-                      >
-                        {cat.description}
+                      <p className="mt-1 hidden sm:line-clamp-1 text-xs text-white/72">
+                        {dept.description}
                       </p>
                     )}
                   </div>
 
-                  {/* Nested Small Product Preview Cards INSIDE the Bento Card */}
+                  {/* Nested Crisp White-Staged Mini Product Preview Cards INSIDE the Bento Card */}
+                  {previewProducts.length > 0 && (
+                    <div
+                      className={`relative z-10 mt-3 sm:mt-3.5 grid gap-1.5 sm:gap-2 ${
+                        isWide ? "grid-cols-3" : "grid-cols-2"
+                      }`}
+                    >
+                      {previewProducts.map((mini) => (
+                        <Link
+                          key={mini.id}
+                          href={`/shop/${mini.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          title={mini.name}
+                          className={`group/mini flex flex-col items-center rounded-xl bg-white/96 p-1.5 sm:p-2 border border-white/80 shadow-sm transition-all duration-200 hover:-translate-y-0.5 ${theme.miniHoverBorder}`}
+                        >
+                          <div className="h-11 w-full sm:h-14 flex items-center justify-center overflow-hidden">
+                            <img
+                              src={mini.images[0]}
+                              alt={mini.name}
+                              loading="lazy"
+                              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover/mini:scale-105"
+                            />
+                          </div>
+                          <div className="mt-1 w-full text-center">
+                            <div className="text-[9px] sm:text-[10px] font-bold text-[#0e1116] truncate">
+                              {mini.name.split(" ").slice(0, 2).join(" ")}
+                            </div>
+                            <div className="font-mono text-[9px] sm:text-[10px] font-extrabold text-[#d4181f]">
+                              {formatLKR(mini.priceLKR)}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* IN-CARD GLASSMORPHIC DARK SLIDE-UP EXPLANATION DRAWER (Hover on Desktop + Tap Toggle on Mobile) */}
                   <div
-                    className={`mt-3.5 grid gap-2 ${
-                      isWide ? "grid-cols-3" : "grid-cols-2"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between bg-[#080c14]/95 backdrop-blur-xl border-t border-white/20 px-3.5 sm:px-4 py-3.5 sm:py-4 text-white shadow-[0_-14px_34px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out ${
+                      isMobileDrawerOpen
+                        ? "translate-y-0 opacity-100 pointer-events-auto"
+                        : "translate-y-full opacity-0 pointer-events-none lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-hover:pointer-events-auto"
                     }`}
                   >
-                    {previewProducts.map((mini) => (
-                      <Link
-                        key={mini.id}
-                        href={`/shop/${mini.slug}`}
-                        onClick={(e) => e.stopPropagation()}
-                        title={mini.name}
-                        className="group/mini flex flex-col items-center rounded-lg bg-white p-1.5 sm:p-2 border border-slate-200/90 shadow-xs transition hover:border-[#d4181f]"
-                      >
-                        <div className="h-12 w-full sm:h-14 flex items-center justify-center overflow-hidden">
-                          <img
-                            src={mini.images[0]}
-                            alt={mini.name}
-                            loading="lazy"
-                            className="h-full w-full object-contain mix-blend-multiply"
-                          />
-                        </div>
-                        <div className="mt-1 w-full text-center">
-                          <div className="text-[9px] sm:text-[10px] font-bold text-[#0e1116] truncate">
-                            {mini.name.split(" ").slice(0, 2).join(" ")}
-                          </div>
-                          <div className="font-mono text-[9px] sm:text-[10px] font-extrabold text-[#d4181f]">
-                            {formatLKR(mini.priceLKR)}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-
-                  {/* IN-CARD DARK SLIDE-UP EXPLANATION DRAWER ON HOVER */}
-                  <div className="pointer-events-none group-hover:pointer-events-auto absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between bg-[#090d14]/95 backdrop-blur-md border-t border-white/15 px-4 py-4 text-white shadow-[0_-12px_30px_rgba(0,0,0,0.45)] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out">
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#ff5a60]">
-                          {cat.shortTag} · {count} Items Ready
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-wider ${theme.drawerTagClass}`}
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: theme.dotColor }}
+                          />
+                          <span>
+                            {dept.shortTag} · {count} Ready
+                          </span>
                         </span>
-                        <span className="h-1 w-8 rounded-full bg-white/25" />
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMobileDrawerDeptId(null);
+                          }}
+                          aria-label="Close drawer"
+                          className="lg:hidden rounded-full bg-white/10 p-1 text-white/80 hover:text-white cursor-pointer"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
                       </div>
                       <h4 className="font-display text-xs sm:text-sm font-extrabold text-white leading-snug">
-                        {cat.name}
+                        {dept.title}
                       </h4>
-                      <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-3">
-                        {cat.description}
+                      <p className="text-[10.5px] sm:text-[11px] text-slate-300 leading-relaxed line-clamp-3">
+                        {dept.description}
                       </p>
+
+                      {/* Clickable Sub-Category Quick Chips (if linked parent category has children) */}
+                      {childCats.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {childCats.map((sub) => (
+                            <Link
+                              key={sub.id}
+                              href={`/shop?category=${encodeURIComponent(sub.slug)}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="rounded-md border border-white/15 bg-white/8 hover:bg-white/20 px-2 py-0.5 text-[9.5px] font-bold text-slate-200 transition"
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                    <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
-                      <span className="text-[10px] font-semibold text-emerald-400">
+
+                    <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-white/12">
+                      <span className="text-[9.5px] sm:text-[10px] font-semibold text-emerald-400 truncate">
                         In Stock · Island Delivery
                       </span>
                       <Link
-                        href={`/shop?category=${cat.slug}`}
+                        href={targetHref}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded-md bg-[#d4181f] hover:bg-[#b51218] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                        className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[10.5px] sm:text-[11px] font-extrabold shadow-sm transition ${theme.ctaClass}`}
                       >
                         <span>Explore</span>
                         <ArrowRight className="h-3 w-3" />
@@ -1129,7 +1419,7 @@ export default function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
                 <Phone className="h-4 w-4 text-[#d4181f] shrink-0" />
-                Hotline: {siteContent.servicePhone || "072 204 2204"} · HQ Contact:{" "}
+                Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
                 {siteContent.secondaryPhone}
               </span>
             </div>

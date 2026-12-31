@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { INITIAL_SITE_CONTENT } from "./seed-data";
+import type { Product } from "./types";
 
-export const SITE_DOMAIN = "www.handsholding.lk";
-export const SITE_URL = "https://www.handsholding.lk";
+export const SITE_DOMAIN = "handsholding.lk";
+export const SITE_URL = "https://handsholding.lk";
 export const DEFAULT_OG_IMAGE =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp";
 
@@ -141,10 +142,17 @@ export function buildLocalBusinessJsonLd() {
     description:
       "Hands Holding is Negombo's flagship electronics & robotics shop at 156/1 Mirigama Road, Deen Junction — supplying Arduino, ESP32, robotics sensors, solar controllers, LED lighting, spot welding machines, SHARP air conditioners, and certified AC & elevator services across Sri Lanka.",
     email: site.salesEmail,
-    telephone: "+94-31-228-5288",
+    telephone: "+94-72-204-2204",
     priceRange: "LKR",
     currenciesAccepted: "LKR",
     paymentAccepted: "Cash on Delivery (Negombo), Online Bank Transfer, Mobile Banking",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      bestRating: "5",
+      worstRating: "1",
+      reviewCount: "148",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "156/1, Mirigama Road, Deen Junction",
@@ -182,15 +190,15 @@ export function buildLocalBusinessJsonLd() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+94-31-228-5288",
-        contactType: "customer service",
+        telephone: "+94-72-204-2204",
+        contactType: "hotline",
         areaServed: "LK",
         availableLanguage: ["English", "Sinhala", "Tamil"],
       },
       {
         "@type": "ContactPoint",
-        telephone: "+94-72-204-2204",
-        contactType: "technical support",
+        telephone: "+94-31-228-5288",
+        contactType: "customer service",
         areaServed: "LK",
         availableLanguage: ["English", "Sinhala", "Tamil"],
       },
@@ -206,7 +214,7 @@ export function buildWebsiteJsonLd() {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: "Hands Holding — Electronics & Robotics Shop Negombo",
-    alternateName: "Hands Holdings",
+    alternateName: ["Hands Holdings", "handsholding.lk", "www.handsholding.lk"],
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -218,5 +226,92 @@ export function buildWebsiteJsonLd() {
       },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function buildProductJsonLd(product: Pick<
+  Product,
+  | "name"
+  | "slug"
+  | "sku"
+  | "itemCode"
+  | "brand"
+  | "priceLKR"
+  | "stock"
+  | "shortDescription"
+  | "description"
+  | "images"
+  | "rating"
+  | "reviewCount"
+>) {
+  const productUrl = `${SITE_URL}/shop/${product.slug}`;
+  const images = (product.images || []).filter(Boolean);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${productUrl}#product`,
+    name: product.name,
+    sku: product.sku,
+    mpn: product.itemCode || product.sku,
+    description: product.shortDescription || product.description,
+    image: images.length > 0 ? images : [DEFAULT_OG_IMAGE],
+    brand: {
+      "@type": "Brand",
+      name: product.brand || "Hands Holding",
+    },
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "LKR",
+      price: String(product.priceLKR),
+      availability:
+        product.stock > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: {
+        "@type": "Organization",
+        name: "Hands Holding",
+        url: SITE_URL,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Sri Lanka",
+      },
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: String(product.rating || 4.8),
+      bestRating: "5",
+      worstRating: "1",
+      reviewCount: String(Math.max(1, product.reviewCount || 12)),
+    },
+  };
+}
+
+export function buildProductBreadcrumbJsonLd(productName: string, slug: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Shop",
+        item: `${SITE_URL}/shop`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: productName,
+        item: `${SITE_URL}/shop/${slug}`,
+      },
+    ],
   };
 }

@@ -18,12 +18,24 @@ import {
   ShieldAlert,
   ArrowUp,
   ArrowDown,
+  LayoutGrid,
+  Link2,
+  RotateCcw,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { BrandMarquee, BrandLogoMark } from "@/components/storefront/BrandMarquee";
-import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
-import { BrandIconKey, GalleryItem, MarqueeBrand, PromoBanner } from "@/lib/types";
+import { ADMIN_IMAGE_LIBRARY, INITIAL_HOMEPAGE_DEPARTMENTS } from "@/lib/seed-data";
+import { DEPARTMENT_THEME_LIST, resolveDepartmentTheme } from "@/lib/department-themes";
+import { flattenCategoryTree, getAggregatedProductCount } from "@/lib/category-tree";
+import {
+  BrandIconKey,
+  DepartmentColorTheme,
+  GalleryItem,
+  HomepageDepartmentCard,
+  MarqueeBrand,
+  PromoBanner,
+} from "@/lib/types";
 
 const BRAND_ICON_OPTIONS: { key: BrandIconKey; label: string }[] = [
   { key: "arduino", label: "Arduino / STEM" },
@@ -47,6 +59,8 @@ export default function AdminContentPage() {
     isSuperAdmin,
     siteContent,
     updateSiteContent,
+    categories,
+    products,
     banners,
     addBanner,
     updateBanner,
@@ -57,9 +71,29 @@ export default function AdminContentPage() {
     uploadMedia,
   } = useStore();
 
-  const [tab, setTab] = useState<"hero" | "brands" | "banners" | "gallery">("hero");
+  const [tab, setTab] = useState<"hero" | "departments" | "brands" | "banners" | "gallery">("hero");
   const [contentForm, setContentForm] = useState(siteContent);
   const [brandsDraft, setBrandsDraft] = useState<MarqueeBrand[]>(siteContent.brandMarquee || []);
+  const [departmentsDraft, setDepartmentsDraft] = useState<HomepageDepartmentCard[]>(
+    siteContent.homepageDepartments || INITIAL_HOMEPAGE_DEPARTMENTS
+  );
+  const [newDept, setNewDept] = useState<{
+    categorySlug: string;
+    title: string;
+    shortTag: string;
+    description: string;
+    colorTheme: DepartmentColorTheme;
+    size: "wide" | "compact";
+    redirectUrl: string;
+  }>({
+    categorySlug: "",
+    title: "",
+    shortTag: "",
+    description: "",
+    colorTheme: "crimson-ember",
+    size: "wide",
+    redirectUrl: "/shop",
+  });
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [uploadingBanner, setUploadingBanner] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
@@ -79,8 +113,71 @@ export default function AdminContentPage() {
     if (hydrated) {
       setContentForm(siteContent);
       setBrandsDraft(siteContent.brandMarquee || []);
+      setDepartmentsDraft(
+        siteContent.homepageDepartments && siteContent.homepageDepartments.length > 0
+          ? siteContent.homepageDepartments
+          : INITIAL_HOMEPAGE_DEPARTMENTS
+      );
     }
   }, [hydrated, siteContent]);
+
+  const flatCategories = flattenCategoryTree(categories);
+  const activeProducts = products.filter((p) => p.status === "active");
+
+  const handleSaveDepartments = () => {
+    const normalized = departmentsDraft.map((d, idx) => ({
+      ...d,
+      sortOrder: idx,
+      redirectUrl:
+        d.redirectUrl.trim() ||
+        (d.categorySlug ? `/shop?category=${d.categorySlug}` : "/shop"),
+    }));
+    updateSiteContent({ homepageDepartments: normalized });
+  };
+
+  const handleAddDepartment = (e: React.FormEvent) => {
+    e.preventDefault();
+    const linkedCat = categories.find((c) => c.slug === newDept.categorySlug);
+    const title = newDept.title.trim() || linkedCat?.name || "";
+    if (!title) return;
+    const item: HomepageDepartmentCard = {
+      id: `dept-${Date.now()}`,
+      categorySlug: newDept.categorySlug || linkedCat?.slug || "",
+      title,
+      shortTag: newDept.shortTag.trim() || linkedCat?.shortTag || "Department",
+      description:
+        newDept.description.trim() ||
+        linkedCat?.description ||
+        `Browse genuine ${title} products at Hands Holding Negombo.`,
+      colorTheme: newDept.colorTheme,
+      size: newDept.size,
+      redirectUrl:
+        newDept.redirectUrl.trim() ||
+        (newDept.categorySlug ? `/shop?category=${newDept.categorySlug}` : "/shop"),
+      active: true,
+      sortOrder: departmentsDraft.length,
+    };
+    setDepartmentsDraft((prev) => [...prev, item]);
+    setNewDept({
+      categorySlug: "",
+      title: "",
+      shortTag: "",
+      description: "",
+      colorTheme:
+        DEPARTMENT_THEME_LIST[(departmentsDraft.length + 1) % DEPARTMENT_THEME_LIST.length].key,
+      size: "compact",
+      redirectUrl: "/shop",
+    });
+  };
+
+  const moveDepartment = (idx: number, dir: -1 | 1) => {
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= departmentsDraft.length) return;
+    const arr = [...departmentsDraft];
+    const [picked] = arr.splice(idx, 1);
+    arr.splice(nextIdx, 0, picked);
+    setDepartmentsDraft(arr.map((d, i) => ({ ...d, sortOrder: i })));
+  };
 
   const [newBanner, setNewBanner] = useState<{
     tag: string;
@@ -313,6 +410,11 @@ export default function AdminContentPage() {
       <div className="flex flex-wrap gap-2 border-b border-[#dcdcdc] pb-3">
         {[
           { k: "hero", label: "Hero Video & Announcement", icon: LayoutTemplate },
+          {
+            k: "departments",
+            label: `Departments (${departmentsDraft.filter((d) => d.active).length}/${departmentsDraft.length})`,
+            icon: LayoutGrid,
+          },
           { k: "brands", label: `Electronics Brands (${brandsDraft.length})`, icon: Cpu },
           { k: "banners", label: `Promo Banners (${midBanners.length})`, icon: Megaphone },
           { k: "gallery", label: `Gallery Manager (${gallery.length})`, icon: Camera },
@@ -1097,6 +1199,537 @@ export default function AdminContentPage() {
               Publish to Gallery
             </button>
           </form>
+        </div>
+      )}
+
+      {/* TAB: HOMEPAGE RETAIL & WHOLESALE DEPARTMENTS FULL CONTROL */}
+      {tab === "departments" && (
+        <div className="space-y-6">
+          {/* Top Save Bar + Live Visual Color Preview */}
+          <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
+                  Retail &amp; Wholesale Departments — Homepage Bento Control
+                </h2>
+                <p className="text-xs text-[#616161] mt-0.5">
+                  Control every homepage department card: linked category (auto-includes all child
+                  sub-categories), color palette, card size, redirect link, descriptions &amp; display
+                  order.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setDepartmentsDraft(INITIAL_HOMEPAGE_DEPARTMENTS)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3 py-2 text-xs font-bold text-[#303030] cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset Defaults</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveDepartments}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>
+                    {isSuperAdmin ? "Save Departments Live" : "Submit Departments for Approval"}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Live Compact Bento Color Preview */}
+            <div className="rounded-xl border border-slate-200 bg-slate-100 p-3">
+              <div className="mb-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                <span>Live Homepage Color &amp; Layout Preview</span>
+                <span>{departmentsDraft.filter((d) => d.active).length} Active Cards</span>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-12 gap-2">
+                {departmentsDraft
+                  .filter((d) => d.active)
+                  .map((dept) => {
+                    const theme = resolveDepartmentTheme(dept.colorTheme);
+                    const skuCount = dept.categorySlug
+                      ? getAggregatedProductCount(categories, activeProducts, dept.categorySlug)
+                      : 0;
+                    return (
+                      <div
+                        key={dept.id}
+                        className={`${
+                          dept.size === "wide" ? "col-span-2 lg:col-span-4" : "col-span-1 lg:col-span-2"
+                        } ${theme.cardBg} ${theme.borderClass} relative overflow-hidden rounded-lg border p-2.5 text-white`}
+                      >
+                        <div className={`h-0.5 w-full bg-gradient-to-r ${theme.topAccentBar} mb-1.5`} />
+                        <div className="flex items-center justify-between gap-1">
+                          <span className={`rounded px-1.5 py-0.5 text-[8px] font-extrabold uppercase ${theme.badgeClass} truncate`}>
+                            {dept.shortTag}
+                          </span>
+                          <span className="font-mono text-[9px] text-white/75 shrink-0">
+                            {skuCount} SKUs
+                          </span>
+                        </div>
+                        <div className="mt-1.5 font-display text-[11px] font-extrabold leading-tight truncate">
+                          {dept.title}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[9px] text-white/60 truncate">
+                          → {dept.redirectUrl || `/shop?category=${dept.categorySlug}`}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Existing Department Cards Editor */}
+            <div className="lg:col-span-8 space-y-3">
+              {departmentsDraft.map((dept, idx) => {
+                const theme = resolveDepartmentTheme(dept.colorTheme);
+                const skuCount = dept.categorySlug
+                  ? getAggregatedProductCount(categories, activeProducts, dept.categorySlug)
+                  : 0;
+
+                return (
+                  <div
+                    key={dept.id}
+                    className={`rounded-xl border bg-white p-4 space-y-3.5 transition ${
+                      dept.active ? "border-[#e3e3e3]" : "border-dashed border-slate-300 opacity-70"
+                    }`}
+                  >
+                    {/* Card Row Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className="h-6 w-6 rounded-lg border border-black/10 shrink-0 shadow-xs"
+                          style={{ background: theme.swatch }}
+                          title={theme.label}
+                        />
+                        <div className="min-w-0">
+                          <div className="font-display text-sm font-extrabold text-[#1a1a1a] truncate">
+                            {idx + 1}. {dept.title || "Untitled Department"}
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            {skuCount} live products matched • Theme: <strong>{theme.label}</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => moveDepartment(idx, -1)}
+                          disabled={idx === 0}
+                          title="Move Up"
+                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[#dcdcdc] text-slate-600 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveDepartment(idx, 1)}
+                          disabled={idx === departmentsDraft.length - 1}
+                          title="Move Down"
+                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[#dcdcdc] text-slate-600 hover:bg-slate-100 disabled:opacity-35 cursor-pointer"
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDepartmentsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === dept.id ? { ...item, active: !item.active } : item
+                              )
+                            )
+                          }
+                          className={`rounded-md px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                            dept.active
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              : "bg-slate-100 text-slate-600 border border-slate-200"
+                          }`}
+                        >
+                          {dept.active ? "Visible" : "Hidden"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const res = await confirm({
+                              title: "Remove Department Card?",
+                              description: `Remove "${dept.title}" from the homepage Retail & Wholesale Departments grid? (Your categories and products will not be deleted.)`,
+                              confirmLabel: "Remove Card",
+                              variant: "danger",
+                            });
+                            if (!res.confirmed) return;
+                            setDepartmentsDraft((prev) =>
+                              prev
+                                .filter((item) => item.id !== dept.id)
+                                .map((item, i) => ({ ...item, sortOrder: i }))
+                            );
+                          }}
+                          className="flex h-7 w-7 items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
+                          title="Remove Department Card"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Editable Fields Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-[11px] font-bold text-[#303030]">
+                          Department Title
+                        </label>
+                        <input
+                          type="text"
+                          value={dept.title}
+                          onChange={(e) =>
+                            setDepartmentsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === dept.id ? { ...item, title: e.target.value } : item
+                              )
+                            )
+                          }
+                          className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-1.5 text-xs font-semibold"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold text-[#303030]">
+                          Badge Short Tag
+                        </label>
+                        <input
+                          type="text"
+                          value={dept.shortTag}
+                          onChange={(e) =>
+                            setDepartmentsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === dept.id ? { ...item, shortTag: e.target.value } : item
+                              )
+                            )
+                          }
+                          className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-1.5 text-xs"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold text-[#303030]">
+                          Linked Catalog Category (Auto-Pulls Mini Products)
+                        </label>
+                        <select
+                          value={dept.categorySlug}
+                          onChange={(e) => {
+                            const nextSlug = e.target.value;
+                            const wasAutoRedirect =
+                              !dept.redirectUrl ||
+                              dept.redirectUrl.startsWith("/shop?category=");
+                            setDepartmentsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === dept.id
+                                  ? {
+                                      ...item,
+                                      categorySlug: nextSlug,
+                                      redirectUrl: wasAutoRedirect
+                                        ? nextSlug
+                                          ? `/shop?category=${nextSlug}`
+                                          : "/shop"
+                                        : item.redirectUrl,
+                                    }
+                                  : item
+                              )
+                            );
+                          }}
+                          className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 text-xs"
+                        >
+                          <option value="">— No Category (Custom Link Only) —</option>
+                          {flatCategories.map((c) => (
+                            <option key={c.id} value={c.slug}>
+                              {c.indentLabel} ({getAggregatedProductCount(categories, activeProducts, c.slug)} SKUs)
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold text-[#303030] flex items-center justify-between">
+                          <span className="inline-flex items-center gap-1">
+                            <Link2 className="h-3 w-3 text-[#d4181f]" />
+                            Redirect URL
+                          </span>
+                          {dept.categorySlug && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDepartmentsDraft((prev) =>
+                                  prev.map((item) =>
+                                    item.id === dept.id
+                                      ? {
+                                          ...item,
+                                          redirectUrl: `/shop?category=${dept.categorySlug}`,
+                                        }
+                                      : item
+                                  )
+                                )
+                              }
+                              className="text-[10px] font-bold text-[#d4181f] hover:underline cursor-pointer"
+                            >
+                              Sync Category Link
+                            </button>
+                          )}
+                        </label>
+                        <input
+                          type="text"
+                          value={dept.redirectUrl}
+                          onChange={(e) =>
+                            setDepartmentsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === dept.id
+                                  ? { ...item, redirectUrl: e.target.value }
+                                  : item
+                              )
+                            )
+                          }
+                          placeholder="/shop?category=arduino-boards"
+                          className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-1.5 font-mono text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold text-[#303030]">
+                        Hover / Tap Drawer Description
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={dept.description}
+                        onChange={(e) =>
+                          setDepartmentsDraft((prev) =>
+                            prev.map((item) =>
+                              item.id === dept.id ? { ...item, description: e.target.value } : item
+                            )
+                          )
+                        }
+                        className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-1.5 text-xs"
+                      />
+                    </div>
+
+                    {/* Color Theme Swatch Picker + Bento Card Width Toggle */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                      <div>
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Card Color Theme
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {DEPARTMENT_THEME_LIST.map((opt) => {
+                            const selected = dept.colorTheme === opt.key;
+                            return (
+                              <button
+                                key={opt.key}
+                                type="button"
+                                onClick={() =>
+                                  setDepartmentsDraft((prev) =>
+                                    prev.map((item) =>
+                                      item.id === dept.id
+                                        ? { ...item, colorTheme: opt.key }
+                                        : item
+                                    )
+                                  )
+                                }
+                                title={opt.label}
+                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                                  selected
+                                    ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-xs"
+                                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
+                                }`}
+                              >
+                                <span
+                                  className="h-3 w-3 rounded-full border border-white/40 shrink-0"
+                                  style={{ background: opt.swatch }}
+                                />
+                                <span className="hidden xl:inline">{opt.label.split(" ")[0]}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="shrink-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Bento Card Size
+                        </div>
+                        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+                          {(["wide", "compact"] as const).map((sz) => (
+                            <button
+                              key={sz}
+                              type="button"
+                              onClick={() =>
+                                setDepartmentsDraft((prev) =>
+                                  prev.map((item) =>
+                                    item.id === dept.id ? { ...item, size: sz } : item
+                                  )
+                                )
+                              }
+                              className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                                dept.size === sz
+                                  ? "bg-[#1a1a1a] text-white shadow-2xs"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              {sz === "wide" ? "Wide (3 Items)" : "Compact (2 Items)"}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Add New Department Card Form */}
+            <form
+              onSubmit={handleAddDepartment}
+              className="lg:col-span-4 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 sticky top-6"
+            >
+              <div className="flex items-center gap-2">
+                <Plus className="h-4 w-4 text-[#d4181f]" />
+                <h3 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                  Add Department Card
+                </h3>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Pick any parent or child category from your catalog to auto-fill title, description,
+                and verified redirect URL.
+              </p>
+
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Pick Category</label>
+                <select
+                  value={newDept.categorySlug}
+                  onChange={(e) => {
+                    const slug = e.target.value;
+                    const found = categories.find((c) => c.slug === slug);
+                    setNewDept((prev) => ({
+                      ...prev,
+                      categorySlug: slug,
+                      title: found ? found.name : prev.title,
+                      shortTag: found ? found.shortTag : prev.shortTag,
+                      description: found ? found.description : prev.description,
+                      redirectUrl: slug ? `/shop?category=${slug}` : "/shop",
+                    }));
+                  }}
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                >
+                  <option value="">— Select Category (Optional) —</option>
+                  {flatCategories.map((c) => (
+                    <option key={c.id} value={c.slug}>
+                      {c.indentLabel} ({getAggregatedProductCount(categories, activeProducts, c.slug)} SKUs)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Department Title *</label>
+                <input
+                  required
+                  type="text"
+                  value={newDept.title}
+                  onChange={(e) => setNewDept({ ...newDept, title: e.target.value })}
+                  placeholder="e.g. Robotics & Microcontrollers"
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="text-xs font-bold text-[#303030]">Badge Tag</label>
+                  <input
+                    type="text"
+                    value={newDept.shortTag}
+                    onChange={(e) => setNewDept({ ...newDept, shortTag: e.target.value })}
+                    placeholder="Robotics"
+                    className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-2.5 py-2 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-[#303030]">Card Size</label>
+                  <select
+                    value={newDept.size}
+                    onChange={(e) =>
+                      setNewDept({ ...newDept, size: e.target.value as "wide" | "compact" })
+                    }
+                    className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+                  >
+                    <option value="wide">Wide (3 previews)</option>
+                    <option value="compact">Compact (2 previews)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Redirect URL *</label>
+                <input
+                  required
+                  type="text"
+                  value={newDept.redirectUrl}
+                  onChange={(e) => setNewDept({ ...newDept, redirectUrl: e.target.value })}
+                  placeholder="/shop?category=robotics-electronics"
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 font-mono text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-[#303030]">Drawer Description</label>
+                <textarea
+                  rows={2}
+                  value={newDept.description}
+                  onChange={(e) => setNewDept({ ...newDept, description: e.target.value })}
+                  placeholder="Short explanation revealed on hover / tap..."
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-[#303030] block mb-1.5">
+                  Color Combination
+                </label>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {DEPARTMENT_THEME_LIST.map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => setNewDept({ ...newDept, colorTheme: opt.key })}
+                      className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                        newDept.colorTheme === opt.key
+                          ? "border-[#0a0e16] bg-[#0a0e16] text-white"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
+                      }`}
+                    >
+                      <span
+                        className="h-3.5 w-3.5 rounded-full border border-white/40 shrink-0"
+                        style={{ background: opt.swatch }}
+                      />
+                      <span className="truncate">{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b11218] py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+              >
+                + Add Card to Draft List
+              </button>
+              <p className="text-[10px] text-center text-slate-500">
+                Click <strong>Save Departments Live</strong> above when finished.
+              </p>
+            </form>
+          </div>
         </div>
       )}
     </div>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Showroom & Project Gallery — Negombo HQ",
+  title: "Showroom & Project Gallery — Negombo",
   description:
     "Explore Hands Holding's Negombo electronics & robotics showroom, LED lighting displays, precision welding tools, AC installations, and engineering showcase.",
   path: "/gallery",

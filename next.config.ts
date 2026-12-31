@@ -32,6 +32,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/google9d9a77a97cf4cdf2.html",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/html; charset=utf-8",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/images/:path*",
         headers: [
           {

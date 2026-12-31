@@ -345,7 +345,7 @@ function ServicesContent() {
                 alt="Hands Holding"
                 className="h-4.5 w-4.5 object-contain shrink-0"
               />
-              <span>Negombo HQ • {siteContent.address}</span>
+              <span>Negombo Showroom • {siteContent.address}</span>
             </div>
 
             {/* Primary Toggle Switch: AC Services (Default) <-> Elevator Services */}
@@ -459,7 +459,7 @@ function ServicesContent() {
                   ]
                 : [
                     { val: "EN-81", lbl: "Safety Standard" },
-                    { val: "Negombo HQ", lbl: "Island-Wide Sri Lanka" },
+                    { val: "Negombo", lbl: "Island-Wide Sri Lanka" },
                     { val: "24/7", lbl: "Breakdown Rescue" },
                     { val: "Free BOQ", lbl: "On-Site Shaft Survey" },
                   ]
@@ -572,7 +572,7 @@ function ServicesContent() {
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>Vertical Transport &amp; Automation — Negombo HQ</span>
+                  <span>Vertical Transport &amp; Automation — Negombo</span>
                 </span>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
                   Elevator, Escalator &amp; Lifting Divisions
@@ -783,7 +783,7 @@ function ServicesContent() {
                   How We Execute Elevator Projects
                 </span>
                 <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold">
-                  Structured 4-Stage Delivery from Negombo HQ
+                  Structured 4-Stage Delivery from Negombo
                 </h2>
               </div>
 
@@ -851,7 +851,7 @@ function ServicesContent() {
                     072 204 2204
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">
-                    HQ Contact: {siteContent.secondaryPhone}
+                    Contact: {siteContent.secondaryPhone}
                   </div>
                 </div>
               </div>
@@ -862,7 +862,7 @@ function ServicesContent() {
                 </div>
                 <div>
                   <div className="text-sm font-bold text-[#0d1117]">
-                    Negombo Headquarters Dispatch
+                    Negombo Showroom Dispatch
                   </div>
                   <div className="text-xs text-slate-600 mt-0.5">{siteContent.address}</div>
                 </div>

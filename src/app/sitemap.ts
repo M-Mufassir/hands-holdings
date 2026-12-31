@@ -57,15 +57,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const dbProducts = await prisma.product.findMany({
       where: { status: "active" },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, imagesJson: true },
     });
     if (dbProducts.length > 0) {
-      productEntries = dbProducts.map((p) => ({
-        url: `${SITE_URL}/shop/${p.slug}`,
-        lastModified: p.updatedAt || now,
-        changeFrequency: "weekly",
-        priority: 0.8,
-      }));
+      productEntries = dbProducts.map((p) => {
+        let images: string[] = [];
+        try {
+          const parsed = JSON.parse(p.imagesJson || "[]");
+          if (Array.isArray(parsed)) {
+            images = parsed.filter(
+              (u): u is string => typeof u === "string" && u.startsWith("http")
+            );
+          }
+        } catch {
+          images = [];
+        }
+        return {
+          url: `${SITE_URL}/shop/${p.slug}`,
+          lastModified: p.updatedAt || now,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+          ...(images.length > 0 ? { images: images.slice(0, 3) } : {}),
+        };
+      });
     }
   } catch {
     // Graceful fallback when building offline without remote DB connectivity
@@ -75,8 +89,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     productEntries = INITIAL_PRODUCTS.filter((p) => p.status === "active").map((p) => ({
       url: `${SITE_URL}/shop/${p.slug}`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.8,
+      images: p.images.filter((u) => u.startsWith("http")).slice(0, 3),
     }));
   }
 

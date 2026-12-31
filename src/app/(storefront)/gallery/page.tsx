@@ -177,7 +177,7 @@ export default function GalleryPage() {
                 <MapPin className="h-4 w-4 text-emerald-400 shrink-0" />
                 <div>
                   <div className="font-mono text-xs font-extrabold text-white leading-none">
-                    Negombo HQ
+                    Negombo Showroom
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">Deen Junction, SL</div>
                 </div>

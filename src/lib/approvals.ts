@@ -174,7 +174,8 @@ export async function applyApprovalRequest(
     case "LOGO_BRANDING":
     case "SITE_SETTINGS":
     case "HERO_CONTENT":
-    case "BRAND_MARQUEE": {
+    case "BRAND_MARQUEE":
+    case "HOMEPAGE_DEPARTMENTS": {
       const existing = await prisma.siteSettings.findUnique({ where: { id: "default" } });
       const base = existing ? serializeSiteSettings(existing) : INITIAL_SITE_CONTENT;
       const merged = {
@@ -257,6 +258,11 @@ export async function applyApprovalRequest(
         invoiceConfigJson: JSON.stringify(payload.invoiceConfig || base.invoiceConfig),
         mapCoordsJson: JSON.stringify(payload.mapCoords || base.mapCoords),
         productSettingsJson: JSON.stringify(payload.productSettings || base.productSettings),
+        homepageDepartmentsJson: JSON.stringify(
+          Array.isArray(payload.homepageDepartments)
+            ? payload.homepageDepartments
+            : base.homepageDepartments
+        ),
       };
       const saved = await prisma.siteSettings.upsert({
         where: { id: "default" },

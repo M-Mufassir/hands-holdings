@@ -38,6 +38,7 @@ const ACTION_META: Record<
   SITE_SETTINGS: { label: "Main Site Settings", color: "bg-slate-200 text-slate-900", icon: Settings },
   HERO_CONTENT: { label: "Hero & Announcement", color: "bg-blue-100 text-blue-900", icon: FileText },
   BRAND_MARQUEE: { label: "Brands Marquee", color: "bg-cyan-100 text-cyan-900", icon: Sparkles },
+  HOMEPAGE_DEPARTMENTS: { label: "Homepage Departments", color: "bg-indigo-100 text-indigo-900", icon: Sparkles },
   PROMO_BANNER_CREATE: { label: "New Promo Banner", color: "bg-amber-100 text-amber-900", icon: Megaphone },
   PROMO_BANNER_UPDATE: { label: "Edit Promo Banner", color: "bg-amber-100 text-amber-900", icon: Megaphone },
   PROMO_BANNER_DELETE: { label: "Delete Promo Banner", color: "bg-rose-100 text-rose-900", icon: Megaphone },

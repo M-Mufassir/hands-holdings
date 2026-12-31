@@ -371,6 +371,29 @@ export interface ProductSettingsConfig {
   brandPresets: string[];
 }
 
+export type DepartmentColorTheme =
+  | "crimson-ember"
+  | "cyber-cyan"
+  | "royal-violet"
+  | "amber-solar"
+  | "emerald-volt"
+  | "cobalt-tech"
+  | "rose-plasma"
+  | "teal-matrix";
+
+export interface HomepageDepartmentCard {
+  id: string;
+  categorySlug: string;
+  title: string;
+  shortTag: string;
+  description: string;
+  colorTheme: DepartmentColorTheme;
+  size: "wide" | "compact";
+  redirectUrl: string;
+  active: boolean;
+  sortOrder: number;
+}
+
 export interface SiteContent {
   announcementEnabled: boolean;
   announcementText: string;
@@ -412,6 +435,7 @@ export interface SiteContent {
   invoiceConfig: InvoiceTemplateConfig;
   mapCoords: MapCoordsConfig;
   productSettings: ProductSettingsConfig;
+  homepageDepartments: HomepageDepartmentCard[];
 }
 
 export type ApprovalActionType =
@@ -426,6 +450,7 @@ export type ApprovalActionType =
   | "SITE_SETTINGS"
   | "HERO_CONTENT"
   | "BRAND_MARQUEE"
+  | "HOMEPAGE_DEPARTMENTS"
   | "PROMO_BANNER_CREATE"
   | "PROMO_BANNER_UPDATE"
   | "PROMO_BANNER_DELETE"

@@ -280,6 +280,7 @@ model SiteSettings {
   invoiceConfigJson     String   @default("{}")
   mapCoordsJson         String   @default("{}")
   productSettingsJson   String   @default("{}")
+  homepageDepartmentsJson String @default("[]")
   updatedAt             DateTime @updatedAt
 }
 

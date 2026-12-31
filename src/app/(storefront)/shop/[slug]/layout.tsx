@@ -2,77 +2,91 @@ import React from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { INITIAL_PRODUCTS } from "@/lib/seed-data";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  buildPageMetadata,
+  buildProductBreadcrumbJsonLd,
+  buildProductJsonLd,
+} from "@/lib/seo";
+import { formatLKR } from "@/lib/utils";
+import type { Product } from "@/lib/types";
 
-interface SeoProduct {
-  name: string;
-  slug: string;
-  itemCode: string;
-  sku: string;
-  brand: string;
-  shortDescription: string;
-  description: string;
-  priceLKR: number;
-  stock: number;
-  image: string;
-}
-
-async function findProductForSeo(slug: string): Promise<SeoProduct | null> {
+async function loadProductForSeo(slug: string): Promise<Pick<
+  Product,
+  | "name"
+  | "slug"
+  | "sku"
+  | "itemCode"
+  | "brand"
+  | "priceLKR"
+  | "stock"
+  | "shortDescription"
+  | "description"
+  | "images"
+  | "rating"
+  | "reviewCount"
+> | null> {
   try {
-    const dbProduct = await prisma.product.findUnique({
+    const dbProd = await prisma.product.findUnique({
       where: { slug },
       select: {
         name: true,
         slug: true,
-        itemCode: true,
         sku: true,
+        itemCode: true,
         brand: true,
-        shortDescription: true,
-        description: true,
         priceLKR: true,
         stock: true,
+        shortDescription: true,
+        description: true,
         imagesJson: true,
+        rating: true,
+        reviewCount: true,
       },
     });
-    if (dbProduct) {
-      let firstImage = DEFAULT_OG_IMAGE;
+    if (dbProd) {
+      let images: string[] = [];
       try {
-        const imgs = JSON.parse(dbProduct.imagesJson || "[]");
-        if (Array.isArray(imgs) && typeof imgs[0] === "string" && imgs[0]) {
-          firstImage = imgs[0];
-        }
+        const parsed = JSON.parse(dbProd.imagesJson || "[]");
+        if (Array.isArray(parsed)) images = parsed.filter(Boolean);
       } catch {
-        // fallback to default OG image
+        images = [];
       }
       return {
-        name: dbProduct.name,
-        slug: dbProduct.slug,
-        itemCode: dbProduct.itemCode,
-        sku: dbProduct.sku,
-        brand: dbProduct.brand,
-        shortDescription: dbProduct.shortDescription,
-        description: dbProduct.description,
-        priceLKR: dbProduct.priceLKR,
-        stock: dbProduct.stock,
-        image: firstImage,
+        name: dbProd.name,
+        slug: dbProd.slug,
+        sku: dbProd.sku,
+        itemCode: dbProd.itemCode || "",
+        brand: dbProd.brand,
+        priceLKR: dbProd.priceLKR,
+        stock: dbProd.stock,
+        shortDescription: dbProd.shortDescription,
+        description: dbProd.description,
+        images,
+        rating: dbProd.rating,
+        reviewCount: dbProd.reviewCount,
       };
     }
   } catch {
-    // Graceful offline fallback
+    // Fallback cleanly to seeded catalog if DB is unavailable at static build time
   }
-  const fallback = INITIAL_PRODUCTS.find((p) => p.slug === slug);
-  if (!fallback) return null;
+
+  const seeded = INITIAL_PRODUCTS.find((p) => p.slug === slug);
+  if (!seeded) return null;
   return {
-    name: fallback.name,
-    slug: fallback.slug,
-    itemCode: fallback.itemCode,
-    sku: fallback.sku,
-    brand: fallback.brand,
-    shortDescription: fallback.shortDescription,
-    description: fallback.description,
-    priceLKR: fallback.priceLKR,
-    stock: fallback.stock,
-    image: fallback.images?.[0] || DEFAULT_OG_IMAGE,
+    name: seeded.name,
+    slug: seeded.slug,
+    sku: seeded.sku,
+    itemCode: seeded.itemCode || "",
+    brand: seeded.brand,
+    priceLKR: seeded.priceLKR,
+    stock: seeded.stock,
+    shortDescription: seeded.shortDescription,
+    description: seeded.description,
+    images: seeded.images,
+    rating: seeded.rating,
+    reviewCount: seeded.reviewCount,
   };
 }
 
@@ -82,52 +96,39 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await findProductForSeo(slug);
-
+  const product = await loadProductForSeo(slug);
   if (!product) {
-    return {
+    return buildPageMetadata({
       title: "Product Details",
-      alternates: { canonical: `${SITE_URL}/shop/${slug}` },
-    };
+      description:
+        "Browse genuine electronics, Arduino, ESP32, LED lighting, welding tools & SHARP air conditioners at Hands Holding Negombo, Sri Lanka.",
+      path: `/shop/${slug}`,
+    });
   }
 
-  const codeSuffix = product.itemCode ? ` (#${product.itemCode})` : "";
-  const title = `${product.name}${codeSuffix} — Rs. ${Math.round(product.priceLKR).toLocaleString("en-US")}`;
-  const description =
-    product.shortDescription ||
-    `Buy ${product.name} in Sri Lanka at Hands Holding Negombo (156/1 Mirigama Rd, Deen Junction). Genuine ${product.brand} electronics & robotics parts with island-wide courier delivery.`;
-  const canonicalUrl = `${SITE_URL}/shop/${product.slug}`;
-  const imgUrl = product.image || DEFAULT_OG_IMAGE;
+  const codeLabel = product.itemCode ? ` [Code ${product.itemCode}]` : "";
+  const title = `${product.name}${codeLabel} — ${formatLKR(product.priceLKR)}`;
+  const description = `${product.shortDescription || product.description} Buy online from Hands Holding Negombo (${product.brand}, SKU ${product.sku}) with island-wide Sri Lanka delivery & Negombo COD.`;
+  const ogImage = product.images[0] || DEFAULT_OG_IMAGE;
 
   return {
-    title,
-    description,
-    keywords: [
-      product.name,
-      product.brand,
-      product.itemCode || product.sku,
-      "Hands Holding",
-      "Hands Holdings",
-      "Negombo electronic shop",
-      "robotic shop Sri Lanka",
-      "electronic shop Sri Lanka",
-    ].filter(Boolean),
+    ...buildPageMetadata({
+      title,
+      description: description.slice(0, 160),
+      path: `/shop/${product.slug}`,
+      image: ogImage,
+      keywords: [
+        product.name,
+        `${product.name} Sri Lanka`,
+        `${product.name} price Sri Lanka`,
+        product.brand,
+        product.sku,
+        ...(product.itemCode ? [product.itemCode] : []),
+        "Hands Holding Negombo",
+      ],
+    }),
     alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      type: "website",
-      url: canonicalUrl,
-      siteName: "Hands Holding",
-      title,
-      description,
-      images: [{ url: imgUrl, alt: product.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imgUrl],
+      canonical: `${SITE_URL}/shop/${product.slug}`,
     },
   };
 }
@@ -140,47 +141,25 @@ export default async function ProductDetailLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await findProductForSeo(slug);
-
-  const productJsonLd = product
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: product.name,
-        sku: product.itemCode || product.sku,
-        mpn: product.itemCode || product.sku,
-        image: product.image || DEFAULT_OG_IMAGE,
-        description: product.shortDescription || product.description,
-        brand: {
-          "@type": "Brand",
-          name: product.brand || "Hands Holding",
-        },
-        offers: {
-          "@type": "Offer",
-          url: `${SITE_URL}/shop/${product.slug}`,
-          priceCurrency: "LKR",
-          price: product.priceLKR,
-          availability:
-            product.stock > 0
-              ? "https://schema.org/InStock"
-              : "https://schema.org/OutOfStock",
-          itemCondition: "https://schema.org/NewCondition",
-          seller: {
-            "@type": "Organization",
-            name: "Hands Holding",
-            url: SITE_URL,
-          },
-        },
-      }
-    : null;
+  const product = await loadProductForSeo(slug);
 
   return (
     <>
-      {productJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-        />
+      {product && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildProductJsonLd(product)),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildProductBreadcrumbJsonLd(product.name, product.slug)),
+            }}
+          />
+        </>
       )}
       {children}
     </>

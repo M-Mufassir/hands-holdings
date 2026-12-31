@@ -452,6 +452,7 @@ async function main() {
       invoiceConfigJson: JSON.stringify(INITIAL_SITE_CONTENT.invoiceConfig),
       mapCoordsJson: JSON.stringify(INITIAL_SITE_CONTENT.mapCoords),
       productSettingsJson: JSON.stringify(INITIAL_SITE_CONTENT.productSettings),
+      homepageDepartmentsJson: JSON.stringify(INITIAL_SITE_CONTENT.homepageDepartments),
     },
   });
 

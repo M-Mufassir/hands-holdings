@@ -359,7 +359,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#303030]">HQ Contact Number</label>
+              <label className="text-xs font-bold text-[#303030]">Contact Number</label>
               <input
                 type="text"
                 value={form.secondaryPhone}

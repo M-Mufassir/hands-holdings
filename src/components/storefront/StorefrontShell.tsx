@@ -191,7 +191,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                   )}
                 </div>
 
-                {/* Compact Single-Row Contact Pills: Order WA, Hotline (072 204 2204) & HQ Contact (031 22 85288) */}
+                {/* Compact Single-Row Contact Pills: Order WA, Hotline (072 204 2204) & Contact (031 22 85288) */}
                 <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 overflow-x-auto no-scrollbar ml-auto">
                   <a
                     href={buildWhatsAppUrl(
@@ -231,7 +231,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                   >
                     <Phone className="h-3 w-3 text-[#ffb4b8] shrink-0" />
                     <span className="uppercase tracking-wider text-[9.5px] text-slate-200">
-                      HQ Contact:
+                      Contact:
                     </span>
                     <span className="font-mono">{siteContent.secondaryPhone}</span>
                   </a>
@@ -654,7 +654,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
         {/* Main 4-Column Footer Directory with Theme-Matched Crimson-White Hover Effects */}
         <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-9 sm:py-11">
-          {/* Column 1: Brand + Compact Theme-Matched Hotline & HQ Contact Buttons */}
+          {/* Column 1: Brand + Compact Theme-Matched Hotline & Contact Buttons */}
           <div className="group/col space-y-4">
             <HandsHoldingLogo variant="dark" />
             <p className="text-xs leading-relaxed text-slate-400 transition-colors duration-300 group-hover/col:text-[#f8d7da]/90">
@@ -692,7 +692,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 </span>
                 <span className="flex flex-col leading-tight min-w-0">
                   <span className="text-[8.5px] font-extrabold uppercase tracking-widest text-slate-300 group-hover:text-[#ff9ca0] transition-colors">
-                    HQ Contact
+                    Contact
                   </span>
                   <span className="font-mono text-[11px] font-extrabold text-white group-hover:text-[#ffd6d8] transition-colors truncate">
                     {siteContent.secondaryPhone}
@@ -769,10 +769,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
 
-          {/* Column 4: Negombo Showroom HQ (Only Service + Hotline Displayed) */}
+          {/* Column 4: Negombo Showroom (Only Hotline + Contact Displayed) */}
           <div className="group/col">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 group-hover/col:text-[#ffd1d4]">
-              Negombo Showroom HQ
+              Negombo Showroom
             </h4>
             <div className="mt-2 h-0.5 w-7 rounded-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-white/80 transition-all duration-300 group-hover/col:w-14" />
             <ul className="mt-4 space-y-3 text-sm">
@@ -803,7 +803,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     className="group flex items-center gap-1.5 transition-transform duration-200 hover:translate-x-1"
                   >
                     <span className="rounded bg-white/10 border border-white/20 px-1.5 py-0.5 font-sans text-[10px] font-extrabold uppercase tracking-wider text-slate-200 group-hover:border-[#ff7a82]/60 group-hover:text-[#ffd6d8] transition-colors">
-                      HQ Contact
+                      Contact
                     </span>
                     <span className="footer-hover-blend font-bold">
                       {siteContent.secondaryPhone}
@@ -982,44 +982,75 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Floating Right-Edge Action Stack (Desktop/Tablet): Collision-Free Scroll-to-Top + WhatsApp Concierge */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
-        {/* Scroll-to-Top Circular Progress Button — auto-hides whenever WhatsApp popup or any modal/drawer is open */}
+        {/* Modern Brand-Watermark Scroll-to-Top Orb (Reduced-Opacity Hands Holding Logo + Kinetic Up-Arrow + Live Progress Ring) */}
         <button
           type="button"
           onClick={handleScrollToTop}
           aria-label="Scroll back to top"
           title="Back to top"
-          className={`group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0b101b]/92 hover:bg-[#d4181f] text-white shadow-xl shadow-black/35 ring-1 ring-white/15 hover:ring-[#ff7a82] backdrop-blur-md transition-all duration-300 cursor-pointer ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
+          className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.75)] ring-1 ring-white/20 hover:ring-[#ff7a82]/80 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
               ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
               : "opacity-0 translate-y-3 scale-90 pointer-events-none"
             }`}
         >
+          {/* Floating Desktop Tooltip Pill */}
+          <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full border border-white/15 bg-[#0a0f1a]/92 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/90 shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
+            Top
+          </span>
+
+          {/* Ambient Crimson Inner Hover Glow */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(212,24,31,0.38),transparent_72%)] opacity-45 group-hover:opacity-100 transition-opacity duration-300"
+          />
+
+          {/* Reduced-Opacity Engraved Company Logo Watermark */}
+          <img
+            src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute h-7 w-7 object-contain opacity-[0.30] group-hover:opacity-[0.52] transition-all duration-300 group-hover:scale-105 select-none"
+          />
+
+          {/* Live Circular Scroll-Progress Ring */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
             viewBox="0 0 44 44"
             aria-hidden="true"
           >
+            <defs>
+              <linearGradient id="hhScrollGradDesktop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#ff6b72" />
+                <stop offset="55%" stopColor="#d4181f" />
+                <stop offset="100%" stopColor="#ffffff" />
+              </linearGradient>
+            </defs>
             <circle
               cx="22"
               cy="22"
               r={scrollRingRadius}
               fill="none"
               stroke="rgba(255,255,255,0.12)"
-              strokeWidth="2.5"
+              strokeWidth="2.4"
             />
             <circle
               cx="22"
               cy="22"
               r={scrollRingRadius}
               fill="none"
-              stroke="#ff4d57"
-              strokeWidth="2.5"
+              stroke="url(#hhScrollGradDesktop)"
+              strokeWidth="2.6"
               strokeLinecap="round"
               strokeDasharray={scrollRingCircumference}
               strokeDashoffset={scrollRingOffset}
-              className="transition-[stroke-dashoffset] duration-150 group-hover:stroke-white"
+              className="transition-[stroke-dashoffset] duration-150"
             />
           </svg>
-          <ArrowUp className="relative h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
+
+          {/* Crisp Foreground Kinetic Up-Arrow */}
+          <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/35 border border-white/15 group-hover:bg-[#d4181f]/85 group-hover:border-[#ff9ca0]/70 transition-all duration-200 shadow-sm">
+            <ArrowUp className="h-3.5 w-3.5 stroke-[2.6] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-transform duration-200 group-hover:-translate-y-0.5" />
+          </span>
         </button>
 
         {waWidgetOpen && (
@@ -1096,43 +1127,62 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </button>
       </div>
 
-      {/* Mobile-Only Collision-Free Scroll-to-Top Button (Positioned Cleanly Above Bottom Navigation Bar) */}
+      {/* Mobile-Only Collision-Free Brand-Watermark Scroll-to-Top Orb */}
       <button
         type="button"
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#0b101b]/92 active:scale-95 text-white shadow-lg shadow-black/35 ring-1 ring-white/20 backdrop-blur-md transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(212,24,31,0.35),transparent_72%)]"
+        />
+        <img
+          src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute h-6.5 w-6.5 object-contain opacity-[0.32] select-none"
+        />
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
           viewBox="0 0 44 44"
           aria-hidden="true"
         >
+          <defs>
+            <linearGradient id="hhScrollGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ff6b72" />
+              <stop offset="60%" stopColor="#d4181f" />
+              <stop offset="100%" stopColor="#ffffff" />
+            </linearGradient>
+          </defs>
           <circle
             cx="22"
             cy="22"
             r={scrollRingRadius}
             fill="none"
             stroke="rgba(255,255,255,0.14)"
-            strokeWidth="2.5"
+            strokeWidth="2.4"
           />
           <circle
             cx="22"
             cy="22"
             r={scrollRingRadius}
             fill="none"
-            stroke="#ff4d57"
-            strokeWidth="2.5"
+            stroke="url(#hhScrollGradMobile)"
+            strokeWidth="2.6"
             strokeLinecap="round"
             strokeDasharray={scrollRingCircumference}
             strokeDashoffset={scrollRingOffset}
           />
         </svg>
-        <ArrowUp className="relative h-4 w-4" />
+        <span className="relative z-10 flex h-5.5 w-5.5 items-center justify-center rounded-full bg-black/40 border border-white/15">
+          <ArrowUp className="h-3.5 w-3.5 stroke-[2.6] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]" />
+        </span>
       </button>
 
       {/* Mobile Bottom Navigation Bar */}
