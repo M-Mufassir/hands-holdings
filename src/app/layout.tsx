@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "Hands Holding | Electronics Shop, Robotics, Arduino, LED Lighting & AC Services — Negombo, Sri Lanka",
+      "Hands Holding | Your One-Stop Electronics & Technology Hub — Negombo, Sri Lanka",
     template: "%s | Hands Holding Negombo",
   },
   description:
-    "Hands Holding (156/1 Mirigama Road, Deen Junction, Negombo) — Sri Lanka's trusted electronic shop & robotic shop for Arduino, ESP32, sensors, solar controllers, AKRA & BIXTON LED lighting, spot welders, SHARP air conditioners, and certified AC & elevator servicing.",
+    "Discover a complete range of quality products at Hands Holding (156/1 Mirigama Road, Negombo) — electronic & electrical spare parts, modern lighting solutions, robotics, Arduino components, laptops & computer accessories, and certified AC & elevator services. Everything You Need, All in One Place!",
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: "Hands Holding", url: SITE_URL }],
   creator: "Hands Holding",

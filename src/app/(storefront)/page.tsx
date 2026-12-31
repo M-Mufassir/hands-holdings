@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Sparkles,
   ShieldCheck,
-  Truck,
   MessageCircle,
   Gift,
   Wrench,
@@ -29,6 +28,8 @@ import {
   ChevronRight,
   Info,
   ArrowUpRight,
+  Lightbulb,
+  Laptop,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
@@ -708,11 +709,11 @@ export default function HomePage() {
           {[
             {
               index: "01",
-              icon: Truck,
-              eyebrow: "DISPATCH LIVE",
-              title: "Island-Wide Delivery",
-              desc: "Same-day Negombo COD & 1–3 day tracked courier across all 25 districts.",
-              cta: "Shop Catalog",
+              icon: Cpu,
+              eyebrow: "WIDE RANGE",
+              title: "Wide Range of Products",
+              desc: "Electronic & electrical spares, lighting, Arduino, robotics, laptops & AC units under one roof.",
+              cta: "Explore Catalog",
               href: "/shop",
               external: false,
               rail: "from-[#ff6b72] via-[#d4181f] to-transparent",
@@ -725,31 +726,11 @@ export default function HomePage() {
             },
             {
               index: "02",
-              icon: MessageCircle,
-              eyebrow: "INSTANT DESK",
-              title: "Orders WhatsApp",
-              desc: "Send Item Codes or project parts lists directly to our Negombo order desk.",
-              cta: "Order Now",
-              href: buildWhatsAppUrl(
-                siteContent.whatsappNumber,
-                "Hello Hands Holding! I'd like to inquire about ordering electronics parts."
-              ),
-              external: true,
-              rail: "from-emerald-300 via-emerald-500 to-transparent",
-              dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
-              iconBox:
-                "bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border-emerald-400/40 text-emerald-300",
-              hoverBorder: "hover:border-emerald-400/65 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.5)]",
-              glow: "rgba(16, 185, 129, 0.26)",
-              eyebrowColor: "text-emerald-300",
-            },
-            {
-              index: "03",
               icon: ShieldCheck,
-              eyebrow: "5,000+ SKUS",
-              title: "Genuine Electronics",
-              desc: "Bench-tested Arduino, ESP32, SHARP, AKRA & BIXTON stock with warranties.",
-              cta: "Explore Parts",
+              eyebrow: "BEST VALUE",
+              title: "Quality at Competitive Prices",
+              desc: "Genuine, tested products at competitive prices with official quotes & island-wide delivery.",
+              cta: "Request Quote",
               href: "/shop",
               external: false,
               rail: "from-amber-300 via-orange-500 to-transparent",
@@ -761,12 +742,32 @@ export default function HomePage() {
               eyebrowColor: "text-amber-300",
             },
             {
+              index: "03",
+              icon: MessageCircle,
+              eyebrow: "WHATSAPP DESK",
+              title: "Friendly Customer Service",
+              desc: "Fast WhatsApp assistance & helpful counter advice at our Negombo showroom.",
+              cta: "Chat on WhatsApp",
+              href: buildWhatsAppUrl(
+                siteContent.whatsappNumber,
+                "Hello Hands Holding! I'd like friendly guidance on electronics / spare parts."
+              ),
+              external: true,
+              rail: "from-emerald-300 via-emerald-500 to-transparent",
+              dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
+              iconBox:
+                "bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border-emerald-400/40 text-emerald-300",
+              hoverBorder: "hover:border-emerald-400/65 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.5)]",
+              glow: "rgba(16, 185, 129, 0.26)",
+              eyebrowColor: "text-emerald-300",
+            },
+            {
               index: "04",
               icon: Wind,
-              eyebrow: "HOTLINE 072 204 2204",
-              title: "AC & Lift Servicing",
-              desc: "Certified Negombo HVAC gas refills, PCB repairs & elevator maintenance.",
-              cta: "Book Service",
+              eyebrow: "PRO & HOBBYIST",
+              title: "Reliable Pro & DIY Solutions",
+              desc: "Trusted by engineers, makers & hobbyists — plus AC & Lift servicing on Hotline 072 204 2204.",
+              cta: "AC & Lift Services",
               href: "/services",
               external: false,
               rail: "from-cyan-300 via-sky-500 to-transparent",
@@ -1390,42 +1391,64 @@ export default function HomePage() {
               {siteContent.shopIntroBody}
             </p>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               {[
                 {
                   icon: Cpu,
-                  title: "School STEM & Makers",
-                  desc: "Arduino boards, sensors & robotics modules.",
+                  title: "Electronic Spare Parts",
+                  desc: "Components, ICs, circuit boards and electronic accessories.",
+                  href: "/shop?category=electronics-spares",
                 },
                 {
                   icon: Zap,
-                  title: "Electrical & Lighting",
-                  desc: "LED lamps, solar lights, breakers & cables.",
+                  title: "Electrical Spare Parts",
+                  desc: "Electrical components, switches, cables and accessories.",
+                  href: "/shop?category=electrical-equipment",
+                },
+                {
+                  icon: Lightbulb,
+                  title: "Lighting Accessories",
+                  desc: "LED lights, lighting components and lighting solutions.",
+                  href: "/shop?category=lighting-accessories",
                 },
                 {
                   icon: Wrench,
-                  title: "Repair Lab Supply",
-                  desc: "8000W spot welders, USB irons & ICs.",
+                  title: "Robotics & Arduino",
+                  desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
+                  href: "/shop?category=arduino-robotic-parts",
                 },
                 {
-                  icon: Truck,
-                  title: "Delivery & Pickup",
-                  desc: "Negombo COD, bank transfer or 30-min pickup.",
+                  icon: Laptop,
+                  title: "Laptops & Computer Accessories",
+                  desc: "Laptops, computer parts, peripherals and accessories.",
+                  href: "/shop?category=laptops-accessories",
                 },
-              ].map((item) => (
-                <div
+              ].map((item, idx) => (
+                <Link
                   key={item.title}
-                  className="rounded-xl sm:rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white to-slate-50 p-3 sm:p-3.5 shadow-2xs"
+                  href={item.href}
+                  className={`group rounded-xl sm:rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white to-slate-50 hover:border-[#d4181f]/60 p-3 sm:p-3.5 shadow-2xs transition ${
+                    idx === 4 ? "sm:col-span-2" : ""
+                  }`}
                 >
-                  <item.icon className="h-4 w-4 sm:h-5 sm:w-5 text-[#d4181f] mb-1.5" />
-                  <h4 className="font-display text-xs sm:text-sm font-bold text-[#0a0e16]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                  <div className="flex items-start gap-2.5">
+                    <item.icon className="h-4 w-4 sm:h-5 sm:w-5 text-[#d4181f] shrink-0 mt-0.5" />
+                    <div className="min-w-0">
+                      <h4 className="font-display text-xs sm:text-sm font-bold text-[#0a0e16] group-hover:text-[#d4181f] transition">
+                        {item.title}
+                      </h4>
+                      <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
               ))}
+            </div>
+
+            <div className="rounded-xl border border-red-200/80 bg-red-50/60 px-3.5 py-2.5 text-xs font-extrabold text-[#0a0e16]">
+              HANDS HOLDING —{" "}
+              <span className="text-[#d4181f]">Everything You Need, All in One Place!</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">

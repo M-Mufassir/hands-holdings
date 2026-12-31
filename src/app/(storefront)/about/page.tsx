@@ -11,6 +11,10 @@ import {
   ArrowRight,
   MapPin,
   CheckCircle2,
+  Zap,
+  Lightbulb,
+  Laptop,
+  Sparkles,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
@@ -42,16 +46,17 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <HandsHoldingLogo variant="dark" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#ff7a82]/35 bg-[#d4181f]/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ffb4b8]">
+                <span>Your Safety, Our Priority</span>
+              </div>
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight">
-                Negombo&apos;s Trusted Electronics, Robotics &amp; Cooling Hub.
+                Your One-Stop Electronics &amp; Technology Hub.
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                Headquartered at Deen Junction, Negombo,{" "}
-                <strong className="text-white">Hands Holding</strong> is a premier Sri Lankan
-                online &amp; retail electronics destination — supplying LED &amp; solar lighting,
-                Arduino &amp; ESP32 robotics kits, precision welding tools, SHARP air conditioners,
-                and 5,000+ genuine electronic parts island-wide, backed by certified AC and
-                elevator technical servicing.
+                Discover a complete range of quality products at{" "}
+                <strong className="text-white">Hands Holding</strong>. From electronic and
+                electrical spare parts to modern lighting solutions, robotics, Arduino components,
+                laptops and computer accessories, we bring everything you need under one roof.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
@@ -116,27 +121,121 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Dual Business Pillars */}
-      <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
+      {/* Official Customer Product Categories + Technical Services */}
+      <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+        {/* Our Product Categories (Official 5-Category Overview) */}
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-red-100/90 border border-red-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#c4141b]">
+                Our Product Categories
+              </span>
+              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0d1117]">
+                HANDS HOLDING — Everything You Need, All in One Place!
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#d4181f] hover:underline self-start sm:self-auto"
+            >
+              <span>Browse Full Store</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+            {[
+              {
+                num: "01",
+                icon: Cpu,
+                title: "Electronic Spare Parts",
+                desc: "Components, ICs, circuit boards and electronic accessories.",
+                href: "/shop?category=electronics-spares",
+                accent: "text-[#d4181f] bg-red-50 border-red-200",
+              },
+              {
+                num: "02",
+                icon: Zap,
+                title: "Electrical Spare Parts",
+                desc: "Electrical components, switches, cables and accessories.",
+                href: "/shop?category=electrical-equipment",
+                accent: "text-amber-700 bg-amber-50 border-amber-200",
+              },
+              {
+                num: "03",
+                icon: Lightbulb,
+                title: "Lighting Accessories",
+                desc: "LED lights, lighting components and lighting solutions.",
+                href: "/shop?category=lighting-accessories",
+                accent: "text-sky-700 bg-sky-50 border-sky-200",
+              },
+              {
+                num: "04",
+                icon: Sparkles,
+                title: "Robotics & Arduino",
+                desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
+                href: "/shop?category=arduino-robotic-parts",
+                accent: "text-emerald-700 bg-emerald-50 border-emerald-200",
+              },
+              {
+                num: "05",
+                icon: Laptop,
+                title: "Laptops & Computer Accessories",
+                desc: "Laptops, computer parts, peripherals and accessories.",
+                href: "/shop?category=laptops-accessories",
+                accent: "text-indigo-700 bg-indigo-50 border-indigo-200",
+              },
+            ].map((cat) => (
+              <Link
+                key={cat.num}
+                href={cat.href}
+                className="techno-card group flex flex-col justify-between rounded-2xl p-4 sm:p-5 transition hover:-translate-y-1 hover:border-[#d4181f]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${cat.accent}`}
+                    >
+                      <cat.icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-mono text-xs font-extrabold text-slate-300 group-hover:text-[#d4181f] transition">
+                      {cat.num}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0d1117] group-hover:text-[#d4181f] transition">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{cat.desc}</p>
+                </div>
+                <div className="mt-3 pt-2.5 border-t border-slate-100 inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 group-hover:text-[#d4181f]">
+                  <span>Shop Category</span>
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Dual Business Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#d4181f]">
               <Cpu className="h-6 w-6" />
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0d1117]">
-              Pillar 1: Electronics, Lighting &amp; Robotics Retail
+              Why Choose Hands Holding?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Whether you are a student building an Arduino science exhibition project, an
-              electrician wiring a commercial building, or an inverter repair technician sourcing
-              TO-3 power transistors and 8000W spot welders, our Negombo Deen Junction showroom and
-              online storefront deliver authentic parts at fair LKR pricing.
+              Whether you are a professional technician, contractor, student, or DIY hobbyist, our
+              Negombo showroom and online catalog bring every genuine spare part, modern lighting
+              solution, robotics component, and laptop accessory together under one roof.
             </p>
             <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[
-                "Authorized stockist for AKRA, BIXTON, SHARP, AKKO STAR & PIPESTATION",
-                "Dedicated school STEM & university Arduino robotics catalog",
-                "Wholesale carton pricing for hardware shops & contractors",
+                "Wide range of products — electronic, electrical, lighting, robotics & laptops",
+                "Quality products at competitive prices with genuine warranties",
+                "Friendly customer service at our Negombo showroom & on WhatsApp",
+                "Reliable solutions for professionals and hobbyists across Sri Lanka",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#d4181f] shrink-0 mt-0.5" />

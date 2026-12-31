@@ -20,7 +20,6 @@ import {
   Store,
   Wrench,
   ArrowUpRight,
-  ArrowUp,
   Globe,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -983,34 +982,29 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Floating Right-Edge Action Stack (Desktop/Tablet): Collision-Free Scroll-to-Top + WhatsApp Concierge */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
-        {/* Modern Brand-Watermark Scroll-to-Top Orb (Reduced-Opacity Hands Holding Logo + Kinetic Up-Arrow + Live Progress Ring) */}
+        {/* Modern Faded-Logo Scroll-to-Top Orb — Clean Logo Visible at Rest, Illuminates & Glides Up on Hover */}
         <button
           type="button"
           onClick={handleScrollToTop}
           aria-label="Scroll back to top"
           title="Back to top"
-          className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.75)] ring-1 ring-white/20 hover:ring-[#ff7a82]/80 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
+          className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.8)] ring-1 ring-white/20 hover:ring-[#ff7a82]/85 backdrop-blur-xl transition-all duration-300 cursor-pointer overflow-visible ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
               ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
               : "opacity-0 translate-y-3 scale-90 pointer-events-none"
             }`}
         >
-          {/* Floating Desktop Tooltip Pill */}
-          <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-full border border-white/15 bg-[#0a0f1a]/92 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/90 shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
-            Top
+          {/* Floating Desktop Going-Up Pill on Hover */}
+          <span className="pointer-events-none absolute right-14 whitespace-nowrap inline-flex items-center gap-1 rounded-full border border-[#ff7a82]/35 bg-[#0a0f1a]/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
+            <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-[#ff6b72]" fill="none" aria-hidden="true">
+              <path d="M2.5 7.5L6 4l3.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Top</span>
           </span>
 
-          {/* Ambient Crimson Inner Hover Glow */}
+          {/* Rising Ambient Crimson Glow Trail on Hover */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(212,24,31,0.38),transparent_72%)] opacity-45 group-hover:opacity-100 transition-opacity duration-300"
-          />
-
-          {/* Reduced-Opacity Engraved Company Logo Watermark */}
-          <img
-            src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute h-7 w-7 object-contain opacity-[0.30] group-hover:opacity-[0.52] transition-all duration-300 group-hover:scale-105 select-none"
+            className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-t from-[#d4181f]/50 via-[#d4181f]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           />
 
           {/* Live Circular Scroll-Progress Ring */}
@@ -1048,10 +1042,28 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             />
           </svg>
 
-          {/* Crisp Foreground Kinetic Up-Arrow */}
-          <span className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/35 border border-white/15 group-hover:bg-[#d4181f]/85 group-hover:border-[#ff9ca0]/70 transition-all duration-200 shadow-sm">
-            <ArrowUp className="h-3.5 w-3.5 stroke-[2.6] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] transition-transform duration-200 group-hover:-translate-y-0.5" />
-          </span>
+          {/* Subtle Rising Mini Chevron Hint Above Logo (Appears Only on Hover) */}
+          <svg
+            viewBox="0 0 16 10"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 z-10 h-2 w-3 text-[#ff7a82] opacity-0 translate-y-1.5 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+            fill="none"
+          >
+            <path
+              d="M3 7.5L8 2.5L13 7.5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {/* Faded Hands Holding Logo — Cleanly Visible at Rest, Full Vibrancy & Glides Upward on Hover */}
+          <img
+            src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
+            alt="Back to top"
+            className="pointer-events-none relative z-10 h-7 w-7 object-contain opacity-65 saturate-75 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:saturate-125 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:drop-shadow-[0_4px_10px_rgba(212,24,31,0.65)] select-none"
+          />
         </button>
 
         {waWidgetOpen && (
@@ -1128,26 +1140,20 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </button>
       </div>
 
-      {/* Mobile-Only Collision-Free Brand-Watermark Scroll-to-Top Orb */}
+      {/* Mobile-Only Collision-Free Faded-Logo Scroll-to-Top Orb */}
       <button
         type="button"
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`md:hidden fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`md:hidden group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(212,24,31,0.35),transparent_72%)]"
-        />
-        <img
-          src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute h-6.5 w-6.5 object-contain opacity-[0.32] select-none"
+          className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-t from-[#d4181f]/40 via-transparent to-transparent opacity-60 group-active:opacity-100 transition-opacity"
         />
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
@@ -1181,9 +1187,25 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             strokeDashoffset={scrollRingOffset}
           />
         </svg>
-        <span className="relative z-10 flex h-5.5 w-5.5 items-center justify-center rounded-full bg-black/40 border border-white/15">
-          <ArrowUp className="h-3.5 w-3.5 stroke-[2.6] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]" />
-        </span>
+        <svg
+          viewBox="0 0 16 10"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1 z-10 h-1.5 w-2.5 text-[#ff7a82]/85"
+          fill="none"
+        >
+          <path
+            d="M3 7.5L8 2.5L13 7.5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <img
+          src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
+          alt="Back to top"
+          className="pointer-events-none relative z-10 h-6.5 w-6.5 object-contain opacity-70 saturate-75 transition-all duration-200 group-active:opacity-100 group-active:saturate-125 group-active:-translate-y-1 select-none"
+        />
       </button>
 
       {/* Mobile Bottom Navigation Bar */}
