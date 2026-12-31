@@ -174,7 +174,7 @@ export function CustomerReviewsStrip() {
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <div className="hidden sm:inline-flex items-center gap-1">
+            <div className="inline-flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => stepCarousel(-1)}

@@ -20,6 +20,7 @@ import {
   Layers,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const TABS = [
@@ -138,18 +139,14 @@ export default function GalleryPage() {
                   alt="Hands Holding"
                   className="h-4 w-4 object-contain shrink-0"
                 />
-                <span>Hands Holding Showcase • Negombo Flagship</span>
+                <span>{siteContent.pageCopy?.galleryBadge || "Hands Holding Showcase • Negombo Flagship"}</span>
               </div>
               <h1 className="mt-3 font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12]">
-                Showroom, Products &amp;{" "}
-                <span className="bg-gradient-to-r from-red-400 via-rose-300 to-white bg-clip-text text-transparent">
-                  Technical Gallery
-                </span>
+                {siteContent.pageCopy?.galleryTitle || "Showroom, Products & Technical Gallery"}
               </h1>
               <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-                Explore uncropped high-resolution views of our Negombo electronics showroom,
-                solar &amp; LED lighting arrivals, Arduino &amp; ESP32 robotics kits, and certified
-                AC &amp; lift service work.
+                {siteContent.pageCopy?.gallerySubtitle ||
+                  "Explore uncropped high-resolution views of our Negombo electronics showroom, solar & LED lighting arrivals, Arduino & ESP32 robotics kits, and certified AC & lift service work."}
               </p>
             </div>
 
@@ -333,7 +330,11 @@ export default function GalleryPage() {
                       </span>
                       <span className="text-[10px] text-slate-500">Tap any frame</span>
                     </div>
-                    <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <HorizontalScrollArea
+                      theme="dark"
+                      ariaLabel="Gallery preview reel"
+                      trackClassName="flex gap-2 pb-1"
+                    >
                       {items.map((thumb, idx) => (
                         <button
                           key={thumb.id}
@@ -356,7 +357,7 @@ export default function GalleryPage() {
                           />
                         </button>
                       ))}
-                    </div>
+                    </HorizontalScrollArea>
                   </div>
                 </div>
               </div>
@@ -368,8 +369,13 @@ export default function GalleryPage() {
       {/* === 2. STICKY GLASS FILTER DOCK (SINGLE-ROW SWIPEABLE ON MOBILE) === */}
       <div className="sticky top-[64px] sm:top-[72px] z-30 border-b border-slate-300/80 bg-[#e9eef5]/90 backdrop-blur-xl">
         <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Horizontal swipeable pills — never wraps awkwardly on mobile */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5">
+          {/* Horizontal swipeable pills with smart Left/Right scroll arrows */}
+          <HorizontalScrollArea
+            theme="light"
+            ariaLabel="Gallery filter categories"
+            className="min-w-0 flex-1"
+            trackClassName="flex items-center gap-1.5 sm:gap-2 py-0.5"
+          >
             {TABS.map((tab) => {
               const active = activeTab === tab;
               const count = categoryCounts[tab] ?? 0;
@@ -399,7 +405,7 @@ export default function GalleryPage() {
                 </button>
               );
             })}
-          </div>
+          </HorizontalScrollArea>
 
           {/* Search + View Mode Switcher */}
           <div className="flex items-center gap-2 shrink-0">

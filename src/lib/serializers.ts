@@ -50,6 +50,7 @@ import type {
 import {
   INITIAL_BRAND_MARQUEE,
   INITIAL_HOMEPAGE_DEPARTMENTS,
+  INITIAL_PAGE_COPY,
   INITIAL_SITE_CONTENT,
 } from "./seed-data";
 
@@ -320,6 +321,16 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     s.homepageDepartmentsJson,
     []
   );
+  const rawPageCopy = safeParseJson<Partial<SiteContent["pageCopy"]>>(
+    (s as PrismaSettings & { pageCopyJson?: string }).pageCopyJson,
+    {}
+  );
+  const pageCopy: SiteContent["pageCopy"] = {
+    ...INITIAL_PAGE_COPY,
+    ...Object.fromEntries(
+      Object.entries(rawPageCopy).filter(([, v]) => typeof v === "string" && v.trim().length > 0)
+    ),
+  };
 
   const socialLinks: SiteContent["socialLinks"] = {
     heading: rawSocial.heading || INITIAL_SITE_CONTENT.socialLinks.heading,
@@ -402,6 +413,7 @@ export function serializeSiteSettings(s: PrismaSettings): SiteContent {
     productSettings,
     homepageDepartments:
       parsedDepartments.length > 0 ? parsedDepartments : INITIAL_HOMEPAGE_DEPARTMENTS,
+    pageCopy,
   };
 }
 

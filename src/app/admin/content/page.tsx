@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Save,
   Plus,
@@ -21,11 +22,26 @@ import {
   LayoutGrid,
   Link2,
   RotateCcw,
+  Home,
+  Store,
+  Wrench,
+  Building2,
+  Phone,
+  Globe,
+  MapPin,
+  Share2,
+  Layers,
+  ArrowRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
 import { BrandMarquee, BrandLogoMark } from "@/components/storefront/BrandMarquee";
-import { ADMIN_IMAGE_LIBRARY, INITIAL_HOMEPAGE_DEPARTMENTS } from "@/lib/seed-data";
+import {
+  ADMIN_IMAGE_LIBRARY,
+  INITIAL_HOMEPAGE_DEPARTMENTS,
+  INITIAL_PAGE_COPY,
+} from "@/lib/seed-data";
 import { DEPARTMENT_THEME_LIST, resolveDepartmentTheme } from "@/lib/department-themes";
 import { flattenCategoryTree, getAggregatedProductCount } from "@/lib/category-tree";
 import {
@@ -52,7 +68,77 @@ const BRAND_ICON_OPTIONS: { key: BrandIconKey; label: string }[] = [
   { key: "sensor", label: "Sensors & Robotics" },
 ];
 
-export default function AdminContentPage() {
+type StudioPageKey = "home" | "shop" | "services" | "gallery" | "about" | "contact" | "global";
+type HomeSectionKey = "hero" | "departments" | "brands" | "banners";
+
+const STUDIO_PAGES: {
+  key: StudioPageKey;
+  label: string;
+  liveHref: string;
+  icon: React.ComponentType<{ className?: string }>;
+  activeBg: string;
+  badgeText: string;
+}[] = [
+  {
+    key: "home",
+    label: "Home Page",
+    liveHref: "/",
+    icon: Home,
+    activeBg: "from-[#d4181f] to-[#b11218]",
+    badgeText: "Hero · Depts · Brands · Banners",
+  },
+  {
+    key: "shop",
+    label: "Shop Page",
+    liveHref: "/shop",
+    icon: Store,
+    activeBg: "from-indigo-600 to-violet-600",
+    badgeText: "Catalog Header & Links",
+  },
+  {
+    key: "services",
+    label: "Services Page",
+    liveHref: "/services",
+    icon: Wrench,
+    activeBg: "from-sky-600 to-cyan-600",
+    badgeText: "AC & Elevator Copy",
+  },
+  {
+    key: "gallery",
+    label: "Gallery Page",
+    liveHref: "/gallery",
+    icon: Camera,
+    activeBg: "from-violet-600 to-fuchsia-600",
+    badgeText: "Heading & Photo Manager",
+  },
+  {
+    key: "about",
+    label: "About Us",
+    liveHref: "/about",
+    icon: Building2,
+    activeBg: "from-emerald-600 to-teal-600",
+    badgeText: "Company Story & Pillars",
+  },
+  {
+    key: "contact",
+    label: "Contact & Map",
+    liveHref: "/contact",
+    icon: Phone,
+    activeBg: "from-amber-600 to-orange-600",
+    badgeText: "Address, Phones & 3D GPS",
+  },
+  {
+    key: "global",
+    label: "Footer & Socials",
+    liveHref: "/",
+    icon: Globe,
+    activeBg: "from-rose-600 to-pink-600",
+    badgeText: "Brand Bio & Social Links",
+  },
+];
+
+function AdminContentStudioInner() {
+  const searchParams = useSearchParams();
   const confirm = useConfirm();
   const {
     hydrated,
@@ -71,12 +157,38 @@ export default function AdminContentPage() {
     uploadMedia,
   } = useStore();
 
-  const [tab, setTab] = useState<"hero" | "departments" | "brands" | "banners" | "gallery">("hero");
+  const [selectedPage, setSelectedPage] = useState<StudioPageKey>("home");
+  const [tab, setTab] = useState<HomeSectionKey | "gallery">("hero");
   const [contentForm, setContentForm] = useState(siteContent);
+  const [pageCopyForm, setPageCopyForm] = useState(siteContent.pageCopy || INITIAL_PAGE_COPY);
   const [brandsDraft, setBrandsDraft] = useState<MarqueeBrand[]>(siteContent.brandMarquee || []);
   const [departmentsDraft, setDepartmentsDraft] = useState<HomepageDepartmentCard[]>(
     siteContent.homepageDepartments || INITIAL_HOMEPAGE_DEPARTMENTS
   );
+
+  // Sync URL query params (?page=about, ?page=home&section=banners, etc.) for direct Admin Guide routing
+  useEffect(() => {
+    const p = searchParams.get("page") as StudioPageKey | null;
+    const sec = searchParams.get("section");
+    if (p && STUDIO_PAGES.some((sp) => sp.key === p)) {
+      setSelectedPage(p);
+      if (p === "gallery") {
+        setTab("gallery");
+      } else if (p === "home") {
+        if (sec === "hero" || sec === "departments" || sec === "brands" || sec === "banners") {
+          setTab(sec);
+        } else {
+          setTab("hero");
+        }
+      }
+    } else if (sec === "hero" || sec === "departments" || sec === "brands" || sec === "banners") {
+      setSelectedPage("home");
+      setTab(sec);
+    } else if (sec === "gallery") {
+      setSelectedPage("gallery");
+      setTab("gallery");
+    }
+  }, [searchParams]);
   const [newDept, setNewDept] = useState<{
     categorySlug: string;
     title: string;
@@ -112,6 +224,7 @@ export default function AdminContentPage() {
   useEffect(() => {
     if (hydrated) {
       setContentForm(siteContent);
+      setPageCopyForm({ ...INITIAL_PAGE_COPY, ...(siteContent.pageCopy || {}) });
       setBrandsDraft(siteContent.brandMarquee || []);
       setDepartmentsDraft(
         siteContent.homepageDepartments && siteContent.homepageDepartments.length > 0
@@ -227,8 +340,41 @@ export default function AdminContentPage() {
       heroVideo: contentForm.heroVideo,
       shopIntroTitle: contentForm.shopIntroTitle,
       shopIntroBody: contentForm.shopIntroBody,
+      pageCopy: pageCopyForm,
     });
   };
+
+  const handleSavePageCopyOnly = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateSiteContent({ pageCopy: pageCopyForm });
+  };
+
+  const handleSaveContactPage = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateSiteContent({
+      pageCopy: pageCopyForm,
+      address: contentForm.address,
+      openingHours: contentForm.openingHours,
+      servicePhone: contentForm.servicePhone,
+      secondaryPhone: contentForm.secondaryPhone,
+      salesEmail: contentForm.salesEmail,
+      email: contentForm.salesEmail || contentForm.email,
+      mapCoords: contentForm.mapCoords,
+    });
+  };
+
+  const handleSaveGlobalFooter = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateSiteContent({
+      storeName: contentForm.storeName,
+      tagline: contentForm.tagline,
+      footerAbout: contentForm.footerAbout,
+      socialLinks: contentForm.socialLinks,
+    });
+  };
+
+  const currentPageMeta =
+    STUDIO_PAGES.find((p) => p.key === selectedPage) || STUDIO_PAGES[0];
 
   const handleSaveBrands = () => {
     updateSiteContent({ brandMarquee: brandsDraft });
@@ -366,77 +512,838 @@ export default function AdminContentPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
-            Storefront Content, Brands Marquee &amp; Banners
-          </h1>
-          <p className="text-xs sm:text-sm text-[#616161]">
-            Customize hero video headings, announcement bar, scrolling electronics brands (Arduino,
-            ESP32, etc.), promo banners, and gallery photos.
-          </p>
+      {/* Executive Color-Rich Page-by-Page Studio Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d1324] via-[#1c1a3d] to-[#4d1122] p-5 sm:p-6 text-white shadow-xl border border-white/10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-indigo-500/25 blur-3xl"
+        />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-300/35 bg-indigo-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-indigo-200">
+              <Layers className="h-3 w-3" />
+              <span>Page-by-Page Content Studio</span>
+            </div>
+            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Edit Website Content Page by Page
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              Select any page below — Home, Shop, Services, Gallery, About Us, Contact, or
+              Footer/Socials — to update its text, media, banners, and sections cleanly.
+            </p>
+          </div>
+          <Link
+            href={currentPageMeta.liveHref}
+            target="_blank"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-md transition self-start sm:self-auto shrink-0"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Preview Live {currentPageMeta.label}</span>
+          </Link>
         </div>
-        <Link
-          href="/"
-          target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a] self-start"
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          <span>Preview Live Storefront</span>
-        </Link>
       </div>
 
       {/* Role Approval Notice */}
-      {!isSuperAdmin && tab !== "gallery" && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
+      {!isSuperAdmin && selectedPage !== "gallery" && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950 shadow-xs">
           <div className="flex items-start gap-2.5">
             <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              <strong>Approval Required (Admin Role):</strong> Hero, Brands Marquee, and Promo
-              Banner changes are queued for <strong>Super Admin Approval</strong> before publishing.
+              <strong>Approval Required (Admin Role):</strong> Page copy, Hero, Departments, Brands,
+              and Promo Banner edits are queued for <strong>Super Admin Approval</strong> before
+              going live. (Gallery photo uploads publish immediately.)
             </span>
           </div>
           <Link
             href="/admin/approvals"
-            className="shrink-0 rounded-lg bg-amber-900 px-3 py-1.5 text-[11px] font-bold text-white"
+            className="shrink-0 rounded-xl bg-amber-900 hover:bg-amber-950 px-3 py-1.5 text-[11px] font-bold text-white transition"
           >
             View Approvals →
           </Link>
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#dcdcdc] pb-3">
-        {[
-          { k: "hero", label: "Hero Video & Announcement", icon: LayoutTemplate },
-          {
-            k: "departments",
-            label: `Departments (${departmentsDraft.filter((d) => d.active).length}/${departmentsDraft.length})`,
-            icon: LayoutGrid,
-          },
-          { k: "brands", label: `Electronics Brands (${brandsDraft.length})`, icon: Cpu },
-          { k: "banners", label: `Promo Banners (${midBanners.length})`, icon: Megaphone },
-          { k: "gallery", label: `Gallery Manager (${gallery.length})`, icon: Camera },
-        ].map((t) => (
-          <button
-            key={t.k}
-            type="button"
-            onClick={() => setTab(t.k as typeof tab)}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition cursor-pointer ${
-              tab === t.k
-                ? "bg-[#1a1a1a] text-white"
-                : "bg-white border border-[#dcdcdc] text-[#4a4a4a] hover:bg-slate-50"
-            }`}
-          >
-            <t.icon className="h-3.5 w-3.5" />
-            <span>{t.label}</span>
-          </button>
-        ))}
+      {/* PAGE-BY-PAGE SELECTOR DOCK (With Smart Left/Right Scroll Arrows) */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-2.5 shadow-md">
+        <HorizontalScrollArea
+          theme="light"
+          showSwipeHint
+          ariaLabel="Website pages"
+          trackClassName="flex items-center gap-2 py-0.5"
+        >
+          {STUDIO_PAGES.map((pg) => {
+            const active = selectedPage === pg.key;
+            return (
+              <button
+                key={pg.key}
+                type="button"
+                onClick={() => {
+                  setSelectedPage(pg.key);
+                  if (pg.key === "gallery") setTab("gallery");
+                  else if (pg.key === "home" && tab === "gallery") setTab("hero");
+                }}
+                className={`shrink-0 flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  active
+                    ? `border-transparent bg-gradient-to-r ${pg.activeBg} text-white shadow-md`
+                    : "border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-slate-700"
+                }`}
+              >
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                    active ? "bg-white/20 text-white" : "bg-white border border-slate-200 text-slate-700"
+                  }`}
+                >
+                  <pg.icon className="h-4 w-4" />
+                </span>
+                <div className="leading-tight">
+                  <div className="font-display text-xs font-extrabold whitespace-nowrap">
+                    {pg.label}
+                  </div>
+                  <div
+                    className={`text-[10px] font-medium whitespace-nowrap ${
+                      active ? "text-white/80" : "text-slate-500"
+                    }`}
+                  >
+                    {pg.badgeText}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </HorizontalScrollArea>
       </div>
 
-      {/* TAB 1: HERO VIDEO & ANNOUNCEMENT */}
-      {tab === "hero" && (
+      {/* HOME PAGE SUB-SECTION TABS */}
+      {selectedPage === "home" && (
+        <div className="rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50/70 via-white to-indigo-50/50 p-2">
+          <HorizontalScrollArea
+            theme="light"
+            ariaLabel="Home page sections"
+            trackClassName="flex items-center gap-1.5"
+          >
+            {[
+              { k: "hero", label: "Hero Video, Announcement & Intro", icon: LayoutTemplate },
+              {
+                k: "departments",
+                label: `Colored Departments (${departmentsDraft.filter((d) => d.active).length}/${departmentsDraft.length})`,
+                icon: LayoutGrid,
+              },
+              { k: "brands", label: `Electronics Brands (${brandsDraft.length})`, icon: Cpu },
+              { k: "banners", label: `Promo Banners (${midBanners.length})`, icon: Megaphone },
+            ].map((t) => (
+              <button
+                key={t.k}
+                type="button"
+                onClick={() => setTab(t.k as HomeSectionKey)}
+                className={`shrink-0 inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                  tab === t.k
+                    ? "bg-[#0d1324] text-white shadow-sm"
+                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                <t.icon className="h-3.5 w-3.5" />
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </HorizontalScrollArea>
+        </div>
+      )}
+
+      {/* === PAGE: SHOP PAGE EDITOR === */}
+      {selectedPage === "shop" && (
+        <form onSubmit={handleSavePageCopyOnly} className="grid grid-cols-1 desk:grid-cols-12 gap-5">
+          <div className="desk:col-span-7 rounded-2xl border border-indigo-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                  Shop Page Hero Banner Copy (/shop)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Displayed at the top of your main retail &amp; wholesale catalog.
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                target="_blank"
+                className="text-xs font-bold text-indigo-700 hover:underline inline-flex items-center gap-1"
+              >
+                <span>View /shop</span>
+                <ExternalLink className="h-3 w-3" />
+              </Link>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700">Eyebrow Badge</label>
+              <input
+                type="text"
+                value={pageCopyForm.shopBadge}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, shopBadge: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Shop Main Heading</label>
+              <input
+                type="text"
+                value={pageCopyForm.shopTitle}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, shopTitle: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Shop Subtitle Description</label>
+              <textarea
+                rows={3}
+                value={pageCopyForm.shopSubtitle}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, shopSubtitle: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                <span>{isSuperAdmin ? "Save Shop Page Copy" : "Submit for Approval"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="desk:col-span-5 space-y-3">
+            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-slate-50 p-5 shadow-md space-y-3">
+              <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
+                Related Shop Management Controls
+              </h3>
+              <p className="text-xs text-slate-600">
+                Manage products, 3-level categories, icons, and delivery charges from their dedicated
+                workspaces:
+              </p>
+              <div className="space-y-2">
+                {[
+                  { label: `Manage Products (${products.length} SKUs)`, href: "/admin/products" },
+                  {
+                    label: `Manage Categories & Icons (${categories.length} Categories)`,
+                    href: "/admin/products?tab=categories",
+                  },
+                  {
+                    label: "Product Design Badges & Price on Request Defaults",
+                    href: "/admin/products?tab=settings",
+                  },
+                  {
+                    label: "Update Delivery Charges & Bank Details",
+                    href: "/admin/settings?section=delivery",
+                  },
+                ].map((lnk) => (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-white hover:border-[#d4181f] px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-[#d4181f] transition"
+                  >
+                    <span>{lnk.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </form>
+      )}
+
+      {/* === PAGE: SERVICES PAGE EDITOR === */}
+      {selectedPage === "services" && (
+        <form onSubmit={handleSavePageCopyOnly} className="grid grid-cols-1 desk:grid-cols-12 gap-5">
+          <div className="desk:col-span-8 rounded-2xl border border-sky-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                  Services Page Content (/services)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Update AC Servicing &amp; Elevator/Lift section headlines and descriptions.
+                </p>
+              </div>
+              <Link
+                href="/services"
+                target="_blank"
+                className="text-xs font-bold text-sky-700 hover:underline inline-flex items-center gap-1"
+              >
+                <span>View /services</span>
+                <ExternalLink className="h-3 w-3" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs font-bold text-slate-700">Top Location Badge Label</label>
+                <input
+                  type="text"
+                  value={pageCopyForm.servicesBadge}
+                  onChange={(e) =>
+                    setPageCopyForm({ ...pageCopyForm, servicesBadge: e.target.value })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-slate-700">AC Services Hero Heading</label>
+                <input
+                  type="text"
+                  value={pageCopyForm.servicesTitle}
+                  onChange={(e) =>
+                    setPageCopyForm({ ...pageCopyForm, servicesTitle: e.target.value })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700">
+                AC &amp; Electrical Services Intro Paragraph
+              </label>
+              <textarea
+                rows={3}
+                value={pageCopyForm.servicesAcIntro}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, servicesAcIntro: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-slate-700">
+                Elevator &amp; Lift Division Intro Paragraph (Toggle View)
+              </label>
+              <textarea
+                rows={3}
+                value={pageCopyForm.servicesElevatorIntro}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, servicesElevatorIntro: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                <span>{isSuperAdmin ? "Save Services Page Copy" : "Submit for Approval"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="desk:col-span-4 rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-slate-50 p-5 shadow-md space-y-3 self-start">
+            <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
+              Service Hotline &amp; Requests
+            </h3>
+            <p className="text-xs text-slate-600">
+              All AC &amp; Lift quote forms route to Service Requests and WhatsApp Hotline (
+              <strong>{contentForm.servicePhone || "072 204 2204"}</strong>).
+            </p>
+            <Link
+              href="/admin/inquiries"
+              className="flex items-center justify-between rounded-xl border border-sky-200 bg-white hover:border-[#d4181f] px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-[#d4181f] transition"
+            >
+              <span>Open Service Requests Queue</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </form>
+      )}
+
+      {/* === PAGE: ABOUT US PAGE EDITOR === */}
+      {selectedPage === "about" && (
+        <form onSubmit={handleSavePageCopyOnly} className="max-w-4xl rounded-2xl border border-emerald-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                About Us Page Content (/about)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Edit your company tagline badge, flagship headline, official story, and closing banner.
+              </p>
+            </div>
+            <Link
+              href="/about"
+              target="_blank"
+              className="text-xs font-bold text-emerald-700 hover:underline inline-flex items-center gap-1"
+            >
+              <span>View /about</span>
+              <ExternalLink className="h-3 w-3" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-bold text-slate-700">Hero Tagline Badge</label>
+              <input
+                type="text"
+                value={pageCopyForm.aboutBadge}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, aboutBadge: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Categories Section Banner</label>
+              <input
+                type="text"
+                value={pageCopyForm.aboutCategoriesBanner}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, aboutCategoriesBanner: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="text-xs font-bold text-slate-700">About Hero Main Heading</label>
+            <input
+              type="text"
+              value={pageCopyForm.aboutTitle}
+              onChange={(e) => setPageCopyForm({ ...pageCopyForm, aboutTitle: e.target.value })}
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-bold text-slate-700">Official Company Overview Paragraph</label>
+            <textarea
+              rows={3}
+              value={pageCopyForm.aboutIntro}
+              onChange={(e) => setPageCopyForm({ ...pageCopyForm, aboutIntro: e.target.value })}
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-bold text-slate-700">
+                Pillar 1 — Why Choose Hands Holding Intro
+              </label>
+              <textarea
+                rows={3}
+                value={pageCopyForm.aboutWhyChooseIntro}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, aboutWhyChooseIntro: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">
+                Pillar 2 — Certified Technical Services Intro
+              </label>
+              <textarea
+                rows={3}
+                value={pageCopyForm.aboutTechPillarIntro}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, aboutTechPillarIntro: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end pt-2">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              <span>{isSuperAdmin ? "Save About Us Page Copy" : "Submit for Approval"}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* === PAGE: CONTACT & 3D MAP PAGE EDITOR === */}
+      {selectedPage === "contact" && (
+        <form onSubmit={handleSaveContactPage} className="max-w-4xl rounded-2xl border border-amber-200/80 bg-white/95 p-5 sm:p-6 space-y-5 shadow-md">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                Contact Page &amp; 3D Showroom Map (/contact)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Edit contact headings, showroom address, opening hours, public numbers, and 3D map pin.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              target="_blank"
+              className="text-xs font-bold text-amber-700 hover:underline inline-flex items-center gap-1"
+            >
+              <span>View /contact</span>
+              <ExternalLink className="h-3 w-3" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-bold text-slate-700">Top Eyebrow Badge</label>
+              <input
+                type="text"
+                value={pageCopyForm.contactBadge}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, contactBadge: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Contact Page Headline</label>
+              <input
+                type="text"
+                value={pageCopyForm.contactTitle}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, contactTitle: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-slate-700">Contact Intro Subtitle</label>
+              <textarea
+                rows={2}
+                value={pageCopyForm.contactSubtitle}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, contactSubtitle: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-slate-700">Showroom Address</label>
+              <input
+                type="text"
+                value={contentForm.address}
+                onChange={(e) => setContentForm({ ...contentForm, address: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Public Hotline Number</label>
+              <input
+                type="text"
+                value={contentForm.servicePhone}
+                onChange={(e) => setContentForm({ ...contentForm, servicePhone: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 font-mono text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Public Contact Number</label>
+              <input
+                type="text"
+                value={contentForm.secondaryPhone}
+                onChange={(e) => setContentForm({ ...contentForm, secondaryPhone: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 font-mono text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Official Email</label>
+              <input
+                type="email"
+                value={contentForm.salesEmail || contentForm.email}
+                onChange={(e) =>
+                  setContentForm({ ...contentForm, salesEmail: e.target.value, email: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Opening Hours</label>
+              <input
+                type="text"
+                value={contentForm.openingHours}
+                onChange={(e) => setContentForm({ ...contentForm, openingHours: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
+              <MapPin className="h-4 w-4 text-[#d4181f]" />
+              <span>3D Interactive Map Pin Coordinates</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="text-[11px] font-bold text-slate-700">Latitude</label>
+                <input
+                  type="number"
+                  step="0.0000001"
+                  value={contentForm.mapCoords?.lat ?? 7.2171623}
+                  onChange={(e) =>
+                    setContentForm({
+                      ...contentForm,
+                      mapCoords: { ...contentForm.mapCoords, lat: parseFloat(e.target.value) || 0 },
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-700">Longitude</label>
+                <input
+                  type="number"
+                  step="0.0000001"
+                  value={contentForm.mapCoords?.lng ?? 79.8534039}
+                  onChange={(e) =>
+                    setContentForm({
+                      ...contentForm,
+                      mapCoords: { ...contentForm.mapCoords, lng: parseFloat(e.target.value) || 0 },
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-700">Google Plus Code</label>
+                <input
+                  type="text"
+                  value={contentForm.mapCoords?.plusCode || "6V83+V9 Negombo"}
+                  onChange={(e) =>
+                    setContentForm({
+                      ...contentForm,
+                      mapCoords: { ...contentForm.mapCoords, plusCode: e.target.value },
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              <span>{isSuperAdmin ? "Save Contact & Map Page" : "Submit for Approval"}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* === PAGE: GLOBAL HEADER, FOOTER & SOCIAL CHANNELS === */}
+      {selectedPage === "global" && (
+        <form onSubmit={handleSaveGlobalFooter} className="max-w-4xl rounded-2xl border border-rose-200/80 bg-white/95 p-5 sm:p-6 space-y-5 shadow-md">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                Global Header, Footer Bio &amp; Social Media Links
+              </h2>
+              <p className="text-xs text-slate-500">
+                Synced live across the top bar, footer directory, and social cards on every page.
+              </p>
+            </div>
+            <Link
+              href="/admin/settings?section=identity"
+              className="rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 text-xs font-bold text-[#d4181f] transition"
+            >
+              Change Brand Logo →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-bold text-slate-700">Brand Name</label>
+              <input
+                type="text"
+                value={contentForm.storeName}
+                onChange={(e) => setContentForm({ ...contentForm, storeName: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Brand Tagline</label>
+              <input
+                type="text"
+                value={contentForm.tagline}
+                onChange={(e) => setContentForm({ ...contentForm, tagline: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-slate-700">Footer Description Bio</label>
+              <textarea
+                rows={3}
+                value={contentForm.footerAbout || ""}
+                onChange={(e) => setContentForm({ ...contentForm, footerAbout: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs leading-relaxed"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+              <Share2 className="h-4 w-4 text-[#d4181f]" />
+              <span>Footer Social Cards (Facebook, Instagram, TikTok, WhatsApp)</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-bold text-slate-600">Social Strip Heading</label>
+                <input
+                  type="text"
+                  value={contentForm.socialLinks?.heading || ""}
+                  onChange={(e) =>
+                    setContentForm({
+                      ...contentForm,
+                      socialLinks: { ...contentForm.socialLinks, heading: e.target.value },
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-slate-600">Social Strip Subtitle</label>
+                <input
+                  type="text"
+                  value={contentForm.socialLinks?.subheading || ""}
+                  onChange={(e) =>
+                    setContentForm({
+                      ...contentForm,
+                      socialLinks: { ...contentForm.socialLinks, subheading: e.target.value },
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                />
+              </div>
+              {(["facebook", "instagram", "tiktok"] as const).map((plat) => {
+                const ch = contentForm.socialLinks?.[plat];
+                if (!ch) return null;
+                return (
+                  <div key={plat} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase text-slate-900">{plat}</span>
+                      <label className="inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={ch.enabled}
+                          onChange={(e) =>
+                            setContentForm({
+                              ...contentForm,
+                              socialLinks: {
+                                ...contentForm.socialLinks,
+                                [plat]: { ...ch, enabled: e.target.checked },
+                              },
+                            })
+                          }
+                          className="accent-[#d4181f]"
+                        />
+                        <span>Show</span>
+                      </label>
+                    </div>
+                    <input
+                      type="url"
+                      value={ch.url}
+                      onChange={(e) =>
+                        setContentForm({
+                          ...contentForm,
+                          socialLinks: {
+                            ...contentForm.socialLinks,
+                            [plat]: { ...ch, url: e.target.value },
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-[11px]"
+                    />
+                    <input
+                      type="text"
+                      value={ch.handle}
+                      onChange={(e) =>
+                        setContentForm({
+                          ...contentForm,
+                          socialLinks: {
+                            ...contentForm.socialLinks,
+                            [plat]: { ...ch, handle: e.target.value },
+                          },
+                        })
+                      }
+                      placeholder="@handsholding.lk"
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px]"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d4181f] to-rose-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              <span>{isSuperAdmin ? "Save Footer & Socials Live" : "Submit for Approval"}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* === GALLERY PAGE HERO COPY (Shown Above Gallery Photo Manager When Gallery Page Selected) === */}
+      {selectedPage === "gallery" && (
+        <form
+          onSubmit={handleSavePageCopyOnly}
+          className="rounded-2xl border border-violet-200/80 bg-white/95 p-5 space-y-4 shadow-md"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="font-display text-sm font-extrabold text-[#0f172a]">
+                Gallery Page Header Copy (/gallery)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Customize the top headline above your Gallery photos below.
+              </p>
+            </div>
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+            >
+              <Save className="h-3.5 w-3.5" />
+              <span>{isSuperAdmin ? "Save Gallery Copy" : "Submit Copy for Approval"}</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label className="text-xs font-bold text-slate-700">Top Badge</label>
+              <input
+                type="text"
+                value={pageCopyForm.galleryBadge}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, galleryBadge: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-700">Gallery Main Heading</label>
+              <input
+                type="text"
+                value={pageCopyForm.galleryTitle}
+                onChange={(e) => setPageCopyForm({ ...pageCopyForm, galleryTitle: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-xs font-bold text-slate-700">Gallery Subtitle</label>
+              <input
+                type="text"
+                value={pageCopyForm.gallerySubtitle}
+                onChange={(e) =>
+                  setPageCopyForm({ ...pageCopyForm, gallerySubtitle: e.target.value })
+                }
+                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+        </form>
+      )}
+
+      {/* TAB 1: HERO VIDEO & ANNOUNCEMENT (Shown under Home Page) */}
+      {selectedPage === "home" && tab === "hero" && (
         <form onSubmit={handleSaveHero} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-6 space-y-5">
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
@@ -609,6 +1516,20 @@ export default function AdminContentPage() {
                   className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs"
                 />
               </div>
+              <div>
+                <label className="text-xs font-bold text-[#303030]">
+                  Showroom Closing Highlight Banner
+                </label>
+                <input
+                  type="text"
+                  value={pageCopyForm.homeClosingLine}
+                  onChange={(e) =>
+                    setPageCopyForm({ ...pageCopyForm, homeClosingLine: e.target.value })
+                  }
+                  placeholder="HANDS HOLDING — Everything You Need, All in One Place!"
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs font-semibold"
+                />
+              </div>
             </div>
           </div>
 
@@ -669,7 +1590,7 @@ export default function AdminContentPage() {
       )}
 
       {/* TAB 2: EDITABLE SCROLLING ELECTRONICS BRANDS MARQUEE */}
-      {tab === "brands" && (
+      {selectedPage === "home" && tab === "brands" && (
         <div className="space-y-5">
           {/* Live Real-Time Marquee Preview Inside Admin Portal */}
           <div className="overflow-hidden rounded-xl border border-[#dcdcdc] bg-[#090d16] shadow-xs">
@@ -914,7 +1835,7 @@ export default function AdminContentPage() {
       )}
 
       {/* TAB 3: PROMOTIONAL BANNERS */}
-      {tab === "banners" && (
+      {selectedPage === "home" && tab === "banners" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
             {midBanners.map((ban) => (
@@ -1079,7 +2000,7 @@ export default function AdminContentPage() {
       )}
 
       {/* TAB 4: GALLERY MANAGER */}
-      {tab === "gallery" && (
+      {selectedPage === "gallery" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {gallery.map((item) => (
@@ -1203,7 +2124,7 @@ export default function AdminContentPage() {
       )}
 
       {/* TAB: HOMEPAGE RETAIL & WHOLESALE DEPARTMENTS FULL CONTROL */}
-      {tab === "departments" && (
+      {selectedPage === "home" && tab === "departments" && (
         <div className="space-y-6">
           {/* Top Save Bar + Live Visual Color Preview */}
           <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
@@ -1733,5 +2654,19 @@ export default function AdminContentPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AdminContentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-8 text-center text-xs font-semibold text-slate-500">
+          Loading Page Content Studio...
+        </div>
+      }
+    >
+      <AdminContentStudioInner />
+    </Suspense>
   );
 }

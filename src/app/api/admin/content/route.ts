@@ -92,6 +92,10 @@ export async function PUT(req: NextRequest) {
       homepageDepartments: Array.isArray(body.homepageDepartments)
         ? body.homepageDepartments
         : base.homepageDepartments,
+      pageCopy:
+        body.pageCopy && typeof body.pageCopy === "object"
+          ? { ...base.pageCopy, ...body.pageCopy }
+          : base.pageCopy,
     };
 
     // ADMIN edits to Logo, Main Store Settings, Hero Content, or Brand Marquee require Super Admin approval
@@ -114,6 +118,10 @@ export async function PUT(req: NextRequest) {
         actionType = "HOMEPAGE_DEPARTMENTS";
         targetEntity = "Homepage Retail & Wholesale Departments";
         summary = `Update homepage department cards (${mergedObj.homepageDepartments.length} cards configured)`;
+      } else if (body.pageCopy !== undefined) {
+        actionType = "HERO_CONTENT";
+        targetEntity = "Storefront Page-by-Page Copy";
+        summary = "Update storefront page headlines & descriptions";
       } else if (
         body.heroVideo !== undefined ||
         body.heroTitle !== undefined ||
@@ -173,6 +181,7 @@ export async function PUT(req: NextRequest) {
       mapCoordsJson: JSON.stringify(mergedObj.mapCoords),
       productSettingsJson: JSON.stringify(mergedObj.productSettings),
       homepageDepartmentsJson: JSON.stringify(mergedObj.homepageDepartments),
+      pageCopyJson: JSON.stringify(mergedObj.pageCopy),
     };
 
     const saved = await prisma.siteSettings.upsert({

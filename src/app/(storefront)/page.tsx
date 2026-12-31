@@ -26,6 +26,7 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Info,
   ArrowUpRight,
   Lightbulb,
@@ -35,6 +36,7 @@ import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
 import { BrandMarquee } from "@/components/storefront/BrandMarquee";
+import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { resolveDepartmentTheme } from "@/lib/department-themes";
@@ -151,6 +153,14 @@ export default function HomePage() {
 
   const [galleryTab, setGalleryTab] = useState<string>("All");
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [hasScrolledHero, setHasScrolledHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setHasScrolledHero((window.scrollY || 0) > 90);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const activeProducts = useMemo(
     () => products.filter((p) => p.status === "active"),
@@ -380,8 +390,8 @@ export default function HomePage() {
     <div className="overflow-x-clip">
       {/* 1. FULL-WIDTH EDGE-TO-EDGE DARK HERO WITH SEAMLESS SIDED BLENDED LIVE VIDEO */}
       <section className="bg-techno-dark relative w-full text-white overflow-hidden">
-        {/* Right-Half Full-Bleed Live Video Canvas (Desktop: bleeds cleanly to right screen edge!) */}
-        <div className="hidden lg:block absolute inset-y-0 right-0 w-[54%] overflow-hidden bg-[#080b10]">
+        {/* Right-Half Full-Bleed Live Video Canvas (Desktop & Tablet Landscape: bleeds cleanly to right screen edge!) */}
+        <div className="hidden desk:block absolute inset-y-0 right-0 w-[54%] overflow-hidden bg-[#080b10]">
           <HeroVideoCanvas
             customVideoUrl={siteContent.heroVideo}
             posterUrl="/videos/hero-poster.webp"
@@ -395,9 +405,9 @@ export default function HomePage() {
 
         {/* Full-Width Content Container */}
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] lg:min-h-[540px] py-7 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 desk:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] desk:min-h-[520px] py-7 sm:py-10 lg:py-12">
             {/* LEFT COLUMN: Editorial Headline, Quick Intents, Live Search & CTAs */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+            <div className="desk:col-span-6 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 pl-2 pr-3.5 py-1.5 backdrop-blur-md">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#090d14] border border-[#ff7a82]/50 p-1 shadow-xs">
                   <img
@@ -553,10 +563,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Mobile/Tablet Embedded Video + Desktop Floating Video Controls & Best Seller Spotlight */}
-            <div className="lg:col-span-6 flex flex-col justify-between lg:h-full lg:min-h-[440px]">
-              {/* Mobile & Tablet Video Pane */}
-              <div className="lg:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#080b10] shadow-2xl">
+            {/* RIGHT COLUMN: Mobile/Tablet Portrait Embedded Video + Desktop/Landscape Floating Video Controls & Spotlight */}
+            <div className="desk:col-span-6 flex flex-col justify-between desk:h-full desk:min-h-[420px]">
+              {/* Mobile & Tablet Portrait Video Pane */}
+              <div className="desk:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#080b10] shadow-2xl">
                 <HeroVideoCanvas
                   customVideoUrl={siteContent.heroVideo}
                   posterUrl="/videos/hero-poster.webp"
@@ -573,8 +583,8 @@ export default function HomePage() {
                 </button>
               </div>
 
-              {/* Desktop Top-Right Live/Pause Control */}
-              <div className="hidden lg:flex justify-end">
+              {/* Desktop & Tablet Landscape Top-Right Live/Pause Control */}
+              <div className="hidden desk:flex justify-end">
                 <button
                   type="button"
                   onClick={() => setVideoPaused((v) => !v)}
@@ -588,7 +598,7 @@ export default function HomePage() {
 
               {/* Modern Dark Frosted HUD Spotlight Widget (Blended Natively Into Video) */}
               {currentSpotlight && (
-                <div className="mt-3 lg:mt-auto lg:ml-auto w-full lg:max-w-[430px]">
+                <div className="mt-3 desk:mt-auto desk:ml-auto w-full desk:max-w-[430px]">
                   <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#090d14]/80 backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.65)] ring-1 ring-white/5">
                     {/* Subtle Left Brand Crimson Accent Bar */}
                     <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#d4181f] via-[#ff4d54] to-amber-400" />
@@ -678,6 +688,25 @@ export default function HomePage() {
               )}
             </div>
           </div>
+
+          {/* Subtle Animated Downward Scroll Cue (Tells visitors there is more below; fades once scrolled) */}
+          <div
+            className={`hidden sm:flex justify-center pb-3 transition-all duration-300 ${
+              hasScrolledHero ? "opacity-0 pointer-events-none translate-y-2" : "opacity-100"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                const target = document.getElementById("home-picked-section");
+                if (target) target.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-3.5 py-1 text-[11px] font-bold text-slate-200 backdrop-blur-md transition cursor-pointer"
+            >
+              <span>Scroll down to explore</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[#ff7a82] animate-bounce" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -705,7 +734,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -bottom-24 right-1/4 h-44 w-72 rounded-full bg-cyan-500/14 blur-[95px]"
         />
 
-        <div className="relative z-10 w-full max-w-[1800px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto grid grid-cols-2 desk:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
           {[
             {
               index: "01",
@@ -852,7 +881,10 @@ export default function HomePage() {
       </section>
 
       {/* 4. "PICKED FOR YOU" — AUTO-SCROLLING SHOWCASE WITH DYNAMIC COLORED ADMIN BADGE FILTER TOGGLES */}
-      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12">
+      <section
+        id="home-picked-section"
+        className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12"
+      >
         <div className="flex flex-col gap-4 mb-5 sm:mb-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -865,8 +897,8 @@ export default function HomePage() {
               </h2>
             </div>
 
-            {/* Carousel Controls: Auto-Scroll Play/Pause + Prev/Next */}
-            <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+            {/* Carousel Controls: Auto-Scroll Play/Pause + Prev/Next (Visible on ALL Screens) */}
+            <div className="flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setAutoScrollEnabled((v) => !v)}
@@ -899,8 +931,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Colored Toggle Filter Bar — Synced Live With Admin Product Design Badges */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+          {/* Colored Toggle Filter Bar — With Smart Left/Right Scroll Arrows */}
+          <HorizontalScrollArea
+            theme="light"
+            showSwipeHint
+            ariaLabel="Product badge filters"
+            trackClassName="flex items-center gap-1.5 sm:gap-2 pb-1"
+          >
             {/* Default Featured Toggle */}
             <button
               type="button"
@@ -976,7 +1013,7 @@ export default function HomePage() {
                 </button>
               );
             })}
-          </div>
+          </HorizontalScrollArea>
         </div>
 
         {/* Auto-Scrolling Seamless Horizontal Track (Hover/Touch Pauses Instantly) */}
@@ -1007,15 +1044,31 @@ export default function HomePage() {
           </div>
         ) : (
           <div
-            className="relative -mx-3 sm:mx-0"
+            className="relative group/picked -mx-3 sm:mx-0"
             onMouseEnter={() => setCarouselHovered(true)}
             onMouseLeave={() => setCarouselHovered(false)}
             onTouchStart={() => setCarouselHovered(true)}
             onTouchEnd={() => setTimeout(() => setCarouselHovered(false), 3000)}
           >
-            {/* Subtle Left/Right Edge Fades on Desktop */}
-            <div className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#e9eef5] to-transparent" />
-            <div className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#e9eef5] to-transparent" />
+            {/* Floating Edge Arrows + Subtle Edge Fades */}
+            <div className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f3f4f6] to-transparent" />
+            <div className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f3f4f6] to-transparent" />
+            <button
+              type="button"
+              onClick={() => stepPickedCarousel(-1)}
+              aria-label="Previous featured products"
+              className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white/95 hover:bg-[#0a0e16] hover:text-white text-slate-800 shadow-lg backdrop-blur-md transition opacity-80 group-hover/picked:opacity-100 cursor-pointer"
+            >
+              <ChevronLeft className="h-4.5 w-4.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepPickedCarousel(1)}
+              aria-label="Next featured products"
+              className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white/95 hover:bg-[#d4181f] hover:border-[#d4181f] hover:text-white text-slate-800 shadow-lg backdrop-blur-md transition opacity-80 group-hover/picked:opacity-100 cursor-pointer"
+            >
+              <ChevronRight className="h-4.5 w-4.5" />
+            </button>
 
             <div
               ref={pickedTrackRef}
@@ -1447,8 +1500,8 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-xl border border-red-200/80 bg-red-50/60 px-3.5 py-2.5 text-xs font-extrabold text-[#0a0e16]">
-              HANDS HOLDING —{" "}
-              <span className="text-[#d4181f]">Everything You Need, All in One Place!</span>
+              {siteContent.pageCopy?.homeClosingLine ||
+                "HANDS HOLDING — Everything You Need, All in One Place!"}
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
@@ -1661,7 +1714,12 @@ export default function HomePage() {
               Products, Arrivals &amp; Engineering Gallery
             </h2>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <HorizontalScrollArea
+            theme="light"
+            ariaLabel="Gallery categories"
+            className="max-w-full md:max-w-[540px]"
+            trackClassName="flex items-center gap-1.5 pb-1"
+          >
             {[
               "All",
               "Showroom & Arrivals",
@@ -1682,7 +1740,7 @@ export default function HomePage() {
                 {tab}
               </button>
             ))}
-          </div>
+          </HorizontalScrollArea>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

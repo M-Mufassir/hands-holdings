@@ -167,9 +167,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           >
             <div className="w-full max-w-[1800px] mx-auto px-2.5 sm:px-5 lg:px-8 py-1 sm:py-1.5">
               <div className="flex items-center justify-between gap-2">
-                {/* Promo Message (Compact on Desktop/Tablet; Offer pill visible on Mobile) */}
+                {/* Promo Message (Compact on Desktop/Tablet Landscape; Offer pill visible on Mobile) */}
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="hidden lg:flex items-center gap-1.5 min-w-0">
+                  <div className="hidden desk:flex items-center gap-1.5 min-w-0">
                     <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-400/20 border border-amber-300/40">
                       <Sparkles className="h-2.5 w-2.5 text-amber-300" />
                     </span>
@@ -191,7 +191,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 </div>
 
                 {/* Compact Single-Row Contact Pills: Order WA, Hotline (072 204 2204) & Contact (031 22 85288) */}
-                <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 overflow-x-auto no-scrollbar ml-auto">
+                <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 ml-auto">
                   <a
                     href={buildWhatsAppUrl(
                       orderWaNum,
@@ -199,7 +199,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-extrabold text-white shadow-xs transition"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9.5px] sm:text-[11px] font-extrabold text-white shadow-xs transition"
                   >
                     <MessageCircle className="h-3 w-3 shrink-0 text-[#ffd6d8]" />
                     <span className="sm:hidden">Order WA</span>
@@ -213,10 +213,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-extrabold text-white transition"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9.5px] sm:text-[11px] font-extrabold text-white transition"
                   >
                     <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#ff8b92]" />
-                    <span className="uppercase tracking-wider text-[8.5px] sm:text-[9.5px] text-[#ffc4c8]">
+                    <span className="hidden xs:inline sm:inline uppercase tracking-wider text-[8.5px] sm:text-[9.5px] text-[#ffc4c8]">
                       Hotline:
                     </span>
                     <span className="font-mono tracking-tight text-white">
@@ -248,7 +248,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <HandsHoldingLogo variant="light" />
               </Link>
 
-              <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1">
                 {visibleNavLinks.map((item) => {
                   const active =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -256,7 +256,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition whitespace-nowrap ${active
+                      className={`rounded-lg px-2 desk:px-2.5 xl:px-3 py-2 text-[12.5px] xl:text-sm font-semibold transition whitespace-nowrap ${active
                           ? "bg-red-50 text-[#d4181f]"
                           : "text-slate-700 hover:bg-slate-100 hover:text-[#0d1117]"
                         }`}
@@ -268,7 +268,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               </nav>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className="relative hidden 2xl:block w-60">
+                <div className="relative hidden xl:block w-52 2xl:w-64">
                   <form onSubmit={handleSearchSubmit} className="relative">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
@@ -335,7 +335,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     setSearchOpen((v) => !v);
                     setMobileMenuOpen(false);
                   }}
-                  className={`2xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${searchOpen
+                  className={`xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${searchOpen
                       ? "border-[#0d1117] bg-[#0d1117] text-white"
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                     }`}
@@ -363,7 +363,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen((o) => !o);
                     setSearchOpen(false);
                   }}
-                  className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex desk:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
                   aria-label="Toggle navigation menu"
                 >
                   {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -374,7 +374,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
           {/* Expandable Clean Search Bar */}
           {searchOpen && (
-            <div className="2xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
+            <div className="xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
               <div className="mx-auto max-w-2xl relative">
                 <form onSubmit={handleSearchSubmit} className="flex gap-2">
                   <div className="relative flex-1">
@@ -434,9 +434,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {/* Mobile / Tablet Slide-down Nav */}
+          {/* Mobile / Tablet Portrait Slide-down Nav */}
           {mobileMenuOpen && (
-            <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
+            <div className="desk:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {visibleNavLinks.map((item) => {
                   const active =

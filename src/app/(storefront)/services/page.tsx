@@ -345,7 +345,9 @@ function ServicesContent() {
                 alt="Hands Holding"
                 className="h-4.5 w-4.5 object-contain shrink-0"
               />
-              <span>Negombo Showroom • {siteContent.address}</span>
+              <span>
+                {siteContent.pageCopy?.servicesBadge || "Negombo Showroom"} • {siteContent.address}
+              </span>
             </div>
 
             {/* Primary Toggle Switch: AC Services (Default) <-> Elevator Services */}
@@ -390,15 +392,13 @@ function ServicesContent() {
               {serviceMode === "ac" ? (
                 <>
                   <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-                    Certified Air Conditioning{" "}
-                    <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-white bg-clip-text text-transparent">
-                      Service, Gas &amp; Repair
-                    </span>
+                    {siteContent.pageCopy?.servicesTitle ||
+                      "Certified Air Conditioning Service, Gas & Repair"}
                   </h1>
                   <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Fast, reliable home and commercial air conditioning servicing dispatched from
-                    our Negombo Deen Junction workshop — deep chemical wash, R32/R410A gas
-                    refilling, inverter PCB repairs, and new SHARP Split AC installations.
+                    {siteContent.pageCopy?.servicesAcIntro ||
+                      siteContent.pageCopy?.servicesSubtitle ||
+                      "Fast, reliable home and commercial air conditioning servicing dispatched from our Negombo Deen Junction workshop — deep chemical wash, R32/R410A gas refilling, inverter PCB repairs, and new SHARP Split AC installations."}
                   </p>
                 </>
               ) : (
@@ -410,9 +410,8 @@ function ServicesContent() {
                     </span>
                   </h1>
                   <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Complete vertical transportation engineering from our Negombo headquarters —
-                    passenger &amp; panoramic elevators, commercial escalators, stainless kitchen
-                    dumbwaiters, automated car parking stackers, and hydraulic lifting platforms.
+                    {siteContent.pageCopy?.servicesElevatorIntro ||
+                      "Complete vertical transportation engineering from our Negombo workshop — passenger & panoramic elevators, commercial escalators, stainless kitchen dumbwaiters, automated car parking stackers, and hydraulic lifting platforms."}
                   </p>
                 </>
               )}

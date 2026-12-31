@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
 import { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 import {
   buildConfirmedQuoteWhatsAppMessage,
@@ -289,20 +290,25 @@ export default function AdminOrdersPage() {
         </div>
       </div>
 
-      {/* Main Shopify Table Card */}
-      <div className="rounded-xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
-        {/* Tabs + Search */}
-        <div className="border-b border-[#ebebeb] p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1">
+      {/* Main Color-Accented Table Card */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white/95 shadow-md overflow-hidden">
+        {/* Tabs + Search (With Smart Left/Right Scroll Arrows) */}
+        <div className="border-b border-slate-200 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 p-3 flex flex-col desk:flex-row desk:items-center justify-between gap-3">
+          <HorizontalScrollArea
+            theme="light"
+            ariaLabel="Order status tabs"
+            className="min-w-0 flex-1"
+            trackClassName="flex items-center gap-1 py-0.5"
+          >
             {STATUS_TABS.map((t) => (
               <button
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   tab === t.key
-                    ? "bg-[#1a1a1a] text-white"
-                    : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
+                    ? "bg-gradient-to-r from-[#0d1324] to-[#232f4f] text-white shadow-sm"
+                    : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                 }`}
               >
                 <span>{t.label}</span>
@@ -312,15 +318,15 @@ export default function AdminOrdersPage() {
                   </span>
                 )}
                 {t.key === "verify" && slipPendingCount > 0 && (
-                  <span className="rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[10px] font-bold text-black">
+                  <span className="rounded-full bg-amber-400 px-1.5 py-0.2 font-mono text-[10px] font-bold text-slate-950">
                     {slipPendingCount}
                   </span>
                 )}
               </button>
             ))}
-          </div>
+          </HorizontalScrollArea>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full desk:w-72 shrink-0">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="text"

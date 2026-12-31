@@ -401,6 +401,30 @@ export interface HomepageDepartmentCard {
   sortOrder: number;
 }
 
+export interface PageCopyConfig {
+  homeClosingLine: string;
+  shopBadge: string;
+  shopTitle: string;
+  shopSubtitle: string;
+  servicesBadge: string;
+  servicesTitle: string;
+  servicesSubtitle: string;
+  servicesAcIntro: string;
+  servicesElevatorIntro: string;
+  galleryBadge: string;
+  galleryTitle: string;
+  gallerySubtitle: string;
+  aboutBadge: string;
+  aboutTitle: string;
+  aboutIntro: string;
+  aboutCategoriesBanner: string;
+  aboutWhyChooseIntro: string;
+  aboutTechPillarIntro: string;
+  contactBadge: string;
+  contactTitle: string;
+  contactSubtitle: string;
+}
+
 export interface SiteContent {
   announcementEnabled: boolean;
   announcementText: string;
@@ -443,6 +467,7 @@ export interface SiteContent {
   mapCoords: MapCoordsConfig;
   productSettings: ProductSettingsConfig;
   homepageDepartments: HomepageDepartmentCard[];
+  pageCopy: PageCopyConfig;
 }
 
 export type ApprovalActionType =

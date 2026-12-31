@@ -20,6 +20,8 @@ import {
   Lock,
   Calculator,
   Space,
+  ShieldCheck,
+  ShieldOff,
 } from "lucide-react";
 
 interface TouchKeypadContextValue {
@@ -27,6 +29,8 @@ interface TouchKeypadContextValue {
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   textPadOpen: boolean;
   setTextPadOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  blockOsKeyboard: boolean;
+  setBlockOsKeyboard: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const TouchKeypadContext = createContext<TouchKeypadContextValue>({
@@ -34,18 +38,49 @@ const TouchKeypadContext = createContext<TouchKeypadContextValue>({
   setOpen: () => {},
   textPadOpen: false,
   setTextPadOpen: () => {},
+  blockOsKeyboard: true,
+  setBlockOsKeyboard: () => {},
 });
 
 export function useTouchKeypad() {
   return useContext(TouchKeypadContext);
 }
 
+const OS_KBD_STORAGE_KEY = "hh_pos_block_os_kbd";
+
 export function TouchKeypadProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [textPadOpen, setTextPadOpen] = useState(false);
+  const [blockOsKeyboard, setBlockOsKeyboard] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(OS_KBD_STORAGE_KEY);
+      if (saved === "false") setBlockOsKeyboard(false);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(OS_KBD_STORAGE_KEY, String(blockOsKeyboard));
+    } catch {
+      // ignore storage errors
+    }
+  }, [blockOsKeyboard]);
 
   return (
-    <TouchKeypadContext.Provider value={{ open, setOpen, textPadOpen, setTextPadOpen }}>
+    <TouchKeypadContext.Provider
+      value={{
+        open,
+        setOpen,
+        textPadOpen,
+        setTextPadOpen,
+        blockOsKeyboard,
+        setBlockOsKeyboard,
+      }}
+    >
       {children}
     </TouchKeypadContext.Provider>
   );
@@ -75,6 +110,55 @@ function isEditableElement(el: Element | null): el is HTMLInputElement | HTMLTex
     return !NON_TEXT_INPUT_TYPES.has((el.type || "text").toLowerCase());
   }
   return false;
+}
+
+/** True ONLY for fields that are genuinely locked/disabled (e.g. locked catalog prices), NOT our POS OS-keyboard soft-lock. */
+function isGenuinelyLocked(el: HTMLInputElement | HTMLTextAreaElement): boolean {
+  if (el.disabled) return true;
+  return Boolean(el.readOnly && el.dataset.posSoftLock !== "1");
+}
+
+function isTouchDevice(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia?.("(pointer: coarse)").matches ||
+    window.matchMedia?.("(hover: none)").matches ||
+    navigator.maxTouchPoints > 0
+  );
+}
+
+function suppressInputOsKeyboard(
+  el: HTMLInputElement | HTMLTextAreaElement,
+  softLockForTouch: boolean
+) {
+  if (el.closest("[data-touch-keypad='true']")) return;
+  if (!("origInputmode" in el.dataset)) {
+    el.dataset.origInputmode = el.getAttribute("inputmode") ?? "__none__";
+  }
+  el.setAttribute("inputmode", "none");
+
+  // On touch tablets (iPadOS Safari + Android Chrome), setting soft-lock readOnly guarantees
+  // the native system virtual keyboard NEVER pops up when tapping an input box!
+  if (softLockForTouch && !el.disabled && !el.readOnly) {
+    el.dataset.posSoftLock = "1";
+    el.readOnly = true;
+  }
+}
+
+function restoreInputOsKeyboard(el: HTMLInputElement | HTMLTextAreaElement) {
+  if ("origInputmode" in el.dataset) {
+    const orig = el.dataset.origInputmode;
+    if (orig === "__none__" || !orig) {
+      el.removeAttribute("inputmode");
+    } else {
+      el.setAttribute("inputmode", orig);
+    }
+    delete el.dataset.origInputmode;
+  }
+  if (el.dataset.posSoftLock === "1") {
+    el.readOnly = false;
+    delete el.dataset.posSoftLock;
+  }
 }
 
 function getFieldLabel(el: HTMLInputElement | HTMLTextAreaElement): string {
@@ -117,7 +201,14 @@ const QWERTY_ROWS = [
 ];
 
 export function TouchKeypadOverlay() {
-  const { open, setOpen, textPadOpen, setTextPadOpen } = useTouchKeypad();
+  const {
+    open,
+    setOpen,
+    textPadOpen,
+    setTextPadOpen,
+    blockOsKeyboard,
+    setBlockOsKeyboard,
+  } = useTouchKeypad();
   const activeElRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
 
   const [activeLabel, setActiveLabel] = useState<string>("Tap any input field");
@@ -126,35 +217,133 @@ export function TouchKeypadOverlay() {
   const [hasTarget, setHasTarget] = useState<boolean>(false);
   const [shiftOn, setShiftOn] = useState<boolean>(false);
 
-  const syncDisplayFromEl = useCallback((el: HTMLInputElement | HTMLTextAreaElement | null) => {
-    if (!el || !document.contains(el)) {
-      activeElRef.current = null;
-      setHasTarget(false);
-      setActiveLabel("Tap any input field");
-      setActiveValue("");
-      setActiveLocked(false);
+  const clearActiveRing = useCallback(() => {
+    document
+      .querySelectorAll("[data-pos-active='true']")
+      .forEach((n) => n.removeAttribute("data-pos-active"));
+  }, []);
+
+  const syncDisplayFromEl = useCallback(
+    (el: HTMLInputElement | HTMLTextAreaElement | null, markHighlight = false) => {
+      clearActiveRing();
+      if (!el || !document.contains(el)) {
+        activeElRef.current = null;
+        setHasTarget(false);
+        setActiveLabel("Tap any input field");
+        setActiveValue("");
+        setActiveLocked(false);
+        return;
+      }
+      if (markHighlight) {
+        el.setAttribute("data-pos-active", "true");
+      }
+      setHasTarget(true);
+      setActiveLabel(getFieldLabel(el));
+      setActiveValue(el.value || "");
+      setActiveLocked(isGenuinelyLocked(el));
+    },
+    [clearActiveRing]
+  );
+
+  // GLOBAL TABLET SYSTEM KEYBOARD SUPPRESSION ENGINE
+  // While POS Touch Pad is open & OS Keyboard Blocking is ON:
+  // 1. Stamps inputMode="none" on all inputs/textareas (plus dynamically opened modals via MutationObserver).
+  // 2. On touch devices (iPadOS Safari & Android tablets), applies a non-destructive soft-lock readOnly
+  //    so tapping or moving focus between fields NEVER pops up the tablet's native OS keyboard.
+  // 3. Restores all attributes immediately when POS Pad closes or user unlocks OS Keyboard.
+  useEffect(() => {
+    const shouldSuppress = open && blockOsKeyboard;
+    if (!shouldSuppress) {
+      document.querySelectorAll("input, textarea").forEach((node) => {
+        if (isEditableElement(node)) restoreInputOsKeyboard(node);
+      });
+      clearActiveRing();
       return;
     }
-    setHasTarget(true);
-    setActiveLabel(getFieldLabel(el));
-    setActiveValue(el.value || "");
-    setActiveLocked(Boolean(el.readOnly || el.disabled));
-  }, []);
+
+    const softLockTouch = isTouchDevice();
+
+    // If an input already had the OS keyboard open before opening POS Pad, blur once to dismiss it cleanly
+    const prevActive = document.activeElement;
+    if (isEditableElement(prevActive) && !prevActive.closest("[data-touch-keypad='true']")) {
+      activeElRef.current = prevActive;
+      if (softLockTouch) {
+        prevActive.blur();
+      }
+    }
+
+    const applyToTree = (root: ParentNode) => {
+      root.querySelectorAll("input, textarea").forEach((node) => {
+        if (isEditableElement(node)) {
+          suppressInputOsKeyboard(node, softLockTouch);
+        }
+      });
+    };
+
+    applyToTree(document);
+
+    // Re-sync highlight ring onto active field
+    if (activeElRef.current && document.contains(activeElRef.current)) {
+      syncDisplayFromEl(activeElRef.current, true);
+    }
+
+    // Intercept touch taps BEFORE native OS keyboard activation (guarantees zero flicker even on hybrid devices)
+    const onPointerDownCapture = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      if (!target || target.closest("[data-touch-keypad='true']")) return;
+      if (!isEditableElement(target)) return;
+
+      const isTouch = e.pointerType === "touch" || e.pointerType === "pen";
+      suppressInputOsKeyboard(target, softLockTouch || isTouch);
+      activeElRef.current = target;
+      syncDisplayFromEl(target, true);
+    };
+
+    // Watch dynamically opened modals (Invoice Editor, Add Product, Quote Builder, etc.)
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        for (const added of m.addedNodes) {
+          if (added instanceof HTMLElement) {
+            if (isEditableElement(added)) {
+              suppressInputOsKeyboard(added, softLockTouch);
+            } else {
+              applyToTree(added);
+            }
+          }
+        }
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("pointerdown", onPointerDownCapture, true);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("pointerdown", onPointerDownCapture, true);
+      document.querySelectorAll("input, textarea").forEach((node) => {
+        if (isEditableElement(node)) restoreInputOsKeyboard(node);
+      });
+      clearActiveRing();
+    };
+  }, [open, blockOsKeyboard, clearActiveRing, syncDisplayFromEl]);
 
   useEffect(() => {
     const onFocusIn = (e: FocusEvent) => {
       const target = e.target as Element | null;
       if (target && target.closest("[data-touch-keypad='true']")) return;
       if (isEditableElement(target)) {
+        if (open && blockOsKeyboard) {
+          suppressInputOsKeyboard(target, isTouchDevice());
+        }
         activeElRef.current = target;
-        syncDisplayFromEl(target);
+        syncDisplayFromEl(target, open);
       }
     };
 
     const onInput = (e: Event) => {
       const target = e.target as Element | null;
       if (target && target === activeElRef.current) {
-        syncDisplayFromEl(activeElRef.current);
+        syncDisplayFromEl(activeElRef.current, open);
       }
     };
 
@@ -164,18 +353,20 @@ export function TouchKeypadOverlay() {
       document.removeEventListener("focusin", onFocusIn, true);
       document.removeEventListener("input", onInput, true);
     };
-  }, [syncDisplayFromEl]);
+  }, [open, blockOsKeyboard, syncDisplayFromEl]);
 
   // Keep display in sync when keypad is opened while an input is already focused
   useEffect(() => {
     if (open) {
       const cur = document.activeElement;
-      if (isEditableElement(cur)) {
+      if (isEditableElement(cur) && !cur.closest("[data-touch-keypad='true']")) {
         activeElRef.current = cur;
       }
-      syncDisplayFromEl(activeElRef.current);
+      syncDisplayFromEl(activeElRef.current, true);
+    } else {
+      clearActiveRing();
     }
-  }, [open, syncDisplayFromEl]);
+  }, [open, syncDisplayFromEl, clearActiveRing]);
 
   const getTarget = (): HTMLInputElement | HTMLTextAreaElement | null => {
     const el = activeElRef.current;
@@ -183,13 +374,18 @@ export function TouchKeypadOverlay() {
       syncDisplayFromEl(null);
       return null;
     }
-    if (el.readOnly || el.disabled) {
+    if (isGenuinelyLocked(el)) {
       setActiveLocked(true);
       return null;
     }
+    if (open && blockOsKeyboard) {
+      suppressInputOsKeyboard(el, isTouchDevice());
+    }
+    // Only focus when not soft-locked on touch, or focus safely while readOnly=true so OS kbd stays closed
     if (document.activeElement !== el) {
       el.focus({ preventScroll: true });
     }
+    el.setAttribute("data-pos-active", "true");
     return el;
   };
 
@@ -202,7 +398,6 @@ export function TouchKeypadOverlay() {
 
     if (isNumberInput) {
       const cur = el.value || "";
-      // Only allow digits and single decimal point on number inputs
       if (!/^[\d.]+$/.test(text)) return;
       if (text === "." && cur.includes(".")) return;
 
@@ -275,14 +470,13 @@ export function TouchKeypadOverlay() {
 
   const stepFocusField = (direction: 1 | -1) => {
     const current = activeElRef.current;
-    // Scope to nearest modal/dialog if open, otherwise full document
     const scopeRoot =
       current?.closest("[role='dialog'], form, .fixed") || document.body;
     const allInputs = Array.from(
       scopeRoot.querySelectorAll("input, textarea")
     ).filter((node): node is HTMLInputElement | HTMLTextAreaElement => {
       if (!isEditableElement(node)) return false;
-      if (node.disabled || node.readOnly) return false;
+      if (isGenuinelyLocked(node)) return false;
       if (node.closest("[data-touch-keypad='true']")) return false;
       const rect = node.getBoundingClientRect();
       return rect.width > 0 && rect.height > 0;
@@ -298,10 +492,13 @@ export function TouchKeypadOverlay() {
         : (idx + direction + allInputs.length) % allInputs.length;
 
     const nextEl = allInputs[nextIdx];
-    nextEl.focus();
+    if (open && blockOsKeyboard) {
+      suppressInputOsKeyboard(nextEl, isTouchDevice());
+    }
+    nextEl.focus({ preventScroll: true });
     nextEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
     activeElRef.current = nextEl;
-    syncDisplayFromEl(nextEl);
+    syncDisplayFromEl(nextEl, true);
   };
 
   const preventFocusLoss = (e: React.PointerEvent | React.MouseEvent) => {
@@ -322,8 +519,8 @@ export function TouchKeypadOverlay() {
           type="button"
           onPointerDown={preventFocusLoss}
           onClick={() => setOpen(true)}
-          title="Open Tablet Touch Numpad"
-          className="group flex items-center gap-2 rounded-2xl border border-slate-700/90 bg-[#0d1117]/95 hover:bg-[#1a2230] px-3.5 py-3 text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+          title="Open Tablet Touch Numpad (Disables System Keyboard)"
+          className="group flex items-center gap-2 rounded-2xl border border-slate-700/90 bg-[#0d1117]/95 hover:bg-[#1a2230] px-3.5 py-2.5 text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#d4181f] text-white shadow-sm group-hover:-translate-x-0.5 transition-transform">
             <ChevronLeft className="h-4 w-4" />
@@ -331,23 +528,23 @@ export function TouchKeypadOverlay() {
           <div className="text-left pr-1">
             <div className="flex items-center gap-1.5 text-xs font-extrabold leading-none">
               <Calculator className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Touch Numpad</span>
+              <span>POS Numpad</span>
             </div>
             <div className="mt-0.5 text-[10px] font-medium text-slate-400 leading-none">
-              Tablet POS Keypad
+              Blocks Tablet Keyboard
             </div>
           </div>
         </button>
       ) : (
         /* EXPANDED: Display-Viewable POS Numpad + Optional Hidden QWERTY Text Pad */
-        <div className="animate-fade-scale flex flex-col lg:flex-row items-end gap-2.5">
+        <div className="animate-fade-scale flex flex-col desk:flex-row items-end gap-2.5">
           {/* OPTIONAL EXPANDABLE TEXT PAD (Hidden by default — for rare text-entry cases) */}
           {textPadOpen && (
-            <div className="w-[410px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0f1520]/96 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
+            <div className="w-[385px] xl:w-[410px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0f1520]/96 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/10 bg-[#161f2e] px-3.5 py-2">
                 <div className="flex items-center gap-2 text-[11px] font-bold text-slate-200">
                   <Keyboard className="h-3.5 w-3.5 text-sky-400" />
-                  <span>Text Keyboard (QWERTY)</span>
+                  <span>POS Text Keyboard (QWERTY)</span>
                 </div>
                 <button
                   type="button"
@@ -388,7 +585,7 @@ export function TouchKeypadOverlay() {
                             insertText(out);
                             if (shiftOn) setShiftOn(false);
                           }}
-                          className="flex h-10 flex-1 min-w-[33px] items-center justify-center rounded-lg border border-white/10 bg-slate-800/90 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-sm font-bold text-white transition active:scale-95 cursor-pointer"
+                          className="flex h-10 flex-1 min-w-[31px] items-center justify-center rounded-lg border border-white/10 bg-slate-800/90 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-sm font-bold text-white transition active:scale-95 cursor-pointer"
                         >
                           {out}
                         </button>
@@ -434,19 +631,43 @@ export function TouchKeypadOverlay() {
           )}
 
           {/* MAIN DISPLAY-VIEWABLE POS NUMPAD */}
-          <div className="w-[314px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0d1117]/96 text-white shadow-2xl shadow-black/55 backdrop-blur-xl">
+          <div className="w-[308px] sm:w-[318px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0d1117]/96 text-white shadow-2xl shadow-black/55 backdrop-blur-xl">
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#151c28] px-3 py-2">
+            <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-[#151c28] px-3 py-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#d4181f] text-white">
                   <Calculator className="h-3.5 w-3.5" />
                 </span>
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-200 truncate">
-                  POS Numpad
+                  POS Pad
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
+                {/* System On-Screen Keyboard Blocker Toggle */}
+                <button
+                  type="button"
+                  onPointerDown={preventFocusLoss}
+                  onClick={() => setBlockOsKeyboard((v) => !v)}
+                  title={
+                    blockOsKeyboard
+                      ? "System tablet keyboard is BLOCKED. Tap to allow native keyboard."
+                      : "System tablet keyboard is allowed. Tap to block it while using POS Pad."
+                  }
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[9.5px] font-extrabold transition cursor-pointer ${
+                    blockOsKeyboard
+                      ? "bg-emerald-500/20 border border-emerald-400/45 text-emerald-300"
+                      : "bg-amber-500/20 border border-amber-400/45 text-amber-200"
+                  }`}
+                >
+                  {blockOsKeyboard ? (
+                    <ShieldCheck className="h-3 w-3" />
+                  ) : (
+                    <ShieldOff className="h-3 w-3" />
+                  )}
+                  <span>{blockOsKeyboard ? "Sys Kbd Off" : "Sys Kbd On"}</span>
+                </button>
+
                 {/* Hidden Text Pad Expand Toggle */}
                 <button
                   type="button"
@@ -513,7 +734,6 @@ export function TouchKeypadOverlay() {
 
             {/* 4x4 Tactile Numpad Buttons */}
             <div className="p-2.5 grid grid-cols-4 gap-1.5">
-              {/* Row 1 */}
               {["7", "8", "9"].map((d) => (
                 <button
                   key={d}
@@ -535,7 +755,6 @@ export function TouchKeypadOverlay() {
                 <Delete className="h-5 w-5" />
               </button>
 
-              {/* Row 2 */}
               {["4", "5", "6"].map((d) => (
                 <button
                   key={d}
@@ -557,7 +776,6 @@ export function TouchKeypadOverlay() {
                 CLR
               </button>
 
-              {/* Row 3 */}
               {["1", "2", "3"].map((d) => (
                 <button
                   key={d}
@@ -580,7 +798,6 @@ export function TouchKeypadOverlay() {
                 <span>Prev</span>
               </button>
 
-              {/* Row 4 */}
               <button
                 type="button"
                 onPointerDown={preventFocusLoss}
@@ -619,7 +836,11 @@ export function TouchKeypadOverlay() {
 
             {/* Compact Footer Hint */}
             <div className="flex items-center justify-between border-t border-white/10 bg-[#121822] px-3 py-1.5 text-[10px] text-slate-400">
-              <span>Tap ABC for rare text typing</span>
+              <span>
+                {blockOsKeyboard
+                  ? "System keyboard blocked · Tap ABC for text"
+                  : "System keyboard enabled · Tap ABC for text"}
+              </span>
               <button
                 type="button"
                 onPointerDown={preventFocusLoss}
@@ -629,7 +850,7 @@ export function TouchKeypadOverlay() {
                   setTextPadOpen(false);
                   setOpen(false);
                 }}
-                className="inline-flex items-center gap-1 font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                className="inline-flex items-center gap-1 font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer shrink-0 ml-2"
               >
                 <CornerDownLeft className="h-3 w-3" />
                 <span>Done</span>

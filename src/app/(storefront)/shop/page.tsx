@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
+import { HorizontalScrollArea, VerticalScrollCue } from "@/components/ui/ScrollAffordances";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { CategoryIcon } from "@/lib/category-icons";
 import {
@@ -172,6 +173,14 @@ function ShopCatalogContent() {
     searchQuery,
     sortBy,
   ]);
+
+  const activeFilterCount =
+    (selectedCategory !== "all" ? 1 : 0) +
+    (searchQuery.trim() ? 1 : 0) +
+    selectedBrands.length +
+    (maxPrice < 250000 ? 1 : 0) +
+    (onlyInStock ? 1 : 0) +
+    (offersLive && onlyChristmas ? 1 : 0);
 
   const toggleBrand = (brand: string) => {
     setSelectedBrands((prev) =>
@@ -394,9 +403,15 @@ function ShopCatalogContent() {
       {/* Brands */}
       <div className="border-t border-slate-200 pt-5">
         <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Brands
+          Brands ({allBrands.length})
         </label>
-        <div className="mt-2.5 space-y-2 max-h-48 overflow-y-auto no-scrollbar pr-1">
+        <VerticalScrollCue
+          theme="light"
+          compact
+          stepPx={120}
+          className="mt-2.5 max-h-48"
+          scrollClassName="space-y-2 pr-1 py-0.5"
+        >
           {allBrands.map((brand) => (
             <label key={brand} className="flex items-center gap-2.5 cursor-pointer">
               <input
@@ -408,7 +423,7 @@ function ShopCatalogContent() {
               <span className="text-xs font-medium text-slate-700">{brand}</span>
             </label>
           ))}
-        </div>
+        </VerticalScrollCue>
       </div>
 
       <button
@@ -445,15 +460,15 @@ function ShopCatalogContent() {
                 className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
               />
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-red-400">
-                Hands Holding Retail &amp; Wholesale Store
+                {siteContent.pageCopy?.shopBadge || "Hands Holding Retail & Wholesale Store"}
               </span>
             </div>
             <h1 className="mt-1.5 sm:mt-2 font-display text-2xl sm:text-4xl font-extrabold">
-              Electronics, Lighting, AC &amp; Spare Parts
+              {siteContent.pageCopy?.shopTitle || "Electronics, Lighting, AC & Spare Parts"}
             </h1>
             <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm text-slate-300">
-              Browse by main category switch, drill into spare parts &amp; sub-categories, and
-              request official quotes or order directly from Negombo with island-wide delivery.
+              {siteContent.pageCopy?.shopSubtitle ||
+                "Browse by main category, drill into spare parts & sub-categories, and request official quotes or order directly from Negombo with island-wide delivery."}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -470,8 +485,8 @@ function ShopCatalogContent() {
         </div>
       </div>
 
-      {/* Inline Mobile Search Bar */}
-      <div className="lg:hidden relative mb-3.5">
+      {/* Inline Mobile / Tablet Portrait Search Bar */}
+      <div className="desk:hidden relative mb-3.5">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
@@ -492,10 +507,15 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* COMPACT MAIN CATEGORIES BAR (No Toggle Switches — Single Swipeable Row on Mobile, Sleek Strip on Desktop) */}
-      <div className="mb-3.5 sm:mb-4">
+      {/* COMPACT MAIN CATEGORIES BAR (With Smart Left/Right Scroll Arrows & Fade Cues) */}
+      <div className="mb-4 sm:mb-4">
         <div className="rounded-xl border border-slate-300/90 bg-gradient-to-r from-[#0c1220] via-[#11192b] to-[#0b101c] p-2 sm:p-2.5 shadow-md text-white">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          <HorizontalScrollArea
+            theme="dark"
+            showSwipeHint
+            ariaLabel="Main categories"
+            trackClassName="flex items-center gap-1.5 sm:gap-2"
+          >
             {/* All Catalog Pill */}
             <button
               type="button"
@@ -574,30 +594,43 @@ function ShopCatalogContent() {
                 </button>
               );
             })}
-          </div>
+          </HorizontalScrollArea>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-        {/* Desktop Sidebar — Independent Invisible Scroll & Expandable Category Tree */}
-        <aside className="hidden lg:block lg:col-span-3 xl:col-span-2">
-          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain no-scrollbar rounded-lg p-4">
-            {FilterPanel}
+      <div className="grid grid-cols-1 desk:grid-cols-12 gap-5 lg:gap-6">
+        {/* Desktop & Tablet Landscape Sidebar — Independent Invisible Scroll WITH Smart ↑/↓ Scroll Cues */}
+        <aside className="hidden desk:block desk:col-span-3 xl:col-span-2">
+          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] flex flex-col overflow-hidden rounded-lg">
+            <VerticalScrollCue
+              theme="light"
+              downLabel="More filters"
+              stepPx={240}
+              className="max-h-[calc(100vh-7rem)]"
+              scrollClassName="p-4"
+            >
+              {FilterPanel}
+            </VerticalScrollCue>
           </div>
         </aside>
 
         {/* Main Products Grid */}
-        <div className="lg:col-span-9 xl:col-span-10">
+        <div className="desk:col-span-9 xl:col-span-10">
           {/* Toolbar */}
           <div className="techno-card flex flex-wrap items-center justify-between gap-3 rounded-lg p-3 mb-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(true)}
-                className="inline-flex lg:hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+                className="inline-flex desk:hidden items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[#d4181f]" />
                 <span>Filters &amp; Sub-Categories</span>
+                {activeFilterCount > 0 && (
+                  <span className="flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#d4181f] px-1 font-mono text-[10px] font-extrabold text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
               </button>
               <span className="text-xs sm:text-sm font-medium text-slate-600">
                 Showing <strong className="text-[#0d1117]">{filteredProducts.length}</strong> of{" "}
@@ -614,6 +647,16 @@ function ShopCatalogContent() {
                     {activeBreadcrumb.map((b) => b.name).join(" › ")}
                   </span>
                   <X className="h-3 w-3 shrink-0" />
+                </button>
+              )}
+              {activeFilterCount > (activeBreadcrumb.length > 0 ? 1 : 0) && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Clear Filters ({activeFilterCount})</span>
                 </button>
               )}
             </div>
@@ -715,10 +758,10 @@ function ShopCatalogContent() {
         </div>
       </div>
 
-      {/* Mobile Filter Drawer */}
+      {/* Mobile / Tablet Portrait Filter Drawer */}
       {mobileFilterOpen && (
         <div
-          className="fixed inset-0 z-[100] flex justify-end bg-black/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-[100] flex justify-end bg-black/60 backdrop-blur-xs desk:hidden"
           onClick={() => setMobileFilterOpen(false)}
         >
           <div

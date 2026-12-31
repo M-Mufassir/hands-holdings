@@ -47,16 +47,14 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-5">
               <HandsHoldingLogo variant="dark" />
               <div className="inline-flex items-center gap-2 rounded-full border border-[#ff7a82]/35 bg-[#d4181f]/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ffb4b8]">
-                <span>Your Safety, Our Priority</span>
+                <span>{siteContent.pageCopy?.aboutBadge || "Your Safety, Our Priority"}</span>
               </div>
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight">
-                Your One-Stop Electronics &amp; Technology Hub.
+                {siteContent.pageCopy?.aboutTitle || "Your One-Stop Electronics & Technology Hub."}
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                Discover a complete range of quality products at{" "}
-                <strong className="text-white">Hands Holding</strong>. From electronic and
-                electrical spare parts to modern lighting solutions, robotics, Arduino components,
-                laptops and computer accessories, we bring everything you need under one roof.
+                {siteContent.pageCopy?.aboutIntro ||
+                  "Discover a complete range of quality products at Hands Holding. From electronic and electrical spare parts to modern lighting solutions, robotics, Arduino components, laptops and computer accessories, we bring everything you need under one roof."}
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
@@ -131,7 +129,8 @@ export default function AboutPage() {
                 Our Product Categories
               </span>
               <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0d1117]">
-                HANDS HOLDING — Everything You Need, All in One Place!
+                {siteContent.pageCopy?.aboutCategoriesBanner ||
+                  "HANDS HOLDING — Everything You Need, All in One Place!"}
               </h2>
             </div>
             <Link
@@ -226,9 +225,8 @@ export default function AboutPage() {
               Why Choose Hands Holding?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Whether you are a professional technician, contractor, student, or DIY hobbyist, our
-              Negombo showroom and online catalog bring every genuine spare part, modern lighting
-              solution, robotics component, and laptop accessory together under one roof.
+              {siteContent.pageCopy?.aboutWhyChooseIntro ||
+                "Whether you are a professional technician, contractor, student, or DIY hobbyist, our Negombo showroom and online catalog bring every genuine spare part, modern lighting solution, robotics component, and laptop accessory together under one roof."}
             </p>
             <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[
@@ -253,10 +251,8 @@ export default function AboutPage() {
               Pillar 2: Certified AC &amp; Lift Technical Services
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Alongside our online retail store, our Negombo technical division delivers certified
-              residential &amp; commercial air conditioning servicing, gas refilling, inverter PCB
-              repairs, and turnkey elevator, dumbwaiter, and car parking lift maintenance across
-              Sri Lanka.
+              {siteContent.pageCopy?.aboutTechPillarIntro ||
+                "Alongside our online retail store, our Negombo technical division delivers certified residential & commercial air conditioning servicing, gas refilling, inverter PCB repairs, and turnkey elevator, dumbwaiter, and car parking lift maintenance across Sri Lanka."}
             </p>
             <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[

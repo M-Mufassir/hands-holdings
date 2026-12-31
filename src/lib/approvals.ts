@@ -263,6 +263,11 @@ export async function applyApprovalRequest(
             ? payload.homepageDepartments
             : base.homepageDepartments
         ),
+        pageCopyJson: JSON.stringify(
+          payload.pageCopy && typeof payload.pageCopy === "object"
+            ? { ...base.pageCopy, ...(payload.pageCopy as Record<string, unknown>) }
+            : base.pageCopy
+        ),
       };
       const saved = await prisma.siteSettings.upsert({
         where: { id: "default" },

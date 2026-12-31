@@ -66,15 +66,15 @@ export default function ContactPage() {
               className="h-6 w-6 object-contain"
             />
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-              Visit or Reach Us Anytime
+              {siteContent.pageCopy?.contactBadge || "Visit or Reach Us Anytime"}
             </span>
           </div>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-            Contact {siteContent.storeName} — Negombo Showroom
+            {siteContent.pageCopy?.contactTitle || `Contact ${siteContent.storeName} — Negombo Showroom`}
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D
-            location map below, or send an inquiry directly to our management dashboard.
+            {siteContent.pageCopy?.contactSubtitle ||
+              "Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D location map below, or send an inquiry directly to our management dashboard."}
           </p>
         </div>
 

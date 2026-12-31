@@ -9,7 +9,6 @@ import {
   Package,
   Wrench,
   Percent,
-  Image as ImageIcon,
   Settings,
   ExternalLink,
   Search,
@@ -26,11 +25,16 @@ import {
   Users,
   RefreshCw,
   Star,
+  Sparkles,
+  Layers,
+  HelpCircle,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { ChristmasOfferPopup } from "@/components/storefront/ChristmasOfferPopup";
 import { TouchKeypadOverlay, TouchKeypadProvider } from "@/components/admin/TouchKeypadOverlay";
+import { AdminHelpAssistant } from "@/components/admin/AdminHelpAssistant";
+import { VerticalScrollCue } from "@/components/ui/ScrollAffordances";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -52,6 +56,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     showToast,
   } = useStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
 
@@ -80,24 +85,71 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pendingVerificationCount = orders.filter((o) => o.paymentStatus === "slip_uploaded").length;
 
   const primaryNav = [
-    { label: "Home", href: "/admin", icon: Home, badge: 0 },
-    { label: "Orders & Delivery", href: "/admin/orders", icon: ShoppingBag, badge: unreadOrdersCount },
+    { label: "Dashboard", href: "/admin", icon: Home, badge: 0, iconColor: "text-rose-400" },
+    {
+      label: "Orders & Delivery",
+      href: "/admin/orders",
+      icon: ShoppingBag,
+      badge: unreadOrdersCount,
+      iconColor: "text-emerald-400",
+    },
     {
       label: "Invoices & Billing",
       href: "/admin/invoices",
       icon: FileText,
       badge: pendingVerificationCount,
+      iconColor: "text-violet-400",
     },
-    { label: "Customers CRM", href: "/admin/customers", icon: Users, badge: 0 },
-    { label: "Products", href: "/admin/products", icon: Package, badge: 0 },
-    { label: "Service Requests", href: "/admin/inquiries", icon: Wrench, badge: unreadInquiriesCount },
-    { label: "Reviews", href: "/admin/reviews", icon: Star, badge: pendingReviewsCount },
-    { label: "Approvals", href: "/admin/approvals", icon: CheckSquare, badge: pendingApprovalsCount },
+    {
+      label: "Customers CRM",
+      href: "/admin/customers",
+      icon: Users,
+      badge: 0,
+      iconColor: "text-cyan-400",
+    },
+    {
+      label: "Products & Categories",
+      href: "/admin/products",
+      icon: Package,
+      badge: 0,
+      iconColor: "text-amber-400",
+    },
+    {
+      label: "Service Requests",
+      href: "/admin/inquiries",
+      icon: Wrench,
+      badge: unreadInquiriesCount,
+      iconColor: "text-sky-400",
+    },
+    {
+      label: "Reviews",
+      href: "/admin/reviews",
+      icon: Star,
+      badge: pendingReviewsCount,
+      iconColor: "text-yellow-400",
+    },
+    {
+      label: "Approvals",
+      href: "/admin/approvals",
+      icon: CheckSquare,
+      badge: pendingApprovalsCount,
+      iconColor: "text-fuchsia-400",
+    },
   ];
 
   const storeNav = [
-    { label: "Content, Brands & Banners", href: "/admin/content", icon: ImageIcon },
-    { label: "Special Offers & Popup", href: "/admin/offers", icon: Percent },
+    {
+      label: "Page Content Studio",
+      href: "/admin/content",
+      icon: Layers,
+      iconColor: "text-indigo-400",
+    },
+    {
+      label: "Special Offers & Popup",
+      href: "/admin/offers",
+      icon: Percent,
+      iconColor: "text-pink-400",
+    },
   ];
 
   const handleAdminSearch = (e: React.FormEvent) => {
@@ -126,7 +178,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       return;
     }
     const matchCust = customers.find(
-      (c) => c.phone.toLowerCase().includes(q) || c.normalizedPhone.includes(q.replace(/[^\d]/g, ""))
+      (c) =>
+        c.phone.toLowerCase().includes(q) ||
+        c.normalizedPhone.includes(q.replace(/[^\d]/g, ""))
     );
     if (matchCust && /\d{5,}/.test(q)) {
       router.push("/admin/customers");
@@ -149,19 +203,26 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#ebebeb] border-r border-[#dcdcdc] text-[#303030]">
-      <div className="p-3 space-y-5 overflow-y-auto">
-        {/* Store Selector + Role Pill */}
-        <div className="rounded-xl bg-white px-3 py-2.5 shadow-2xs border border-[#e3e3e3] space-y-2">
-          <div className="flex items-center justify-between">
+    <div className="flex h-full flex-col justify-between bg-gradient-to-b from-[#0b1120] via-[#0f172a] to-[#111827] border-r border-slate-800 text-slate-200">
+      {/* Scrollable Navigation Region with Smart Top/Bottom Scroll Arrows (Great for Landscape Tablets!) */}
+      <VerticalScrollCue
+        theme="dark"
+        compact
+        stepPx={180}
+        className="flex-1 min-h-0"
+        scrollClassName="p-3 space-y-5"
+      >
+        {/* Brand Identity + Role Status Card */}
+        <div className="rounded-xl bg-gradient-to-br from-[#172036] via-[#131b2e] to-[#1f1220] px-3 py-2.5 shadow-lg border border-white/10 space-y-2.5">
+          <div className="flex items-center justify-between gap-1.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <HandsHoldingLogo variant="compact" />
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#1a1a1a] truncate">
+                <div className="text-xs font-extrabold text-white truncate">
                   {siteContent.storeName}
                 </div>
-                <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700 truncate">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 truncate">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                   <span className="truncate">
                     {systemStatus
                       ? `${systemStatus.database} • ${systemStatus.storage.split(" ")[0]}`
@@ -174,7 +235,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               href="/"
               target="_blank"
               title="Open Live Storefront"
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-black"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition"
             >
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
@@ -182,66 +243,75 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div
             className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${
               isSuperAdmin
-                ? "bg-amber-100/90 text-amber-950 border border-amber-300"
-                : "bg-slate-100 text-slate-700 border border-slate-200"
+                ? "bg-gradient-to-r from-amber-500/25 via-amber-400/20 to-orange-500/20 text-amber-200 border border-amber-400/40"
+                : "bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-sky-200 border border-sky-400/35"
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
               {isSuperAdmin ? (
-                <Crown className="h-3 w-3 text-amber-600" />
+                <Crown className="h-3 w-3 text-amber-400" />
               ) : (
-                <Shield className="h-3 w-3 text-blue-600" />
+                <Shield className="h-3 w-3 text-sky-400" />
               )}
               <span>{isSuperAdmin ? "Super Admin" : "Admin Role"}</span>
             </span>
-            <span className="font-mono text-[9px] opacity-80">
-              {isSuperAdmin ? "Full Access" : "Approval Flow"}
+            <span className="font-mono text-[9px] opacity-85">
+              {isSuperAdmin ? "Full Control" : "Approval Flow"}
             </span>
           </div>
         </div>
 
         {/* Core Commerce Nav */}
-        <div className="space-y-0.5">
-          {primaryNav.map((item) => {
-            const active =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setSidebarOpen(false)}
-                className={`flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
-                  active
-                    ? "bg-white text-[#1a1a1a] shadow-2xs"
-                    : "text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a]"
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <item.icon
-                    className={`h-4 w-4 ${active ? "text-[#1a1a1a]" : "text-[#616161]"}`}
-                  />
-                  <span>{item.label}</span>
-                </span>
-                {item.badge > 0 && (
-                  <span
-                    className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 font-mono text-[10px] font-bold text-white ${
-                      item.href === "/admin/approvals" ? "bg-amber-600" : "bg-[#d4181f]"
-                    }`}
-                  >
-                    {item.badge}
+        <div>
+          <div className="px-3 mb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+            Operations
+          </div>
+          <div className="space-y-0.5">
+            {primaryNav.map((item) => {
+              const active =
+                item.href === "/admin"
+                  ? pathname === "/admin"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setSidebarOpen(false)}
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] font-semibold transition-all ${
+                    active
+                      ? "bg-gradient-to-r from-[#d4181f] to-[#b11218] text-white shadow-md shadow-red-950/60"
+                      : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <item.icon
+                      className={`h-4 w-4 shrink-0 ${active ? "text-white" : item.iconColor}`}
+                    />
+                    <span className="truncate">{item.label}</span>
                   </span>
-                )}
-              </Link>
-            );
-          })}
+                  {item.badge > 0 && (
+                    <span
+                      className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 font-mono text-[10px] font-bold ${
+                        active
+                          ? "bg-white/25 text-white"
+                          : item.href === "/admin/approvals"
+                            ? "bg-amber-500 text-slate-950"
+                            : "bg-[#d4181f] text-white"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* Sales Channel: Online Store */}
         <div>
-          <div className="px-3 mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6b6b6b]">
-            <span>Storefront &amp; Offers</span>
+          <div className="px-3 mb-1.5 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+            <span>Storefront &amp; Pages</span>
             <ChevronRight className="h-3 w-3" />
           </div>
           <div className="space-y-0.5">
@@ -252,21 +322,21 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] font-semibold transition-all ${
                     active
-                      ? "bg-white text-[#1a1a1a] shadow-2xs"
-                      : "text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a]"
+                      ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-950/60"
+                      : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
                   }`}
                 >
-                  <span className="flex items-center gap-2.5">
+                  <span className="flex items-center gap-2.5 min-w-0">
                     <item.icon
-                      className={`h-4 w-4 ${active ? "text-[#1a1a1a]" : "text-[#616161]"}`}
+                      className={`h-4 w-4 shrink-0 ${active ? "text-white" : item.iconColor}`}
                     />
-                    <span>{item.label}</span>
+                    <span className="truncate">{item.label}</span>
                   </span>
                   {!isSuperAdmin && (
-                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
-                      Req. Appr.
+                    <span className="rounded bg-amber-400/20 border border-amber-400/35 px-1.5 py-0.5 text-[9px] font-bold text-amber-200 shrink-0">
+                      Appr.
                     </span>
                   )}
                 </Link>
@@ -275,43 +345,65 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link
               href="/"
               target="_blank"
-              className="flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a] transition"
+              className="flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] font-semibold text-slate-300 hover:bg-white/[0.07] hover:text-white transition"
             >
               <span className="flex items-center gap-2.5">
-                <Store className="h-4 w-4 text-[#616161]" />
+                <Store className="h-4 w-4 text-emerald-400" />
                 <span>View Live Website</span>
               </span>
-              <ExternalLink className="h-3.5 w-3.5 text-[#7a7a7a]" />
+              <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
             </Link>
           </div>
         </div>
-      </div>
+      </VerticalScrollCue>
 
-      {/* Bottom Settings & Sign Out */}
-      <div className="border-t border-[#dcdcdc] p-3 space-y-1">
+      {/* Bottom Ask Guide, Settings & Sign Out */}
+      <div className="border-t border-white/10 bg-[#080d18]/90 p-3 space-y-1 shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            setSidebarOpen(false);
+            setHelpOpen(true);
+          }}
+          className="flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-indigo-600/25 via-violet-600/25 to-rose-600/25 hover:from-indigo-600/40 hover:to-rose-600/40 border border-indigo-400/35 px-3 py-2 text-[12.5px] font-bold text-indigo-100 transition cursor-pointer"
+        >
+          <span className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-amber-300" />
+            <span>Ask Admin Guide</span>
+          </span>
+          <span className="rounded-md bg-white/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-white">
+            Help
+          </span>
+        </button>
+
         <Link
           href="/admin/settings"
           onClick={() => setSidebarOpen(false)}
-          className={`flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
+          className={`flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] font-semibold transition ${
             pathname.startsWith("/admin/settings")
-              ? "bg-white text-[#1a1a1a] shadow-2xs"
-              : "text-[#4a4a4a] hover:bg-black/5 hover:text-[#1a1a1a]"
+              ? "bg-gradient-to-r from-[#d4181f] to-[#b11218] text-white shadow-md"
+              : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
           }`}
         >
-          <span className="flex items-center gap-2.5">
-            <Settings className="h-4 w-4" />
-            <span>Logo, Settings &amp; Roles</span>
+          <span className="flex items-center gap-2.5 min-w-0">
+            <Settings
+              className={`h-4 w-4 shrink-0 ${
+                pathname.startsWith("/admin/settings") ? "text-white" : "text-slate-400"
+              }`}
+            />
+            <span className="truncate">Settings &amp; Security</span>
           </span>
           {!isSuperAdmin && (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
+            <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-200">
               Appr.
             </span>
           )}
         </Link>
+
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold text-red-700 hover:bg-red-50 transition cursor-pointer"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[12.5px] font-semibold text-rose-300 hover:bg-rose-500/15 hover:text-rose-200 transition cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
           <span>Sign Out</span>
@@ -322,135 +414,160 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <TouchKeypadProvider>
-    <div className="min-h-screen flex flex-col bg-[#f1f2f4] text-[#1a1a1a]">
-      {/* Top Obsidian Command Bar */}
-      <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-3 bg-[#1a1a1a] px-3 sm:px-5 text-white border-b border-white/10">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen((o) => !o)}
-            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/15 cursor-pointer"
-            aria-label="Toggle admin sidebar"
-          >
-            {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-          <Link href="/admin" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#d4181f] font-display text-xs font-extrabold text-white">
-              HH
-            </span>
-            <span className="font-display text-sm font-bold tracking-tight hidden sm:inline">
-              Hands Holding <span className="text-slate-400 font-normal">Admin</span>
-            </span>
-          </Link>
-        </div>
-
-        {/* Center Command Search */}
-        <form onSubmit={handleAdminSearch} className="flex-1 max-w-lg">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={quickSearch}
-              onChange={(e) => setQuickSearch(e.target.value)}
-              placeholder="Search Item Code, Invoice #, Order #, Customer..."
-              className="w-full rounded-lg border border-white/15 bg-[#2c2c2c] py-1.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-400 focus:border-white/40 focus:bg-[#333333] focus:outline-none"
-            />
-          </div>
-        </form>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleManualRefresh}
-            disabled={refreshing}
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer"
-            title="Sync Latest Orders & Data"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
-          </button>
-          <Link
-            href="/admin/approvals"
-            className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
-            title="Pending Approvals"
-          >
-            <CheckSquare className="h-4 w-4" />
-            {pendingApprovalsCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 font-mono text-[10px] font-bold text-black">
-                {pendingApprovalsCount}
-              </span>
-            )}
-          </Link>
-          <Link
-            href="/admin/orders"
-            className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
-            title="New Orders & Leads"
-          >
-            <Bell className="h-4 w-4" />
-            {unreadOrdersCount + unreadInquiriesCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#d4181f] px-1 font-mono text-[10px] font-bold text-white">
-                {unreadOrdersCount + unreadInquiriesCount}
-              </span>
-            )}
-          </Link>
-          <Link
-            href="/"
-            target="_blank"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white transition"
-          >
-            <span>Storefront</span>
-            <ExternalLink className="h-3 w-3" />
-          </Link>
-          <div className="hidden md:flex items-center gap-2 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold">
-            <span
-              className={`flex h-6 w-6 items-center justify-center rounded-md text-[10px] font-extrabold ${
-                isSuperAdmin ? "bg-amber-400 text-black" : "bg-sky-500 text-white"
-              }`}
+      <div className="min-h-screen flex flex-col bg-admin-studio text-[#111827]">
+        {/* Top Executive Command Bar */}
+        <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2.5 sm:gap-3 bg-gradient-to-r from-[#090e1a] via-[#10182b] to-[#1e0d16] px-3 sm:px-5 text-white border-b border-white/12 shadow-lg">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((o) => !o)}
+              className="desk:hidden flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/15 cursor-pointer"
+              aria-label="Toggle admin sidebar"
             >
-              {(adminUser?.username || "AD").slice(0, 2).toUpperCase()}
-            </span>
-            <div className="leading-tight">
-              <div className="text-[11px] font-bold">{adminUser?.username || "Admin"}</div>
-              <div className="text-[9px] text-slate-300 uppercase">
-                {isSuperAdmin ? "Super Admin" : "Admin"}
+              {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <Link href="/admin" className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4181f] to-[#991b1b] font-display text-xs font-extrabold text-white shadow-md ring-1 ring-white/20">
+                HH
+              </span>
+              <span className="font-display text-sm font-extrabold tracking-tight hidden sm:inline">
+                Hands Holding{" "}
+                <span className="text-rose-300/90 font-semibold text-xs">Studio</span>
+              </span>
+            </Link>
+          </div>
+
+          {/* Center Command Search */}
+          <form onSubmit={handleAdminSearch} className="flex-1 max-w-lg">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={quickSearch}
+                onChange={(e) => setQuickSearch(e.target.value)}
+                placeholder="Search Item Code, Invoice #, Order #, Customer..."
+                className="w-full rounded-xl border border-white/15 bg-white/[0.08] py-1.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-400 focus:border-indigo-400/70 focus:bg-white/[0.13] focus:outline-none transition"
+              />
+            </div>
+          </form>
+
+          {/* Right Actions + Vibrant ASK HELP Guide Trigger */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* ASK HELP SUPPORT GUIDE BUTTON */}
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              title="Ask Hands Holding Admin Guide (How-to steps & direct routes)"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-600 to-[#d4181f] hover:brightness-110 px-2.5 sm:px-3.5 py-1.5 text-xs font-extrabold text-white shadow-md shadow-indigo-950/50 ring-1 ring-white/20 transition active:scale-95 cursor-pointer"
+            >
+              <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden xs:inline sm:inline">Ask Help</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleManualRefresh}
+              disabled={refreshing}
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer"
+              title="Sync Latest Orders & Data"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
+            </button>
+            <Link
+              href="/admin/approvals"
+              className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
+              title="Pending Approvals"
+            >
+              <CheckSquare className="h-4 w-4" />
+              {pendingApprovalsCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 font-mono text-[10px] font-bold text-slate-950">
+                  {pendingApprovalsCount}
+                </span>
+              )}
+            </Link>
+            <Link
+              href="/admin/orders"
+              className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 transition"
+              title="New Orders & Leads"
+            >
+              <Bell className="h-4 w-4" />
+              {unreadOrdersCount + unreadInquiriesCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#d4181f] px-1 font-mono text-[10px] font-bold text-white">
+                  {unreadOrdersCount + unreadInquiriesCount}
+                </span>
+              )}
+            </Link>
+            <Link
+              href="/"
+              target="_blank"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white transition"
+            >
+              <span>Storefront</span>
+              <ExternalLink className="h-3 w-3" />
+            </Link>
+            <div className="hidden desk:flex items-center gap-2 rounded-xl bg-white/10 border border-white/10 px-2.5 py-1 text-xs font-semibold">
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-lg text-[10px] font-extrabold ${
+                  isSuperAdmin
+                    ? "bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950"
+                    : "bg-gradient-to-br from-sky-400 to-indigo-500 text-white"
+                }`}
+              >
+                {(adminUser?.username || "AD").slice(0, 2).toUpperCase()}
+              </span>
+              <div className="leading-tight">
+                <div className="text-[11px] font-bold text-white">
+                  {adminUser?.username || "Admin"}
+                </div>
+                <div className="text-[9px] text-slate-300 uppercase">
+                  {isSuperAdmin ? "Super Admin" : "Admin"}
+                </div>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-[#d4181f] text-slate-200 hover:text-white transition cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            title="Sign Out"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-red-600 text-slate-200 hover:text-white transition cursor-pointer"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
+        </header>
 
-      {/* Body Grid */}
-      <div className="flex flex-1 min-h-[calc(100vh-3.5rem)]">
-        <aside className="hidden lg:block w-60 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)]">
-          {SidebarContent}
-        </aside>
+        {/* Body Grid — Full Laptop Layout on Tablet Landscape (desk:) & Desktop */}
+        <div className="flex flex-1 min-h-[calc(100vh-3.5rem)]">
+          <aside className="hidden desk:block w-56 xl:w-64 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)]">
+            {SidebarContent}
+          </aside>
 
-        {sidebarOpen && (
-          <div
-            className="fixed inset-0 z-50 flex lg:hidden bg-black/50"
-            onClick={() => setSidebarOpen(false)}
-          >
-            <div className="w-64 h-full pt-14" onClick={(e) => e.stopPropagation()}>
-              {SidebarContent}
+          {sidebarOpen && (
+            <div
+              className="fixed inset-0 z-50 flex desk:hidden bg-slate-950/60 backdrop-blur-xs"
+              onClick={() => setSidebarOpen(false)}
+            >
+              <div className="w-64 h-full pt-14" onClick={(e) => e.stopPropagation()}>
+                {SidebarContent}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1800px] mx-auto w-full">
-          {children}
-        </main>
+          <main className="admin-studio-main flex-1 min-w-0 p-4 sm:p-6 lg:p-7 max-w-[1800px] mx-auto w-full">
+            {children}
+          </main>
+        </div>
+
+        <ChristmasOfferPopup autoOpen={false} />
+        <TouchKeypadOverlay />
+        <AdminHelpAssistant
+          open={helpOpen}
+          onClose={() => setHelpOpen(false)}
+          isSuperAdmin={isSuperAdmin}
+          adminUsername={adminUser?.username || "Admin"}
+          pendingApprovalsCount={pendingApprovalsCount}
+          unreadOrdersCount={unreadOrdersCount}
+        />
       </div>
-      <ChristmasOfferPopup autoOpen={false} />
-      <TouchKeypadOverlay />
-    </div>
     </TouchKeypadProvider>
   );
 }

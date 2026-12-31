@@ -7,6 +7,7 @@ import {
   MarqueeBrand,
   OfferDeal,
   Order,
+  PageCopyConfig,
   Product,
   PromoBanner,
   ServiceInquiry,
@@ -1848,6 +1849,39 @@ export const INITIAL_HOMEPAGE_DEPARTMENTS: HomepageDepartmentCard[] = [
   },
 ];
 
+export const INITIAL_PAGE_COPY: PageCopyConfig = {
+  homeClosingLine: "HANDS HOLDING — Everything You Need, All in One Place!",
+  shopBadge: "Hands Holding Retail & Wholesale Store",
+  shopTitle: "Electronics, Lighting, AC & Spare Parts",
+  shopSubtitle:
+    "Browse by main category, drill into spare parts & sub-categories, and request official quotes or order directly from Negombo with island-wide delivery.",
+  servicesBadge: "Negombo Certified Technical Services",
+  servicesTitle: "Air Conditioning & Lift Engineering Services",
+  servicesSubtitle:
+    "Certified Negombo technicians for residential & commercial AC servicing, chemical wash, gas refilling, inverter PCB repair, plus turnkey elevator & lift maintenance across Sri Lanka.",
+  servicesAcIntro:
+    "Fast Negombo AC deep chemical washing, R32/R410A gas refilling, SHARP split AC supply & installation, and genuine inverter PCB repairs.",
+  servicesElevatorIntro:
+    "EN-81 certified passenger elevators, commercial escalators, kitchen dumbwaiters, automated car parking stackers, and hydraulic lifting platforms.",
+  galleryBadge: "Hands Holding Showcase • Negombo Flagship",
+  galleryTitle: "Showroom, Products & Technical Gallery",
+  gallerySubtitle:
+    "Explore uncropped high-resolution views of our Negombo electronics showroom, solar & LED lighting arrivals, Arduino & ESP32 robotics kits, and certified AC & lift service work.",
+  aboutBadge: "Your Safety, Our Priority",
+  aboutTitle: "Your One-Stop Electronics & Technology Hub.",
+  aboutIntro:
+    "Discover a complete range of quality products at Hands Holding. From electronic and electrical spare parts to modern lighting solutions, robotics, Arduino components, laptops and computer accessories, we bring everything you need under one roof.",
+  aboutCategoriesBanner: "HANDS HOLDING — Everything You Need, All in One Place!",
+  aboutWhyChooseIntro:
+    "Whether you are a professional technician, contractor, student, or DIY hobbyist, our Negombo showroom and online catalog bring every genuine spare part, modern lighting solution, robotics component, and laptop accessory together under one roof.",
+  aboutTechPillarIntro:
+    "Alongside our online retail store, our Negombo technical division delivers certified residential & commercial air conditioning servicing, gas refilling, inverter PCB repairs, and turnkey elevator, dumbwaiter, and car parking lift maintenance across Sri Lanka.",
+  contactBadge: "Visit or Reach Us Anytime",
+  contactTitle: "Contact Hands Holding — Negombo Showroom",
+  contactSubtitle:
+    "Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D location map below, or send an inquiry directly to our management dashboard.",
+};
+
 export const INITIAL_SITE_CONTENT: SiteContent = {
   announcementEnabled: true,
   announcementText:
@@ -1900,6 +1934,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   mapCoords: INITIAL_MAP_COORDS,
   productSettings: INITIAL_PRODUCT_SETTINGS,
   homepageDepartments: INITIAL_HOMEPAGE_DEPARTMENTS,
+  pageCopy: INITIAL_PAGE_COPY,
 };
 
 export const ADMIN_IMAGE_LIBRARY = [

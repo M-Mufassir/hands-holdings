@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Tablet Landscape (>= 820px wide in landscape) + Laptop/Desktop (>= 1024px) */
+@custom-variant desk {
+  @media (min-width: 1024px) {
+    @slot;
+  }
+  @media (min-width: 820px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 @theme inline {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -493,4 +503,37 @@
 }
 .maplibregl-canvas {
   outline: none !important;
+}
+
+/* === EXECUTIVE COLOR-RICH ADMIN STUDIO CANVAS & SURFACE SYSTEM === */
+.bg-admin-studio {
+  background-color: #e4eaf3;
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(212, 24, 31, 0.085), transparent 34%),
+    radial-gradient(circle at 92% 10%, rgba(79, 70, 229, 0.11), transparent 38%),
+    radial-gradient(circle at 60% 92%, rgba(14, 165, 233, 0.08), transparent 40%),
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.065) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Enhance default monochrome borders inside Admin Studio into sleek tinted elevation */
+.admin-studio-main .bg-white.border-\[\#e3e3e3\],
+.admin-studio-main .border-\[\#e3e3e3\].bg-white {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(148, 163, 184, 0.42);
+  box-shadow:
+    0 6px 22px -12px rgba(15, 23, 42, 0.18),
+    0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.admin-studio-main table thead {
+  background: linear-gradient(90deg, #eff4fc 0%, #f1f5fb 100%);
+}
+
+/* Active target input highlight when typing with the Tablet POS Touch Keypad (OS Keyboard Blocked) */
+[data-pos-active="true"] {
+  outline: 2px solid #d4181f !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 4px rgba(212, 24, 31, 0.18) !important;
+  background-color: #fffbfb !important;
 }
