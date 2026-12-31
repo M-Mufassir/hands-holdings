@@ -89,26 +89,28 @@ const NEARBY_LANDMARKS = [
   },
 ];
 
-// Fallback crisp vector-like street raster style (if OpenFreeMap vector tiles ever fail on restricted networks)
-const VOYAGER_FALLBACK_STYLE: StyleSpecification = {
+// OpenFreeMap 100% Keyless Global CDN Vector Styles (Zero API key, built-in 3D buildings)
+const OPENFREEMAP_STREET_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const OPENFREEMAP_DARK_STYLE = "https://tiles.openfreemap.org/styles/fiord";
+
+// Fast Keyless Raster Fallback for 3D Street (Esri World Street Map — Zero API key, fast global CDN)
+const STREET_RASTER_FALLBACK_STYLE: StyleSpecification = {
   version: 8,
   sources: {
-    voyager: {
+    "esri-street": {
       type: "raster",
       tiles: [
-        "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-        "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
       maxzoom: 19,
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      attribution: "&copy; Esri, OpenStreetMap contributors",
     },
   },
-  layers: [{ id: "voyager-layer", type: "raster", source: "voyager" }],
+  layers: [{ id: "esri-street-layer", type: "raster", source: "esri-street" }],
 };
 
-// High-Resolution Satellite + Street Labels Hybrid Style (Google Maps Satellite Equivalent)
+// High-Resolution Satellite + Street Labels Hybrid Style (100% Keyless Esri Global CDN)
 const SATELLITE_HYBRID_STYLE: StyleSpecification = {
   version: 8,
   sources: {
@@ -155,23 +157,32 @@ const SATELLITE_HYBRID_STYLE: StyleSpecification = {
   ],
 };
 
-// Sleek Dark Techno Obsidian 3D Map Style matching Hands Holding's brand theme
-const DARK_TECHNO_STYLE: StyleSpecification = {
+// Fast Keyless Dark Raster Fallback (Esri Dark Gray Canvas + Labels — Zero API key)
+const DARK_RASTER_FALLBACK_STYLE: StyleSpecification = {
   version: 8,
   sources: {
-    "carto-dark": {
+    "esri-dark-base": {
       type: "raster",
       tiles: [
-        "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-        "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
-      maxzoom: 19,
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxzoom: 16,
+      attribution: "&copy; Esri, OpenStreetMap contributors",
+    },
+    "esri-dark-ref": {
+      type: "raster",
+      tiles: [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      ],
+      tileSize: 256,
+      maxzoom: 16,
     },
   },
-  layers: [{ id: "dark-base", type: "raster", source: "carto-dark" }],
+  layers: [
+    { id: "dark-base", type: "raster", source: "esri-dark-base" },
+    { id: "dark-ref", type: "raster", source: "esri-dark-ref" },
+  ],
 };
 
 // Creates a tilted architectural 3D building footprint right at Hands Holding HQ
@@ -323,6 +334,9 @@ export function ShowroomMap3D({
   const orbitRafRef = useRef<number | null>(null);
   const styleLoadedRef = useRef(false);
   const usedFallbackRef = useRef(false);
+  const lastAppliedModeRef = useRef<MapMode | null>(null);
+  const currentModeRef = useRef<MapMode>("3d-street");
+  const fallbackTimerRef = useRef<number | null>(null);
 
   const [mode, setMode] = useState<MapMode>("3d-street");
   const [is3D, setIs3D] = useState(true);
@@ -425,8 +439,42 @@ export function ShowroomMap3D({
     }
   }, [liveLat, liveLng]);
 
-  // Initialize MapLibre WebGL 3D map
+  // Helper to resolve primary keyless style for a given MapLibre mode
+  const getPrimaryStyle = useCallback((m: MapMode): string | StyleSpecification => {
+    if (m === "satellite") return SATELLITE_HYBRID_STYLE;
+    if (m === "dark-3d") return OPENFREEMAP_DARK_STYLE;
+    return OPENFREEMAP_STREET_STYLE;
+  }, []);
+
+  const getFallbackStyle = useCallback((m: MapMode): StyleSpecification => {
+    if (m === "dark-3d") return DARK_RASTER_FALLBACK_STYLE;
+    return STREET_RASTER_FALLBACK_STYLE;
+  }, []);
+
+  const clearFallbackTimer = useCallback(() => {
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleFallbackIfStalled = useCallback(
+    (map: MapLibreMap, m: MapMode) => {
+      clearFallbackTimer();
+      if (m === "satellite") return; // Esri satellite is already direct fast raster
+      fallbackTimerRef.current = window.setTimeout(() => {
+        if (!styleLoadedRef.current && !usedFallbackRef.current && mapRef.current === map) {
+          usedFallbackRef.current = true;
+          map.setStyle(getFallbackStyle(m));
+        }
+      }, 3600);
+    },
+    [clearFallbackTimer, getFallbackStyle]
+  );
+
+  // Initialize MapLibre WebGL 3D map (Fast direct-zoom render, zero duplicate style fetch!)
   useEffect(() => {
+    currentModeRef.current = mode;
     if (mode === "google") return;
 
     // Detect WebGL capability upfront
@@ -455,30 +503,30 @@ export function ShowroomMap3D({
       const maplibregl = await import("maplibre-gl");
       if (cancelled || !mapContainerRef.current) return;
 
+      const bootMode = currentModeRef.current;
       styleLoadedRef.current = false;
       usedFallbackRef.current = false;
+      lastAppliedModeRef.current = bootMode;
 
-      const initialStyle: string | StyleSpecification =
-        mode === "satellite"
-          ? SATELLITE_HYBRID_STYLE
-          : mode === "dark-3d"
-            ? DARK_TECHNO_STYLE
-            : "https://tiles.openfreemap.org/styles/liberty";
-
+      // Start directly near target showroom zoom so only 1 small tile batch is fetched (instant render!)
       const map = new maplibregl.Map({
         container: mapContainerRef.current,
-        style: initialStyle,
+        style: getPrimaryStyle(bootMode),
         center: [liveLng, liveLat],
-        zoom: 15.2,
-        pitch: 36,
-        bearing: -42,
+        zoom: 17.1,
+        pitch: 52,
+        bearing: -20,
         maxPitch: 75,
+        fadeDuration: 120,
+        maxTileCacheSize: 64,
+        refreshExpiredTiles: false,
         attributionControl: { compact: true },
       });
 
       mapRef.current = map;
+      scheduleFallbackIfStalled(map, bootMode);
 
-      // Custom 3D Hands Holding Company Logo Beacon Marker
+      // Custom 3D Hands Holding Company Logo Beacon Marker (appears instantly!)
       const markerEl = createBranded3DMarkerElement(() => {
         setCardExpanded((prev) => !prev);
         map.flyTo({
@@ -486,7 +534,7 @@ export function ShowroomMap3D({
           zoom: 17.8,
           pitch: 60,
           bearing: -24,
-          duration: 1100,
+          duration: 850,
           essential: true,
         });
         setIs3D(true);
@@ -506,28 +554,34 @@ export function ShowroomMap3D({
 
       map.on("style.load", () => {
         styleLoadedRef.current = true;
+        clearFallbackTimer();
         addCustom3DLayers(map);
         setMapReady(true);
       });
 
-      // Fallback cleanly if OpenFreeMap vector tiles are blocked by a firewall
-      map.on("error", () => {
+      // Only fall back to keyless Esri raster if primary vector style JSON fails (never on cancelled requests!)
+      map.on("error", (ev: { error?: { message?: string; name?: string; status?: number } }) => {
+        const errName = ev?.error?.name || "";
+        const errMsg = (ev?.error?.message || "").toLowerCase();
+        if (errName === "AbortError" || errMsg.includes("abort")) return;
+        const activeM = currentModeRef.current;
+        if (activeM === "satellite") return;
         if (!styleLoadedRef.current && !usedFallbackRef.current) {
           usedFallbackRef.current = true;
-          map.setStyle(VOYAGER_FALLBACK_STYLE);
+          clearFallbackTimer();
+          map.setStyle(getFallbackStyle(activeM));
         }
       });
 
-      // Cinematic 3D fly-in to Hands Holding Negombo HQ on initial mount
-      map.once("load", () => {
+      // Subtle fast settle glide over already-fetched tiles
+      map.once("style.load", () => {
         if (cancelled) return;
-        setMapReady(true);
-        map.flyTo({
+        map.easeTo({
           center: [liveLng, liveLat],
           zoom: 17.6,
           pitch: 58,
           bearing: -24,
-          duration: 1700,
+          duration: 650,
           essential: true,
         });
       });
@@ -543,7 +597,9 @@ export function ShowroomMap3D({
 
     return () => {
       cancelled = true;
+      clearFallbackTimer();
       stopOrbit();
+      lastAppliedModeRef.current = null;
       if (markerRef.current) {
         markerRef.current.remove();
         markerRef.current = null;
@@ -558,21 +614,19 @@ export function ShowroomMap3D({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode === "google", liveLat, liveLng]);
 
-  // Smoothly switch MapLibre style when toggling between 3D Street, Satellite 3D, and Dark 3D
+  // Smoothly switch MapLibre style ONLY when user actually switches mode (no duplicate initial setStyle!)
   useEffect(() => {
+    currentModeRef.current = mode;
     const map = mapRef.current;
     if (!map || mode === "google") return;
+    if (lastAppliedModeRef.current === mode) return;
 
+    lastAppliedModeRef.current = mode;
     styleLoadedRef.current = false;
-    if (mode === "3d-street") {
-      usedFallbackRef.current = false;
-      map.setStyle("https://tiles.openfreemap.org/styles/liberty");
-    } else if (mode === "satellite") {
-      map.setStyle(SATELLITE_HYBRID_STYLE);
-    } else if (mode === "dark-3d") {
-      map.setStyle(DARK_TECHNO_STYLE);
-    }
-  }, [mode]);
+    usedFallbackRef.current = false;
+    map.setStyle(getPrimaryStyle(mode));
+    scheduleFallbackIfStalled(map, mode);
+  }, [mode, getPrimaryStyle, scheduleFallbackIfStalled]);
 
   // 360° Smooth 3D Camera Orbit loop
   useEffect(() => {
@@ -732,19 +786,13 @@ export function ShowroomMap3D({
           <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#090d14]/45 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090d14]/55 to-transparent" />
 
-          {/* Initial subtle loading shimmer while WebGL tiles initialize */}
+          {/* Non-blocking compact loading indicator so the 3D beacon & progressive tiles show immediately */}
           {!mapReady && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#090d14]/90 text-white backdrop-blur-sm">
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#ff7a82]/40 bg-[#131a29] shadow-lg shadow-red-950/50">
-                <img
-                  src="/images/brand/hands-holding-icon-dark.webp"
-                  alt="Hands Holding"
-                  className="h-10 w-10 object-contain animate-pulse"
-                />
-              </div>
-              <p className="mt-3 text-xs font-bold tracking-wider uppercase text-slate-300">
-                Loading 3D Negombo Showroom Map…
-              </p>
+            <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#090d14]/88 px-3.5 py-1.5 text-white shadow-xl backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-[#d4181f] animate-ping" />
+              <span className="text-[11px] font-bold tracking-wide text-slate-200">
+                Loading 3D Map…
+              </span>
             </div>
           )}
         </>
