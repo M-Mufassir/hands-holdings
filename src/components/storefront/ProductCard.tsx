@@ -20,7 +20,10 @@ interface ProductCardProps {
 
 export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   const { addToCart, setQuickViewProduct, siteContent, christmasPopup, createOrder } = useStore();
-  const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
+  const isPriceOnRequest = Boolean(product.priceOnRequest);
+  const discountPct = isPriceOnRequest
+    ? 0
+    : getDiscountPercent(product.priceLKR, product.compareAtLKR);
   const offersLive = Boolean(christmasPopup.enabled);
   const rawBadge = product.badge === "2 Year Warranty" ? "" : product.badge || "";
   const isOfferBadge =
@@ -43,6 +46,8 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       district: "Negombo / Gampaha",
       deliveryMethod: "delivery",
       paymentMethod: "COD",
+      isPriceRequest: isPriceOnRequest,
+      paymentStatus: isPriceOnRequest ? "awaiting_quote" : "pending",
       items: [
         {
           productId: product.id,
@@ -50,14 +55,15 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           sku: product.sku,
           name: product.name,
           image: product.images[0],
-          priceLKR: product.priceLKR,
+          priceLKR: isPriceOnRequest ? 0 : product.priceLKR,
+          priceOnRequest: isPriceOnRequest,
           quantity: 1,
         },
       ],
-      subtotalLKR: product.priceLKR,
+      subtotalLKR: isPriceOnRequest ? 0 : product.priceLKR,
       discountLKR: 0,
       deliveryFeeLKR: siteContent.deliveryRates.negombo,
-      totalLKR: product.priceLKR + siteContent.deliveryRates.negombo,
+      totalLKR: isPriceOnRequest ? 0 : product.priceLKR + siteContent.deliveryRates.negombo,
     });
     const url = buildWhatsAppUrl(
       siteContent.whatsappNumber,
@@ -121,13 +127,22 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-300/70">
             <div className="flex items-baseline gap-2.5">
-              <span className="font-mono text-lg sm:text-xl font-extrabold text-[#0a0e16]">
-                {formatLKR(product.priceLKR)}
-              </span>
-              {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
-                <span className="font-mono text-xs text-slate-400 line-through">
-                  {formatLKR(product.compareAtLKR)}
+              {isPriceOnRequest ? (
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                  <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+                  Price on Request
                 </span>
+              ) : (
+                <>
+                  <span className="font-mono text-lg sm:text-xl font-extrabold text-[#0a0e16]">
+                    {formatLKR(product.priceLKR)}
+                  </span>
+                  {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
+                    <span className="font-mono text-xs text-slate-400 line-through">
+                      {formatLKR(product.compareAtLKR)}
+                    </span>
+                  )}
+                </>
               )}
             </div>
 
@@ -146,7 +161,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp</span>
+                <span>{isPriceOnRequest ? "Ask Price" : "WhatsApp"}</span>
               </button>
               <button
                 type="button"
@@ -154,7 +169,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
               >
                 <ShoppingCart className="h-3.5 w-3.5" />
-                <span>Add to Cart</span>
+                <span>{isPriceOnRequest ? "Add to Quote" : "Add to Cart"}</span>
               </button>
             </div>
           </div>
@@ -217,17 +232,30 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
           <div className="mt-auto pt-2.5 flex items-end justify-between gap-2">
             <div className="min-w-0">
-              <div className="font-mono text-sm sm:text-[15px] font-extrabold text-[#0e1116] leading-none">
-                {formatLKR(product.priceLKR)}
-              </div>
-              {product.compareAtLKR && product.compareAtLKR > product.priceLKR ? (
-                <div className="mt-1 font-mono text-[10px] sm:text-[11px] text-slate-400 line-through leading-none">
-                  {formatLKR(product.compareAtLKR)}
-                </div>
+              {isPriceOnRequest ? (
+                <>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amber-900">
+                    Price on Request
+                  </span>
+                  <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
+                    {product.brand}
+                  </div>
+                </>
               ) : (
-                <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
-                  {product.brand}
-                </div>
+                <>
+                  <div className="font-mono text-sm sm:text-[15px] font-extrabold text-[#0e1116] leading-none">
+                    {formatLKR(product.priceLKR)}
+                  </div>
+                  {product.compareAtLKR && product.compareAtLKR > product.priceLKR ? (
+                    <div className="mt-1 font-mono text-[10px] sm:text-[11px] text-slate-400 line-through leading-none">
+                      {formatLKR(product.compareAtLKR)}
+                    </div>
+                  ) : (
+                    <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
+                      {product.brand}
+                    </div>
+                  )}
+                </>
               )}
             </div>
 
@@ -319,13 +347,22 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         {/* Price + Stock */}
         <div className="mt-auto pt-2.5 sm:pt-3.5 flex flex-wrap items-end justify-between gap-1">
           <div className="min-w-0">
-            <div className="font-mono text-sm sm:text-lg font-extrabold text-[#0a0e16] leading-none">
-              {formatLKR(product.priceLKR)}
-            </div>
-            {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
-              <div className="mt-0.5 font-mono text-[10px] sm:text-xs text-slate-500 line-through">
-                {formatLKR(product.compareAtLKR)}
+            {isPriceOnRequest ? (
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 bg-gradient-to-r from-amber-50 to-orange-50 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-amber-900 shadow-2xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+                <span>Price on Request</span>
               </div>
+            ) : (
+              <>
+                <div className="font-mono text-sm sm:text-lg font-extrabold text-[#0a0e16] leading-none">
+                  {formatLKR(product.priceLKR)}
+                </div>
+                {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
+                  <div className="mt-0.5 font-mono text-[10px] sm:text-xs text-slate-500 line-through">
+                    {formatLKR(product.compareAtLKR)}
+                  </div>
+                )}
+              </>
             )}
           </div>
           <span
@@ -353,8 +390,10 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             className="flex items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-2 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white shadow-sm transition cursor-pointer"
           >
             <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
-            <span className="sm:hidden">Add</span>
-            <span className="hidden sm:inline">Add to Cart</span>
+            <span className="sm:hidden">{isPriceOnRequest ? "Quote" : "Add"}</span>
+            <span className="hidden sm:inline">
+              {isPriceOnRequest ? "Request Price" : "Add to Cart"}
+            </span>
           </button>
           <button
             type="button"

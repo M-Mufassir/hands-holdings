@@ -55,6 +55,8 @@ export function CartDrawer() {
     product: (typeof products)[number];
   }[];
 
+  const hasQuoteItems = cartDetails.some((c) => Boolean(c.product.priceOnRequest));
+
   const finalDeliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
@@ -83,21 +85,26 @@ export function CartDrawer() {
       city: district.split(" / ")[0],
       district,
       deliveryMethod,
-      deliveryNotes: "Initiated directly from Shopping Cart WhatsApp checkout.",
+      deliveryNotes: hasQuoteItems
+        ? "Price quote request initiated from Cart via WhatsApp."
+        : "Initiated directly from Shopping Cart WhatsApp checkout.",
       paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
+      isPriceRequest: hasQuoteItems,
+      paymentStatus: hasQuoteItems ? "awaiting_quote" : "pending",
       items: cartDetails.map((c) => ({
         productId: c.product.id,
         itemCode: c.product.itemCode,
         sku: c.product.sku,
         name: c.product.name,
         image: c.product.images[0],
-        priceLKR: c.product.priceLKR,
+        priceLKR: c.product.priceOnRequest ? 0 : c.product.priceLKR,
+        priceOnRequest: Boolean(c.product.priceOnRequest),
         quantity: c.quantity,
       })),
-      subtotalLKR: cartSubtotal,
+      subtotalLKR: hasQuoteItems ? 0 : cartSubtotal,
       discountLKR: 0,
       deliveryFeeLKR: finalDeliveryFee,
-      totalLKR: grandTotal,
+      totalLKR: hasQuoteItems ? 0 : grandTotal,
     });
     const url = buildWhatsAppUrl(
       siteContent.whatsappNumber,
@@ -125,10 +132,11 @@ export function CartDrawer() {
             </div>
             <div>
               <h2 className="font-display text-base font-bold text-[#0d1117]">
-                Your Shopping Cart
+                {hasQuoteItems ? "Your Price Request Cart" : "Your Shopping Cart"}
               </h2>
               <p className="text-xs text-slate-500">
-                {cartDetails.reduce((s, i) => s + i.quantity, 0)} items • Island-Wide Delivery
+                {cartDetails.reduce((s, i) => s + i.quantity, 0)} items •{" "}
+                {hasQuoteItems ? "Quote → Slip Upload Flow" : "Island-Wide Delivery"}
               </p>
             </div>
           </div>
@@ -269,7 +277,13 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <div className="font-mono text-sm font-bold text-[#0d1117]">
-                        {formatLKR(product.priceLKR * quantity)}
+                        {product.priceOnRequest ? (
+                          <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-900">
+                            Price on Request
+                          </span>
+                        ) : (
+                          formatLKR(product.priceLKR * quantity)
+                        )}
                       </div>
                     </div>
                   </div>
@@ -333,32 +347,44 @@ export function CartDrawer() {
         {/* Footer totals & checkout buttons */}
         {cartDetails.length > 0 && (
           <div className="border-t border-slate-200 bg-white p-4 sm:p-5 space-y-3">
-            <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-slate-600">
-                <span>Subtotal</span>
-                <span className="font-mono font-medium text-[#0d1117]">
-                  {formatLKR(cartSubtotal)}
-                </span>
+            {hasQuoteItems ? (
+              <div className="rounded-xl border border-amber-300/80 bg-amber-50/75 p-3 space-y-1 text-xs">
+                <div className="font-extrabold text-amber-950">
+                  Admin Price Quote → Online Slip Upload
+                </div>
+                <p className="text-[11px] text-amber-900/90 leading-relaxed">
+                  Submit your request with zero upfront payment. Hands Holding will confirm exact
+                  item prices &amp; send your direct slip-upload link right away.
+                </p>
               </div>
-              <div className="flex justify-between text-slate-600">
-                <span>
-                  {deliveryMethod === "pickup"
-                    ? "Negombo Store Pickup"
-                    : `Delivery (${district.split(" / ")[0]})`}
-                </span>
-                <span className="font-mono font-medium text-[#0d1117]">
-                  {finalDeliveryFee === 0 ? (
-                    <span className="text-emerald-600 font-bold">FREE</span>
-                  ) : (
-                    formatLKR(finalDeliveryFee)
-                  )}
-                </span>
+            ) : (
+              <div className="space-y-1.5 text-sm">
+                <div className="flex justify-between text-slate-600">
+                  <span>Subtotal</span>
+                  <span className="font-mono font-medium text-[#0d1117]">
+                    {formatLKR(cartSubtotal)}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>
+                    {deliveryMethod === "pickup"
+                      ? "Negombo Store Pickup"
+                      : `Delivery (${district.split(" / ")[0]})`}
+                  </span>
+                  <span className="font-mono font-medium text-[#0d1117]">
+                    {finalDeliveryFee === 0 ? (
+                      <span className="text-emerald-600 font-bold">FREE</span>
+                    ) : (
+                      formatLKR(finalDeliveryFee)
+                    )}
+                  </span>
+                </div>
+                <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-[#0d1117]">
+                  <span>Total</span>
+                  <span className="font-mono text-lg">{formatLKR(grandTotal)}</span>
+                </div>
               </div>
-              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-[#0d1117]">
-                <span>Total</span>
-                <span className="font-mono text-lg">{formatLKR(grandTotal)}</span>
-              </div>
-            </div>
+            )}
 
             <div className="grid grid-cols-1 gap-2 pt-1">
               <Link
@@ -366,7 +392,9 @@ export function CartDrawer() {
                 onClick={() => setCartOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
               >
-                <span>Checkout &amp; Arrange Delivery</span>
+                <span>
+                  {hasQuoteItems ? "Submit Price Request & Continue" : "Checkout & Arrange Delivery"}
+                </span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <button
@@ -375,7 +403,7 @@ export function CartDrawer() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Order Cart via WhatsApp</span>
+                <span>{hasQuoteItems ? "Request Quote via WhatsApp" : "Order Cart via WhatsApp"}</span>
               </button>
             </div>
           </div>

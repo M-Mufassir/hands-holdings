@@ -12,6 +12,7 @@ interface IncomingOrderItem {
   name: string;
   image: string;
   priceLKR: number;
+  priceOnRequest?: boolean;
   quantity: number;
 }
 
@@ -31,6 +32,7 @@ export async function POST(req: NextRequest) {
       paymentMethod?: string;
       paymentStatus?: string;
       paymentReceiptUrl?: string;
+      isPriceRequest?: boolean;
       items?: IncomingOrderItem[];
       subtotalLKR?: number;
       discountLKR?: number;
@@ -76,18 +78,31 @@ export async function POST(req: NextRequest) {
     const settingsRow = await prisma.siteSettings.findUnique({ where: { id: "default" } });
     const site = settingsRow ? serializeSiteSettings(settingsRow) : INITIAL_SITE_CONTENT;
 
-    // Enrich item codes from database products so Admin always sees authentic Item Codes
+    // Enrich item codes & priceOnRequest flags from database products so Admin always sees authentic data
     const productIds = body.items.map((i) => i.productId).filter(Boolean);
     const dbProducts = await prisma.product.findMany({
       where: { id: { in: productIds } },
-      select: { id: true, itemCode: true, sku: true, priceLKR: true, name: true, imagesJson: true },
+      select: {
+        id: true,
+        itemCode: true,
+        sku: true,
+        priceLKR: true,
+        priceOnRequest: true,
+        name: true,
+        imagesJson: true,
+      },
     });
     const prodMap = new Map(dbProducts.map((p) => [p.id, p]));
 
     const normalizedItems = body.items.map((item) => {
       const dbp = prodMap.get(item.productId);
       const qty = Math.max(1, Math.round(Number(item.quantity) || 1));
-      const priceLKR = Math.max(0, Math.round(Number(item.priceLKR) || dbp?.priceLKR || 0));
+      const itemOnRequest = Boolean(
+        item.priceOnRequest !== undefined ? item.priceOnRequest : dbp?.priceOnRequest
+      );
+      const priceLKR = itemOnRequest
+        ? 0
+        : Math.max(0, Math.round(Number(item.priceLKR) || dbp?.priceLKR || 0));
       return {
         productId: item.productId,
         itemCode: (item.itemCode || dbp?.itemCode || "").trim(),
@@ -95,30 +110,42 @@ export async function POST(req: NextRequest) {
         name: item.name || dbp?.name || "Product",
         image: item.image || "",
         priceLKR,
+        priceOnRequest: itemOnRequest,
         quantity: qty,
       };
     });
 
-    const subtotalLKR = normalizedItems.reduce((sum, i) => sum + i.priceLKR * i.quantity, 0);
-    const discountLKR = Math.max(0, Math.round(Number(body.discountLKR) || 0));
+    const isPriceRequest =
+      Boolean(body.isPriceRequest) || normalizedItems.some((i) => i.priceOnRequest);
+
+    const subtotalLKR = isPriceRequest
+      ? 0
+      : normalizedItems.reduce((sum, i) => sum + i.priceLKR * i.quantity, 0);
+    const discountLKR = isPriceRequest ? 0 : Math.max(0, Math.round(Number(body.discountLKR) || 0));
     const computedDeliveryFee = calculateDeliveryFee(
       district,
       deliveryMethod,
       subtotalLKR,
       site.deliveryRates
     );
-    const deliveryFeeLKR =
-      body.deliveryFeeLKR !== undefined && deliveryMethod === "delivery"
-        ? Math.max(0, Math.round(Number(body.deliveryFeeLKR)))
-        : computedDeliveryFee;
-    const totalLKR = Math.max(0, subtotalLKR - discountLKR + deliveryFeeLKR);
+    const deliveryFeeLKR = isPriceRequest
+      ? deliveryMethod === "pickup"
+        ? 0
+        : computedDeliveryFee
+      : body.deliveryFeeLKR !== undefined && deliveryMethod === "delivery"
+      ? Math.max(0, Math.round(Number(body.deliveryFeeLKR)))
+      : computedDeliveryFee;
+    const totalLKR = isPriceRequest ? 0 : Math.max(0, subtotalLKR - discountLKR + deliveryFeeLKR);
 
-    const paymentReceiptUrl = body.paymentReceiptUrl?.trim() || null;
-    const paymentStatus = paymentReceiptUrl
+    const paymentReceiptUrl = isPriceRequest ? null : body.paymentReceiptUrl?.trim() || null;
+    const paymentStatus = isPriceRequest
+      ? "awaiting_quote"
+      : paymentReceiptUrl
       ? "slip_uploaded"
       : body.paymentStatus === "slip_uploaded"
       ? "slip_uploaded"
       : "pending";
+    const initialOrderStatus = isPriceRequest ? "quote_requested" : "pending";
 
     // Upsert Customer CRM profile by normalized mobile number
     const { customer, isExistingCustomer } = await upsertCustomerProfile({
@@ -165,7 +192,8 @@ export async function POST(req: NextRequest) {
           paymentMethod,
           paymentStatus,
           paymentReceiptUrl,
-          orderStatus: "pending",
+          isPriceRequest,
+          orderStatus: initialOrderStatus,
           subtotalLKR,
           discountLKR,
           promoCode: body.promoCode || null,

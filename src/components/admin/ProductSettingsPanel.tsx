@@ -314,6 +314,27 @@ export function ProductSettingsPanel() {
           </div>
         </div>
 
+        {/* Default Price on Request Toggle */}
+        <label className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-3 cursor-pointer">
+          <div>
+            <div className="text-xs font-extrabold text-amber-950">
+              Default New Products to &ldquo;Price on Request&rdquo;
+            </div>
+            <p className="text-[11px] text-amber-900/80">
+              When enabled, newly added items automatically start as Price on Request until your
+              team confirms and publishes fixed LKR pricing.
+            </p>
+          </div>
+          <input
+            type="checkbox"
+            checked={draft.defaultPriceOnRequest ?? true}
+            onChange={(e) =>
+              setDraft({ ...draft, defaultPriceOnRequest: e.target.checked })
+            }
+            className="h-5 w-5 accent-[#d4181f] shrink-0"
+          />
+        </label>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div>
             <label className="text-xs font-bold text-[#303030]">Default SKU Prefix</label>

@@ -81,6 +81,8 @@ export default function CheckoutPage() {
     })
     .filter(Boolean) as { productId: string; quantity: number; product: (typeof products)[number] }[];
 
+  const isPriceRequestCart = cartDetails.some((c) => Boolean(c.product.priceOnRequest));
+
   const finalDeliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
@@ -107,18 +109,26 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (cartDetails.length === 0 || submitting) return;
 
-    if (paymentMethod === "CARD") {
+    if (!isPriceRequestCart && paymentMethod === "CARD") {
       setErrorMsg("Online Card Payment is coming soon. Please select Bank/Mobile Transfer or COD (Negombo area only).");
       return;
     }
 
-    if (deliveryMethod === "delivery" && paymentMethod === "COD" && !codAvailable) {
+    if (!isPriceRequestCart && deliveryMethod === "delivery" && paymentMethod === "COD" && !codAvailable) {
       setErrorMsg("Cash on Delivery (COD) is available only in the Negombo area.");
       return;
     }
 
     setSubmitting(true);
     setErrorMsg("");
+
+    const effectivePaymentMethod: PaymentMethod = isPriceRequestCart
+      ? codAvailable
+        ? paymentMethod === "COD"
+          ? "COD"
+          : "BANK_TRANSFER"
+        : "BANK_TRANSFER"
+      : paymentMethod;
 
     const result = await submitOrder({
       source: "storefront",
@@ -136,31 +146,37 @@ export default function CheckoutPage() {
       deliveryNotes:
         [
           deliveryNotes.trim(),
-          paymentMethod === "BANK_TRANSFER" && bankRef.trim()
+          !isPriceRequestCart && paymentMethod === "BANK_TRANSFER" && bankRef.trim()
             ? `Bank/Mobile Ref: ${bankRef.trim()}`
             : "",
         ]
           .filter(Boolean)
           .join(" | ") || undefined,
-      paymentMethod,
-      paymentStatus:
-        paymentMethod === "BANK_TRANSFER" && (receiptUrl || bankRef.trim())
-          ? "slip_uploaded"
-          : "pending",
-      paymentReceiptUrl: paymentMethod === "BANK_TRANSFER" && receiptUrl ? receiptUrl : undefined,
+      paymentMethod: effectivePaymentMethod,
+      isPriceRequest: isPriceRequestCart,
+      paymentStatus: isPriceRequestCart
+        ? "awaiting_quote"
+        : paymentMethod === "BANK_TRANSFER" && (receiptUrl || bankRef.trim())
+        ? "slip_uploaded"
+        : "pending",
+      paymentReceiptUrl:
+        !isPriceRequestCart && paymentMethod === "BANK_TRANSFER" && receiptUrl
+          ? receiptUrl
+          : undefined,
       items: cartDetails.map((c) => ({
         productId: c.product.id,
         itemCode: c.product.itemCode,
         sku: c.product.sku,
         name: c.product.name,
         image: c.product.images[0],
-        priceLKR: c.product.priceLKR,
+        priceLKR: c.product.priceOnRequest ? 0 : c.product.priceLKR,
+        priceOnRequest: Boolean(c.product.priceOnRequest),
         quantity: c.quantity,
       })),
-      subtotalLKR: cartSubtotal,
+      subtotalLKR: isPriceRequestCart ? 0 : cartSubtotal,
       discountLKR: 0,
       deliveryFeeLKR: finalDeliveryFee,
-      totalLKR: grandTotal,
+      totalLKR: isPriceRequestCart ? 0 : grandTotal,
     });
 
     setSubmitting(false);
@@ -184,8 +200,17 @@ export default function CheckoutPage() {
     );
     const invoiceId = placedInvoice?.id || placedOrder.invoiceId;
     const invoiceNumber = placedInvoice?.invoiceNumber || placedOrder.invoiceNumber;
-    const statusBanner =
-      placedOrder.paymentStatus === "slip_uploaded"
+    const isAwaitingQuote =
+      Boolean(placedOrder.isPriceRequest) &&
+      (placedOrder.paymentStatus === "awaiting_quote" ||
+        placedOrder.orderStatus === "quote_requested");
+    const statusBanner = isAwaitingQuote
+      ? {
+          label: "PRICE QUOTE REQUESTED",
+          cls: "bg-amber-50 text-amber-900 border-amber-300",
+          note: "Your price request is now with our Negombo team! Once we confirm the exact prices, you'll receive a WhatsApp link (or refresh your Quote Portal below) to upload your Bank Transfer slip or confirm Negombo COD.",
+        }
+      : placedOrder.paymentStatus === "slip_uploaded"
         ? {
             label: "PENDING VERIFICATION",
             cls: "bg-amber-50 text-amber-800 border-amber-200",
@@ -259,29 +284,37 @@ export default function CheckoutPage() {
                     {item.name} × <strong className="font-mono">{item.quantity}</strong>
                   </span>
                   <span className="font-mono font-semibold text-[#0d1117] shrink-0">
-                    {formatLKR(item.priceLKR * item.quantity)}
+                    {isAwaitingQuote || item.priceOnRequest
+                      ? "Price on Request"
+                      : formatLKR(item.priceLKR * item.quantity)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-slate-200 pt-2.5 space-y-1 text-xs">
-              <div className="flex justify-between text-slate-600">
-                <span>Subtotal</span>
-                <span className="font-mono">{formatLKR(placedOrder.subtotalLKR)}</span>
-              </div>
-              <div className="flex justify-between text-slate-600">
-                <span>Delivery Charge</span>
-                <span className="font-mono">
-                  {placedOrder.deliveryFeeLKR === 0 ? "Rs. 0 (Pickup)" : formatLKR(placedOrder.deliveryFeeLKR)}
-                </span>
-              </div>
-            </div>
+            {!isAwaitingQuote && (
+              <>
+                <div className="border-t border-slate-200 pt-2.5 space-y-1 text-xs">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span className="font-mono">{formatLKR(placedOrder.subtotalLKR)}</span>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Delivery Charge</span>
+                    <span className="font-mono">
+                      {placedOrder.deliveryFeeLKR === 0
+                        ? "Rs. 0 (Pickup)"
+                        : formatLKR(placedOrder.deliveryFeeLKR)}
+                    </span>
+                  </div>
+                </div>
 
-            <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0d1117]">
-              <span>Grand Total</span>
-              <span className="font-mono text-lg">{formatLKR(placedOrder.totalLKR)}</span>
-            </div>
+                <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0d1117]">
+                  <span>Grand Total</span>
+                  <span className="font-mono text-lg">{formatLKR(placedOrder.totalLKR)}</span>
+                </div>
+              </>
+            )}
 
             {placedOrder.paymentReceiptUrl && (
               <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
@@ -301,12 +334,23 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          {/* Action Buttons: Download Invoice PDF + WhatsApp Dispatch */}
+          {/* Action Buttons: Customer Quote / Slip Portal + Download Invoice PDF + WhatsApp Dispatch */}
           <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
-            {invoiceId && (
+            <Link
+              href={`/quote/${placedOrder.orderNumber}`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+            >
+              <Upload className="h-4 w-4" />
+              <span>
+                {isAwaitingQuote
+                  ? "Open Quote Status & Slip Upload Page"
+                  : "Track Order / Upload Payment Slip"}
+              </span>
+            </Link>
+            {!isAwaitingQuote && invoiceId && (
               <a
                 href={`/api/invoices/${invoiceId}/pdf?download=1`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3.5 text-sm font-bold text-[#0d1117] transition"
               >
                 <Download className="h-4 w-4" />
                 <span>Download Invoice PDF ({statusBanner.label})</span>
@@ -319,7 +363,9 @@ export default function CheckoutPage() {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-6 py-3.5 text-sm font-bold text-white transition"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Send Order &amp; Receipt on WhatsApp</span>
+              <span>
+                {isAwaitingQuote ? "Send Price Request on WhatsApp" : "Send Order & Receipt on WhatsApp"}
+              </span>
             </a>
             <Link
               href="/shop"
@@ -566,7 +612,47 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          {/* 3. Payment Method */}
+          {/* 3. Payment Method OR Price Request Flow Notice */}
+          {isPriceRequestCart ? (
+            <div className="techno-card rounded-2xl border-amber-300/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/50 p-6 space-y-4">
+              <h2 className="font-display text-base font-extrabold text-[#0d1117] flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-white">
+                  3
+                </span>
+                <span>How Price-on-Request &amp; Slip Upload Works</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
+                  <div className="font-mono text-[10px] font-extrabold uppercase text-amber-700">
+                    Step 1 • Now
+                  </div>
+                  <div className="font-bold text-[#0a0e16]">Submit Free Request</div>
+                  <p className="text-[11px] text-slate-600">
+                    No payment needed now. Send your item list to Hands Holding Negombo.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
+                  <div className="font-mono text-[10px] font-extrabold uppercase text-amber-700">
+                    Step 2 • Quote Sent
+                  </div>
+                  <div className="font-bold text-[#0a0e16]">Official Price Generated</div>
+                  <p className="text-[11px] text-slate-600">
+                    Our team confirms exact prices &amp; sends your personal Quote Portal link via
+                    WhatsApp.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
+                  <div className="font-mono text-[10px] font-extrabold uppercase text-emerald-700">
+                    Step 3 • Proceed
+                  </div>
+                  <div className="font-bold text-[#0a0e16]">Upload Bank Slip / COD</div>
+                  <p className="text-[11px] text-slate-600">
+                    Open your Quote Link to upload your Bank Transfer receipt or confirm Negombo COD.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
           <div className="techno-card rounded-2xl p-6 space-y-4">
             <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
@@ -785,12 +871,15 @@ export default function CheckoutPage() {
               </div>
             )}
           </div>
+          )}
         </div>
 
         {/* Right: Sticky Summary */}
         <div className="lg:col-span-5">
           <div className="techno-card sticky top-24 rounded-2xl p-6 space-y-5">
-            <h2 className="font-display text-lg font-bold text-[#0d1117]">Order Summary</h2>
+            <h2 className="font-display text-lg font-bold text-[#0d1117]">
+              {isPriceRequestCart ? "Price Request Summary" : "Order Summary"}
+            </h2>
 
             <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
               {cartDetails.map(({ product, quantity }) => (
@@ -819,39 +908,72 @@ export default function CheckoutPage() {
                     </div>
                   </div>
                   <div className="font-mono text-xs font-bold text-[#0d1117] shrink-0">
-                    {formatLKR(product.priceLKR * quantity)}
+                    {product.priceOnRequest ? (
+                      <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-900">
+                        On Request
+                      </span>
+                    ) : (
+                      formatLKR(product.priceLKR * quantity)
+                    )}
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Totals */}
-            <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
-              <div className="flex justify-between text-slate-600">
-                <span>Items Subtotal</span>
-                <span className="font-mono font-semibold text-[#0d1117]">
-                  {formatLKR(cartSubtotal)}
-                </span>
+            {isPriceRequestCart ? (
+              <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
+                <div className="flex justify-between text-slate-600">
+                  <span>Items Total</span>
+                  <span className="font-bold text-amber-800">Quoted by Admin</span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>
+                    {deliveryMethod === "pickup"
+                      ? "Negombo Showroom Pickup"
+                      : `Estimated Delivery (${district.split(" / ")[0]})`}
+                  </span>
+                  <span className="font-mono font-semibold text-[#0d1117]">
+                    {finalDeliveryFee === 0 ? (
+                      <span className="text-emerald-600 font-bold">Rs. 0</span>
+                    ) : (
+                      formatLKR(finalDeliveryFee)
+                    )}
+                  </span>
+                </div>
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#0d1117]">
+                  <span>Due Now</span>
+                  <span className="font-mono text-lg text-emerald-700">Rs. 0 (Free Quote)</span>
+                </div>
               </div>
-              <div className="flex justify-between text-slate-600">
-                <span>
-                  {deliveryMethod === "pickup"
-                    ? "Negombo Showroom Pickup"
-                    : `Delivery Charge (${district.split(" / ")[0]})`}
-                </span>
-                <span className="font-mono font-semibold text-[#0d1117]">
-                  {finalDeliveryFee === 0 ? (
-                    <span className="text-emerald-600 font-bold">Rs. 0</span>
-                  ) : (
-                    formatLKR(finalDeliveryFee)
-                  )}
-                </span>
+            ) : (
+              <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
+                <div className="flex justify-between text-slate-600">
+                  <span>Items Subtotal</span>
+                  <span className="font-mono font-semibold text-[#0d1117]">
+                    {formatLKR(cartSubtotal)}
+                  </span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>
+                    {deliveryMethod === "pickup"
+                      ? "Negombo Showroom Pickup"
+                      : `Delivery Charge (${district.split(" / ")[0]})`}
+                  </span>
+                  <span className="font-mono font-semibold text-[#0d1117]">
+                    {finalDeliveryFee === 0 ? (
+                      <span className="text-emerald-600 font-bold">Rs. 0</span>
+                    ) : (
+                      formatLKR(finalDeliveryFee)
+                    )}
+                  </span>
+                </div>
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#0d1117]">
+                  <span>Total Payable</span>
+                  <span className="font-mono text-xl">{formatLKR(grandTotal)}</span>
+                </div>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#0d1117]">
-                <span>Total Payable</span>
-                <span className="font-mono text-xl">{formatLKR(grandTotal)}</span>
-              </div>
-            </div>
+            )}
 
             <button
               type="submit"
@@ -861,17 +983,29 @@ export default function CheckoutPage() {
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Confirming Order &amp; Generating Invoice PDF...</span>
+                  <span>
+                    {isPriceRequestCart
+                      ? "Submitting Price Request..."
+                      : "Confirming Order & Generating Invoice PDF..."}
+                  </span>
                 </>
               ) : (
-                <span>Place Order &amp; Generate Invoice PDF</span>
+                <span>
+                  {isPriceRequestCart
+                    ? "Submit Official Price Request (Free)"
+                    : "Place Order & Generate Invoice PDF"}
+                </span>
               )}
             </button>
 
             <div className="space-y-1.5 text-[11px] text-slate-500 text-center">
               <div className="flex items-center justify-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Auto Invoice PDF generated (Payment Pending until verified)</span>
+                <span>
+                  {isPriceRequestCart
+                    ? "Upload payment slip online once Hands Holding confirms your price"
+                    : "Auto Invoice PDF generated (Payment Pending until verified)"}
+                </span>
               </div>
               <div>COD available in Negombo only • Island-wide Bank/Mobile Transfer</div>
             </div>

@@ -20,11 +20,15 @@ import {
   ExternalLink,
   Edit3,
   RotateCcw,
+  Sparkles,
+  Copy,
+  Send,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Order, OrderStatus, PaymentStatus } from "@/lib/types";
 import {
+  buildConfirmedQuoteWhatsAppMessage,
   buildWhatsAppUrl,
   formatLKR,
   formatShortDate,
@@ -35,7 +39,9 @@ import {
 
 const STATUS_TABS: { key: string; label: string }[] = [
   { key: "all", label: "All" },
+  { key: "quotes", label: "Price Requests" },
   { key: "verify", label: "Verify Payment Slips" },
+  { key: "quote_sent", label: "Quote Sent" },
   { key: "pending", label: "Pending" },
   { key: "confirmed", label: "Confirmed" },
   { key: "out_for_delivery", label: "Out for Delivery" },
@@ -48,13 +54,17 @@ export default function AdminOrdersPage() {
   const confirm = useConfirm();
   const {
     orders,
+    products,
     customers,
+    siteContent,
+    sendOrderQuote,
     updateOrderStatus,
     updateOrderPaymentStatus,
     updateInvoice,
     updateOrderDelivery,
     markOrderRead,
     markAllOrdersRead,
+    showToast,
   } = useStore();
 
   const [tab, setTab] = useState("all");
@@ -80,19 +90,42 @@ export default function AdminOrdersPage() {
   const [delDate, setDelDate] = useState("");
   const [delNotes, setDelNotes] = useState("");
 
+  // Quick Quote Pricing Builder state for Price-on-Request orders
+  const [quoteItemPrices, setQuoteItemPrices] = useState<number[]>([]);
+  const [quoteDiscount, setQuoteDiscount] = useState<number>(0);
+  const [quoteDeliveryFee, setQuoteDeliveryFee] = useState<number>(0);
+  const [quoteNotes, setQuoteNotes] = useState<string>("");
+  const [savingQuote, setSavingQuote] = useState(false);
+
   const openInspector = (ord: Order) => {
     setSelectedOrderId(ord.id);
     setCourier(ord.courier || "Hands Holding Negombo Fleet");
     setTracking(ord.trackingNumber || "");
     setDelDate(ord.deliveryDate || "");
     setDelNotes(ord.deliveryNotes || "");
+    setQuoteItemPrices(
+      ord.items.map((item) => {
+        if (item.priceLKR > 0) return item.priceLKR;
+        const catalogMatch = products.find(
+          (p) => p.id === item.productId || (item.sku && p.sku === item.sku)
+        );
+        return catalogMatch?.priceLKR || 0;
+      })
+    );
+    setQuoteDiscount(ord.discountLKR || 0);
+    setQuoteDeliveryFee(ord.deliveryMethod === "pickup" ? 0 : ord.deliveryFeeLKR || 0);
+    setQuoteNotes("");
     if (!ord.isReadByAdmin) markOrderRead(ord.id);
   };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return orders.filter((o) => {
-      if (tab === "verify") {
+      if (tab === "quotes") {
+        if (o.orderStatus !== "quote_requested" && o.paymentStatus !== "awaiting_quote") {
+          return false;
+        }
+      } else if (tab === "verify") {
         if (o.paymentStatus !== "slip_uploaded") return false;
       } else if (tab === "whatsapp") {
         if (o.source !== "whatsapp") return false;
@@ -172,6 +205,8 @@ export default function AdminOrdersPage() {
 
   const statusBadge = (status: OrderStatus) => {
     const map: Record<OrderStatus, string> = {
+      quote_requested: "bg-amber-100 text-amber-950 border border-amber-300",
+      quote_sent: "bg-violet-100 text-violet-900 border border-violet-200",
       pending: "bg-amber-100 text-amber-900",
       confirmed: "bg-blue-100 text-blue-900",
       packed: "bg-indigo-100 text-indigo-900",
@@ -179,17 +214,48 @@ export default function AdminOrdersPage() {
       delivered: "bg-emerald-100 text-emerald-900",
       cancelled: "bg-red-100 text-red-900",
     };
-    return map[status];
+    return map[status] || "bg-slate-100 text-slate-700";
   };
 
   const paymentBadge = (status: PaymentStatus) => {
     if (status === "paid") return "bg-emerald-100 text-emerald-800 border border-emerald-200";
+    if (status === "awaiting_quote")
+      return "bg-amber-100 text-amber-950 border border-amber-400";
     if (status === "slip_uploaded") return "bg-amber-100 text-amber-900 border border-amber-300";
     if (status === "partial") return "bg-blue-100 text-blue-800 border border-blue-200";
     return "bg-slate-100 text-slate-700 border border-slate-200";
   };
 
+  const quoteRequestsCount = orders.filter(
+    (o) => o.orderStatus === "quote_requested" || o.paymentStatus === "awaiting_quote"
+  ).length;
   const slipPendingCount = orders.filter((o) => o.paymentStatus === "slip_uploaded").length;
+
+  const handleSaveAndSendQuote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedOrder || savingQuote) return;
+    setSavingQuote(true);
+    const itemsPayload = selectedOrder.items.map((item, idx) => ({
+      productId: item.productId,
+      itemCode: item.itemCode,
+      sku: item.sku,
+      name: item.name,
+      image: item.image,
+      quantity: item.quantity,
+      unitPriceLKR: Math.max(0, Math.round(Number(quoteItemPrices[idx]) || 0)),
+    }));
+    await sendOrderQuote(selectedOrder.id, {
+      items: itemsPayload,
+      discountType: "fixed",
+      discountValue: Math.max(0, Math.round(Number(quoteDiscount) || 0)),
+      deliveryFeeLKR:
+        selectedOrder.deliveryMethod === "pickup"
+          ? 0
+          : Math.max(0, Math.round(Number(quoteDeliveryFee) || 0)),
+      notes: quoteNotes.trim() || undefined,
+    });
+    setSavingQuote(false);
+  };
 
   return (
     <div className="space-y-5">
@@ -240,6 +306,11 @@ export default function AdminOrdersPage() {
                 }`}
               >
                 <span>{t.label}</span>
+                {t.key === "quotes" && quoteRequestsCount > 0 && (
+                  <span className="rounded-full bg-[#d4181f] px-1.5 py-0.2 font-mono text-[10px] font-bold text-white animate-pulse">
+                    {quoteRequestsCount}
+                  </span>
+                )}
                 {t.key === "verify" && slipPendingCount > 0 && (
                   <span className="rounded-full bg-amber-500 px-1.5 py-0.2 font-mono text-[10px] font-bold text-black">
                     {slipPendingCount}
@@ -345,10 +416,19 @@ export default function AdminOrdersPage() {
                         </div>
                       </td>
                       <td className="py-3.5 px-4 font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
-                        <div>{formatLKR(ord.totalLKR)}</div>
-                        <div className="text-[10px] font-normal text-slate-500">
-                          Del: {formatLKR(ord.deliveryFeeLKR)}
-                        </div>
+                        {ord.paymentStatus === "awaiting_quote" ||
+                        ord.orderStatus === "quote_requested" ? (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-950">
+                            Set Quote Price
+                          </span>
+                        ) : (
+                          <>
+                            <div>{formatLKR(ord.totalLKR)}</div>
+                            <div className="text-[10px] font-normal text-slate-500">
+                              Del: {formatLKR(ord.deliveryFeeLKR)}
+                            </div>
+                          </>
+                        )}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex flex-col items-start gap-1">
@@ -490,6 +570,185 @@ export default function AdminOrdersPage() {
                 );
               })()}
 
+              {/* PRICE-ON-REQUEST QUOTE BUILDER & CUSTOMER SLIP LINK GENERATOR */}
+              {(selectedOrder.isPriceRequest ||
+                selectedOrder.orderStatus === "quote_requested" ||
+                selectedOrder.orderStatus === "quote_sent" ||
+                selectedOrder.paymentStatus === "awaiting_quote") && (
+                <form
+                  onSubmit={handleSaveAndSendQuote}
+                  className="rounded-xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 p-4 space-y-3.5 shadow-sm"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-display text-sm font-extrabold text-amber-950">
+                      <Sparkles className="h-4 w-4 text-[#d4181f]" />
+                      <span>
+                        {selectedOrder.paymentStatus === "awaiting_quote"
+                          ? "Set Official Prices & Unlock Customer Slip Upload"
+                          : "Confirmed Quote & Customer Slip Upload Link"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const link = `${
+                          typeof window !== "undefined" ? window.location.origin : "https://handsholding.lk"
+                        }/quote/${selectedOrder.orderNumber}`;
+                        navigator.clipboard?.writeText(link);
+                        showToast("Customer Quote & Slip Upload link copied!");
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[10.5px] font-bold text-slate-700 cursor-pointer"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>Copy Customer Link</span>
+                    </button>
+                  </div>
+
+                  {/* Per-Item Unit Price Inputs */}
+                  <div className="space-y-2">
+                    {selectedOrder.items.map((item, idx) => (
+                      <div
+                        key={`${item.productId}-${idx}`}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-amber-200/80 bg-white p-2.5 text-xs"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="font-bold text-[#1a1a1a] truncate">
+                            {item.itemCode && (
+                              <span className="mr-1 rounded bg-slate-900 px-1 py-0.2 font-mono text-[9px] text-white">
+                                #{item.itemCode}
+                              </span>
+                            )}
+                            {item.name}
+                          </div>
+                          <div className="text-[10.5px] text-slate-500">
+                            Qty: <strong className="font-mono">{item.quantity}</strong>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[10px] font-bold text-slate-500">Rs.</span>
+                          <input
+                            type="number"
+                            min={0}
+                            required
+                            value={quoteItemPrices[idx] ?? 0}
+                            onChange={(e) => {
+                              const next = [...quoteItemPrices];
+                              next[idx] = Number(e.target.value);
+                              setQuoteItemPrices(next);
+                            }}
+                            className="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs font-bold text-right focus:border-[#d4181f] focus:bg-white focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 text-xs">
+                    <div>
+                      <label className="text-[10.5px] font-bold text-slate-600">
+                        Discount (LKR)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={quoteDiscount}
+                        onChange={(e) => setQuoteDiscount(Number(e.target.value))}
+                        className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs font-bold"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10.5px] font-bold text-slate-600">
+                        Delivery Charge (LKR)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        disabled={selectedOrder.deliveryMethod === "pickup"}
+                        value={selectedOrder.deliveryMethod === "pickup" ? 0 : quoteDeliveryFee}
+                        onChange={(e) => setQuoteDeliveryFee(Number(e.target.value))}
+                        className="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs font-bold disabled:bg-slate-100"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <input
+                      type="text"
+                      value={quoteNotes}
+                      onChange={(e) => setQuoteNotes(e.target.value)}
+                      placeholder="Optional note on quotation (e.g. Valid for 3 days, genuine warranty included)..."
+                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </div>
+
+                  {(() => {
+                    const estSubtotal = selectedOrder.items.reduce(
+                      (s, item, idx) => s + (Number(quoteItemPrices[idx]) || 0) * item.quantity,
+                      0
+                    );
+                    const estTotal = Math.max(
+                      0,
+                      estSubtotal -
+                        Math.max(0, Number(quoteDiscount) || 0) +
+                        (selectedOrder.deliveryMethod === "pickup"
+                          ? 0
+                          : Math.max(0, Number(quoteDeliveryFee) || 0))
+                    );
+                    return (
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/80">
+                        <div className="text-xs">
+                          <span className="text-slate-600">Quoted Total: </span>
+                          <strong className="font-mono text-sm text-[#d4181f]">
+                            {formatLKR(estTotal)}
+                          </strong>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="submit"
+                            disabled={savingQuote || estSubtotal <= 0}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b11218] disabled:opacity-50 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs cursor-pointer"
+                          >
+                            <Send className="h-3.5 w-3.5" />
+                            <span>
+                              {savingQuote
+                                ? "Saving Quote..."
+                                : selectedOrder.paymentStatus === "awaiting_quote"
+                                ? "Confirm Quote & Unlock Slip Upload"
+                                : "Update Confirmed Quote"}
+                            </span>
+                          </button>
+
+                          {selectedOrder.paymentStatus !== "awaiting_quote" && (
+                            <a
+                              href={buildWhatsAppUrl(
+                                selectedOrder.phone.replace(/[^\d]/g, "").length >= 9
+                                  ? selectedOrder.phone.startsWith("0")
+                                    ? `94${selectedOrder.phone.slice(1)}`
+                                    : selectedOrder.phone
+                                  : "94722022402",
+                                buildConfirmedQuoteWhatsAppMessage(
+                                  selectedOrder,
+                                  siteContent.bankDetails,
+                                  typeof window !== "undefined"
+                                    ? window.location.origin
+                                    : "https://handsholding.lk"
+                                )
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" />
+                              <span>WhatsApp Quote + Slip Link</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </form>
+              )}
+
               {/* Payment Receipt Verification Panel */}
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -594,6 +853,8 @@ export default function AdminOrdersPage() {
                       }
                       className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
                     >
+                      <option value="quote_requested">Price Requested</option>
+                      <option value="quote_sent">Quote Sent (Awaiting Pay)</option>
                       <option value="pending">Pending Review</option>
                       <option value="confirmed">Confirmed</option>
                       <option value="packed">Packed &amp; Ready</option>
@@ -616,6 +877,7 @@ export default function AdminOrdersPage() {
                       }
                       className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-xs font-bold"
                     >
+                      <option value="awaiting_quote">Awaiting Admin Quote</option>
                       <option value="pending">Payment Pending</option>
                       <option value="slip_uploaded">Slip Uploaded (Verify)</option>
                       <option value="partial">Partially Paid</option>

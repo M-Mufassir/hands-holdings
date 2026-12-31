@@ -66,6 +66,31 @@ async function main() {
     await client.execute('ALTER TABLE "Category" ADD COLUMN "parentId" TEXT');
     console.log('✓ Added missing column Category.parentId on Turso');
   }
+  if (!existingCatColNames.has("iconKey")) {
+    await client.execute(`ALTER TABLE "Category" ADD COLUMN "iconKey" TEXT NOT NULL DEFAULT 'cpu'`);
+    console.log('✓ Added missing column Category.iconKey on Turso');
+  }
+
+  const prodCols = await client.execute('PRAGMA table_info("Product")');
+  const existingProdCols = new Set(prodCols.rows.map((r) => String(r.name)));
+  if (!existingProdCols.has("priceOnRequest")) {
+    await client.execute('ALTER TABLE "Product" ADD COLUMN "priceOnRequest" BOOLEAN NOT NULL DEFAULT 1');
+    console.log('✓ Added missing column Product.priceOnRequest on Turso');
+  }
+
+  const orderCols = await client.execute('PRAGMA table_info("Order")');
+  const existingOrderCols = new Set(orderCols.rows.map((r) => String(r.name)));
+  if (!existingOrderCols.has("isPriceRequest")) {
+    await client.execute('ALTER TABLE "Order" ADD COLUMN "isPriceRequest" BOOLEAN NOT NULL DEFAULT 0');
+    console.log('✓ Added missing column Order.isPriceRequest on Turso');
+  }
+
+  const orderItemCols = await client.execute('PRAGMA table_info("OrderItem")');
+  const existingOrderItemCols = new Set(orderItemCols.rows.map((r) => String(r.name)));
+  if (!existingOrderItemCols.has("priceOnRequest")) {
+    await client.execute('ALTER TABLE "OrderItem" ADD COLUMN "priceOnRequest" BOOLEAN NOT NULL DEFAULT 0');
+    console.log('✓ Added missing column OrderItem.priceOnRequest on Turso');
+  }
 
   const settingsCols = await client.execute('PRAGMA table_info("SiteSettings")');
   const existingSettingsColNames = new Set(settingsCols.rows.map((r) => String(r.name)));

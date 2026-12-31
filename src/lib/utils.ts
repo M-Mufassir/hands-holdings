@@ -106,24 +106,31 @@ export function buildProductWhatsAppMessage(
   district: string,
   deliveryMethod: DeliveryMethod
 ): string {
+  const onRequest = Boolean(product.priceOnRequest);
   const total = product.priceLKR * quantity;
   return [
     `Hello Hands Holding! 👋`,
-    `I would like to order from your website:`,
+    onRequest
+      ? `I would like to request the latest price & availability from your website:`
+      : `I would like to order from your website:`,
     ``,
     `📦 *Product:* ${product.name}`,
     product.itemCode ? `🏷️ *Item Code:* ${product.itemCode}` : "",
     `🔖 *SKU:* ${product.sku}`,
     `🔢 *Quantity:* ${quantity}`,
-    `💰 *Unit Price:* ${formatLKR(product.priceLKR)}`,
-    `🧾 *Items Subtotal:* ${formatLKR(total)}`,
+    onRequest
+      ? `💰 *Price:* Price on Request (Please quote)`
+      : `💰 *Unit Price:* ${formatLKR(product.priceLKR)}`,
+    onRequest ? "" : `🧾 *Items Subtotal:* ${formatLKR(total)}`,
     `🚚 *Delivery Option:* ${
       deliveryMethod === "pickup"
         ? "Negombo Store Pickup (156/1 Mirigama Rd — Free)"
         : `Delivery to ${district} (Delivery charges apply)`
     }`,
     ``,
-    `Please confirm availability and delivery schedule. Thank you!`,
+    onRequest
+      ? `Please share the confirmed price so I can proceed with payment/slip upload. Thank you!`
+      : `Please confirm availability and delivery schedule. Thank you!`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -164,14 +171,47 @@ export function buildOrderWhatsAppMessage(
   order: Order,
   originUrl?: string
 ): string {
+  const awaitingQuote =
+    Boolean(order.isPriceRequest) &&
+    (order.paymentStatus === "awaiting_quote" || order.orderStatus === "quote_requested");
+
   const itemLines = order.items
     .map((item, idx) => {
       const codeTag = item.itemCode ? `Code: ${item.itemCode}` : item.sku;
+      if (awaitingQuote || item.priceOnRequest) {
+        return `${idx + 1}. [${codeTag}] ${item.name} × ${item.quantity} — *Price on Request*`;
+      }
       return `${idx + 1}. [${codeTag}] ${item.name} × ${item.quantity} — ${formatLKR(
         item.priceLKR * item.quantity
       )}`;
     })
     .join("\n");
+
+  const quotePortalLink = originUrl ? `${originUrl}/quote/${order.orderNumber}` : "";
+
+  if (awaitingQuote) {
+    return [
+      `Hello Hands Holding! 📋`,
+      `Price Quote Request: *${order.orderNumber}*`,
+      ``,
+      `👤 *Customer:* ${order.customerName}`,
+      `📞 *Mobile:* ${order.phone}`,
+      `🚚 *Preferred Fulfillment:* ${
+        order.deliveryMethod === "pickup"
+          ? "Showroom Pickup (156/1 Mirigama Rd, Negombo)"
+          : `Delivery to ${order.address}, ${order.city} (${order.district})`
+      }`,
+      order.deliveryDate ? `📅 *Preferred Date:* ${order.deliveryDate}` : "",
+      ``,
+      `*Requested Items:*`,
+      itemLines,
+      ``,
+      `Please confirm the item prices & delivery charge so I can upload my payment slip and complete the order.`,
+      quotePortalLink ? `🔗 *Quote & Slip Upload Link:* ${quotePortalLink}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
 
   const statusLabel =
     order.paymentStatus === "paid"
@@ -228,9 +268,59 @@ export function buildOrderWhatsAppMessage(
     ``,
     receiptLink ? `📎 *Payment Receipt Uploaded:* ${receiptLink}` : "",
     invoicePdfLink ? `📄 *Invoice PDF (${statusLabel}):* ${invoicePdfLink}` : "",
+    quotePortalLink ? `🔗 *Order / Slip Portal:* ${quotePortalLink}` : "",
     order.paymentMethod === "BANK_TRANSFER" && !receiptLink
       ? `📎 *Note:* I will attach my bank/mobile transfer receipt right here for verification.`
       : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function buildConfirmedQuoteWhatsAppMessage(
+  order: Order,
+  bankDetails: { bankName: string; branch: string; accountName: string; accountNumber: string },
+  originUrl?: string
+): string {
+  const itemLines = order.items
+    .map((item, idx) => {
+      const codeTag = item.itemCode ? `Code: ${item.itemCode}` : item.sku;
+      return `${idx + 1}. [${codeTag}] ${item.name} × ${item.quantity} = ${formatLKR(
+        item.priceLKR * item.quantity
+      )}`;
+    })
+    .join("\n");
+
+  const quotePortalLink = originUrl ? `${originUrl}/quote/${order.orderNumber}` : "";
+  const pdfLink =
+    order.invoiceId && originUrl ? `${originUrl}/api/invoices/${order.invoiceId}/pdf` : "";
+
+  return [
+    `Hello ${order.customerName}! 👋`,
+    `*HANDS HOLDING — CONFIRMED PRICE QUOTATION*`,
+    `🔖 *Ref:* ${order.orderNumber}${order.invoiceNumber ? ` | *Invoice:* ${order.invoiceNumber}` : ""}`,
+    ``,
+    `*Confirmed Prices:*`,
+    itemLines,
+    ``,
+    `Subtotal: ${formatLKR(order.subtotalLKR)}`,
+    order.discountLKR > 0 ? `Discount: -${formatLKR(order.discountLKR)}` : "",
+    `Delivery Charge: ${
+      order.deliveryMethod === "pickup" ? "Rs. 0 (Showroom Pickup)" : formatLKR(order.deliveryFeeLKR)
+    }`,
+    `💰 *Total Payable: ${formatLKR(order.totalLKR)}*`,
+    ``,
+    `🏦 *Bank Transfer Details:*`,
+    `${bankDetails.bankName} (${bankDetails.branch})`,
+    `Account Name: ${bankDetails.accountName}`,
+    `Account No: ${bankDetails.accountNumber}`,
+    ``,
+    quotePortalLink
+      ? `📤 *Proceed & Upload Payment Slip Online:*\n${quotePortalLink}`
+      : "",
+    pdfLink ? `📄 *Download Official Quotation PDF:*\n${pdfLink}` : "",
+    ``,
+    `Thank you for choosing Hands Holding Negombo!`,
   ]
     .filter(Boolean)
     .join("\n");

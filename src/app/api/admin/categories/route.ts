@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
         name,
         slug: finalSlug,
         parentId: parentIdRaw,
+        iconKey: String(body.iconKey || "cpu").trim() || "cpu",
         description: String(body.description || `${name} products at Hands Holding Negombo.`).trim(),
         shortTag: String(body.shortTag || name.split(" ")[0] || "Catalog").trim().slice(0, 24),
         image:

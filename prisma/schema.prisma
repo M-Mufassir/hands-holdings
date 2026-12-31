@@ -21,6 +21,7 @@ model Category {
   name        String
   slug        String  @unique
   parentId    String?
+  iconKey     String  @default("cpu")
   description String
   shortTag    String
   image       String
@@ -38,6 +39,7 @@ model Product {
   brand            String
   priceLKR         Int
   compareAtLKR     Int?
+  priceOnRequest   Boolean  @default(true)
   stock            Int      @default(0)
   status           String   @default("active")
   availability     String   @default("in_stock")
@@ -93,6 +95,7 @@ model Order {
   paymentMethod     String      @default("COD")
   paymentStatus     String      @default("pending")
   paymentReceiptUrl String?
+  isPriceRequest    Boolean     @default(false)
   orderStatus       String      @default("pending")
   subtotalLKR       Int
   discountLKR       Int         @default(0)
@@ -108,16 +111,17 @@ model Order {
 }
 
 model OrderItem {
-  id        String @id @default(cuid())
-  orderId   String
-  productId String
-  itemCode  String @default("")
-  sku       String
-  name      String
-  image     String
-  priceLKR  Int
-  quantity  Int
-  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  itemCode       String  @default("")
+  sku            String
+  name           String
+  image          String
+  priceLKR       Int
+  priceOnRequest Boolean @default(false)
+  quantity       Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
 
 model Invoice {

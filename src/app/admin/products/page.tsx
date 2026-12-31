@@ -44,8 +44,9 @@ const EMPTY_FORM = {
   sku: "",
   categorySlug: "arduino-boards",
   brand: "Hands Holding",
-  priceLKR: 2500,
+  priceLKR: 0,
   compareAtLKR: 0,
+  priceOnRequest: true,
   stock: 20,
   status: "active" as ProductStatus,
   badge: "New Arrival",
@@ -67,6 +68,7 @@ function AdminProductsContent() {
     christmasPopup,
     addProduct,
     updateProduct,
+    bulkUpdateProductPricing,
     deleteProduct,
     duplicateProduct,
     uploadMedia,
@@ -104,6 +106,7 @@ function AdminProductsContent() {
       itemCode: codeNum,
       sku: `${prefix}${codeNum}`,
       categorySlug: defaultCategorySlug,
+      priceOnRequest: productSettings?.defaultPriceOnRequest ?? true,
       stock: productSettings?.defaultStock ?? 20,
       status: productSettings?.defaultStatus || "active",
       warranty: productSettings?.defaultWarranty || "1 Year Official Warranty",
@@ -140,6 +143,7 @@ function AdminProductsContent() {
       brand: product.brand,
       priceLKR: product.priceLKR,
       compareAtLKR: product.compareAtLKR || 0,
+      priceOnRequest: Boolean(product.priceOnRequest),
       stock: product.stock,
       status: product.status,
       badge: cleanedBadge,
@@ -188,6 +192,7 @@ function AdminProductsContent() {
       priceLKR: Number(form.priceLKR) || 0,
       compareAtLKR:
         Number(form.compareAtLKR) > Number(form.priceLKR) ? Number(form.compareAtLKR) : undefined,
+      priceOnRequest: Boolean(form.priceOnRequest),
       stock: Math.max(0, Number(form.stock) || 0),
       status: form.status,
       availability:
@@ -383,6 +388,54 @@ function AdminProductsContent() {
             </div>
           </div>
 
+          {/* Bulk Pricing Mode Control Bar (Price on Request vs Fixed Price) */}
+          <div className="border-b border-[#ebebeb] bg-amber-50/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-amber-950">
+              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
+              <span>
+                <strong>
+                  {products.filter((p) => p.priceOnRequest).length} of {products.length}
+                </strong>{" "}
+                products set to <strong>Price on Request</strong> (customers request quote → Admin
+                sets price → slip upload).
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await confirm({
+                    title: "Set All Products to Price on Request?",
+                    description:
+                      "All products will hide fixed prices on the storefront and show 'Price on Request' (your internal catalog prices stay safely saved for Admin).",
+                    confirmLabel: "Set All Price on Request",
+                    variant: "warning",
+                  });
+                  if (res.confirmed) await bulkUpdateProductPricing(true);
+                }}
+                className="rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-950 cursor-pointer"
+              >
+                All → Price on Request
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await confirm({
+                    title: "Show Fixed Prices on All Products?",
+                    description:
+                      "All products will display their stored LKR prices publicly on the storefront.",
+                    confirmLabel: "Show All Fixed Prices",
+                    variant: "info",
+                  });
+                  if (res.confirmed) await bulkUpdateProductPricing(false);
+                }}
+                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-800 cursor-pointer"
+              >
+                All → Fixed Prices
+              </button>
+            </div>
+          </div>
+
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -492,14 +545,41 @@ function AdminProductsContent() {
                         </div>
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-mono font-bold text-[#1a1a1a]">
-                          {formatLKR(p.priceLKR)}
+                        <div className="flex flex-col items-start gap-1">
+                          {p.priceOnRequest ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateProduct(p.id, { priceOnRequest: false })
+                              }
+                              title="Click to switch to Fixed Price publicly"
+                              className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-900 cursor-pointer"
+                            >
+                              <span>On Request</span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateProduct(p.id, { priceOnRequest: true })
+                              }
+                              title="Click to hide price & switch to Price on Request"
+                              className="font-mono font-bold text-[#1a1a1a] hover:text-[#d4181f] cursor-pointer"
+                            >
+                              {formatLKR(p.priceLKR)}
+                            </button>
+                          )}
+                          {p.priceOnRequest && p.priceLKR > 0 && (
+                            <div className="font-mono text-[10px] text-slate-400">
+                              Ref: {formatLKR(p.priceLKR)}
+                            </div>
+                          )}
+                          {!p.priceOnRequest && p.compareAtLKR && p.compareAtLKR > p.priceLKR && (
+                            <div className="font-mono text-[10px] text-slate-400 line-through">
+                              {formatLKR(p.compareAtLKR)}
+                            </div>
+                          )}
                         </div>
-                        {p.compareAtLKR && p.compareAtLKR > p.priceLKR && (
-                          <div className="font-mono text-[10px] text-slate-400 line-through">
-                            {formatLKR(p.compareAtLKR)}
-                          </div>
-                        )}
                       </td>
                       <td className="py-3 px-4 text-[#4a4a4a] max-w-[230px]">
                         <span className="block truncate font-medium" title={categoryPath}>
@@ -713,11 +793,32 @@ function AdminProductsContent() {
                     </button>
                   </div>
 
+                  {/* Price on Request Mode Toggle */}
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-xs font-extrabold text-amber-950">
+                        Price on Request (Hide Fixed Price on Storefront)
+                      </div>
+                      <p className="text-[11px] text-amber-900/85">
+                        Enable when the exact price isn&apos;t confirmed yet — customers request a
+                        quote first, then proceed to bank slip upload after you quote them.
+                      </p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={form.priceOnRequest}
+                      onChange={(e) => setForm({ ...form, priceOnRequest: e.target.checked })}
+                      className="h-5 w-5 accent-[#d4181f] shrink-0 cursor-pointer"
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Price (LKR) *</label>
+                      <label className="text-xs font-bold text-[#303030]">
+                        {form.priceOnRequest ? "Reference Price (LKR, Internal)" : "Price (LKR) *"}
+                      </label>
                       <input
-                        required
+                        required={!form.priceOnRequest}
                         type="number"
                         min={0}
                         value={form.priceLKR}
@@ -941,13 +1042,21 @@ function AdminProductsContent() {
                         {form.name || "Your Product Title"}
                       </div>
                       <div className="mt-2 flex items-baseline gap-2">
-                        <span className="font-mono text-base font-extrabold text-[#0d1117]">
-                          {formatLKR(Number(form.priceLKR) || 0)}
-                        </span>
-                        {Number(form.compareAtLKR) > Number(form.priceLKR) && (
-                          <span className="font-mono text-[11px] text-slate-400 line-through">
-                            {formatLKR(Number(form.compareAtLKR))}
+                        {form.priceOnRequest ? (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-900">
+                            Price on Request
                           </span>
+                        ) : (
+                          <>
+                            <span className="font-mono text-base font-extrabold text-[#0d1117]">
+                              {formatLKR(Number(form.priceLKR) || 0)}
+                            </span>
+                            {Number(form.compareAtLKR) > Number(form.priceLKR) && (
+                              <span className="font-mono text-[11px] text-slate-400 line-through">
+                                {formatLKR(Number(form.compareAtLKR))}
+                              </span>
+                            )}
+                          </>
                         )}
                       </div>
                     </div>

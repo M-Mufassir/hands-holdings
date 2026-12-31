@@ -13,10 +13,13 @@ import {
   ChevronRight,
   ChevronDown,
   FolderOpen,
+  LayoutGrid,
+  MessageCircle,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
-import { formatLKR } from "@/lib/utils";
+import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
+import { CategoryIcon } from "@/lib/category-icons";
 import {
   CategoryTreeNode,
   buildCategoryTree,
@@ -28,7 +31,7 @@ import {
 
 function ShopCatalogContent() {
   const searchParams = useSearchParams();
-  const { products, categories, christmasPopup } = useStore();
+  const { products, categories, christmasPopup, siteContent } = useStore();
   const offersLive = Boolean(christmasPopup.enabled);
 
   const initialCategory = searchParams.get("category") || "all";
@@ -121,22 +124,25 @@ function ShopCatalogContent() {
     return getCategoryBreadcrumb(categories, selectedCategory);
   }, [categories, selectedCategory]);
 
-  // Determine active top-level root node & contextual sub-categories to display in the top drilldown bar
+  // Determine active top-level root node (Level 0), active Level-1 group, and Level-2 parts strip!
   const activeRootId = activeBreadcrumb[0]?.id || null;
-  const contextualSubCategories = useMemo(() => {
-    if (selectedCategory === "all") return [];
-    const selectedNode = categories.find((c) => c.slug === selectedCategory);
-    if (!selectedNode) return [];
-    const directChildren = categories.filter((c) => c.parentId === selectedNode.id);
-    if (directChildren.length > 0) {
-      return directChildren;
+  const activeLevel1Node = useMemo(() => {
+    if (!activeRootId) return null;
+    const rootTree = categoryTree.find((r) => r.id === activeRootId);
+    if (!rootTree) return null;
+    if (activeBreadcrumb.length >= 2) {
+      return rootTree.children.find((ch) => ch.id === activeBreadcrumb[1].id) || null;
     }
-    // If leaf category selected, show its siblings so shoppers can jump quickly between sibling leaf categories
-    if (selectedNode.parentId) {
-      return categories.filter((c) => c.parentId === selectedNode.parentId);
-    }
-    return [];
-  }, [categories, selectedCategory]);
+    return null;
+  }, [categoryTree, activeRootId, activeBreadcrumb]);
+
+  const activeRootTreeNode = useMemo(
+    () => (activeRootId ? categoryTree.find((r) => r.id === activeRootId) || null : null),
+    [categoryTree, activeRootId]
+  );
+
+  const level1Categories = activeRootTreeNode?.children || [];
+  const level2Categories = activeLevel1Node?.children || [];
 
   const allBrands = useMemo(
     () => Array.from(new Set(activeProducts.map((p) => p.brand))).sort(),
@@ -148,7 +154,7 @@ function ShopCatalogContent() {
     const list = activeProducts.filter((p) => {
       if (selectedCategorySlugSet && !selectedCategorySlugSet.has(p.categorySlug)) return false;
       if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
-      if (p.priceLKR > maxPrice) return false;
+      if (!p.priceOnRequest && p.priceLKR > maxPrice) return false;
       if (onlyInStock && p.stock <= 0) return false;
       if (offersLive && onlyChristmas && !p.christmasDeal) return false;
       if (
@@ -252,16 +258,28 @@ function ShopCatalogContent() {
             onClick={() => handleSelectCategory(node.slug, node.id, hasChildren)}
             className="flex flex-1 items-center justify-between gap-1.5 py-2 pr-2.5 text-left cursor-pointer min-w-0"
           >
-            <span
-              className={`truncate ${
-                node.depth === 0
-                  ? "text-xs font-bold"
-                  : node.depth === 1
-                    ? "text-[11.5px] font-semibold"
-                    : "text-[11px] font-medium"
-              }`}
-            >
-              {node.name}
+            <span className="flex items-center gap-1.5 min-w-0">
+              <CategoryIcon
+                iconKey={node.iconKey}
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  isExactSelected
+                    ? "text-white"
+                    : isAncestorOfSelected
+                      ? "text-[#d4181f]"
+                      : "text-slate-400 group-hover:text-slate-700"
+                }`}
+              />
+              <span
+                className={`truncate ${
+                  node.depth === 0
+                    ? "text-xs font-bold"
+                    : node.depth === 1
+                      ? "text-[11.5px] font-semibold"
+                      : "text-[11px] font-medium"
+                }`}
+              >
+                {node.name}
+              </span>
             </span>
             <span
               className={`font-mono text-[10px] shrink-0 ${
@@ -452,13 +470,19 @@ function ShopCatalogContent() {
               Electronics, Lighting, AC &amp; Spare Parts
             </h1>
             <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm text-slate-300">
-              All prices in LKR. Island-wide courier delivery, instant WhatsApp orders, or
-              30-minute Negombo showroom pickup.
+              Browse by main category switch, drill into spare parts &amp; sub-categories, and
+              request official quotes or order directly from Negombo with island-wide delivery.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="/quote"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/45 bg-amber-400/15 hover:bg-amber-400/25 px-3 py-1.5 text-[11px] sm:text-xs font-bold text-amber-200 backdrop-blur-md transition"
+            >
+              <span>Track Quote / Upload Slip →</span>
+            </a>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[11px] sm:text-xs font-bold backdrop-blur-md">
-              {filteredProducts.length} Products
+              {filteredProducts.length} Items
             </span>
           </div>
         </div>
@@ -486,118 +510,295 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* Top-Level Parent Category Quick Pills + Contextual Expandable Sub-Category Strip */}
-      <div className="space-y-2.5 mb-4">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={`shrink-0 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
-              selectedCategory === "all"
-                ? "bg-[#0d1117] text-white shadow-xs"
-                : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            All Categories
-          </button>
-          {categoryTree.map((rootNode) => {
-            const active = activeRootId === rootNode.id;
-            const rootCount = getAggregatedProductCount(categories, activeProducts, rootNode.slug);
-            return (
-              <button
-                key={rootNode.id}
-                type="button"
-                onClick={() =>
-                  handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0)
-                }
-                className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold transition cursor-pointer ${
-                  active
-                    ? "bg-[#d4181f] text-white shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                <span>{rootNode.name}</span>
-                <span
-                  className={`font-mono text-[10px] ${
-                    active ? "text-white/85" : "text-slate-400"
-                  }`}
-                >
-                  {rootCount}
-                </span>
-                {rootNode.children.length > 0 && (
-                  <ChevronDown
-                    className={`h-3 w-3 transition-transform ${active ? "rotate-180" : ""}`}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Dynamic Drilldown Breadcrumb & Expandable Child / Sub-Child Strip */}
-        {activeBreadcrumb.length > 0 && (
-          <div className="rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2.5 shadow-2xs space-y-2">
-            {/* Clickable Hierarchy Breadcrumb */}
-            <div className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-slate-500">
-              <FolderOpen className="h-3.5 w-3.5 text-[#d4181f] mr-0.5 shrink-0" />
+      {/* MODERN MAIN CATEGORY HARDWARE SWITCHBOARD (Admin-Controlled Icons + Tactile Toggle Effects) */}
+      <div className="space-y-3 mb-5">
+        <div className="rounded-2xl border border-slate-300/90 bg-gradient-to-br from-[#0c1220] via-[#101829] to-[#0a0f1a] p-3 sm:p-4 shadow-lg text-white">
+          <div className="flex items-center justify-between gap-2 mb-2.5 px-1">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#ff4d57] shadow-[0_0_8px_#ff4d57] animate-pulse" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-300">
+                Main Categories — Switch &amp; Filter
+              </span>
+            </div>
+            {selectedCategory !== "all" && (
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className="hover:text-[#0d1117] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/8 hover:bg-white/16 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition cursor-pointer"
               >
-                All
+                <RotateCcw className="h-2.5 w-2.5" />
+                <span>Show All</span>
               </button>
-              {activeBreadcrumb.map((crumb, idx) => {
-                const isLast = idx === activeBreadcrumb.length - 1;
-                return (
-                  <React.Fragment key={crumb.id}>
-                    <ChevronRight className="h-3 w-3 text-slate-400 shrink-0" />
-                    <button
-                      type="button"
-                      onClick={() => handleSelectCategory(crumb.slug, crumb.id, true)}
-                      className={`cursor-pointer transition ${
-                        isLast
-                          ? "font-extrabold text-[#d4181f]"
-                          : "hover:text-[#0d1117]"
-                      }`}
-                    >
-                      {crumb.name}
-                    </button>
-                  </React.Fragment>
-                );
-              })}
-            </div>
+            )}
+          </div>
 
-            {/* Child / Sub-Child Chips */}
-            {contextualSubCategories.length > 0 && (
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                {contextualSubCategories.map((sub) => {
-                  const isSubSelected = selectedCategory === sub.slug;
-                  const subChildrenExist = categories.some((c) => c.parentId === sub.id);
-                  const subCount = getAggregatedProductCount(categories, activeProducts, sub.slug);
-                  return (
-                    <button
-                      key={sub.id}
-                      type="button"
-                      onClick={() => handleSelectCategory(sub.slug, sub.id, subChildrenExist)}
-                      className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                        isSubSelected
-                          ? "bg-[#0d1117] text-white"
-                          : "bg-slate-100 hover:bg-red-50 hover:text-[#d4181f] text-slate-700"
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-2">
+            {/* All Catalog Master Switch */}
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className={`group relative flex flex-col justify-between gap-2 rounded-xl border p-2.5 sm:p-3 text-left transition-all duration-200 active:scale-[0.97] cursor-pointer ${
+                selectedCategory === "all"
+                  ? "border-[#ff6b72]/80 bg-gradient-to-br from-[#d4181f] via-[#b8131a] to-[#7c0c11] text-white shadow-[0_10px_24px_-8px_rgba(212,24,31,0.75)]"
+                  : "border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-white/25 text-slate-200"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-1.5 w-full">
+                <span
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-105 ${
+                    selectedCategory === "all"
+                      ? "bg-white/20 border-white/30 text-white"
+                      : "bg-white/8 border-white/12 text-slate-300"
+                  }`}
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                </span>
+                {/* Visual Hardware Toggle Switch Pill */}
+                <span
+                  className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                    selectedCategory === "all" ? "bg-white/30 justify-end" : "bg-white/12 justify-start"
+                  }`}
+                >
+                  <span
+                    className={`h-3 w-3 rounded-full transition-all ${
+                      selectedCategory === "all"
+                        ? "bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
+                        : "bg-slate-400"
+                    }`}
+                  />
+                </span>
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-[11.5px] sm:text-xs font-extrabold leading-tight truncate">
+                  All Catalog
+                </div>
+                <div
+                  className={`mt-0.5 font-mono text-[10px] font-bold ${
+                    selectedCategory === "all" ? "text-white/85" : "text-slate-400"
+                  }`}
+                >
+                  {activeProducts.length} Items
+                </div>
+              </div>
+            </button>
+
+            {/* All Admin-Managed Top-Level Main Categories (7 Excel Main Buttons + Any Admin Additions) */}
+            {categoryTree.map((rootNode) => {
+              const active = activeRootId === rootNode.id;
+              const rootCount = getAggregatedProductCount(categories, activeProducts, rootNode.slug);
+              return (
+                <button
+                  key={rootNode.id}
+                  type="button"
+                  onClick={() => {
+                    if (active && selectedCategory === rootNode.slug) {
+                      setSelectedCategory("all");
+                    } else {
+                      handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0);
+                    }
+                  }}
+                  className={`group relative flex flex-col justify-between gap-2 rounded-xl border p-2.5 sm:p-3 text-left transition-all duration-200 active:scale-[0.97] cursor-pointer ${
+                    active
+                      ? "border-[#ff6b72]/85 bg-gradient-to-br from-[#d4181f] via-[#b8131a] to-[#7c0c11] text-white shadow-[0_10px_24px_-8px_rgba(212,24,31,0.75)]"
+                      : "border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-[#ff7a82]/45 text-slate-200"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5 w-full">
+                    <span
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-105 ${
+                        active
+                          ? "bg-white/20 border-white/30 text-white"
+                          : "bg-white/8 border-white/12 text-[#ff8b92] group-hover:text-white"
                       }`}
                     >
-                      <span>{sub.name}</span>
+                      <CategoryIcon iconKey={rootNode.iconKey} className="h-4 w-4" />
+                    </span>
+
+                    {/* Tactile Hardware Toggle Switch Indicator */}
+                    <span
+                      className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                        active ? "bg-white/30 justify-end" : "bg-white/12 justify-start"
+                      }`}
+                    >
                       <span
-                        className={`font-mono text-[10px] ${
-                          isSubSelected ? "text-slate-300" : "text-slate-400"
+                        className={`h-3 w-3 rounded-full transition-all ${
+                          active
+                            ? "bg-emerald-300 shadow-[0_0_8px_#6ee7b7]"
+                            : "bg-slate-400 group-hover:bg-slate-200"
+                        }`}
+                      />
+                    </span>
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="font-display text-[11.5px] sm:text-xs font-extrabold leading-tight line-clamp-2">
+                      {rootNode.name}
+                    </div>
+                    <div
+                      className={`mt-0.5 flex items-center justify-between gap-1 font-mono text-[10px] font-bold ${
+                        active ? "text-white/85" : "text-slate-400"
+                      }`}
+                    >
+                      <span>{rootCount} SKUs</span>
+                      {rootNode.children.length > 0 && (
+                        <span className="text-[9px] opacity-80">
+                          {rootNode.children.length} sub
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Cascading Level-1 (Product Groups) & Level-2 (Parts) Animated Toggle Switch Strip */}
+        {activeBreadcrumb.length > 0 && (
+          <div className="rounded-2xl border border-slate-200/95 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+            {/* Clickable Hierarchy Breadcrumb */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div className="flex flex-wrap items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-500">
+                <FolderOpen className="h-3.5 w-3.5 text-[#d4181f] mr-0.5 shrink-0" />
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("all")}
+                  className="hover:text-[#0d1117] cursor-pointer"
+                >
+                  All Catalog
+                </button>
+                {activeBreadcrumb.map((crumb, idx) => {
+                  const isLast = idx === activeBreadcrumb.length - 1;
+                  return (
+                    <React.Fragment key={crumb.id}>
+                      <ChevronRight className="h-3 w-3 text-slate-400 shrink-0" />
+                      <button
+                        type="button"
+                        onClick={() => handleSelectCategory(crumb.slug, crumb.id, true)}
+                        className={`inline-flex items-center gap-1 cursor-pointer transition ${
+                          isLast
+                            ? "font-extrabold text-[#d4181f]"
+                            : "hover:text-[#0d1117]"
                         }`}
                       >
-                        {subCount}
-                      </span>
-                      {subChildrenExist && <ChevronRight className="h-3 w-3 opacity-70" />}
-                    </button>
+                        <CategoryIcon iconKey={crumb.iconKey} className="h-3 w-3" />
+                        <span>{crumb.name}</span>
+                      </button>
+                    </React.Fragment>
                   );
                 })}
+              </div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Tap any switch below to drill down
+              </span>
+            </div>
+
+            {/* Level 1 Toggle Switches (Product Groups & Direct Component Sub-Categories) */}
+            {level1Categories.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
+                  {activeRootTreeNode?.name} — Sub-Categories &amp; Product Groups
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      activeRootTreeNode &&
+                      handleSelectCategory(activeRootTreeNode.slug, activeRootTreeNode.id, true)
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-extrabold transition cursor-pointer ${
+                      selectedCategory === activeRootTreeNode?.slug
+                        ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-xs"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
+                    }`}
+                  >
+                    <span>All in {activeRootTreeNode?.name}</span>
+                  </button>
+                  {level1Categories.map((sub) => {
+                    const isActiveBranch =
+                      selectedCategory === sub.slug || activeLevel1Node?.id === sub.id;
+                    const hasGrandchildren = sub.children.length > 0;
+                    const subCount = getAggregatedProductCount(categories, activeProducts, sub.slug);
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => handleSelectCategory(sub.slug, sub.id, hasGrandchildren)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-extrabold transition-all active:scale-95 cursor-pointer ${
+                          isActiveBranch
+                            ? "border-[#d4181f] bg-[#d4181f] text-white shadow-sm shadow-red-600/25"
+                            : "border-slate-200 bg-slate-50 hover:border-[#d4181f]/50 hover:bg-red-50/70 text-slate-800"
+                        }`}
+                      >
+                        <CategoryIcon
+                          iconKey={sub.iconKey}
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            isActiveBranch ? "text-white" : "text-[#d4181f]"
+                          }`}
+                        />
+                        <span>{sub.name}</span>
+                        <span
+                          className={`rounded-full px-1.5 py-0.2 font-mono text-[9.5px] font-bold ${
+                            isActiveBranch
+                              ? "bg-white/20 text-white"
+                              : "bg-slate-200/80 text-slate-600"
+                          }`}
+                        >
+                          {subCount}
+                        </span>
+                        {hasGrandchildren && (
+                          <ChevronDown
+                            className={`h-3 w-3 transition-transform ${
+                              isActiveBranch ? "rotate-180 text-white" : "text-slate-400"
+                            }`}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Level 2 Parts Sub-Switches (e.g. Displays / Modules / Sensors / Motors / Relays OR Fan Blades / Motors / Nuts...) */}
+            {level2Categories.length > 0 && (
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/90 p-2.5 sm:p-3 space-y-1.5">
+                <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#b91c1c]">
+                  {activeLevel1Node?.name} — Specific Parts
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {level2Categories.map((part) => {
+                    const isPartSelected = selectedCategory === part.slug;
+                    const partCount = getAggregatedProductCount(categories, activeProducts, part.slug);
+                    return (
+                      <button
+                        key={part.id}
+                        type="button"
+                        onClick={() => handleSelectCategory(part.slug, part.id, false)}
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
+                          isPartSelected
+                            ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-xs"
+                            : "border-slate-200 bg-white hover:border-[#0a0e16] text-slate-700"
+                        }`}
+                      >
+                        <CategoryIcon
+                          iconKey={part.iconKey}
+                          className={`h-3 w-3 shrink-0 ${
+                            isPartSelected ? "text-[#ff7a82]" : "text-slate-500"
+                          }`}
+                        />
+                        <span>{part.name}</span>
+                        <span
+                          className={`font-mono text-[9.5px] ${
+                            isPartSelected ? "text-slate-300" : "text-slate-400"
+                          }`}
+                        >
+                          ({partCount})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
@@ -669,20 +870,48 @@ function ShopCatalogContent() {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center">
-              <h3 className="font-display text-lg font-bold text-[#0d1117]">
-                No matching products found
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center space-y-3">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 border border-amber-200 text-amber-700">
+                <CategoryIcon
+                  iconKey={activeBreadcrumb[activeBreadcrumb.length - 1]?.iconKey}
+                  className="h-6 w-6"
+                />
+              </div>
+              <h3 className="font-display text-lg font-extrabold text-[#0d1117]">
+                {activeBreadcrumb.length > 0
+                  ? `${activeBreadcrumb[activeBreadcrumb.length - 1].name} — Available on Request`
+                  : "No matching products found"}
               </h3>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Try clearing a filter or searching another brand or component type.
+              <p className="mx-auto max-w-md text-xs sm:text-sm text-slate-500 leading-relaxed">
+                {activeBreadcrumb.length > 0
+                  ? "New stock items in this category are being cataloged online. Message our Negombo parts desk directly on WhatsApp for instant availability & quotation."
+                  : "Try clearing a filter or searching another Item Code, brand, or component type."}
               </p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-5 rounded-xl bg-[#0d1117] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
-              >
-                Reset All Filters
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                {activeBreadcrumb.length > 0 && (
+                  <a
+                    href={buildWhatsAppUrl(
+                      siteContent.whatsappNumber,
+                      `Hello Hands Holding! I'm looking for spare parts / pricing under: ${activeBreadcrumb
+                        .map((b) => b.name)
+                        .join(" › ")}. Please share availability & price.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Request Part &amp; Price on WhatsApp</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-5 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+                >
+                  Show All Catalog Items
+                </button>
+              </div>
             </div>
           ) : viewMode === "list" ? (
             <div className="space-y-4">

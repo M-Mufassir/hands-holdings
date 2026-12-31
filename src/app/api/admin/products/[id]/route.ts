@@ -78,6 +78,7 @@ export async function PATCH(
     if (body.categorySlug !== undefined) data.categorySlug = String(body.categorySlug);
     if (body.brand !== undefined) data.brand = String(body.brand).trim();
     if (body.priceLKR !== undefined) data.priceLKR = Math.max(0, Math.round(Number(body.priceLKR)));
+    if (body.priceOnRequest !== undefined) data.priceOnRequest = Boolean(body.priceOnRequest);
     if ("compareAtLKR" in body) {
       data.compareAtLKR =
         body.compareAtLKR && Number(body.compareAtLKR) > 0

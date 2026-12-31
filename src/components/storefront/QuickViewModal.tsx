@@ -52,13 +52,14 @@ export function QuickViewModal() {
   if (!quickViewProduct) return null;
 
   const product = quickViewProduct;
+  const isPriceOnRequest = Boolean(product.priceOnRequest);
   const offersLive = Boolean(christmasPopup.enabled);
   const rawBadge = product.badge || "";
   const isOfferBadge =
     rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
   const visibleBadge = isOfferBadge ? (offersLive && product.christmasDeal ? rawBadge : "") : rawBadge;
-  const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
-  const subtotal = product.priceLKR * qty;
+  const discountPct = isPriceOnRequest ? 0 : getDiscountPercent(product.priceLKR, product.compareAtLKR);
+  const subtotal = isPriceOnRequest ? 0 : product.priceLKR * qty;
   const deliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
@@ -90,6 +91,8 @@ export function QuickViewModal() {
       district,
       deliveryMethod,
       paymentMethod: codEligible ? "COD" : "BANK_TRANSFER",
+      isPriceRequest: isPriceOnRequest,
+      paymentStatus: isPriceOnRequest ? "awaiting_quote" : "pending",
       items: [
         {
           productId: product.id,
@@ -97,14 +100,15 @@ export function QuickViewModal() {
           sku: product.sku,
           name: product.name,
           image: product.images[0],
-          priceLKR: product.priceLKR,
+          priceLKR: isPriceOnRequest ? 0 : product.priceLKR,
+          priceOnRequest: isPriceOnRequest,
           quantity: qty,
         },
       ],
       subtotalLKR: subtotal,
       discountLKR: 0,
       deliveryFeeLKR: deliveryFee,
-      totalLKR: subtotal + deliveryFee,
+      totalLKR: isPriceOnRequest ? 0 : subtotal + deliveryFee,
     });
     setSubmitting(false);
     const orderNum = res.order?.orderNumber || "Pending";
@@ -132,6 +136,8 @@ export function QuickViewModal() {
       district,
       deliveryMethod,
       paymentMethod: codEligible ? "COD" : "BANK_TRANSFER",
+      isPriceRequest: isPriceOnRequest,
+      paymentStatus: isPriceOnRequest ? "awaiting_quote" : "pending",
       items: [
         {
           productId: product.id,
@@ -139,14 +145,15 @@ export function QuickViewModal() {
           sku: product.sku,
           name: product.name,
           image: product.images[0],
-          priceLKR: product.priceLKR,
+          priceLKR: isPriceOnRequest ? 0 : product.priceLKR,
+          priceOnRequest: isPriceOnRequest,
           quantity: qty,
         },
       ],
       subtotalLKR: subtotal,
       discountLKR: 0,
       deliveryFeeLKR: deliveryFee,
-      totalLKR: subtotal + deliveryFee,
+      totalLKR: isPriceOnRequest ? 0 : subtotal + deliveryFee,
     });
     setSubmitting(false);
     if (res.ok && res.order) {
@@ -222,19 +229,29 @@ export function QuickViewModal() {
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
                 <h3 className="font-display text-2xl font-bold text-[#0d1117]">
-                  Order Received!
+                  {isPriceOnRequest ? "Price Request Received!" : "Order Received!"}
                 </h3>
                 <p className="text-sm text-slate-600">
                   Reference <strong className="font-mono text-[#0d1117]">{orderedRef.orderNumber}</strong> has
-                  been sent directly to Hands Holding dispatch. Our Negombo team will confirm delivery shortly.
+                  been sent directly to Hands Holding.{" "}
+                  {isPriceOnRequest
+                    ? "Once our team sets your exact price, open your Quote Link below to upload your payment slip or confirm Negombo COD."
+                    : "Our Negombo team will confirm delivery shortly."}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2.5 pt-2 justify-center">
-                  {orderedRef.invoiceId && (
+                  <Link
+                    href={`/quote/${orderedRef.orderNumber}`}
+                    onClick={resetAndClose}
+                    className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-sm font-semibold text-white"
+                  >
+                    {isPriceOnRequest ? "Open Quote & Slip Upload Page" : "Track Order / Upload Slip"}
+                  </Link>
+                  {!isPriceOnRequest && orderedRef.invoiceId && (
                     <a
                       href={`/api/invoices/${orderedRef.invoiceId}/pdf?download=1`}
-                      className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-sm font-semibold text-white"
+                      className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0d1117]"
                     >
-                      Download Invoice PDF (Pending)
+                      Download Invoice PDF
                     </a>
                   )}
                   <button
@@ -262,14 +279,23 @@ export function QuickViewModal() {
                     {product.name}
                   </h3>
 
-                  <div className="mt-3 flex items-baseline gap-3">
-                    <span className="font-mono text-2xl font-extrabold text-[#0d1117]">
-                      {formatLKR(product.priceLKR)}
-                    </span>
-                    {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
-                      <span className="font-mono text-sm text-slate-400 line-through">
-                        {formatLKR(product.compareAtLKR)}
-                      </span>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    {isPriceOnRequest ? (
+                      <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-950">
+                        <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+                        <span>Price on Request — Official Quote Before Payment</span>
+                      </div>
+                    ) : (
+                      <>
+                        <span className="font-mono text-2xl font-extrabold text-[#0d1117]">
+                          {formatLKR(product.priceLKR)}
+                        </span>
+                        {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
+                          <span className="font-mono text-sm text-slate-400 line-through">
+                            {formatLKR(product.compareAtLKR)}
+                          </span>
+                        )}
+                      </>
                     )}
                   </div>
 
@@ -362,7 +388,9 @@ export function QuickViewModal() {
                       className="mt-4 rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-2.5"
                     >
                       <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                        {codEligible
+                        {isPriceOnRequest
+                          ? "Request Official Price Quote (No Payment Yet)"
+                          : codEligible
                           ? "Express Cash-on-Delivery (Negombo Area)"
                           : "Express Bank Transfer Order (COD is Negombo Only)"}
                       </div>
@@ -403,7 +431,9 @@ export function QuickViewModal() {
                         className="w-full rounded-xl bg-[#d4181f] py-2.5 text-xs font-bold text-white hover:bg-[#b51218] disabled:opacity-60 cursor-pointer"
                       >
                         {submitting
-                          ? "Generating Invoice..."
+                          ? "Submitting..."
+                          : isPriceOnRequest
+                          ? "Submit Price Request (Free Quote)"
                           : `Confirm Express Order (${formatLKR(subtotal + deliveryFee)})`}
                       </button>
                     </form>
@@ -422,7 +452,7 @@ export function QuickViewModal() {
                       className="flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
                     >
                       <ShoppingCart className="h-4 w-4" />
-                      <span>Add to Cart</span>
+                      <span>{isPriceOnRequest ? "Add to Quote" : "Add to Cart"}</span>
                     </button>
                     <button
                       type="button"
@@ -430,7 +460,7 @@ export function QuickViewModal() {
                       className="flex items-center justify-center gap-2 rounded-xl border border-[#d4181f] bg-red-50/50 hover:bg-[#d4181f] text-[#d4181f] hover:text-white px-4 py-3 text-sm font-bold transition cursor-pointer"
                     >
                       <Zap className="h-4 w-4" />
-                      <span>Express Order</span>
+                      <span>{isPriceOnRequest ? "Instant Quote" : "Express Order"}</span>
                     </button>
                   </div>
 
@@ -440,7 +470,9 @@ export function QuickViewModal() {
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-3 text-sm font-bold text-white transition cursor-pointer"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Order via WhatsApp Direct</span>
+                    <span>
+                      {isPriceOnRequest ? "Ask Price via WhatsApp Direct" : "Order via WhatsApp Direct"}
+                    </span>
                   </button>
 
                   <Link

@@ -620,15 +620,23 @@ export default function HomePage() {
                             {currentSpotlight.name}
                           </div>
                           <div className="mt-0.5 flex items-baseline gap-2">
-                            <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-400">
-                              {formatLKR(currentSpotlight.priceLKR)}
-                            </span>
-                            {currentSpotlight.compareAtLKR &&
-                              currentSpotlight.compareAtLKR > currentSpotlight.priceLKR && (
-                                <span className="font-mono text-[10px] text-slate-400 line-through">
-                                  {formatLKR(currentSpotlight.compareAtLKR)}
+                            {currentSpotlight.priceOnRequest ? (
+                              <span className="inline-flex items-center gap-1 rounded bg-amber-400/20 border border-amber-300/40 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-200">
+                                Price on Request
+                              </span>
+                            ) : (
+                              <>
+                                <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-400">
+                                  {formatLKR(currentSpotlight.priceLKR)}
                                 </span>
-                              )}
+                                {currentSpotlight.compareAtLKR &&
+                                  currentSpotlight.compareAtLKR > currentSpotlight.priceLKR && (
+                                    <span className="font-mono text-[10px] text-slate-400 line-through">
+                                      {formatLKR(currentSpotlight.compareAtLKR)}
+                                    </span>
+                                  )}
+                              </>
+                            )}
                           </div>
                         </div>
                       </Link>
@@ -1188,7 +1196,7 @@ export default function HomePage() {
                               {mini.name.split(" ").slice(0, 2).join(" ")}
                             </div>
                             <div className="font-mono text-[9px] sm:text-[10px] font-extrabold text-[#d4181f]">
-                              {formatLKR(mini.priceLKR)}
+                              {mini.priceOnRequest ? "Price on Request" : formatLKR(mini.priceLKR)}
                             </div>
                           </div>
                         </Link>
@@ -1339,13 +1347,21 @@ export default function HomePage() {
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold text-white line-clamp-1">{prod.name}</div>
                         <div className="mt-1 flex items-baseline gap-2">
-                          <span className="font-mono text-sm font-extrabold text-[#f8df9b]">
-                            {formatLKR(prod.priceLKR)}
-                          </span>
-                          {prod.compareAtLKR && prod.compareAtLKR > prod.priceLKR && (
-                            <span className="font-mono text-[11px] text-white/50 line-through">
-                              {formatLKR(prod.compareAtLKR)}
+                          {prod.priceOnRequest ? (
+                            <span className="rounded bg-amber-400/20 border border-amber-300/40 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#f8df9b]">
+                              Price on Request
                             </span>
+                          ) : (
+                            <>
+                              <span className="font-mono text-sm font-extrabold text-[#f8df9b]">
+                                {formatLKR(prod.priceLKR)}
+                              </span>
+                              {prod.compareAtLKR && prod.compareAtLKR > prod.priceLKR && (
+                                <span className="font-mono text-[11px] text-white/50 line-through">
+                                  {formatLKR(prod.compareAtLKR)}
+                                </span>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>

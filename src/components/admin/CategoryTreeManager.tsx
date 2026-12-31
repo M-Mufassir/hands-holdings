@@ -20,6 +20,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Category } from "@/lib/types";
+import { CATEGORY_ICON_OPTIONS, CategoryIcon } from "@/lib/category-icons";
 import {
   CategoryTreeNode,
   buildCategoryTree,
@@ -33,6 +34,7 @@ const EMPTY_CAT_FORM = {
   name: "",
   slug: "",
   parentId: "" as string,
+  iconKey: "cpu",
   shortTag: "",
   description: "",
   image:
@@ -96,6 +98,7 @@ export function CategoryTreeManager() {
       name: cat.name,
       slug: cat.slug,
       parentId: cat.parentId || "",
+      iconKey: cat.iconKey || "cpu",
       shortTag: cat.shortTag || "",
       description: cat.description || "",
       image: cat.image || EMPTY_CAT_FORM.image,
@@ -130,6 +133,7 @@ export function CategoryTreeManager() {
       name: form.name.trim(),
       slug: form.slug.trim() || undefined,
       parentId: form.parentId ? form.parentId : null,
+      iconKey: form.iconKey || "cpu",
       shortTag: form.shortTag.trim() || form.name.trim().split(" ")[0],
       description: form.description.trim() || `${form.name.trim()} catalog at Hands Holding Negombo.`,
       image: form.image.trim() || EMPTY_CAT_FORM.image,
@@ -255,11 +259,9 @@ export function CategoryTreeManager() {
               </span>
             )}
 
-            <img
-              src={node.image}
-              alt={node.name}
-              className="h-9 w-9 rounded-lg border border-slate-200 bg-white object-contain p-1 shrink-0"
-            />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-900 text-[#ff8b92] shrink-0">
+              <CategoryIcon iconKey={node.iconKey} className="h-4 w-4" />
+            </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -479,6 +481,35 @@ export function CategoryTreeManager() {
                 <p className="mt-1 text-[11px] text-slate-500">
                   Supports up to 3 levels: Parent → Child → Sub-Child.
                 </p>
+              </div>
+
+              {/* Category Switch Icon Picker */}
+              <div>
+                <label className="text-xs font-bold text-[#303030] flex items-center justify-between">
+                  <span>Category Icon (Displayed on Live Shop Switchboard)</span>
+                  <span className="font-mono text-[10px] text-[#d4181f]">{form.iconKey}</span>
+                </label>
+                <div className="mt-1.5 grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-36 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
+                  {CATEGORY_ICON_OPTIONS.map((opt) => {
+                    const selected = form.iconKey === opt.key;
+                    const IconComp = opt.component;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => setForm({ ...form, iconKey: opt.key })}
+                        title={opt.label}
+                        className={`flex flex-col items-center justify-center rounded-lg border p-2 transition cursor-pointer ${
+                          selected
+                            ? "border-[#d4181f] bg-[#d4181f] text-white shadow-xs"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
+                        }`}
+                      >
+                        <IconComp className="h-4 w-4" />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

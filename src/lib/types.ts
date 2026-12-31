@@ -12,6 +12,7 @@ export interface Category {
   name: string;
   slug: string;
   parentId?: string | null;
+  iconKey?: string;
   sortOrder?: number;
   description: string;
   shortTag: string;
@@ -29,6 +30,7 @@ export interface Product {
   brand: string;
   priceLKR: number;
   compareAtLKR?: number;
+  priceOnRequest?: boolean;
   stock: number;
   status: ProductStatus;
   availability: ProductAvailability;
@@ -51,6 +53,8 @@ export interface CartItem {
 }
 
 export type OrderStatus =
+  | "quote_requested"
+  | "quote_sent"
   | "pending"
   | "confirmed"
   | "packed"
@@ -59,7 +63,7 @@ export type OrderStatus =
   | "cancelled";
 
 export type PaymentMethod = "COD" | "BANK_TRANSFER" | "CARD";
-export type PaymentStatus = "pending" | "paid" | "slip_uploaded" | "partial";
+export type PaymentStatus = "awaiting_quote" | "pending" | "paid" | "slip_uploaded" | "partial";
 export type DeliveryMethod = "delivery" | "pickup";
 
 export interface OrderItem {
@@ -69,6 +73,7 @@ export interface OrderItem {
   name: string;
   image: string;
   priceLKR: number;
+  priceOnRequest?: boolean;
   quantity: number;
 }
 
@@ -91,6 +96,7 @@ export interface Order {
   paymentMethod: PaymentMethod;
   paymentStatus: PaymentStatus;
   paymentReceiptUrl?: string;
+  isPriceRequest?: boolean;
   orderStatus: OrderStatus;
   items: OrderItem[];
   subtotalLKR: number;
@@ -367,6 +373,7 @@ export interface ProductSettingsConfig {
   defaultSkuPrefix: string;
   defaultStock: number;
   defaultStatus: ProductStatus;
+  defaultPriceOnRequest?: boolean;
   lowStockThreshold: number;
   brandPresets: string[];
 }

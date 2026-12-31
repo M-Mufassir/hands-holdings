@@ -34,6 +34,8 @@ export async function POST(req: NextRequest) {
         brand: String(body.brand || "Hands Holding").trim(),
         priceLKR,
         compareAtLKR,
+        priceOnRequest:
+          body.priceOnRequest !== undefined ? Boolean(body.priceOnRequest) : true,
         stock,
         status: String(body.status || "active"),
         availability: stock === 0 ? "pre_order" : stock <= 5 ? "low_stock" : "in_stock",

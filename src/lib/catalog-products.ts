@@ -2027,6 +2027,7 @@ export const CATALOG_PRODUCTS: Product[] = RAW_CATALOG.map((item, idx) => ({
   brand: item.brand,
   priceLKR: item.priceLKR,
   compareAtLKR: item.compareAtLKR,
+  priceOnRequest: true,
   stock: item.stock,
   status: "active",
   availability: item.stock <= 5 ? "low_stock" : "in_stock",

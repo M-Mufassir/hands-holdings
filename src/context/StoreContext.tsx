@@ -76,6 +76,7 @@ interface CreateOrderInput {
   paymentMethod: "COD" | "BANK_TRANSFER" | "CARD";
   paymentStatus?: PaymentStatus;
   paymentReceiptUrl?: string;
+  isPriceRequest?: boolean;
   items: Order["items"];
   subtotalLKR: number;
   discountLKR: number;
@@ -172,10 +173,29 @@ interface StoreContextValue {
   clearCart: () => void;
   cartCount: number;
   cartSubtotal: number;
+  cartHasPriceOnRequest: boolean;
 
   // Orders, Invoices, Customers & Inquiries
   submitOrder: (input: CreateOrderInput) => Promise<SubmitOrderResult>;
   createOrder: (input: CreateOrderInput) => Order;
+  sendOrderQuote: (
+    orderId: string,
+    payload: {
+      items: {
+        productId?: string;
+        itemCode?: string;
+        sku?: string;
+        name: string;
+        image?: string;
+        quantity: number;
+        unitPriceLKR: number;
+      }[];
+      discountType?: "fixed" | "percent";
+      discountValue?: number;
+      deliveryFeeLKR?: number;
+      notes?: string;
+    }
+  ) => Promise<{ ok: boolean; order?: Order; invoice?: Invoice; error?: string }>;
   updateOrderStatus: (orderId: string, status: OrderStatus) => void;
   updateOrderPaymentStatus: (orderId: string, status: PaymentStatus) => void;
   updateOrderDelivery: (
@@ -225,6 +245,7 @@ interface StoreContextValue {
   // Admin Products & Categories CRUD
   addProduct: (product: Omit<Product, "id" | "createdAt" | "slug"> & { slug?: string }) => void;
   updateProduct: (id: string, patch: Partial<Product>) => void;
+  bulkUpdateProductPricing: (priceOnRequest: boolean, productIds?: string[]) => Promise<boolean>;
   updateOfferProduct: (id: string, patch: Partial<Product>) => Promise<boolean>;
   deleteProduct: (id: string) => void;
   duplicateProduct: (id: string) => void;
@@ -232,6 +253,7 @@ interface StoreContextValue {
     name: string;
     slug?: string;
     parentId?: string | null;
+    iconKey?: string;
     description?: string;
     shortTag?: string;
     image?: string;
@@ -515,6 +537,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // Cart helpers
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
+  const cartHasPriceOnRequest = useMemo(
+    () =>
+      cart.some((item) => {
+        const prod = products.find((p) => p.id === item.productId);
+        return Boolean(prod?.priceOnRequest);
+      }),
+    [cart, products]
+  );
   const cartSubtotal = useMemo(
     () =>
       cart.reduce((sum, item) => {
@@ -1294,6 +1324,89 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast, refreshAdminData]
   );
 
+  const sendOrderQuote = useCallback(
+    async (
+      orderId: string,
+      payload: {
+        items: {
+          productId?: string;
+          itemCode?: string;
+          sku?: string;
+          name: string;
+          image?: string;
+          quantity: number;
+          unitPriceLKR: number;
+        }[];
+        discountType?: "fixed" | "percent";
+        discountValue?: number;
+        deliveryFeeLKR?: number;
+        notes?: string;
+      }
+    ): Promise<{ ok: boolean; order?: Order; invoice?: Invoice; error?: string }> => {
+      try {
+        const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}/send-quote`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Failed to send price quote.", "error");
+          return { ok: false, error: data.error || "Failed to send price quote." };
+        }
+        if (data.order) {
+          setOrders((prev) => prev.map((o) => (o.id === data.order.id ? data.order : o)));
+        }
+        if (data.invoice) {
+          setInvoices((prev) => {
+            const exists = prev.some((inv) => inv.id === data.invoice.id);
+            return exists
+              ? prev.map((inv) => (inv.id === data.invoice.id ? data.invoice : inv))
+              : [data.invoice, ...prev];
+          });
+        }
+        showToast(
+          `Confirmed quote saved for ${data.order?.orderNumber || "order"} — customer slip upload unlocked!`
+        );
+        return { ok: true, order: data.order, invoice: data.invoice };
+      } catch {
+        showToast("Network error saving price quote.", "error");
+        return { ok: false, error: "Network error saving price quote." };
+      }
+    },
+    [showToast]
+  );
+
+  const bulkUpdateProductPricing = useCallback(
+    async (priceOnRequest: boolean, productIds?: string[]): Promise<boolean> => {
+      try {
+        const res = await fetch("/api/admin/products/bulk-pricing", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ priceOnRequest, productIds }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "Failed to update bulk pricing mode.", "error");
+          return false;
+        }
+        if (Array.isArray(data.products)) {
+          setProducts(data.products);
+        }
+        showToast(
+          priceOnRequest
+            ? "Updated products to Price on Request mode!"
+            : "Updated products to Fixed Price mode!"
+        );
+        return true;
+      } catch {
+        showToast("Network error updating product pricing mode.", "error");
+        return false;
+      }
+    },
+    [showToast]
+  );
+
   const updateProductSettings = useCallback(
     async (settings: ProductSettingsConfig): Promise<boolean> => {
       try {
@@ -1990,8 +2103,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     clearCart,
     cartCount,
     cartSubtotal,
+    cartHasPriceOnRequest,
     submitOrder,
     createOrder,
+    sendOrderQuote,
     updateOrderStatus,
     updateOrderPaymentStatus,
     updateOrderDelivery,
@@ -2011,6 +2126,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     unreadInquiriesCount,
     addProduct,
     updateProduct,
+    bulkUpdateProductPricing,
     updateOfferProduct,
     deleteProduct,
     duplicateProduct,

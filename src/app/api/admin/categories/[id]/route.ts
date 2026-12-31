@@ -92,6 +92,10 @@ export async function PATCH(
         name: body.name !== undefined ? String(body.name).trim() || existing.name : existing.name,
         slug: nextSlug,
         parentId: nextParentId,
+        iconKey:
+          body.iconKey !== undefined
+            ? String(body.iconKey).trim() || existing.iconKey || "cpu"
+            : existing.iconKey || "cpu",
         description:
           body.description !== undefined ? String(body.description).trim() : existing.description,
         shortTag:

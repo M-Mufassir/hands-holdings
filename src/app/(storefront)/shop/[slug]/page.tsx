@@ -86,13 +86,14 @@ export default function ProductDetailPage() {
     )
     .slice(0, 4);
 
+  const isPriceOnRequest = Boolean(product.priceOnRequest);
   const offersLive = Boolean(christmasPopup.enabled);
   const rawBadge = product.badge || "";
   const isOfferBadge =
     rawBadge.toLowerCase().includes("offer") || rawBadge.toLowerCase().includes("christmas");
   const visibleBadge = isOfferBadge ? (offersLive && product.christmasDeal ? rawBadge : "") : rawBadge;
-  const discountPct = getDiscountPercent(product.priceLKR, product.compareAtLKR);
-  const subtotal = product.priceLKR * qty;
+  const discountPct = isPriceOnRequest ? 0 : getDiscountPercent(product.priceLKR, product.compareAtLKR);
+  const subtotal = isPriceOnRequest ? 0 : product.priceLKR * qty;
   const deliveryFee = calculateDeliveryFee(
     district,
     deliveryMethod,
@@ -117,6 +118,8 @@ export default function ProductDetailPage() {
       deliveryMethod,
       deliveryDate: deliveryDate || undefined,
       paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
+      isPriceRequest: isPriceOnRequest,
+      paymentStatus: isPriceOnRequest ? "awaiting_quote" : "pending",
       items: [
         {
           productId: product.id,
@@ -124,14 +127,15 @@ export default function ProductDetailPage() {
           sku: product.sku,
           name: product.name,
           image: product.images[0],
-          priceLKR: product.priceLKR,
+          priceLKR: isPriceOnRequest ? 0 : product.priceLKR,
+          priceOnRequest: isPriceOnRequest,
           quantity: qty,
         },
       ],
       subtotalLKR: subtotal,
       discountLKR: 0,
       deliveryFeeLKR: deliveryFee,
-      totalLKR: subtotal + deliveryFee,
+      totalLKR: isPriceOnRequest ? 0 : subtotal + deliveryFee,
     });
     setSubmitting(false);
 
@@ -163,6 +167,8 @@ export default function ProductDetailPage() {
       deliveryMethod,
       deliveryDate: deliveryDate || undefined,
       paymentMethod: codAllowed ? "COD" : "BANK_TRANSFER",
+      isPriceRequest: isPriceOnRequest,
+      paymentStatus: isPriceOnRequest ? "awaiting_quote" : "pending",
       items: [
         {
           productId: product.id,
@@ -170,14 +176,15 @@ export default function ProductDetailPage() {
           sku: product.sku,
           name: product.name,
           image: product.images[0],
-          priceLKR: product.priceLKR,
+          priceLKR: isPriceOnRequest ? 0 : product.priceLKR,
+          priceOnRequest: isPriceOnRequest,
           quantity: qty,
         },
       ],
       subtotalLKR: subtotal,
       discountLKR: 0,
       deliveryFeeLKR: deliveryFee,
-      totalLKR: subtotal + deliveryFee,
+      totalLKR: isPriceOnRequest ? 0 : subtotal + deliveryFee,
     });
     setSubmitting(false);
     if (res.ok && res.order) {
@@ -283,18 +290,33 @@ export default function ProductDetailPage() {
               {product.name}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-                {formatLKR(product.priceLKR)}
-              </span>
-              {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {isPriceOnRequest ? (
+                <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 space-y-0.5">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-950">
+                    <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+                    <span>Price on Request</span>
+                  </div>
+                  <p className="text-[11px] font-medium text-amber-900/90">
+                    Submit a quick quote request — Hands Holding confirms exact pricing &amp; sends
+                    your online slip upload link.
+                  </p>
+                </div>
+              ) : (
                 <>
-                  <span className="font-mono text-lg text-slate-400 line-through">
-                    {formatLKR(product.compareAtLKR)}
+                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
+                    {formatLKR(product.priceLKR)}
                   </span>
-                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                    You save {formatLKR(product.compareAtLKR - product.priceLKR)}
-                  </span>
+                  {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
+                    <>
+                      <span className="font-mono text-lg text-slate-400 line-through">
+                        {formatLKR(product.compareAtLKR)}
+                      </span>
+                      <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                        You save {formatLKR(product.compareAtLKR - product.priceLKR)}
+                      </span>
+                    </>
+                  )}
                 </>
               )}
             </div>
@@ -412,20 +434,30 @@ export default function ProductDetailPage() {
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-900 space-y-2">
                   <div className="font-bold text-sm">
-                    Order Request Logged: <span className="font-mono">{submittedOrder.orderNumber}</span>
+                    {isPriceOnRequest ? "Price Request Logged: " : "Order Request Logged: "}
+                    <span className="font-mono">{submittedOrder.orderNumber}</span>
                   </div>
                   <p>
-                    Your order has been received by our Negombo dispatch team. An invoice (Payment
-                    Pending) has been generated for your records.
+                    {isPriceOnRequest
+                      ? "Your price request is now in our Admin queue. Once we confirm the exact price, open your personal Quote Portal below to upload your payment slip or confirm delivery."
+                      : "Your order has been received by our Negombo dispatch team. An invoice (Payment Pending) has been generated for your records."}
                   </p>
-                  {submittedOrder.invoiceId && (
-                    <a
-                      href={`/api/invoices/${submittedOrder.invoiceId}/pdf?download=1`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white"
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/quote/${submittedOrder.orderNumber}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d1117] hover:bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white transition"
                     >
-                      Download Invoice PDF (Payment Pending)
-                    </a>
-                  )}
+                      {isPriceOnRequest ? "Open Quote & Slip Portal →" : "Track Order & Slip →"}
+                    </Link>
+                    {!isPriceOnRequest && submittedOrder.invoiceId && (
+                      <a
+                        href={`/api/invoices/${submittedOrder.invoiceId}/pdf?download=1`}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white"
+                      >
+                        Download Invoice PDF (Payment Pending)
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
@@ -437,7 +469,9 @@ export default function ProductDetailPage() {
                 className="rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-3"
               >
                 <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
-                  {codAllowed
+                  {isPriceOnRequest
+                    ? "Instant Price Request (Admin Confirms Price → Upload Slip)"
+                    : codAllowed
                     ? "Direct Express Order — COD (Negombo Area)"
                     : "Direct Express Order — Bank Transfer (COD is Negombo Only)"}
                 </div>
@@ -490,7 +524,9 @@ export default function ProductDetailPage() {
                   className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-3 text-xs font-bold text-white transition cursor-pointer"
                 >
                   {submitting
-                    ? "Placing Order..."
+                    ? "Submitting..."
+                    : isPriceOnRequest
+                    ? "Submit Official Price Request (No Payment Required Now)"
                     : `${codAllowed ? "Confirm COD Order" : "Confirm Bank Transfer Order"} • Total ${formatLKR(
                         subtotal + deliveryFee
                       )}`}
@@ -506,7 +542,11 @@ export default function ProductDetailPage() {
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-5 py-3.5 text-sm font-bold text-white transition cursor-pointer"
               >
                 <ShoppingCart className="h-4 w-4" />
-                <span>Add to Cart • {formatLKR(subtotal)}</span>
+                <span>
+                  {isPriceOnRequest
+                    ? `Add to Quote Cart (${qty})`
+                    : `Add to Cart • ${formatLKR(subtotal)}`}
+                </span>
               </button>
               <button
                 type="button"
@@ -514,7 +554,7 @@ export default function ProductDetailPage() {
                 className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#d4181f] bg-red-50/40 hover:bg-[#d4181f] text-[#d4181f] hover:text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
               >
                 <Zap className="h-4 w-4" />
-                <span>Quick Order &amp; Delivery</span>
+                <span>{isPriceOnRequest ? "Instant Price Request" : "Quick Order & Delivery"}</span>
               </button>
             </div>
 

@@ -710,11 +710,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             <div className="mt-2 h-0.5 w-7 rounded-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-white/80 transition-all duration-300 group-hover/col:w-14" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                { label: "Robotics & Electronics", href: "/shop?category=robotics-electronics" },
-                { label: "Arduino & Micro Controllers", href: "/shop?category=arduino-boards" },
-                { label: "LED & Solar Lighting", href: "/shop?category=led-solar-lighting" },
-                { label: "Spot Welders & Soldering Gear", href: "/shop?category=soldering-welding-tools" },
-                { label: "Air Conditioners & Ceiling Fans", href: "/shop?category=air-conditioning-fans" },
+                { label: "Electronics Spares & Robotics", href: "/shop?category=electronics-spares" },
+                { label: "Lighting & Accessories", href: "/shop?category=lighting-accessories" },
+                { label: "Electrical Equipment & Tools", href: "/shop?category=electrical-equipment" },
+                { label: "Air Conditioner Units", href: "/shop?category=air-conditioner-units" },
+                { label: "Laptops, Vehicle & Elevator Parts", href: "/shop?category=laptops-accessories" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -750,6 +750,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             <div className="mt-2 h-0.5 w-7 rounded-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-white/80 transition-all duration-300 group-hover/col:w-14" />
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
+                { label: "Track Quote / Upload Payment Slip", href: "/quote" },
                 { label: "AC Service, Gas Refill & Repair", href: "/services" },
                 { label: "Elevator & Lift Services", href: "/services?mode=elevators" },
                 { label: "Showroom & Product Gallery", href: "/gallery" },
