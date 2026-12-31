@@ -103,6 +103,8 @@ async function main() {
     ["mapCoordsJson", `TEXT NOT NULL DEFAULT '{}'`],
     ["productSettingsJson", `TEXT NOT NULL DEFAULT '{}'`],
     ["homepageDepartmentsJson", `TEXT NOT NULL DEFAULT '[]'`],
+    ["pageCopyJson", `TEXT NOT NULL DEFAULT '{}'`],
+    ["launchConfigJson", `TEXT NOT NULL DEFAULT '{}'`],
   ];
   for (const [colName, colDef] of additiveSiteColumns) {
     if (!existingSettingsColNames.has(colName)) {

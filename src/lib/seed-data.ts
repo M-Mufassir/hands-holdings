@@ -4,6 +4,7 @@ import {
   CustomerReview,
   GalleryItem,
   HomepageDepartmentCard,
+  LaunchConfig,
   MarqueeBrand,
   OfferDeal,
   Order,
@@ -2042,3 +2043,23 @@ export const INITIAL_REVIEWS: CustomerReview[] = [
     createdAt: "2026-11-28T13:05:00Z",
   },
 ];
+
+export const INITIAL_LAUNCH_CONFIG: LaunchConfig = {
+  status: "locked",
+  eventBadge: "NEW YEAR 2027 • OFFICIAL GRAND LAUNCH",
+  invitationHeading: "Hands Holding Official Launch",
+  invitationSubheading:
+    "You are cordially invited to witness the official unveiling of our new digital electronics, robotics & engineering platform.",
+  launchDateISO: "2027-01-01T10:00:00+05:30",
+  launchDateLabel: "January 1, 2027 • New Year Launch",
+  venueLabel: "Negombo, Sri Lanka • handsholding.lk",
+  chiefGuestName: "",
+  chiefGuestTitle: "",
+  chiefGuestDescription: "",
+  welcomeMessage:
+    "Wishing you a prosperous New Year 2027! Hands Holding is now officially open online.",
+  ribbonTheme: "champagne-gold",
+  soundEnabled: true,
+  stageOnlyMode: false,
+  stageKey: "hh-newyear-2027",
+};

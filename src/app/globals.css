@@ -544,3 +544,165 @@
   box-shadow: 0 0 0 4px rgba(217, 26, 26, 0.18) !important;
   background-color: #fffbfb !important;
 }
+
+/* === GRAND LAUNCH CEREMONY (ROYAL WHITE & CHAMPAGNE GOLD ANIMATIONS) === */
+
+@keyframes hhGoldShimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes hhRibbonWave {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 12px 24px rgba(158, 123, 30, 0.28));
+  }
+  50% {
+    filter: brightness(1.08) drop-shadow(0 16px 32px rgba(212, 175, 55, 0.42));
+  }
+}
+
+@keyframes hhScissorHover {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}
+
+@keyframes hhRibbonSeverLeft {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translateX(-28px) translateY(10px) rotate(-7deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-115%) translateY(110px) rotate(-26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hhRibbonSeverRight {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translateX(28px) translateY(10px) rotate(7deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(115%) translateY(110px) rotate(26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hhKnotRelease {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.35) translateY(70px) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hhScissorSnipMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-10px, -2px) scale(1.12);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-14px, 4px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(48px, -34px) scale(0.82);
+    opacity: 0;
+  }
+}
+
+@keyframes hhPlaqueBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hh-gold-shimmer-text {
+  background-image: linear-gradient(
+    110deg,
+    #8f6b14 0%,
+    #d4af37 30%,
+    #fff1b8 50%,
+    #c99c24 70%,
+    #8f6b14 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hhGoldShimmer 5.5s linear infinite;
+}
+
+.hh-gold-foil-sheen {
+  background-image: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 220, 0.55) 48%,
+    rgba(212, 175, 55, 0.35) 52%,
+    transparent 80%
+  );
+  background-size: 240% 100%;
+  animation: hhGoldShimmer 4.5s ease-in-out infinite;
+}
+
+.hh-ribbon-breathe {
+  animation: hhRibbonWave 4.2s ease-in-out infinite;
+}
+
+.hh-scissor-float {
+  animation: hhScissorHover 2.8s ease-in-out infinite;
+}
+
+.hh-ribbon-sever-left {
+  transform-origin: left center;
+  animation: hhRibbonSeverLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hh-ribbon-sever-right {
+  transform-origin: right center;
+  animation: hhRibbonSeverRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hh-knot-release {
+  animation: hhKnotRelease 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hh-scissor-snip-move {
+  animation: hhScissorSnipMove 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hh-plaque-bloom {
+  animation: hhPlaqueBloom 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

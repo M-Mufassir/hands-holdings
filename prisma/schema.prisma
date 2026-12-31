@@ -286,6 +286,7 @@ model SiteSettings {
   productSettingsJson   String   @default("{}")
   homepageDepartmentsJson String @default("[]")
   pageCopyJson          String   @default("{}")
+  launchConfigJson      String   @default("{}")
   updatedAt             DateTime @updatedAt
 }
 

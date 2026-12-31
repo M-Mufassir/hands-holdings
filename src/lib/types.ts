@@ -528,3 +528,34 @@ export interface CustomerReview {
   reviewedBy?: string;
   createdAt: string;
 }
+
+export type LaunchStatus = "locked" | "ceremony_ready" | "live";
+
+export type LaunchRibbonTheme =
+  | "champagne-gold"
+  | "royal-crimson-gold"
+  | "pearl-gold";
+
+export interface LaunchConfig {
+  status: LaunchStatus;
+  eventBadge: string;
+  invitationHeading: string;
+  invitationSubheading: string;
+  launchDateISO: string;
+  launchDateLabel: string;
+  venueLabel: string;
+  chiefGuestName: string;
+  chiefGuestTitle: string;
+  chiefGuestDescription: string;
+  welcomeMessage: string;
+  ribbonTheme: LaunchRibbonTheme;
+  soundEnabled: boolean;
+  stageOnlyMode: boolean;
+  stageKey: string;
+  launchedAt?: string;
+  launchedBy?: string;
+}
+
+export interface PublicLaunchConfig extends Omit<LaunchConfig, "stageKey"> {
+  canCutRibbon: boolean;
+}

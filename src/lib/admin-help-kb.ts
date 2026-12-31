@@ -27,6 +27,55 @@ export interface AdminHelpGuide {
 
 export const ADMIN_HELP_GUIDES: AdminHelpGuide[] = [
   {
+    id: "grand-launch-ceremony",
+    title: "Grand Launch Ceremony, Website Lock, Chief Guest & Ribbon Cutting",
+    category: "Settings & Roles",
+    summary:
+      "Super Admin can lock the entire website behind the White & Gold New Year Launch Ceremony overlay, enter the Chief Guest details, rehearse the ribbon cut & sound effects, and enable live ribbon cutting for launch day.",
+    keywords: [
+      "launch",
+      "ceremony",
+      "ribbon",
+      "cut",
+      "scissors",
+      "lock",
+      "unlock",
+      "coming soon",
+      "chief guest",
+      "new year",
+      "2027",
+      "rehearse",
+      "stage",
+    ],
+    phrases: [
+      "enable ribbon cutting",
+      "unlock website",
+      "lock website",
+      "add chief guest",
+      "grand launch ceremony",
+      "start launch",
+    ],
+    steps: [
+      "Sign in as Super Admin and open Grand Launch from the left sidebar (/admin/launch).",
+      "Enter the Chief Guest Name, Designation, and small description whenever ready, then click Save Launch Ceremony Details (if left blank, the Chief Guest section stays hidden).",
+      "Click Rehearse Ceremony to preview the full ribbon cutting, sound effects, confetti, and website unblur reveal without unlocking the public site.",
+      "Right before the inauguration moment, switch Stage Control to Enable Ribbon Cutting — open screens activate the golden scissors live without refreshing.",
+    ],
+    routes: [
+      {
+        label: "Open Grand Launch Console",
+        href: "/admin/launch",
+        breadcrumb: "Sidebar → Storefront & Pages → Grand Launch",
+      },
+      {
+        label: "Rehearse Launch Ceremony",
+        href: "/?rehearse=1",
+        breadcrumb: "Dry-run ribbon cutting (Super Admin only)",
+      },
+    ],
+    relatedPrompts: ["Preview website while locked", "Add Chief Guest name"],
+  },
+  {
     id: "change-banners",
     title: "Change Homepage Promo Banners, Hero Video & Offer Popup Banner",
     category: "Content & Banners",

@@ -22,10 +22,13 @@ import {
   XCircle,
   Clock,
   X,
+  Lock,
+  Scissors,
+  Play,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
-import { ApprovalRequest } from "@/lib/types";
+import { ApprovalRequest, LaunchConfig } from "@/lib/types";
 import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { formatLKR, formatShortDate } from "@/lib/utils";
 
@@ -49,6 +52,17 @@ export default function AdminOverviewPage() {
 
   const [inspectReq, setInspectReq] = React.useState<ApprovalRequest | null>(null);
   const [inspectBusy, setInspectBusy] = React.useState(false);
+  const [launchStatus, setLaunchStatus] = React.useState<LaunchConfig | null>(null);
+
+  React.useEffect(() => {
+    if (!isSuperAdmin) return;
+    fetch("/api/admin/launch", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { launch?: LaunchConfig } | null) => {
+        if (data?.launch) setLaunchStatus(data.launch);
+      })
+      .catch(() => {});
+  }, [isSuperAdmin]);
 
   const recentApprovals = useMemo(() => {
     const pendingFirst = [
@@ -191,6 +205,57 @@ export default function AdminOverviewPage() {
           </div>
         </div>
       </div>
+
+      {/* Super Admin Grand Launch Ceremony Status Banner (Visible when Site is Locked or Ceremony Ready) */}
+      {isSuperAdmin && launchStatus && launchStatus.status !== "live" && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-[#d4af37] bg-gradient-to-r from-[#fffdf7] via-[#fdf3d7] to-[#fffdf7] p-4 shadow-sm">
+          <div className="flex items-start sm:items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141416] text-[#f5df98] border border-[#d4af37]">
+              {launchStatus.status === "ceremony_ready" ? (
+                <Scissors className="h-5 w-5" />
+              ) : (
+                <Lock className="h-5 w-5" />
+              )}
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-sm font-extrabold text-[#141416]">
+                  {launchStatus.status === "ceremony_ready"
+                    ? "Grand Launch Ribbon Cutting Is ACTIVE"
+                    : "Public Website Is Currently LOCKED (Launching Soon)"}
+                </span>
+                <span className="rounded-full bg-[#141416] px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase text-[#faebb3]">
+                  New Year 2027
+                </span>
+              </div>
+              <p className="text-xs text-[#52545a] mt-0.5">
+                {launchStatus.chiefGuestName
+                  ? `Chief Guest: ${launchStatus.chiefGuestName}`
+                  : "Chief Guest not set yet — enter name & description anytime in Grand Launch Console."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href="/?rehearse=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#141416] bg-white hover:bg-[#141416] hover:text-[#faebb3] px-3 py-2 text-xs font-extrabold text-[#141416] transition"
+            >
+              <Play className="h-3.5 w-3.5" />
+              <span>Rehearse</span>
+            </a>
+            <Link
+              href="/admin/launch"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#141416] hover:bg-[#d4af37] hover:text-[#141416] px-3.5 py-2 text-xs font-extrabold text-[#faebb3] shadow-sm transition"
+            >
+              <Crown className="h-3.5 w-3.5" />
+              <span>Open Launch Console</span>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Brand Neutral & Crimson Priority Action Strip */}
       <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#BFBFBF]/80 bg-white p-3.5 shadow-sm">

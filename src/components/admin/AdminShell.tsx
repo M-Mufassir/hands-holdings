@@ -339,6 +339,35 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
+            {isSuperAdmin && (
+              <Link
+                href="/admin/launch"
+                onClick={() => setSidebarOpen(false)}
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-[12.5px] font-semibold transition-all ${
+                  pathname.startsWith("/admin/launch")
+                    ? "bg-gradient-to-r from-[#d4af37] to-[#9e7b1e] text-[#141416] shadow-md shadow-black/50"
+                    : "text-[#faebb3] bg-[#d4af37]/10 border border-[#d4af37]/30 hover:bg-[#d4af37]/20 hover:text-white"
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Crown
+                    className={`h-4 w-4 shrink-0 ${
+                      pathname.startsWith("/admin/launch") ? "text-[#141416]" : "text-[#f5df98]"
+                    }`}
+                  />
+                  <span className="truncate font-bold">Grand Launch</span>
+                </span>
+                <span
+                  className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase shrink-0 ${
+                    pathname.startsWith("/admin/launch")
+                      ? "bg-[#141416] text-[#faebb3]"
+                      : "bg-[#d4af37]/25 text-[#faebb3]"
+                  }`}
+                >
+                  2027
+                </span>
+              </Link>
+            )}
             <Link
               href="/"
               target="_blank"
