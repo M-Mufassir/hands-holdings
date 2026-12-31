@@ -4,7 +4,7 @@ import React from "react";
 import { useStore } from "@/context/StoreContext";
 
 interface HandsHoldingLogoProps {
-  variant?: "light" | "dark" | "compact";
+  variant?: "light" | "dark" | "compact" | "compact-dark";
   className?: string;
   showTagline?: boolean;
 }
@@ -25,7 +25,7 @@ export function HandsHoldingLogo({
           src={siteContent.logoUrl}
           alt={siteContent.storeName || "Hands Holding"}
           className={
-            variant === "compact"
+            variant === "compact" || variant === "compact-dark"
               ? "h-8 w-8 object-contain rounded"
               : "h-10 sm:h-11 w-auto max-w-[190px] object-contain"
           }
@@ -35,13 +35,17 @@ export function HandsHoldingLogo({
   }
 
   // Official extracted Hands Holding brand artwork (from Hands-Holding-Logo-All-Versions-PDF.pdf)
-  if (variant === "compact") {
+  if (variant === "compact" || variant === "compact-dark") {
     return (
       <div className={`inline-flex items-center select-none ${className}`}>
         <img
-          src="/images/brand/hands-holding-icon.webp"
+          src={
+            variant === "compact-dark"
+              ? "/images/brand/hands-holding-icon-dark.webp"
+              : "/images/brand/hands-holding-icon.webp"
+          }
           alt="Hands Holding"
-          className="h-9 w-9 object-contain shrink-0"
+          className="h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0"
         />
       </div>
     );

@@ -1553,8 +1553,8 @@ export default function HomePage() {
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#462022]/75 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]">
-                <Wind className="h-3.5 w-3.5 text-sky-400" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/45 bg-sky-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
+                <Wind className="h-3.5 w-3.5 text-sky-300" />
                 <span>Negombo Certified Technical Services</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
@@ -1603,9 +1603,9 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#212224] hover:bg-[#462022] px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" />
+                  <MessageCircle className="h-4 w-4" />
                   <span>Hotline WA: 072 204 2204</span>
                 </a>
               </div>

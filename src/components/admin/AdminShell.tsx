@@ -212,52 +212,49 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         className="flex-1 min-h-0"
         scrollClassName="p-3 space-y-5"
       >
-        {/* Brand Identity + Role Status Card */}
-        <div className="rounded-xl bg-gradient-to-br from-[#212224] via-[#2B1B1D] to-[#462022] px-3 py-2.5 shadow-lg border border-white/12 space-y-2.5">
-          <div className="flex items-center justify-between gap-1.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <HandsHoldingLogo variant="compact" />
-              <div className="min-w-0">
-                <div className="text-xs font-extrabold text-white truncate">
-                  {siteContent.storeName}
-                </div>
-                <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 truncate">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                  <span className="truncate">
-                    {systemStatus
-                      ? `${systemStatus.database} • ${systemStatus.storage.split(" ")[0]}`
-                      : "Cloud Connected"}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <Link
-              href="/"
-              target="_blank"
-              title="Open Live Storefront"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+        {/* Compact Role & Live Cloud Status Card (No Duplicate Logo!) */}
+        <div className="rounded-xl bg-gradient-to-br from-[#212224] via-[#27191B] to-[#3B1B1D] p-3 shadow-lg border border-white/10 space-y-2.5">
           <div
             className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${
               isSuperAdmin
-                ? "bg-gradient-to-r from-[#8F1D1E]/75 to-[#462022]/85 text-white border border-[#D91A1A]/55"
-                : "bg-[#212224]/90 text-[#E5E5E6] border border-[#7F7F7F]/45"
+                ? "bg-gradient-to-r from-[#8F1D1E]/85 to-[#462022] text-white border border-[#D91A1A]/55"
+                : "bg-[#212224] text-[#E5E5E6] border border-[#7F7F7F]/45"
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
               {isSuperAdmin ? (
-                <Crown className="h-3 w-3 text-amber-400" />
+                <Crown className="h-3 w-3 text-amber-400 shrink-0" />
               ) : (
-                <Shield className="h-3 w-3 text-[#BFBFBF]" />
+                <Shield className="h-3 w-3 text-sky-400 shrink-0" />
               )}
               <span>{isSuperAdmin ? "Super Admin" : "Admin Role"}</span>
             </span>
-            <span className="font-mono text-[9px] opacity-85">
-              {isSuperAdmin ? "Full Control" : "Approval Flow"}
+            <span className="font-mono text-[9px] text-[#FFD1D1]">
+              {isSuperAdmin ? "Full" : "Appr."}
             </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-1.5 text-[10px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-black/35 border border-white/10 px-2 py-1 text-emerald-400 truncate">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              <span className="truncate">
+                {systemStatus?.database ? systemStatus.database.split(" ")[0] : "Turso"}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-md bg-black/35 border border-white/10 px-2 py-1 text-sky-300 truncate">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0" />
+              <span className="truncate">
+                {systemStatus?.storage ? systemStatus.storage.split(" ")[0] : "Cloud"}
+              </span>
+            </span>
+            <Link
+              href="/"
+              target="_blank"
+              title="Open Live Storefront"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 hover:bg-[#D91A1A] text-slate-200 hover:text-white transition"
+            >
+              <ExternalLink className="h-3 w-3" />
+            </Link>
           </div>
         </div>
 
@@ -415,9 +412,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <TouchKeypadProvider>
       <div className="min-h-screen flex flex-col bg-admin-studio text-[#111827]">
-        {/* Top Executive Command Bar (Strict Brand Black -> Carbon -> Garnet Gradient) */}
-        <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2.5 sm:gap-3 bg-gradient-to-r from-[#000000] via-[#212224] to-[#462022] px-3 sm:px-5 text-white border-b border-white/12 shadow-lg">
-          <div className="flex items-center gap-2.5">
+        {/* Top Executive Command Bar (Real Hands Holding Dark Emblem + Clean Balanced Actions) */}
+        <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-2.5 sm:gap-4 bg-gradient-to-r from-[#0A0A0B] via-[#1B1C1E] to-[#3B181A] px-3 sm:px-5 text-white border-b border-white/12 shadow-lg">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setSidebarOpen((o) => !o)}
@@ -426,14 +423,23 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             >
               {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
-            <Link href="/admin" className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#d4181f] to-[#991b1b] font-display text-xs font-extrabold text-white shadow-md ring-1 ring-white/20">
-                HH
-              </span>
-              <span className="font-display text-sm font-extrabold tracking-tight hidden sm:inline">
-                Hands Holding{" "}
-                <span className="text-rose-300/90 font-semibold text-xs">Studio</span>
-              </span>
+            <Link href="/admin" className="group flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#262626] to-[#0D0D0E] border border-white/15 group-hover:border-[#D91A1A]/75 p-1 shadow-md transition">
+                <HandsHoldingLogo variant="compact-dark" className="scale-90" />
+              </div>
+              <div className="hidden sm:flex flex-col leading-none">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-display text-sm font-extrabold tracking-tight text-white">
+                    {siteContent.storeName || "Hands Holding"}
+                  </span>
+                  <span className="rounded bg-[#D91A1A]/25 border border-[#D91A1A]/50 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#ff9c9c]">
+                    Studio
+                  </span>
+                </div>
+                <span className="mt-0.5 text-[9.5px] font-medium text-[#BFBFBF]">
+                  {siteContent.tagline || "Your Safety, Our Priority"}
+                </span>
+              </div>
             </Link>
           </div>
 

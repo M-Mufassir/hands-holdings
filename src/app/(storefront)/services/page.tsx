@@ -316,8 +316,12 @@ function ServicesContent() {
 
   return (
     <div>
-      {/* === 1. MODERN DARK SERVICE HERO WITH INTERACTIVE AC <-> ELEVATOR TOGGLE === */}
-      <section className="relative bg-techno-dark text-white overflow-hidden border-b border-white/10">
+      {/* === 1. MODERN DARK SERVICE HERO WITH INTERACTIVE COOL-BLUE AC <-> CRIMSON ELEVATOR TOGGLE === */}
+      <section
+        className={`relative text-white overflow-hidden border-b border-white/10 transition-colors duration-500 ${
+          serviceMode === "ac" ? "bg-[#061321]" : "bg-techno-dark"
+        }`}
+      >
         <div className="absolute inset-0">
           <img
             src={
@@ -330,10 +334,28 @@ function ServicesContent() {
                 ? "Hands Holding Negombo AC Servicing & Repair"
                 : "Hands Holding Elevator & Lift Engineering"
             }
-            className="h-full w-full object-cover opacity-28 transition-all duration-500"
+            className="h-full w-full object-cover opacity-30 transition-all duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090d14] via-[#090d14]/90 to-[#090d14]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090d14] via-transparent to-transparent" />
+          <div
+            className={`absolute inset-0 transition-all duration-500 ${
+              serviceMode === "ac"
+                ? "bg-gradient-to-r from-[#051322] via-[#091e34]/90 to-[#0a1624]/65"
+                : "bg-gradient-to-r from-[#0D0D0E] via-[#212224]/88 to-[#462022]/65"
+            }`}
+          />
+          <div
+            className={`absolute inset-0 ${
+              serviceMode === "ac"
+                ? "bg-gradient-to-t from-[#061321] via-transparent to-sky-500/10"
+                : "bg-gradient-to-t from-[#0D0D0E] via-transparent to-transparent"
+            }`}
+          />
+          {serviceMode === "ac" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-sky-500/20 blur-[110px]"
+            />
+          )}
         </div>
 
         <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
@@ -363,8 +385,8 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("ac")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                   serviceMode === "ac"
-                    ? "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] text-white shadow-lg"
-                    : "text-[#BFBFBF] hover:text-white"
+                    ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-[#041524] shadow-lg shadow-sky-950/50"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 <Wind className="h-4 w-4 shrink-0" />
@@ -378,7 +400,7 @@ function ServicesContent() {
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                   serviceMode === "elevators"
                     ? "bg-gradient-to-r from-[#D91A1A] to-[#8F1D1E] text-white shadow-lg"
-                    : "text-[#BFBFBF] hover:text-white"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 <Building2 className="h-4 w-4 shrink-0" />
@@ -392,8 +414,10 @@ function ServicesContent() {
               {serviceMode === "ac" ? (
                 <>
                   <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-                    {siteContent.pageCopy?.servicesTitle ||
-                      "Certified Air Conditioning Service, Gas & Repair"}
+                    <span className="bg-gradient-to-r from-white via-sky-200 to-cyan-300 bg-clip-text text-transparent">
+                      {siteContent.pageCopy?.servicesTitle ||
+                        "Certified Air Conditioning Service, Gas & Repair"}
+                    </span>
                   </h1>
                   <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
                     {siteContent.pageCopy?.servicesAcIntro ||
@@ -419,7 +443,11 @@ function ServicesContent() {
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <a
                   href="#quote"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition"
+                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition ${
+                    serviceMode === "ac"
+                      ? "bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 shadow-sky-950/50"
+                      : "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110"
+                  }`}
                 >
                   <span>
                     {serviceMode === "ac" ? "Book AC Technician Visit" : "Request Lift Quotation"}
@@ -461,12 +489,20 @@ function ServicesContent() {
               ).map((stat) => (
                 <div
                   key={stat.lbl}
-                  className="techno-card-dark rounded-2xl p-3.5 sm:p-4 backdrop-blur-md"
+                  className={`rounded-2xl p-3.5 sm:p-4 backdrop-blur-md border transition ${
+                    serviceMode === "ac"
+                      ? "bg-[#0a1d32]/85 border-sky-400/25 hover:border-sky-300/60"
+                      : "techno-card-dark"
+                  }`}
                 >
-                  <div className="font-display text-base sm:text-lg font-extrabold text-white">
+                  <div
+                    className={`font-display text-base sm:text-lg font-extrabold ${
+                      serviceMode === "ac" ? "text-sky-200" : "text-white"
+                    }`}
+                  >
                     {stat.val}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-slate-400">{stat.lbl}</div>
+                  <div className="mt-0.5 text-[11px] font-medium text-slate-300">{stat.lbl}</div>
                 </div>
               ))}
             </div>

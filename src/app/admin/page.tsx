@@ -26,6 +26,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ApprovalRequest } from "@/lib/types";
+import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { formatLKR, formatShortDate } from "@/lib/utils";
 
 export default function AdminOverviewPage() {
@@ -110,17 +111,19 @@ export default function AdminOverviewPage() {
     };
   }, [orders, products, inquiries]);
 
+  // Aggregate all descendant child & sub-child SKUs under each Main Department!
   const categoryBreakdown = useMemo(() => {
     const topCats = categories.filter((c) => !c.parentId);
     const source = topCats.length > 0 ? topCats : categories;
     return source.slice(0, 7).map((cat, idx) => {
-      const catProds = products.filter((p) => p.categorySlug === cat.slug);
+      const slugSet = getDescendantCategorySlugs(categories, cat.slug);
+      const catProds = products.filter((p) => slugSet.has(p.categorySlug));
       const invValue = catProds.reduce((s, p) => s + p.priceLKR * Math.min(p.stock, 5), 0);
       const gradients = [
         "from-[#D91A1A] to-[#B41C1C]",
         "from-[#B41C1C] to-[#8F1D1E]",
         "from-[#8F1D1E] to-[#6B1F20]",
-        "from-[#6B1F20] to-[#462022]",
+        "from-[#0284C7] to-[#0EA5E9]",
         "from-[#462022] to-[#212224]",
         "from-[#262626] to-[#7F7F7F]",
         "from-[#D91A1A] to-[#462022]",
@@ -136,6 +139,7 @@ export default function AdminOverviewPage() {
   }, [categories, products]);
 
   const maxCatVal = Math.max(...categoryBreakdown.map((c) => c.invValue), 1);
+  const maxCatCount = Math.max(...categoryBreakdown.map((c) => c.count), 1);
 
   return (
     <div className="space-y-6">
@@ -242,13 +246,13 @@ export default function AdminOverviewPage() {
         )}
       </div>
 
-      {/* 4 Brand Crimson-Carbon Graded KPI Stat Cards */}
+      {/* 4 Brand Core + Functional Accent KPI Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F5F5F6] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D91A1A] to-[#B41C1C]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-emerald-50/45 p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 to-emerald-400" />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Total Store Revenue</span>
-            <span className="inline-flex items-center gap-0.5 rounded-lg bg-[#F2F2F3] border border-[#BFBFBF]/70 px-2 py-0.5 font-mono text-[11px] font-extrabold text-emerald-700">
+            <span className="inline-flex items-center gap-0.5 rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono text-[11px] font-extrabold text-emerald-700">
               <TrendingUp className="h-3 w-3" /> Live
             </span>
           </div>
@@ -260,11 +264,11 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F5F5F6] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#B41C1C] to-[#8F1D1E]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#FFF5F5] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D91A1A] to-[#B41C1C]" />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Total Orders &amp; Quotes</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-[#D91A1A]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 border border-red-200 text-[#D91A1A]">
               <ShoppingBag className="h-4 w-4" />
             </span>
           </div>
@@ -284,11 +288,11 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F5F5F6] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8F1D1E] to-[#6B1F20]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F4F4F5] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#462022] to-[#212224]" />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Active Catalog SKUs</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-[#212224]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#212224] text-white">
               <Package className="h-4 w-4" />
             </span>
           </div>
@@ -301,11 +305,11 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F5F5F6] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#462022] to-[#212224]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-sky-50/55 p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-600 to-cyan-500" />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>AC &amp; Lift Service Leads</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-[#6B1F20]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-sky-700">
               <Wrench className="h-4 w-4" />
             </span>
           </div>
@@ -314,7 +318,7 @@ export default function AdminOverviewPage() {
               {inquiries.length}
             </span>
             {unreadInquiriesCount > 0 && (
-              <span className="rounded-full bg-[#D91A1A] px-2 py-0.5 text-[10px] font-extrabold text-white">
+              <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
                 {unreadInquiriesCount} New
               </span>
             )}
@@ -348,13 +352,22 @@ export default function AdminOverviewPage() {
 
           <div className="space-y-3.5">
             {categoryBreakdown.map((c) => {
-              const pct = Math.max(10, Math.round((c.invValue / maxCatVal) * 100));
+              const pct =
+                c.count === 0
+                  ? 4
+                  : Math.max(
+                      12,
+                      c.invValue > 0
+                        ? Math.round((c.invValue / maxCatVal) * 100)
+                        : Math.round((c.count / maxCatCount) * 100)
+                    );
               return (
                 <div key={c.fullName} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[#212224]">{c.fullName}</span>
                     <span className="font-mono text-[#7F7F7F]">
-                      {c.count} direct SKUs • {formatLKR(c.invValue)}
+                      <strong className="text-[#212224]">{c.count}</strong> SKUs
+                      {c.invValue > 0 ? ` • ${formatLKR(c.invValue)}` : ""}
                     </span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECECED] border border-[#BFBFBF]/50">
