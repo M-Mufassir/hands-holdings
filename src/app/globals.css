@@ -843,3 +843,62 @@
   );
   animation: hhGlassSpecular 5.4s ease-in-out infinite;
 }
+
+@keyframes hhOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hhAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(22px, -18px, 0) scale(1.08);
+  }
+}
+
+.hh-orbit-ring-slow {
+  animation: hhOrbitSpin 16s linear infinite;
+}
+
+.hh-orbit-ring-reverse {
+  animation: hhOrbitSpin 22s linear infinite reverse;
+}
+
+.hh-aurora-drift {
+  animation: hhAuroraDrift 9s ease-in-out infinite;
+}
+
+/* Vibrant Dual-Zone Executive Liquid Glass Card */
+.hh-launch-glass-shell {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 248, 242, 0.76) 55%,
+    rgba(253, 238, 234, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+  border: 1.5px solid rgba(212, 175, 55, 0.82);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    0 32px 90px -18px rgba(13, 13, 14, 0.42),
+    0 16px 40px -14px rgba(217, 26, 26, 0.28),
+    0 0 0 1px rgba(180, 28, 28, 0.18);
+}
+
+/* Rich Dark Crimson-Obsidian-Gold Royal Crest Dome inside Card Top */
+.hh-royal-crest-dome {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.28) 0%, transparent 56%),
+    radial-gradient(circle at 12% 85%, rgba(217, 26, 26, 0.42) 0%, transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(180, 28, 28, 0.34) 0%, transparent 50%),
+    linear-gradient(155deg, rgba(13, 13, 14, 0.94) 0%, rgba(58, 16, 22, 0.91) 48%, rgba(26, 18, 10, 0.95) 100%);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
