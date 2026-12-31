@@ -16,6 +16,64 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Legacy WordPress /products/* vertical transport & engineering pages -> Elevator Services tab
+      {
+        source: "/products/elevator",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      {
+        source: "/products/escalator",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      {
+        source: "/products/travelator",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      {
+        source: "/products/dumbwaiter",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      {
+        source: "/products/hydraulic-platform",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      {
+        source: "/products/car-parking-systems",
+        destination: "/services?mode=elevators#solutions",
+        permanent: true,
+      },
+      // Legacy WordPress /products/air-conditioners -> AC & Cooling catalog
+      {
+        source: "/products/air-conditioners",
+        destination: "/shop?category=air-conditioning-fans",
+        permanent: true,
+      },
+      // Legacy WordPress /products & spare parts -> Online Electronics Shop
+      {
+        source: "/products",
+        destination: "/shop",
+        permanent: true,
+      },
+      {
+        source: "/products/:slug*",
+        destination: "/shop",
+        permanent: true,
+      },
+      // Legacy WordPress default "Hello world!" post -> Homepage (so zero 404 clicks until de-indexed)
+      {
+        source: "/hello-world",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
