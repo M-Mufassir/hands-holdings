@@ -51,21 +51,21 @@ const RIBBON_THEMES: Array<{
 }> = [
   {
     id: "champagne-gold",
-    name: "Champagne Gold & White",
-    desc: "Royal metallic gold satin with ivory selvedge & crimson seal",
-    swatch: "linear-gradient(90deg, #9f791d, #f8e59d, #d4af37, #8c6814)",
+    name: "Champagne Gold & Crimson Trim",
+    desc: "Metallic gold satin framed with Hands Holding crimson edges & ivory stitching",
+    swatch: "linear-gradient(180deg, #b41c1c 0%, #d4af37 22%, #fae8a5 50%, #d4af37 78%, #6b1f20 100%)",
   },
   {
     id: "royal-crimson-gold",
-    name: "Royal Crimson & Gold",
-    desc: "Hands Holding signature crimson silk framed in brushed gold",
-    swatch: "linear-gradient(90deg, #7f1217, #e1262c, #d4af37, #8f1d1e)",
+    name: "Royal Crimson & Brushed Gold",
+    desc: "Signature Hands Holding crimson silk bordered in gleaming champagne gold",
+    swatch: "linear-gradient(180deg, #f5df98 0%, #d91a1a 22%, #8f1d1e 55%, #b41c1c 80%, #d4af37 100%)",
   },
   {
     id: "pearl-gold",
-    name: "Pearl Ivory & Gold",
-    desc: "Pure luminous pearl silk ribbon with gold filigree trim",
-    swatch: "linear-gradient(90deg, #d8c79b, #ffffff, #f7eed6, #d4af37)",
+    name: "Pearl Glass White, Gold & Crimson",
+    desc: "Luminous pearl-ivory silk ribbon edged in brushed gold & crimson trim",
+    swatch: "linear-gradient(180deg, #8f1d1e 0%, #d4af37 16%, #ffffff 50%, #d4af37 84%, #462022 100%)",
   },
 ];
 
