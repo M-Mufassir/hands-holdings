@@ -164,25 +164,25 @@ export function AdminHelpAssistant({
         role="dialog"
         aria-label="Admin Help & Route Support Assistant"
         onClick={(e) => e.stopPropagation()}
-        className="animate-slide-right flex h-full w-full max-w-md sm:max-w-[460px] flex-col bg-[#F2F2F3] text-[#212224] shadow-2xl border-l border-[#BFBFBF]"
+        className="animate-slide-right flex h-full w-full max-w-md sm:max-w-[460px] flex-col bg-[#F2F2F3] text-ink shadow-2xl border-l border-[#BFBFBF]"
       >
         {/* Top Brand Crimson-Carbon Gradient Header */}
-        <div className="bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#6B1F20] px-4 py-3.5 text-white shrink-0 border-b border-white/15">
+        <div className="bg-ink px-4 py-3.5 text-white shrink-0 border-b border-white/15">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D91A1A] to-[#8F1D1E] shadow-lg ring-1 ring-white/25">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink shadow-lg ring-1 ring-white/25">
                 <Sparkles className="h-4.5 w-4.5 text-white" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h2 className="font-display text-sm font-extrabold tracking-tight truncate">
+                  <h2 className="font-display text-sm font-bold tracking-tight truncate">
                     Hands Holding Admin Guide
                   </h2>
-                  <span className="rounded-full bg-emerald-400/20 border border-emerald-400/40 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-300">
+                  <span className="rounded-full bg-emerald-400/20 border border-emerald-400/40 px-1.5 py-0.5 text-xs font-bold uppercase text-emerald-300">
                     Instant
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-300 truncate">
+                <p className="text-xs text-slate-300 truncate">
                   Ask how to do anything · Direct route launcher
                 </p>
               </div>
@@ -201,7 +201,7 @@ export function AdminHelpAssistant({
                 type="button"
                 onClick={onClose}
                 aria-label="Close Admin Guide"
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-[#d4181f] text-white transition cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-brand text-white transition cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -214,9 +214,9 @@ export function AdminHelpAssistant({
               <button
                 type="button"
                 onClick={() => setViewMode("chat")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                   viewMode === "chat"
-                    ? "bg-white text-[#0d1324] shadow-xs"
+                    ? "bg-white text-ink shadow-xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -226,9 +226,9 @@ export function AdminHelpAssistant({
               <button
                 type="button"
                 onClick={() => setViewMode("directory")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                   viewMode === "directory"
-                    ? "bg-white text-[#0d1324] shadow-xs"
+                    ? "bg-white text-ink shadow-xs"
                     : "text-slate-300 hover:text-white"
                 }`}
               >
@@ -238,7 +238,7 @@ export function AdminHelpAssistant({
             </div>
 
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                 isSuperAdmin
                   ? "bg-amber-400/20 border border-amber-300/45 text-amber-200"
                   : "bg-sky-400/20 border border-sky-300/45 text-sky-200"
@@ -252,13 +252,13 @@ export function AdminHelpAssistant({
 
         {/* Live Context Alert Strip */}
         {(pendingApprovalsCount > 0 || unreadOrdersCount > 0) && (
-          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#BFBFBF]/70 bg-[#FFFFFF] px-4 py-2 text-[11px] shrink-0">
-            <span className="font-extrabold text-[#212224]">Live:</span>
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#BFBFBF]/70 bg-[#FFFFFF] px-4 py-2 text-xs shrink-0">
+            <span className="font-bold text-ink">Live:</span>
             {unreadOrdersCount > 0 && (
               <button
                 type="button"
                 onClick={() => handleNavigateRoute("/admin/orders")}
-                className="inline-flex items-center gap-1 rounded-full bg-[#D91A1A]/10 hover:bg-[#D91A1A]/20 border border-[#D91A1A]/35 px-2.5 py-0.5 font-bold text-[#B41C1C] transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-brand/10 hover:bg-brand/20 border border-brand/35 px-2.5 py-0.5 font-bold text-brand-dark transition cursor-pointer"
               >
                 <span>{unreadOrdersCount} new order(s)</span>
                 <ArrowRight className="h-3 w-3" />
@@ -268,7 +268,7 @@ export function AdminHelpAssistant({
               <button
                 type="button"
                 onClick={() => handleNavigateRoute("/admin/approvals")}
-                className="inline-flex items-center gap-1 rounded-full bg-[#212224]/10 hover:bg-[#212224]/20 border border-[#7F7F7F]/40 px-2.5 py-0.5 font-bold text-[#212224] transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-ink/10 hover:bg-ink/20 border border-[#7F7F7F]/40 px-2.5 py-0.5 font-bold text-ink transition cursor-pointer"
               >
                 <span>{pendingApprovalsCount} approval(s)</span>
                 <ArrowRight className="h-3 w-3" />
@@ -288,18 +288,18 @@ export function AdminHelpAssistant({
                 key={g.id}
                 type="button"
                 onClick={() => askQuestion(g.title)}
-                className="w-full text-left rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-[#D91A1A] hover:shadow-md p-3.5 transition cursor-pointer group"
+                className="w-full text-left rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-brand hover:shadow-md p-3.5 transition cursor-pointer group"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-[#F2F2F3] border border-[#BFBFBF]/60 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#6B1F20]">
+                  <span className="rounded-md bg-[#F2F2F3] border border-[#BFBFBF]/60 px-2 py-0.5 text-xs font-bold text-[#6B1F20]">
                     {g.category}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#7F7F7F] group-hover:text-[#D91A1A] group-hover:translate-x-0.5 transition" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#7F7F7F] group-hover:text-brand group-hover:translate-x-0.5 transition" />
                 </div>
-                <div className="mt-1.5 font-display text-xs font-extrabold text-[#212224] group-hover:text-[#D91A1A] transition">
+                <div className="mt-1.5 font-display text-xs font-bold text-ink group-hover:text-brand transition">
                   {g.title}
                 </div>
-                <p className="mt-1 text-[11px] text-[#7F7F7F] line-clamp-2">{g.summary}</p>
+                <p className="mt-1 text-xs text-[#7F7F7F] line-clamp-2">{g.summary}</p>
               </button>
             ))}
           </div>
@@ -315,8 +315,8 @@ export function AdminHelpAssistant({
                 <div
                   className={`max-w-[94%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-xs ${
                     msg.sender === "user"
-                      ? "bg-gradient-to-r from-[#212224] to-[#462022] text-white rounded-br-sm font-medium"
-                      : "bg-white border border-[#BFBFBF]/75 text-[#212224] rounded-bl-sm"
+                      ? "bg-ink text-white rounded-br-sm font-medium"
+                      : "bg-white border border-[#BFBFBF]/75 text-ink rounded-bl-sm"
                   }`}
                 >
                   <p>{msg.text}</p>
@@ -331,16 +331,16 @@ export function AdminHelpAssistant({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <span className="inline-block rounded bg-[#462022] px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+                              <span className="inline-block rounded bg-cobalt-dark px-1.5 py-0.5 text-xs font-bold text-white">
                                 {guide.category}
                               </span>
-                              <h3 className="mt-1 font-display text-xs font-extrabold text-[#212224]">
+                              <h3 className="mt-1 font-display text-xs font-bold text-ink">
                                 {guide.title}
                               </h3>
                             </div>
                           </div>
 
-                          <ol className="space-y-1.5 pl-4 list-decimal text-[11.5px] text-[#262626]">
+                          <ol className="space-y-1.5 pl-4 list-decimal text-xs text-ink">
                             {guide.steps.map((step, i) => (
                               <li key={i} className="leading-snug">
                                 {step}
@@ -351,16 +351,16 @@ export function AdminHelpAssistant({
                           {/* Role-Aware Approval Note */}
                           {guide.requiresSuperAdminApproval && (
                             <div
-                              className={`flex items-start gap-1.5 rounded-lg px-2.5 py-1.5 text-[10.5px] font-semibold ${
+                              className={`flex items-start gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
                                 isSuperAdmin
-                                  ? "bg-[#F2F2F3] border border-[#BFBFBF] text-[#212224]"
-                                  : "bg-[#FFF5F5] border border-[#D91A1A]/35 text-[#6B1F20]"
+                                  ? "bg-[#F2F2F3] border border-[#BFBFBF] text-ink"
+                                  : "bg-[#FFF5F5] border border-brand/35 text-[#6B1F20]"
                               }`}
                             >
                               {isSuperAdmin ? (
                                 <Crown className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5" />
                               ) : (
-                                <ShieldAlert className="h-3.5 w-3.5 text-[#D91A1A] shrink-0 mt-0.5" />
+                                <ShieldAlert className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" />
                               )}
                               <span>
                                 {isSuperAdmin
@@ -377,18 +377,18 @@ export function AdminHelpAssistant({
                                 key={`${guide.id}-${route.href}-${route.label}`}
                                 type="button"
                                 onClick={() => handleNavigateRoute(route.href, route.action)}
-                                className="group flex w-full items-center justify-between gap-2 rounded-xl border border-[#BFBFBF]/80 bg-white hover:border-[#D91A1A] hover:bg-[#FFF8F8] px-3 py-2 text-left shadow-2xs transition cursor-pointer"
+                                className="group flex w-full items-center justify-between gap-2 rounded-xl border border-[#BFBFBF]/80 bg-white hover:border-brand hover:bg-[#FFF8F8] px-3 py-2 text-left shadow-2xs transition cursor-pointer"
                               >
                                 <div className="min-w-0">
-                                  <div className="flex items-center gap-1.5 text-[11.5px] font-extrabold text-[#212224] group-hover:text-[#D91A1A]">
-                                    <Compass className="h-3.5 w-3.5 text-[#B41C1C] shrink-0" />
+                                  <div className="flex items-center gap-1.5 text-xs font-bold text-ink group-hover:text-brand">
+                                    <Compass className="h-3.5 w-3.5 text-brand-dark shrink-0" />
                                     <span className="truncate">{route.label}</span>
                                   </div>
-                                  <div className="mt-0.5 font-mono text-[9.5px] text-[#7F7F7F] truncate">
+                                  <div className="mt-0.5 font-mono text-xs text-[#7F7F7F] truncate">
                                     {route.breadcrumb}
                                   </div>
                                 </div>
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#212224] group-hover:bg-[#D91A1A] text-white transition">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-ink group-hover:bg-brand text-white transition">
                                   <ArrowRight className="h-3.5 w-3.5" />
                                 </span>
                               </button>
@@ -407,7 +407,7 @@ export function AdminHelpAssistant({
                           key={q}
                           type="button"
                           onClick={() => askQuestion(q)}
-                          className="rounded-full border border-[#BFBFBF] bg-[#F2F2F3] hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white px-2.5 py-1 text-[10.5px] font-bold text-[#212224] transition cursor-pointer"
+                          className="rounded-full border border-[#BFBFBF] bg-[#F2F2F3] hover:bg-brand hover:border-brand hover:text-white px-2.5 py-1 text-xs font-bold text-ink transition cursor-pointer"
                         >
                           {q}
                         </button>
@@ -415,7 +415,7 @@ export function AdminHelpAssistant({
                     </div>
                   )}
                 </div>
-                <span className="mt-1 px-1 text-[9.5px] font-medium text-slate-400">
+                <span className="mt-1 px-1 text-xs font-medium text-slate-400">
                   {msg.sender === "user" ? "You" : "Admin Guide"} • {msg.timestamp}
                 </span>
               </div>
@@ -433,19 +433,19 @@ export function AdminHelpAssistant({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder='Ask e.g. "I need to change the Banner, how?"'
-              className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#d4181f] focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:brightness-110 disabled:opacity-45 text-white shadow-md transition cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand hover:brightness-110 disabled:opacity-45 text-white shadow-md transition cursor-pointer"
               aria-label="Send question"
             >
               <Send className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-500 px-0.5">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 px-0.5">
             <span>Need developer help?</span>
             <div className="flex items-center gap-2">
               <a

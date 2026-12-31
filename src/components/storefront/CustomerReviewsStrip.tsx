@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Star,
   ChevronLeft,
@@ -27,7 +27,6 @@ const RATING_LABELS: Record<number, string> = {
 export function CustomerReviewsStrip() {
   const { reviews, siteContent, submitPublicReview } = useStore();
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const [paused, setPaused] = useState(false);
 
   // Write Review Modal state
   const [modalOpen, setModalOpen] = useState(false);
@@ -54,41 +53,9 @@ export function CustomerReviewsStrip() {
     return (sum / approvedReviews.length).toFixed(1);
   }, [approvedReviews]);
 
-  const loopedReviews = useMemo(() => {
-    if (approvedReviews.length <= 2) return approvedReviews;
-    return [...approvedReviews, ...approvedReviews];
-  }, [approvedReviews]);
-
-  // Smooth auto-sliding horizontal carousel (pauses immediately on hover / touch)
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el || paused || modalOpen || selectedReview || approvedReviews.length <= 2) return;
-
-    let raf = 0;
-    let last = performance.now();
-    const pxPerSec = 32;
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const half = el.scrollWidth / 2;
-      if (half > 0) {
-        el.scrollLeft += pxPerSec * dt;
-        if (el.scrollLeft >= half) {
-          el.scrollLeft -= half;
-        }
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [paused, modalOpen, selectedReview, approvedReviews.length]);
-
   const stepCarousel = (dir: -1 | 1) => {
     const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * 305, behavior: "smooth" });
+    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -124,171 +91,50 @@ export function CustomerReviewsStrip() {
   const mapCoords = siteContent.mapCoords;
   const googleReviewsLink = `https://www.google.com/maps/search/?api=1&query=${mapCoords?.lat || 7.2171623},${mapCoords?.lng || 79.8534039}`;
 
+  const openWrite = () => {
+    setSubmittedSuccess(false);
+    setSubmitError("");
+    setModalOpen(true);
+  };
+  const arrow = "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-white hover:border-ink";
+
   return (
-    <div className="border-b border-white/10 bg-gradient-to-b from-[#161618] via-[#101012] to-transparent">
-      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-6 sm:py-7">
-        {/* Compact Reviews Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#212224]/90 px-3 py-1.5 backdrop-blur-md">
-              <FcGoogle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <div className="flex items-center gap-0.5">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="font-mono text-xs font-extrabold text-white">{avgRating}</span>
-              <span className="text-[10px] text-slate-400">({approvedReviews.length})</span>
-            </div>
-
-            <div>
-              <h3 className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-white">
-                Customer &amp; Google Reviews
-              </h3>
-              <p className="text-[11px] text-slate-400">
-                Real feedback from Negombo &amp; Sri Lanka buyers · Hover to pause
-              </p>
-            </div>
+    <div className="border-t border-line bg-mist">
+      <div className="wrap section">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="h-section">What customers say</h2>
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+              <FcGoogle className="h-4 w-4" aria-hidden="true" />
+              <span className="font-bold text-ink">{avgRating} out of 5</span> from {approvedReviews.length} reviews
+            </p>
           </div>
-
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            <div className="inline-flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => stepCarousel(-1)}
-                aria-label="Previous reviews"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/15 text-slate-200 transition cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepCarousel(1)}
-                aria-label="Next reviews"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/15 text-slate-200 transition cursor-pointer"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            <a
-              href={googleReviewsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] hover:bg-white/14 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 hover:text-white transition"
-            >
-              <FcGoogle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden md:inline">Google Maps</span>
-              <ExternalLink className="h-3 w-3 opacity-75" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSubmittedSuccess(false);
-                setSubmitError("");
-                setModalOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e6232a] hover:to-[#c8151c] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-md shadow-red-950/40 transition cursor-pointer"
-            >
-              <MessageSquarePlus className="h-3.5 w-3.5" />
-              <span>Write a Review</span>
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <a href={googleReviewsLink} target="_blank" rel="noopener noreferrer" className="btn btn-line">Google Maps</a>
+            <button type="button" onClick={openWrite} className="btn btn-ink">Write a review</button>
+            <button type="button" onClick={() => stepCarousel(-1)} aria-label="Previous reviews" className={arrow}><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => stepCarousel(1)} aria-label="Next reviews" className={arrow}><ChevronRight className="h-5 w-5" /></button>
           </div>
         </div>
 
-        {/* Seamless Auto-Sliding Review Previews Track */}
-        <div
-          className="relative -mx-3 sm:mx-0"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onTouchStart={() => setPaused(true)}
-          onTouchEnd={() => setTimeout(() => setPaused(false), 3200)}
-        >
-          <div className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#0a0f1a] to-transparent" />
-          <div className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#0a0f1a] to-transparent" />
-
-          <div
-            ref={trackRef}
-            className="flex gap-3 overflow-x-auto no-scrollbar px-3 sm:px-1 py-1"
-          >
-            {loopedReviews.map((rev, idx) => {
-              const initials = rev.authorName
-                .split(" ")
-                .map((w) => w[0])
-                .join("")
-                .slice(0, 2)
-                .toUpperCase();
-
-              return (
-                <button
-                  key={`${rev.id}-${idx}`}
-                  type="button"
-                  onClick={() => setSelectedReview(rev)}
-                  className="group text-left w-[258px] sm:w-[300px] shrink-0 rounded-xl border border-white/10 hover:border-[#ff7a82]/55 bg-gradient-to-br from-white/[0.06] via-[#0e1525]/90 to-[#090d14]/95 p-3.5 shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d4181f] to-[#7f1d1d] font-display text-[11px] font-extrabold text-white ring-1 ring-white/20">
-                          {initials}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-white truncate group-hover:text-[#ffd6d8] transition-colors">
-                            {rev.authorName}
-                          </div>
-                          <div className="text-[10px] text-slate-400 truncate">
-                            {rev.authorRole}
-                          </div>
-                        </div>
-                      </div>
-
-                      <span className="shrink-0 inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[9px] font-bold text-slate-300">
-                        {rev.source === "google" ? (
-                          <>
-                            <FcGoogle className="h-2.5 w-2.5" aria-hidden="true" />
-                            <span>Google</span>
-                          </>
-                        ) : (
-                          <span>Verified</span>
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="mt-2.5 flex items-center gap-0.5">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star
-                          key={s}
-                          className={`h-3 w-3 ${
-                            s <= rev.rating
-                              ? "fill-amber-400 text-amber-400"
-                              : "text-slate-600"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-slate-300 line-clamp-3 group-hover:text-slate-100 transition-colors">
-                      &ldquo;{rev.comment}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="mt-2.5 pt-2 border-t border-white/8 flex items-center justify-between text-[10px] text-slate-500">
-                    <span className="inline-flex items-center gap-1 text-[#ff9ca0]/85 font-semibold">
-                      <Quote className="h-2.5 w-2.5" />
-                      <span>Read preview</span>
-                    </span>
-                    <span className="font-mono">
-                      {new Date(rev.createdAt).toLocaleDateString("en-GB", {
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+        <div ref={trackRef} className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto">
+          {approvedReviews.map((rev) => (
+            <button
+              key={rev.id}
+              type="button"
+              onClick={() => setSelectedReview(rev)}
+              className="flex w-[85%] shrink-0 cursor-pointer snap-start flex-col rounded-2xl border border-line bg-white p-5 text-left sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)]"
+            >
+              <span className="flex gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Star key={n} className={`h-4 w-4 ${n <= rev.rating ? "fill-sun text-sun" : "text-line"}`} />
+                ))}
+              </span>
+              <span className="mt-3 line-clamp-4 text-sm leading-relaxed">{rev.comment}</span>
+              <span className="mt-auto pt-4 text-sm font-bold">{rev.authorName}</span>
+              <span className="text-xs text-muted">{rev.authorRole}</span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -299,20 +145,20 @@ export function CustomerReviewsStrip() {
           onClick={() => setSelectedReview(null)}
         >
           <div
-            className="animate-fade-scale relative w-full max-w-md rounded-2xl border border-white/15 bg-[#0b101b] p-6 text-white shadow-2xl space-y-4"
+            className="animate-fade-scale relative w-full max-w-md rounded-2xl border border-line bg-white p-6 text-ink shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedReview(null)}
-              className="absolute right-4 top-4 rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-slate-300 cursor-pointer"
+              className="absolute right-4 top-4 rounded-lg bg-mist hover:bg-white/20 p-1.5 text-muted cursor-pointer"
               aria-label="Close review preview"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-3 pr-8">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d4181f] to-[#7f1d1d] font-display text-sm font-extrabold text-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist font-display text-sm font-bold text-ink">
                 {selectedReview.authorName
                   .split(" ")
                   .map((w) => w[0])
@@ -321,10 +167,10 @@ export function CustomerReviewsStrip() {
                   .toUpperCase()}
               </div>
               <div>
-                <div className="font-display text-sm font-extrabold text-white">
+                <div className="font-display text-sm font-bold text-ink">
                   {selectedReview.authorName}
                 </div>
-                <div className="text-xs text-slate-400">{selectedReview.authorRole}</div>
+                <div className="text-xs text-muted">{selectedReview.authorRole}</div>
               </div>
             </div>
 
@@ -336,12 +182,12 @@ export function CustomerReviewsStrip() {
                     className={`h-4 w-4 ${
                       s <= selectedReview.rating
                         ? "fill-amber-400 text-amber-400"
-                        : "text-slate-600"
+                        : "text-line"
                     }`}
                   />
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-mist px-2.5 py-0.5 text-xs font-bold text-ink">
                 {selectedReview.source === "google" ? (
                   <>
                     <FcGoogle className="h-3 w-3" aria-hidden="true" />
@@ -353,7 +199,7 @@ export function CustomerReviewsStrip() {
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-200 bg-white/[0.04] rounded-xl border border-white/10 p-4">
+            <p className="text-sm leading-relaxed text-ink bg-mist rounded-xl border border-line p-4">
               &ldquo;{selectedReview.comment}&rdquo;
             </p>
           </div>
@@ -367,10 +213,10 @@ export function CustomerReviewsStrip() {
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="animate-fade-scale my-auto relative w-full max-w-md overflow-hidden rounded-2xl border border-[#ff7a82]/30 bg-[#0b101b] text-white shadow-2xl"
+            className="animate-fade-scale my-auto relative w-full max-w-md overflow-hidden rounded-2xl border border-[#ff7a82]/30 bg-white text-ink shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-[#1c0c12] to-[#0b101b] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-line bg-mist px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <img
                   src="/images/brand/hands-holding-icon-dark.webp"
@@ -378,10 +224,10 @@ export function CustomerReviewsStrip() {
                   className="h-7 w-7 object-contain"
                 />
                 <div>
-                  <h3 className="font-display text-sm sm:text-base font-extrabold text-white">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-ink">
                     Share Your Experience
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-muted">
                     Reviews publish after quick Admin verification
                   </p>
                 </div>
@@ -389,7 +235,7 @@ export function CustomerReviewsStrip() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-slate-300 cursor-pointer"
+                className="rounded-lg bg-mist hover:bg-white/20 p-1.5 text-muted cursor-pointer"
                 aria-label="Close write review modal"
               >
                 <X className="h-4 w-4" />
@@ -400,17 +246,17 @@ export function CustomerReviewsStrip() {
               {submittedSuccess ? (
                 <div className="py-5 text-center space-y-3">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
-                  <h4 className="font-display text-base font-extrabold text-white">
+                  <h4 className="font-display text-base font-bold text-ink">
                     Thank You for Reviewing {siteContent.storeName}!
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-muted leading-relaxed">
                     Your review has been sent to our Admin team for approval and will appear in our
                     showcase shortly.
                   </p>
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="mt-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-2.5 text-xs font-extrabold text-white cursor-pointer"
+                    className="mt-2 rounded-xl bg-brand hover:bg-brand-dark px-6 py-2.5 text-xs font-bold text-white cursor-pointer"
                   >
                     Done
                   </button>
@@ -425,10 +271,10 @@ export function CustomerReviewsStrip() {
 
                   {/* Interactive Star Rating */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-bold text-muted mb-1.5">
                       Your Rating *
                     </label>
-                    <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                    <div className="flex items-center gap-2 rounded-xl border border-line bg-mist px-3.5 py-2.5">
                       <div className="flex items-center gap-1">
                         {[1, 2, 3, 4, 5].map((s) => {
                           const lit = s <= (hoverRating || rating);
@@ -444,7 +290,7 @@ export function CustomerReviewsStrip() {
                             >
                               <Star
                                 className={`h-6 w-6 ${
-                                  lit ? "fill-amber-400 text-amber-400" : "text-slate-600"
+                                  lit ? "fill-amber-400 text-amber-400" : "text-line"
                                 }`}
                               />
                             </button>
@@ -459,7 +305,7 @@ export function CustomerReviewsStrip() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-muted mb-1">
                         Your Name *
                       </label>
                       <input
@@ -468,11 +314,11 @@ export function CustomerReviewsStrip() {
                         value={authorName}
                         onChange={(e) => setAuthorName(e.target.value)}
                         placeholder="e.g. Kasun Perera"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
+                        className="w-full rounded-xl border border-line bg-mist px-3 py-2 text-xs text-ink placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-muted mb-1">
                         City / Role (Optional)
                       </label>
                       <input
@@ -480,13 +326,13 @@ export function CustomerReviewsStrip() {
                         value={authorRole}
                         onChange={(e) => setAuthorRole(e.target.value)}
                         placeholder="e.g. Negombo · Engineer"
-                        className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
+                        className="w-full rounded-xl border border-line bg-mist px-3 py-2 text-xs text-ink placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-muted mb-1">
                       Your Review *
                     </label>
                     <textarea
@@ -495,14 +341,14 @@ export function CustomerReviewsStrip() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Tell others about our products, Arduino/electronics stock, delivery, or AC service..."
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
+                      className="w-full rounded-xl border border-line bg-mist px-3 py-2 text-xs text-ink placeholder:text-slate-500 focus:border-[#ff7a82] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:brightness-110 disabled:opacity-60 px-5 py-3 text-xs font-extrabold text-white shadow-lg transition cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-mist hover:brightness-110 disabled:opacity-60 px-5 py-3 text-xs font-bold text-ink shadow-lg transition cursor-pointer"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>{submitting ? "Submitting..." : "Submit Review for Approval"}</span>

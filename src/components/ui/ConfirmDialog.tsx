@@ -86,8 +86,8 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     }
   > = {
     danger: {
-      iconBg: "bg-red-100 text-[#d4181f]",
-      btnBg: "bg-[#d4181f] hover:bg-[#b51218] text-white shadow-red-600/20",
+      iconBg: "bg-red-100 text-brand",
+      btnBg: "bg-brand hover:bg-brand-dark text-white shadow-red-600/20",
       ring: "border-red-200",
       Icon: ShieldAlert,
     },
@@ -105,7 +105,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     },
     info: {
       iconBg: "bg-slate-100 text-slate-800",
-      btnBg: "bg-[#1a1a1a] hover:bg-[#303030] text-white",
+      btnBg: "bg-ink hover:bg-ink text-white",
       ring: "border-slate-200",
       Icon: Info,
     },
@@ -141,7 +141,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                   <div className="flex items-start justify-between gap-2">
                     <h3
                       id="hh-confirm-title"
-                      className="font-display text-base font-extrabold text-[#1a1a1a] leading-snug"
+                      className="font-display text-base font-bold text-ink leading-snug"
                     >
                       {dialog.options.title}
                     </h3>
@@ -162,7 +162,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
 
               {dialog.options.requireReason && (
                 <div className="mt-4 space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                  <label className="block text-xs font-bold text-slate-700">
                     {dialog.options.reasonLabel || "Reason (Required) *"}
                   </label>
                   <textarea
@@ -177,10 +177,10 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                       dialog.options.reasonPlaceholder ||
                       "Enter reason for audit log (e.g. transfer slip invalid / customer cancelled)..."
                     }
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-ink focus:bg-white focus:outline-none"
                   />
                   {reasonError && (
-                    <p className="text-[11px] font-semibold text-[#d4181f]">{reasonError}</p>
+                    <p className="text-xs font-semibold text-brand">{reasonError}</p>
                   )}
                 </div>
               )}

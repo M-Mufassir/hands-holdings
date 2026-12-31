@@ -46,14 +46,14 @@ const SETTINGS_SECTIONS: {
     label: "Logo & Identity",
     desc: "Brand logo, store name & bio",
     icon: ImageIcon,
-    activeBg: "from-[#D91A1A] to-[#B41C1C]",
+    activeBg: "from-brand to-brand-dark",
   },
   {
     key: "channels",
     label: "Phones, Socials & Map",
     desc: "WhatsApp, Hotline, Social & GPS",
     icon: Phone,
-    activeBg: "from-[#B41C1C] to-[#8F1D1E]",
+    activeBg: "from-brand-dark to-[#8F1D1E]",
   },
   {
     key: "delivery",
@@ -67,14 +67,14 @@ const SETTINGS_SECTIONS: {
     label: "Invoice Letterhead",
     desc: "PDF headers, terms & notes",
     icon: FileText,
-    activeBg: "from-[#6B1F20] to-[#462022]",
+    activeBg: "from-[#6B1F20] to-cobalt-dark",
   },
   {
     key: "security",
     label: "Team & Security",
     desc: "Roles, staff accounts & password",
     icon: KeyRound,
-    activeBg: "from-[#212224] to-[#0D0D0E]",
+    activeBg: "from-ink to-ink",
   },
 ];
 
@@ -205,14 +205,14 @@ function AdminSettingsInner() {
   return (
     <div className="max-w-5xl space-y-6">
       {/* Executive Brand Crimson-Carbon Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#6B1F20] p-5 sm:p-6 text-white shadow-xl border border-white/10">
+      <div className="relative overflow-hidden rounded-2xl bg-ink p-5 sm:p-6 text-white shadow-xl border border-white/10">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white">
-              <Settings className="h-3 w-3 text-[#D91A1A]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-xs font-bold text-white">
+              <Settings className="h-3 w-3 text-brand" />
               <span>Store Configuration &amp; Access</span>
             </div>
-            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Logo, Store Settings &amp; Role Security
             </h1>
             <p className="text-xs sm:text-sm text-[#BFBFBF] mt-1">
@@ -226,14 +226,14 @@ function AdminSettingsInner() {
       {/* Quick Page-by-Page Content Studio Shortcut Strip */}
       <div className="rounded-2xl border border-[#BFBFBF]/80 bg-white p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D91A1A] to-[#8F1D1E] text-white shadow-sm">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink text-white shadow-sm">
             <Layers className="h-4 w-4" />
           </span>
           <div>
-            <div className="font-display text-xs sm:text-sm font-extrabold text-[#212224]">
+            <div className="font-display text-xs sm:text-sm font-bold text-ink">
               Looking to edit Page-by-Page Website Text, Hero Video, or Banners?
             </div>
-            <p className="text-[11px] text-[#7F7F7F]">
+            <p className="text-xs text-[#7F7F7F]">
               Jump directly to any page inside the Page Content Studio:
             </p>
           </div>
@@ -250,7 +250,7 @@ function AdminSettingsInner() {
             <Link
               key={p.label}
               href={p.href}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#BFBFBF]/80 bg-[#F2F2F3] hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white px-2.5 py-1 text-[11px] font-bold text-[#212224] transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#BFBFBF]/80 bg-[#F2F2F3] hover:bg-brand hover:border-brand hover:text-white px-2.5 py-1 text-xs font-bold text-ink transition"
             >
               <span>{p.label}</span>
               <ArrowRight className="h-2.5 w-2.5" />
@@ -270,7 +270,7 @@ function AdminSettingsInner() {
           </div>
           <Link
             href="/admin/approvals"
-            className="shrink-0 rounded-xl bg-amber-900 hover:bg-amber-950 px-3 py-1.5 text-[11px] font-bold text-white transition"
+            className="shrink-0 rounded-xl bg-amber-900 hover:bg-amber-950 px-3 py-1.5 text-xs font-bold text-white transition"
           >
             View Approvals →
           </Link>
@@ -308,11 +308,11 @@ function AdminSettingsInner() {
                   <s.icon className="h-4 w-4" />
                 </span>
                 <div className="leading-tight">
-                  <div className="font-display text-xs font-extrabold whitespace-nowrap">
+                  <div className="font-display text-xs font-bold whitespace-nowrap">
                     {s.label}
                   </div>
                   <div
-                    className={`text-[10px] font-medium whitespace-nowrap ${
+                    className={`text-xs font-medium whitespace-nowrap ${
                       active ? "text-white/80" : "text-slate-500"
                     }`}
                   >
@@ -331,14 +331,14 @@ function AdminSettingsInner() {
           {/* Brand Logo Manager */}
           <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a]">
-                <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+              <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                <ImageIcon className="h-4 w-4 text-brand" />
                 <span>Storefront Brand Logo</span>
               </div>
               <button
                 type="button"
                 onClick={handleSaveLogo}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{isSuperAdmin ? "Publish Logo" : "Submit Logo for Approval"}</span>
@@ -359,7 +359,7 @@ function AdminSettingsInner() {
               </div>
               <div className="sm:col-span-7 space-y-2.5">
                 <div className="flex flex-wrap gap-2">
-                  <label className="inline-flex items-center gap-2 rounded-xl bg-[#0d1324] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition">
+                  <label className="inline-flex items-center gap-2 rounded-xl bg-ink hover:bg-brand px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition">
                     <Upload className="h-3.5 w-3.5" />
                     <span>
                       {uploadingLogo ? "Optimizing Logo..." : "Upload Custom Logo (PNG/WebP)"}
@@ -387,7 +387,7 @@ function AdminSettingsInner() {
                   value={form.logoUrl || ""}
                   onChange={(e) => setForm({ ...form, logoUrl: e.target.value })}
                   placeholder="Leave empty for default HH emblem, or paste logo URL"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs"
                 />
               </div>
             </div>
@@ -398,8 +398,8 @@ function AdminSettingsInner() {
             onSubmit={handleSave}
             className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md"
           >
-            <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a] border-b border-slate-100 pb-3">
-              <Store className="h-4 w-4 text-[#d4181f]" />
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-ink border-b border-slate-100 pb-3">
+              <Store className="h-4 w-4 text-brand" />
               <span>Business Identity &amp; Footer Bio</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -461,7 +461,7 @@ function AdminSettingsInner() {
             <div className="flex justify-end pt-1">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0d1324] to-[#d4181f] hover:brightness-110 px-6 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 px-6 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>{isSuperAdmin ? "Save Identity Live" : "Submit for Approval"}</span>
@@ -476,13 +476,13 @@ function AdminSettingsInner() {
         <form onSubmit={handleSave} className="space-y-5">
           {/* Separate Order & Hotline Numbers */}
           <div className="rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
-            <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#212224] border-b border-[#E5E5E6] pb-3">
-              <Phone className="h-4 w-4 text-[#D91A1A]" />
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-ink border-b border-[#E5E5E6] pb-3">
+              <Phone className="h-4 w-4 text-brand" />
               <span>Separate Order &amp; Hotline Channels + Showroom Info</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-3.5">
-                <label className="text-xs font-extrabold text-[#212224]">
+                <label className="text-xs font-bold text-ink">
                   Shop Orders WhatsApp (International, no +)
                 </label>
                 <input
@@ -492,14 +492,14 @@ function AdminSettingsInner() {
                   placeholder="94722022402"
                   className="mt-1.5 w-full rounded-lg border border-[#BFBFBF] bg-white px-3 py-2 font-mono text-xs font-bold"
                 />
-                <p className="mt-1 text-[11px] text-[#7F7F7F]">
+                <p className="mt-1 text-xs text-[#7F7F7F]">
                   Hidden publicly — automatically routes all product, cart &amp; checkout WhatsApp
                   order redirects.
                 </p>
               </div>
 
               <div className="rounded-xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-3.5">
-                <label className="text-xs font-extrabold text-[#212224]">
+                <label className="text-xs font-bold text-ink">
                   Hotline WhatsApp (International, no +)
                 </label>
                 <input
@@ -509,7 +509,7 @@ function AdminSettingsInner() {
                   placeholder="94722042204"
                   className="mt-1.5 w-full rounded-lg border border-[#BFBFBF] bg-white px-3 py-2 font-mono text-xs font-bold"
                 />
-                <p className="mt-1 text-[11px] text-[#7F7F7F]">
+                <p className="mt-1 text-xs text-[#7F7F7F]">
                   Default: <strong>072 204 2204</strong> — powers public Hotline, Social WhatsApp
                   card &amp; AC/Lift service inquiries.
                 </p>
@@ -557,11 +557,11 @@ function AdminSettingsInner() {
           {/* Social Media Links */}
           <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a]">
-                <Share2 className="h-4 w-4 text-[#d4181f]" />
+              <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                <Share2 className="h-4 w-4 text-brand" />
                 <span>Social Media Links &amp; Footer Cards</span>
               </div>
-              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
                 Live Synced to Footer &amp; SEO
               </span>
             </div>
@@ -607,10 +607,10 @@ function AdminSettingsInner() {
                     className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                      <span className="text-xs font-bold text-slate-900">
                         {platform}
                       </span>
-                      <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={ch.enabled}
@@ -623,7 +623,7 @@ function AdminSettingsInner() {
                               },
                             })
                           }
-                          className="h-3.5 w-3.5 accent-[#d4181f]"
+                          className="h-3.5 w-3.5 accent-brand"
                         />
                         <span>Visible</span>
                       </label>
@@ -641,7 +641,7 @@ function AdminSettingsInner() {
                         })
                       }
                       placeholder={`https://${platform}.com/handsholding.lk`}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-[11px]"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -657,7 +657,7 @@ function AdminSettingsInner() {
                           })
                         }
                         placeholder="@handsholding.lk"
-                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px]"
+                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                       />
                       <input
                         type="text"
@@ -672,7 +672,7 @@ function AdminSettingsInner() {
                           })
                         }
                         placeholder="Card subtitle"
-                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px]"
+                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                       />
                     </div>
                   </div>
@@ -682,10 +682,10 @@ function AdminSettingsInner() {
               {form.socialLinks?.whatsapp && (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-950">
+                    <span className="text-xs font-bold text-emerald-950">
                       WhatsApp Card
                     </span>
-                    <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-900 cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={form.socialLinks.whatsapp.enabled}
@@ -706,7 +706,7 @@ function AdminSettingsInner() {
                       <span>Visible</span>
                     </label>
                   </div>
-                  <p className="text-[10px] text-emerald-800">
+                  <p className="text-xs text-emerald-800">
                     Links directly to your public Hotline WhatsApp (072 204 2204).
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -723,7 +723,7 @@ function AdminSettingsInner() {
                         })
                       }
                       placeholder="Hotline WhatsApp"
-                      className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
+                      className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs"
                     />
                     <input
                       type="text"
@@ -738,7 +738,7 @@ function AdminSettingsInner() {
                         })
                       }
                       placeholder="072 204 2204 • Quick Support"
-                      className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-[11px]"
+                      className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs"
                     />
                   </div>
                 </div>
@@ -748,8 +748,8 @@ function AdminSettingsInner() {
 
           {/* 3D Map GPS */}
           <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
-            <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a]">
-              <MapPin className="h-4 w-4 text-[#d4181f]" />
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+              <MapPin className="h-4 w-4 text-brand" />
               <span>3D Interactive Map GPS Coordinates (Contact Page)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -803,7 +803,7 @@ function AdminSettingsInner() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-6 py-3 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 px-6 py-3 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>
@@ -819,11 +819,11 @@ function AdminSettingsInner() {
         <form onSubmit={handleSave} className="space-y-5">
           <div className="rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E6] pb-3">
-              <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#212224]">
-                <Truck className="h-4 w-4 text-[#D91A1A]" />
+              <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                <Truck className="h-4 w-4 text-brand" />
                 <span>Delivery Charges &amp; Negombo COD Rules (LKR)</span>
               </div>
-              <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-900">
+              <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-xs font-bold text-amber-900">
                 COD Restricted to Negombo Area Only
               </span>
             </div>
@@ -921,7 +921,7 @@ function AdminSettingsInner() {
           </div>
 
           <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
-            <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#0f172a] border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2 font-display text-sm font-bold text-ink border-b border-slate-100 pb-3">
               <Building className="h-4 w-4 text-indigo-600" />
               <span>Bank Transfer Account (Shown at Checkout &amp; Quote Slip Upload Portal)</span>
             </div>
@@ -988,7 +988,7 @@ function AdminSettingsInner() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-6 py-3 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 px-6 py-3 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>
@@ -1005,8 +1005,8 @@ function AdminSettingsInner() {
           onSubmit={handleSave}
           className="rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md"
         >
-          <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#212224] border-b border-[#E5E5E6] pb-3">
-            <FileText className="h-4 w-4 text-[#D91A1A]" />
+          <div className="flex items-center gap-2 font-display text-sm font-bold text-ink border-b border-[#E5E5E6] pb-3">
+            <FileText className="h-4 w-4 text-brand" />
             <span>Official PDF Invoice Letterhead &amp; Terms</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1118,7 +1118,7 @@ function AdminSettingsInner() {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-6 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 px-6 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>
@@ -1140,7 +1140,7 @@ function AdminSettingsInner() {
                     <Users className="h-4 w-4" />
                   </div>
                   <div>
-                    <h2 className="font-display text-sm font-extrabold text-[#0f172a]">
+                    <h2 className="font-display text-sm font-bold text-ink">
                       Admin Team &amp; Role Management (Super Admin Only)
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -1159,11 +1159,11 @@ function AdminSettingsInner() {
                     className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5"
                   >
                     <div>
-                      <div className="text-xs font-extrabold text-slate-900">{u.username}</div>
-                      <div className="text-[10px] text-slate-500">Active Staff Account</div>
+                      <div className="text-xs font-bold text-slate-900">{u.username}</div>
+                      <div className="text-xs text-slate-500">Active Staff Account</div>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${
                         u.role === "SUPER_ADMIN"
                           ? "bg-amber-100 text-amber-900 border border-amber-300"
                           : "bg-sky-100 text-sky-900 border border-sky-200"
@@ -1177,7 +1177,7 @@ function AdminSettingsInner() {
 
               <form onSubmit={handleCreateStaff} className="space-y-3 pt-2 border-t border-slate-100">
                 <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                  <UserPlus className="h-3.5 w-3.5 text-[#d4181f]" />
+                  <UserPlus className="h-3.5 w-3.5 text-brand" />
                   <span>Add New Staff Account</span>
                 </div>
                 {staffMsg && (
@@ -1219,7 +1219,7 @@ function AdminSettingsInner() {
                   <button
                     type="submit"
                     disabled={creatingStaff}
-                    className="rounded-xl bg-[#0d1324] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50 transition"
+                    className="rounded-xl bg-ink hover:bg-brand px-4 py-2 text-xs font-bold text-white cursor-pointer disabled:opacity-50 transition"
                   >
                     {creatingStaff ? "Adding..." : "Create Account"}
                   </button>
@@ -1235,11 +1235,11 @@ function AdminSettingsInner() {
           >
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d1324] text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-white">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="font-display text-sm font-extrabold text-[#0f172a]">
+                  <h2 className="font-display text-sm font-bold text-ink">
                     Account Security — Change Your Password
                   </h2>
                   <p className="text-xs text-slate-500">
@@ -1308,7 +1308,7 @@ function AdminSettingsInner() {
               <button
                 type="submit"
                 disabled={changingPwd}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:brightness-110 disabled:opacity-60 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 disabled:opacity-60 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>{changingPwd ? "Updating..." : "Update Password"}</span>

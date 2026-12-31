@@ -520,17 +520,17 @@ export function TouchKeypadOverlay() {
           onPointerDown={preventFocusLoss}
           onClick={() => setOpen(true)}
           title="Open Tablet Touch Numpad (Disables System Keyboard)"
-          className="group flex items-center gap-2 rounded-2xl border border-[#7F7F7F]/45 bg-gradient-to-r from-[#212224] to-[#0D0D0E] hover:from-[#462022] hover:to-[#212224] px-3.5 py-2.5 text-white shadow-2xl shadow-black/45 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+          className="group flex items-center gap-2 rounded-2xl border border-[#7F7F7F]/45 bg-ink hover:from-cobalt-dark hover:to-ink px-3.5 py-2.5 text-white shadow-2xl shadow-black/45 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#D91A1A] text-white shadow-sm group-hover:-translate-x-0.5 transition-transform">
+          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-brand text-white shadow-sm group-hover:-translate-x-0.5 transition-transform">
             <ChevronLeft className="h-4 w-4" />
           </span>
           <div className="text-left pr-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold leading-none">
+            <div className="flex items-center gap-1.5 text-xs font-bold leading-none">
               <Calculator className="h-3.5 w-3.5 text-emerald-400" />
               <span>POS Numpad</span>
             </div>
-            <div className="mt-0.5 text-[10px] font-medium text-slate-400 leading-none">
+            <div className="mt-0.5 text-xs font-medium text-slate-400 leading-none">
               Blocks Tablet Keyboard
             </div>
           </div>
@@ -540,9 +540,9 @@ export function TouchKeypadOverlay() {
         <div className="animate-fade-scale flex flex-col desk:flex-row items-end gap-2.5">
           {/* OPTIONAL EXPANDABLE TEXT PAD (Hidden by default — for rare text-entry cases) */}
           {textPadOpen && (
-            <div className="w-[385px] xl:w-[410px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0f1520]/96 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
-              <div className="flex items-center justify-between border-b border-white/10 bg-[#161f2e] px-3.5 py-2">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-200">
+            <div className="w-[385px] xl:w-[410px] overflow-hidden rounded-2xl border border-slate-700/90 bg-ink/96 text-white shadow-2xl shadow-black/50 backdrop-blur-xl">
+              <div className="flex items-center justify-between border-b border-white/10 bg-ink px-3.5 py-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
                   <Keyboard className="h-3.5 w-3.5 text-sky-400" />
                   <span>POS Text Keyboard (QWERTY)</span>
                 </div>
@@ -550,7 +550,7 @@ export function TouchKeypadOverlay() {
                   type="button"
                   onPointerDown={preventFocusLoss}
                   onClick={() => setTextPadOpen(false)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 px-2 py-1 text-[10px] font-bold text-slate-200 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 px-2 py-1 text-xs font-bold text-slate-200 cursor-pointer"
                 >
                   <X className="h-3 w-3" />
                   <span>Hide ABC</span>
@@ -565,7 +565,7 @@ export function TouchKeypadOverlay() {
                         type="button"
                         onPointerDown={preventFocusLoss}
                         onClick={() => setShiftOn((s) => !s)}
-                        className={`flex h-10 px-2.5 items-center justify-center rounded-lg text-[11px] font-extrabold transition cursor-pointer active:scale-95 ${
+                        className={`flex h-10 px-2.5 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer active:scale-95 ${
                           shiftOn
                             ? "bg-sky-500 text-slate-950"
                             : "bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10"
@@ -585,7 +585,7 @@ export function TouchKeypadOverlay() {
                             insertText(out);
                             if (shiftOn) setShiftOn(false);
                           }}
-                          className="flex h-10 flex-1 min-w-[31px] items-center justify-center rounded-lg border border-white/10 bg-slate-800/90 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-sm font-bold text-white transition active:scale-95 cursor-pointer"
+                          className="flex h-10 flex-1 min-w-[31px] items-center justify-center rounded-lg border border-white/10 bg-slate-800/90 hover:bg-slate-700 active:bg-brand font-mono text-sm font-bold text-white transition active:scale-95 cursor-pointer"
                         >
                           {out}
                         </button>
@@ -631,14 +631,14 @@ export function TouchKeypadOverlay() {
           )}
 
           {/* MAIN DISPLAY-VIEWABLE POS NUMPAD */}
-          <div className="w-[308px] sm:w-[318px] overflow-hidden rounded-2xl border border-[#7F7F7F]/45 bg-[#141416]/96 text-white shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="w-[308px] sm:w-[318px] overflow-hidden rounded-2xl border border-[#7F7F7F]/45 bg-ink/96 text-white shadow-2xl shadow-black/60 backdrop-blur-xl">
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-gradient-to-r from-[#212224] to-[#462022] px-3 py-2">
+            <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-ink px-3 py-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#D91A1A] text-white">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
                   <Calculator className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-200 truncate">
+                <span className="text-xs font-bold text-slate-200 truncate">
                   POS Pad
                 </span>
               </div>
@@ -654,7 +654,7 @@ export function TouchKeypadOverlay() {
                       ? "System tablet keyboard is BLOCKED. Tap to allow native keyboard."
                       : "System tablet keyboard is allowed. Tap to block it while using POS Pad."
                   }
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[9.5px] font-extrabold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold transition cursor-pointer ${
                     blockOsKeyboard
                       ? "bg-emerald-500/20 border border-emerald-400/45 text-emerald-300"
                       : "bg-amber-500/20 border border-amber-400/45 text-amber-200"
@@ -674,7 +674,7 @@ export function TouchKeypadOverlay() {
                   onPointerDown={preventFocusLoss}
                   onClick={() => setTextPadOpen((v) => !v)}
                   title={textPadOpen ? "Hide Text Keyboard" : "Expand Text Keyboard (ABC)"}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-extrabold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold transition cursor-pointer ${
                     textPadOpen
                       ? "bg-sky-400 text-slate-950"
                       : "bg-white/10 hover:bg-white/20 text-slate-200"
@@ -693,7 +693,7 @@ export function TouchKeypadOverlay() {
                     setOpen(false);
                   }}
                   title="Collapse Numpad"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 hover:bg-[#d4181f] text-white transition cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 hover:bg-brand text-white transition cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -701,11 +701,11 @@ export function TouchKeypadOverlay() {
             </div>
 
             {/* Live Digital Readout Display */}
-            <div className="border-b border-white/10 bg-[#080c12] px-3.5 py-2.5">
-              <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+            <div className="border-b border-white/10 bg-ink px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2 text-xs font-bold ">
                 <span className="truncate text-slate-400">{activeLabel}</span>
                 {activeLocked ? (
-                  <span className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] text-amber-300 shrink-0">
+                  <span className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-300 shrink-0">
                     <Lock className="h-2.5 w-2.5" /> Locked
                   </span>
                 ) : hasTarget ? (
@@ -717,7 +717,7 @@ export function TouchKeypadOverlay() {
                   <span className="text-slate-500 shrink-0">No Field</span>
                 )}
               </div>
-              <div className="mt-1 min-h-[30px] overflow-x-auto whitespace-nowrap text-right font-mono text-xl font-extrabold tracking-tight text-emerald-300 no-scrollbar">
+              <div className="mt-1 min-h-[30px] overflow-x-auto whitespace-nowrap text-right font-mono text-xl font-bold tracking-tight text-emerald-300 no-scrollbar">
                 {activeLocked ? (
                   <span className="text-xs font-sans font-semibold text-amber-300">
                     Catalog price locked — use Req. Override
@@ -740,7 +740,7 @@ export function TouchKeypadOverlay() {
                   type="button"
                   onPointerDown={preventFocusLoss}
                   onClick={() => insertText(d)}
-                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-lg font-extrabold text-white shadow-xs transition active:scale-95 cursor-pointer"
+                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-lg font-bold text-white shadow-xs transition active:scale-95 cursor-pointer"
                 >
                   {d}
                 </button>
@@ -761,7 +761,7 @@ export function TouchKeypadOverlay() {
                   type="button"
                   onPointerDown={preventFocusLoss}
                   onClick={() => insertText(d)}
-                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-lg font-extrabold text-white shadow-xs transition active:scale-95 cursor-pointer"
+                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-lg font-bold text-white shadow-xs transition active:scale-95 cursor-pointer"
                 >
                   {d}
                 </button>
@@ -771,7 +771,7 @@ export function TouchKeypadOverlay() {
                 onPointerDown={preventFocusLoss}
                 onClick={handleClear}
                 title="Clear Field"
-                className="flex h-12 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-950/60 hover:bg-amber-800 font-mono text-xs font-extrabold uppercase text-amber-200 transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-950/60 hover:bg-amber-800 font-mono text-xs font-bold uppercase text-amber-200 transition active:scale-95 cursor-pointer"
               >
                 CLR
               </button>
@@ -782,7 +782,7 @@ export function TouchKeypadOverlay() {
                   type="button"
                   onPointerDown={preventFocusLoss}
                   onClick={() => insertText(d)}
-                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-lg font-extrabold text-white shadow-xs transition active:scale-95 cursor-pointer"
+                  className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-lg font-bold text-white shadow-xs transition active:scale-95 cursor-pointer"
                 >
                   {d}
                 </button>
@@ -792,7 +792,7 @@ export function TouchKeypadOverlay() {
                 onPointerDown={preventFocusLoss}
                 onClick={() => stepFocusField(-1)}
                 title="Previous Input Field"
-                className="flex h-12 items-center justify-center gap-0.5 rounded-xl border border-white/10 bg-slate-900 hover:bg-slate-800 text-[11px] font-bold text-slate-300 transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center gap-0.5 rounded-xl border border-white/10 bg-slate-900 hover:bg-slate-800 text-xs font-bold text-slate-300 transition active:scale-95 cursor-pointer"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
                 <span>Prev</span>
@@ -802,7 +802,7 @@ export function TouchKeypadOverlay() {
                 type="button"
                 onPointerDown={preventFocusLoss}
                 onClick={() => insertText("0")}
-                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-lg font-extrabold text-white shadow-xs transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-lg font-bold text-white shadow-xs transition active:scale-95 cursor-pointer"
               >
                 0
               </button>
@@ -810,7 +810,7 @@ export function TouchKeypadOverlay() {
                 type="button"
                 onPointerDown={preventFocusLoss}
                 onClick={() => insertText("00")}
-                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-base font-extrabold text-slate-200 shadow-xs transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-base font-bold text-slate-200 shadow-xs transition active:scale-95 cursor-pointer"
               >
                 00
               </button>
@@ -818,7 +818,7 @@ export function TouchKeypadOverlay() {
                 type="button"
                 onPointerDown={preventFocusLoss}
                 onClick={() => insertText(".")}
-                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-[#d4181f] font-mono text-xl font-extrabold text-white shadow-xs transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center rounded-xl border border-white/10 bg-slate-800/95 hover:bg-slate-700 active:bg-brand font-mono text-xl font-bold text-white shadow-xs transition active:scale-95 cursor-pointer"
               >
                 .
               </button>
@@ -827,7 +827,7 @@ export function TouchKeypadOverlay() {
                 onPointerDown={preventFocusLoss}
                 onClick={() => stepFocusField(1)}
                 title="Next Input Field"
-                className="flex h-12 items-center justify-center gap-0.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[11px] font-extrabold text-white shadow-sm transition active:scale-95 cursor-pointer"
+                className="flex h-12 items-center justify-center gap-0.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-sm transition active:scale-95 cursor-pointer"
               >
                 <span>Next</span>
                 <ArrowDown className="h-3.5 w-3.5" />
@@ -835,7 +835,7 @@ export function TouchKeypadOverlay() {
             </div>
 
             {/* Compact Footer Hint */}
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#121822] px-3 py-1.5 text-[10px] text-slate-400">
+            <div className="flex items-center justify-between border-t border-white/10 bg-ink px-3 py-1.5 text-xs text-slate-400">
               <span>
                 {blockOsKeyboard
                   ? "System keyboard blocked · Tap ABC for text"

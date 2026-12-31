@@ -44,15 +44,15 @@ function AdminLoginForm() {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
           <HandsHoldingLogo variant="dark" />
-          <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-300">
-            <Shield className="h-3.5 w-3.5 text-[#d4181f]" />
+          <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-300">
+            <Shield className="h-3.5 w-3.5 text-brand" />
             <span>Authorized Personnel Only</span>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/80 bg-[#111723]/95 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+        <div className="rounded-2xl border border-slate-700/80 bg-ink/95 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
           <div className="mb-6">
-            <h1 className="font-display text-xl font-extrabold text-white">
+            <h1 className="font-display text-xl font-bold text-white">
               Admin Portal Sign In
             </h1>
             <p className="mt-1 text-xs text-slate-400">
@@ -71,7 +71,7 @@ function AdminLoginForm() {
             <div>
               <label
                 htmlFor="admin-username"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5"
+                className="block text-xs font-bold text-slate-300 mb-1.5"
               >
                 Username
               </label>
@@ -85,7 +85,7 @@ function AdminLoginForm() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter username"
-                  className="w-full rounded-xl border border-slate-700 bg-[#0a0e16] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#d4181f] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-ink py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -93,7 +93,7 @@ function AdminLoginForm() {
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5"
+                className="block text-xs font-bold text-slate-300 mb-1.5"
               >
                 Password
               </label>
@@ -106,7 +106,7 @@ function AdminLoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full rounded-xl border border-slate-700 bg-[#0a0e16] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#d4181f] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-ink py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -114,7 +114,7 @@ function AdminLoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/40 transition cursor-pointer"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-60 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/40 transition cursor-pointer"
             >
               {loading ? (
                 <>
@@ -128,7 +128,7 @@ function AdminLoginForm() {
           </form>
         </div>
 
-        <p className="text-center text-[11px] text-slate-500">
+        <p className="text-center text-xs text-slate-500">
           Hands Holding • Restricted Management Console
         </p>
       </div>
@@ -140,7 +140,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#090d14] flex items-center justify-center text-slate-400 text-xs">
+        <div className="min-h-screen bg-ink flex items-center justify-center text-slate-400 text-xs">
           Loading...
         </div>
       }

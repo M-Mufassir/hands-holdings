@@ -211,12 +211,12 @@ export function getAggregatedProductCount(
  * Consistent Tailwind badge styling across Storefront ProductCards, QuickView, and Admin Preview.
  */
 export const BADGE_TONE_CLASSES: Record<BadgeColorTone, string> = {
-  crimson: "bg-[#d4181f] text-white",
-  obsidian: "bg-[#0a0e16] text-white",
-  amber: "bg-gradient-to-r from-amber-500 to-orange-600 text-white",
-  indigo: "bg-gradient-to-r from-indigo-600 to-blue-700 text-white",
-  emerald: "bg-gradient-to-r from-emerald-700 to-teal-700 text-white",
-  violet: "bg-gradient-to-r from-violet-600 to-purple-700 text-white",
+  crimson: "bg-brand text-white",
+  obsidian: "bg-ink text-white",
+  amber: "bg-amber-500 text-white",
+  indigo: "bg-indigo-600 text-white",
+  emerald: "bg-emerald-700 text-white",
+  violet: "bg-violet-600 text-white",
 };
 
 export function resolveBadgeClass(
@@ -227,7 +227,7 @@ export function resolveBadgeClass(
   if (!lower) return BADGE_TONE_CLASSES.obsidian;
 
   if (lower.includes("christmas") || lower.includes("offer")) {
-    return "bg-gradient-to-r from-[#0c3b2e] to-[#15803d] border border-[#e8c56b]/50 text-white";
+    return "bg-[#0c3b2e] border border-[#e8c56b]/50 text-white";
   }
 
   const matched = configuredBadges?.find(

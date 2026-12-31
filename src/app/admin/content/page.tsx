@@ -84,7 +84,7 @@ const STUDIO_PAGES: {
     label: "Home Page",
     liveHref: "/",
     icon: Home,
-    activeBg: "from-[#D91A1A] to-[#B41C1C]",
+    activeBg: "from-brand to-brand-dark",
     badgeText: "Hero · Depts · Brands · Banners",
   },
   {
@@ -92,7 +92,7 @@ const STUDIO_PAGES: {
     label: "Shop Page",
     liveHref: "/shop",
     icon: Store,
-    activeBg: "from-[#B41C1C] to-[#8F1D1E]",
+    activeBg: "from-brand-dark to-[#8F1D1E]",
     badgeText: "Catalog Header & Links",
   },
   {
@@ -108,7 +108,7 @@ const STUDIO_PAGES: {
     label: "Gallery Page",
     liveHref: "/gallery",
     icon: Camera,
-    activeBg: "from-[#6B1F20] to-[#462022]",
+    activeBg: "from-[#6B1F20] to-cobalt-dark",
     badgeText: "Heading & Photo Manager",
   },
   {
@@ -116,7 +116,7 @@ const STUDIO_PAGES: {
     label: "About Us",
     liveHref: "/about",
     icon: Building2,
-    activeBg: "from-[#462022] to-[#212224]",
+    activeBg: "from-cobalt-dark to-ink",
     badgeText: "Company Story & Pillars",
   },
   {
@@ -124,7 +124,7 @@ const STUDIO_PAGES: {
     label: "Contact & Map",
     liveHref: "/contact",
     icon: Phone,
-    activeBg: "from-[#212224] to-[#0D0D0E]",
+    activeBg: "from-ink to-ink",
     badgeText: "Address, Phones & 3D GPS",
   },
   {
@@ -132,7 +132,7 @@ const STUDIO_PAGES: {
     label: "Footer & Socials",
     liveHref: "/",
     icon: Globe,
-    activeBg: "from-[#D91A1A] to-[#6B1F20]",
+    activeBg: "from-brand to-[#6B1F20]",
     badgeText: "Brand Bio & Social Links",
   },
 ];
@@ -513,18 +513,18 @@ function AdminContentStudioInner() {
   return (
     <div className="space-y-6">
       {/* Executive Brand Crimson-Carbon Page-by-Page Studio Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#6B1F20] p-5 sm:p-6 text-white shadow-xl border border-white/10">
+      <div className="relative overflow-hidden rounded-2xl bg-ink p-5 sm:p-6 text-white shadow-xl border border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[#D91A1A]/30 blur-3xl"
+          className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-brand/30 blur-3xl"
         />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white">
-              <Layers className="h-3 w-3 text-[#D91A1A]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-xs font-bold text-white">
+              <Layers className="h-3 w-3 text-brand" />
               <span>Page-by-Page Content Studio</span>
             </div>
-            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Edit Website Content Page by Page
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
@@ -535,7 +535,7 @@ function AdminContentStudioInner() {
           <Link
             href={currentPageMeta.liveHref}
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-md transition self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition self-start sm:self-auto shrink-0"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Preview Live {currentPageMeta.label}</span>
@@ -556,7 +556,7 @@ function AdminContentStudioInner() {
           </div>
           <Link
             href="/admin/approvals"
-            className="shrink-0 rounded-xl bg-amber-900 hover:bg-amber-950 px-3 py-1.5 text-[11px] font-bold text-white transition"
+            className="shrink-0 rounded-xl bg-amber-900 hover:bg-amber-950 px-3 py-1.5 text-xs font-bold text-white transition"
           >
             View Approvals →
           </Link>
@@ -596,11 +596,11 @@ function AdminContentStudioInner() {
                   <pg.icon className="h-4 w-4" />
                 </span>
                 <div className="leading-tight">
-                  <div className="font-display text-xs font-extrabold whitespace-nowrap">
+                  <div className="font-display text-xs font-bold whitespace-nowrap">
                     {pg.label}
                   </div>
                   <div
-                    className={`text-[10px] font-medium whitespace-nowrap ${
+                    className={`text-xs font-medium whitespace-nowrap ${
                       active ? "text-white/80" : "text-slate-500"
                     }`}
                   >
@@ -637,7 +637,7 @@ function AdminContentStudioInner() {
                 onClick={() => setTab(t.k as HomeSectionKey)}
                 className={`shrink-0 inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                   tab === t.k
-                    ? "bg-[#0d1324] text-white shadow-sm"
+                    ? "bg-ink text-white shadow-sm"
                     : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
                 }`}
               >
@@ -655,7 +655,7 @@ function AdminContentStudioInner() {
           <div className="desk:col-span-7 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                <h2 className="font-display text-base font-bold text-ink">
                   Shop Page Hero Banner Copy (/shop)
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -703,7 +703,7 @@ function AdminContentStudioInner() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>{isSuperAdmin ? "Save Shop Page Copy" : "Submit for Approval"}</span>
@@ -713,7 +713,7 @@ function AdminContentStudioInner() {
 
           <div className="desk:col-span-5 space-y-3">
             <div className="rounded-2xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-5 shadow-md space-y-3">
-              <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
+              <h3 className="font-display text-sm font-bold text-ink">
                 Related Shop Management Controls
               </h3>
               <p className="text-xs text-slate-600">
@@ -739,7 +739,7 @@ function AdminContentStudioInner() {
                   <Link
                     key={lnk.href}
                     href={lnk.href}
-                    className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-white hover:border-[#d4181f] px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-[#d4181f] transition"
+                    className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-white hover:border-brand px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-brand transition"
                   >
                     <span>{lnk.label}</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -757,7 +757,7 @@ function AdminContentStudioInner() {
           <div className="desk:col-span-8 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+                <h2 className="font-display text-base font-bold text-ink">
                   Services Page Content (/services)
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -830,7 +830,7 @@ function AdminContentStudioInner() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>{isSuperAdmin ? "Save Services Page Copy" : "Submit for Approval"}</span>
@@ -839,7 +839,7 @@ function AdminContentStudioInner() {
           </div>
 
           <div className="desk:col-span-4 rounded-2xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-5 shadow-md space-y-3 self-start">
-            <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
+            <h3 className="font-display text-sm font-bold text-ink">
               Service Hotline &amp; Requests
             </h3>
             <p className="text-xs text-slate-600">
@@ -848,7 +848,7 @@ function AdminContentStudioInner() {
             </p>
             <Link
               href="/admin/inquiries"
-              className="flex items-center justify-between rounded-xl border border-sky-200 bg-white hover:border-[#d4181f] px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-[#d4181f] transition"
+              className="flex items-center justify-between rounded-xl border border-sky-200 bg-white hover:border-brand px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:text-brand transition"
             >
               <span>Open Service Requests Queue</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -862,7 +862,7 @@ function AdminContentStudioInner() {
         <form onSubmit={handleSavePageCopyOnly} className="max-w-4xl rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+              <h2 className="font-display text-base font-bold text-ink">
                 About Us Page Content (/about)
               </h2>
               <p className="text-xs text-slate-500">
@@ -954,7 +954,7 @@ function AdminContentStudioInner() {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{isSuperAdmin ? "Save About Us Page Copy" : "Submit for Approval"}</span>
@@ -968,7 +968,7 @@ function AdminContentStudioInner() {
         <form onSubmit={handleSaveContactPage} className="max-w-4xl rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-5 shadow-md">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+              <h2 className="font-display text-base font-bold text-ink">
                 Contact Page &amp; 3D Showroom Map (/contact)
               </h2>
               <p className="text-xs text-slate-500">
@@ -1065,13 +1065,13 @@ function AdminContentStudioInner() {
           </div>
 
           <div className="rounded-xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-4 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#212224]">
-              <MapPin className="h-4 w-4 text-[#d4181f]" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
+              <MapPin className="h-4 w-4 text-brand" />
               <span>3D Interactive Map Pin Coordinates</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-700">Latitude</label>
+                <label className="text-xs font-bold text-slate-700">Latitude</label>
                 <input
                   type="number"
                   step="0.0000001"
@@ -1086,7 +1086,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-slate-700">Longitude</label>
+                <label className="text-xs font-bold text-slate-700">Longitude</label>
                 <input
                   type="number"
                   step="0.0000001"
@@ -1101,7 +1101,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-slate-700">Google Plus Code</label>
+                <label className="text-xs font-bold text-slate-700">Google Plus Code</label>
                 <input
                   type="text"
                   value={contentForm.mapCoords?.plusCode || "6V83+V9 Negombo"}
@@ -1120,7 +1120,7 @@ function AdminContentStudioInner() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{isSuperAdmin ? "Save Contact & Map Page" : "Submit for Approval"}</span>
@@ -1134,7 +1134,7 @@ function AdminContentStudioInner() {
         <form onSubmit={handleSaveGlobalFooter} className="max-w-4xl rounded-2xl border border-rose-200/80 bg-white/95 p-5 sm:p-6 space-y-5 shadow-md">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h2 className="font-display text-base font-extrabold text-[#0f172a]">
+              <h2 className="font-display text-base font-bold text-ink">
                 Global Header, Footer Bio &amp; Social Media Links
               </h2>
               <p className="text-xs text-slate-500">
@@ -1143,7 +1143,7 @@ function AdminContentStudioInner() {
             </div>
             <Link
               href="/admin/settings?section=identity"
-              className="rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 text-xs font-bold text-[#d4181f] transition"
+              className="rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 text-xs font-bold text-brand transition"
             >
               Change Brand Logo →
             </Link>
@@ -1180,13 +1180,13 @@ function AdminContentStudioInner() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
-              <Share2 className="h-4 w-4 text-[#d4181f]" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+              <Share2 className="h-4 w-4 text-brand" />
               <span>Footer Social Cards (Facebook, Instagram, TikTok, WhatsApp)</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-600">Social Strip Heading</label>
+                <label className="text-xs font-bold text-slate-600">Social Strip Heading</label>
                 <input
                   type="text"
                   value={contentForm.socialLinks?.heading || ""}
@@ -1200,7 +1200,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-slate-600">Social Strip Subtitle</label>
+                <label className="text-xs font-bold text-slate-600">Social Strip Subtitle</label>
                 <input
                   type="text"
                   value={contentForm.socialLinks?.subheading || ""}
@@ -1219,8 +1219,8 @@ function AdminContentStudioInner() {
                 return (
                   <div key={plat} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold uppercase text-slate-900">{plat}</span>
-                      <label className="inline-flex items-center gap-1 text-[11px] font-bold cursor-pointer">
+                      <span className="text-xs font-bold uppercase text-slate-900">{plat}</span>
+                      <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer">
                         <input
                           type="checkbox"
                           checked={ch.enabled}
@@ -1233,7 +1233,7 @@ function AdminContentStudioInner() {
                               },
                             })
                           }
-                          className="accent-[#d4181f]"
+                          className="accent-brand"
                         />
                         <span>Show</span>
                       </label>
@@ -1250,7 +1250,7 @@ function AdminContentStudioInner() {
                           },
                         })
                       }
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-[11px]"
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-xs"
                     />
                     <input
                       type="text"
@@ -1265,7 +1265,7 @@ function AdminContentStudioInner() {
                         })
                       }
                       placeholder="@handsholding.lk"
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px]"
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                     />
                   </div>
                 );
@@ -1276,7 +1276,7 @@ function AdminContentStudioInner() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d4181f] to-rose-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand to-rose-600 hover:brightness-110 px-5 py-2.5 text-xs font-bold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{isSuperAdmin ? "Save Footer & Socials Live" : "Submit for Approval"}</span>
@@ -1293,7 +1293,7 @@ function AdminContentStudioInner() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h2 className="font-display text-sm font-extrabold text-[#212224]">
+              <h2 className="font-display text-sm font-bold text-ink">
                 Gallery Page Header Copy (/gallery)
               </h2>
               <p className="text-xs text-[#7F7F7F]">
@@ -1302,7 +1302,7 @@ function AdminContentStudioInner() {
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{isSuperAdmin ? "Save Gallery Copy" : "Submit Copy for Approval"}</span>
@@ -1349,7 +1349,7 @@ function AdminContentStudioInner() {
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+                  <h2 className="font-display text-sm font-bold text-ink">
                     Top Announcement Bar
                   </h2>
                   <p className="text-xs text-[#616161]">
@@ -1363,14 +1363,14 @@ function AdminContentStudioInner() {
                     onChange={(e) =>
                       setContentForm({ ...contentForm, announcementEnabled: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#1a1a1a]"
+                    className="h-4 w-4 accent-ink"
                   />
                   <span>Visible</span>
                 </label>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Announcement Copy</label>
+                <label className="text-xs font-bold text-ink">Announcement Copy</label>
                 <input
                   type="text"
                   value={contentForm.announcementText}
@@ -1381,7 +1381,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">CTA Button Text</label>
+                <label className="text-xs font-bold text-ink">CTA Button Text</label>
                 <input
                   type="text"
                   value={contentForm.announcementCta}
@@ -1394,16 +1394,16 @@ function AdminContentStudioInner() {
             </div>
 
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
-              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-                <Film className="h-4 w-4 text-[#d4181f]" />
+              <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+                <Film className="h-4 w-4 text-brand" />
                 <span>Home Hero Video &amp; Bottom Headings</span>
               </h2>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-[#303030]">
+                  <label className="text-xs font-bold text-ink">
                     Background Video Path / Upload (Auto-Optimized Faststart MP4)
                   </label>
-                  <label className="inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] hover:bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer transition">
+                  <label className="inline-flex items-center gap-1 rounded-md bg-ink hover:bg-brand px-2.5 py-1 text-xs font-bold text-white cursor-pointer transition">
                     <Upload className="h-3 w-3" />
                     <span>{uploadingVideo ? "Optimizing Video..." : "Upload Video"}</span>
                     <input
@@ -1423,7 +1423,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Top Location Badge</label>
+                <label className="text-xs font-bold text-ink">Top Location Badge</label>
                 <input
                   type="text"
                   value={contentForm.heroBadge}
@@ -1433,7 +1433,7 @@ function AdminContentStudioInner() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Headline Line 1</label>
+                  <label className="text-xs font-bold text-ink">Headline Line 1</label>
                   <input
                     type="text"
                     value={contentForm.heroTitle}
@@ -1442,7 +1442,7 @@ function AdminContentStudioInner() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">
+                  <label className="text-xs font-bold text-ink">
                     Highlighted Accent Text
                   </label>
                   <input
@@ -1456,7 +1456,7 @@ function AdminContentStudioInner() {
                 </div>
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Hero Subtitle</label>
+                <label className="text-xs font-bold text-ink">Hero Subtitle</label>
                 <textarea
                   rows={3}
                   value={contentForm.heroSubtitle}
@@ -1466,7 +1466,7 @@ function AdminContentStudioInner() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Primary CTA</label>
+                  <label className="text-xs font-bold text-ink">Primary CTA</label>
                   <input
                     type="text"
                     value={contentForm.heroPrimaryCta}
@@ -1477,7 +1477,7 @@ function AdminContentStudioInner() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Secondary CTA</label>
+                  <label className="text-xs font-bold text-ink">Secondary CTA</label>
                   <input
                     type="text"
                     value={contentForm.heroSecondaryCta}
@@ -1491,11 +1491,11 @@ function AdminContentStudioInner() {
             </div>
 
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5">
-              <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+              <h2 className="font-display text-sm font-bold text-ink">
                 Shop Introduction Block
               </h2>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Section Title</label>
+                <label className="text-xs font-bold text-ink">Section Title</label>
                 <input
                   type="text"
                   value={contentForm.shopIntroTitle}
@@ -1506,7 +1506,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Description</label>
+                <label className="text-xs font-bold text-ink">Description</label>
                 <textarea
                   rows={3}
                   value={contentForm.shopIntroBody}
@@ -1517,7 +1517,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">
+                <label className="text-xs font-bold text-ink">
                   Showroom Closing Highlight Banner
                 </label>
                 <input
@@ -1535,12 +1535,12 @@ function AdminContentStudioInner() {
 
           <div className="lg:col-span-6 space-y-5">
             <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4 sticky top-20">
-              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-                <Eye className="h-4 w-4 text-[#d4181f]" />
+              <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+                <Eye className="h-4 w-4 text-brand" />
                 <span>Live Hero Video Canvas Preview</span>
               </h2>
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#090c11] text-white border border-slate-800 flex flex-col justify-end">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ink text-white border border-slate-800 flex flex-col justify-end">
                 <video
                   src={contentForm.heroVideo || "https://res.cloudinary.com/nvdnbtud/video/upload/v1798530864/hands-holding/seed/videos/hero-bg-mp4.mp4"}
                   poster="/videos/hero-poster.webp"
@@ -1550,23 +1550,23 @@ function AdminContentStudioInner() {
                   playsInline
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#080b10]/95 via-[#080b10]/45 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-ink/95 via-ink/45 to-transparent" />
                 <div className="relative z-10 p-5 space-y-2">
-                  <span className="inline-block rounded-full bg-black/45 border border-white/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-200">
+                  <span className="inline-block rounded-full bg-black/45 border border-white/15 px-2.5 py-0.5 text-xs font-bold text-slate-200">
                     {contentForm.heroBadge}
                   </span>
-                  <div className="font-display text-xl font-extrabold leading-tight">
+                  <div className="font-display text-xl font-bold leading-tight">
                     {contentForm.heroTitle}{" "}
                     <span className="text-red-400">{contentForm.heroHighlight}</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 line-clamp-2">
+                  <p className="text-xs text-slate-300 line-clamp-2">
                     {contentForm.heroSubtitle}
                   </p>
                   <div className="flex gap-2 pt-1">
-                    <span className="rounded-lg bg-[#d4181f] px-3 py-1.5 text-[11px] font-bold text-white">
+                    <span className="rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">
                       {contentForm.heroPrimaryCta}
                     </span>
-                    <span className="rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white">
+                    <span className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold text-white">
                       {contentForm.heroSecondaryCta}
                     </span>
                   </div>
@@ -1575,7 +1575,7 @@ function AdminContentStudioInner() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-3 text-xs font-bold text-white transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-ink hover:bg-brand py-3 text-xs font-bold text-white transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>
@@ -1593,10 +1593,10 @@ function AdminContentStudioInner() {
       {selectedPage === "home" && tab === "brands" && (
         <div className="space-y-5">
           {/* Live Real-Time Marquee Preview Inside Admin Portal */}
-          <div className="overflow-hidden rounded-xl border border-[#dcdcdc] bg-[#090d16] shadow-xs">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <div className="overflow-hidden rounded-xl border border-[#dcdcdc] bg-ink shadow-xs">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs font-bold text-slate-300">
               <span>Live Storefront Marquee Preview ({brandsDraft.filter((b) => b.active).length} Visible Logos)</span>
-              <span className="font-mono text-[10px] text-emerald-400">Cutout Logos Active</span>
+              <span className="font-mono text-xs text-emerald-400">Cutout Logos Active</span>
             </div>
             <BrandMarquee brands={brandsDraft} />
           </div>
@@ -1605,7 +1605,7 @@ function AdminContentStudioInner() {
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-display text-sm font-bold text-[#1a1a1a]">
+                <h2 className="font-display text-sm font-bold text-ink">
                   Homepage Scrolling Electronics Brands ({brandsDraft.filter((b) => b.active).length} Active)
                 </h2>
                 <p className="text-xs text-[#616161]">
@@ -1615,7 +1615,7 @@ function AdminContentStudioInner() {
               <button
                 type="button"
                 onClick={handleSaveBrands}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-brand px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{isSuperAdmin ? "Publish Brands" : "Submit for Approval"}</span>
@@ -1630,7 +1630,7 @@ function AdminContentStudioInner() {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="h-11 w-24 rounded-lg border border-slate-700/80 bg-[#0d1422] flex items-center justify-center px-2 shrink-0 overflow-hidden"
+                      className="h-11 w-24 rounded-lg border border-slate-700/80 bg-ink flex items-center justify-center px-2 shrink-0 overflow-hidden"
                       style={{ boxShadow: `0 0 18px -6px ${br.accentColor || "#0d1117"}` }}
                     >
                       <BrandLogoMark
@@ -1642,10 +1642,10 @@ function AdminContentStudioInner() {
                       />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-display text-sm font-bold text-[#1a1a1a] truncate">
+                      <div className="font-display text-sm font-bold text-ink truncate">
                         {br.name}
                       </div>
-                      <div className="text-[11px] text-[#616161] flex items-center gap-1.5 flex-wrap">
+                      <div className="text-xs text-[#616161] flex items-center gap-1.5 flex-wrap">
                         <span>{br.category}</span>
                         <span>•</span>
                         <span className={br.customIconUrl ? "text-emerald-700 font-semibold" : "font-mono"}>
@@ -1657,7 +1657,7 @@ function AdminContentStudioInner() {
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <label
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#1a1a1a] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer"
                       title="Upload custom transparent cutout logo image"
                     >
                       <Upload className="h-3 w-3" />
@@ -1697,7 +1697,7 @@ function AdminContentStudioInner() {
                           )
                         )
                       }
-                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase cursor-pointer ${
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold uppercase cursor-pointer ${
                         br.active
                           ? "bg-emerald-100 text-emerald-800"
                           : "bg-slate-200 text-slate-600"
@@ -1724,12 +1724,12 @@ function AdminContentStudioInner() {
             onSubmit={handleAddBrand}
             className="lg:col-span-5 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit sticky top-20"
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <Plus className="h-4 w-4 text-[#d4181f]" />
+            <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+              <Plus className="h-4 w-4 text-brand" />
               <span>Add Electronics Brand to Marquee</span>
             </h2>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Brand Name *</label>
+              <label className="text-xs font-bold text-ink">Brand Name *</label>
               <input
                 required
                 type="text"
@@ -1740,7 +1740,7 @@ function AdminContentStudioInner() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Category Tag</label>
+              <label className="text-xs font-bold text-ink">Category Tag</label>
               <input
                 type="text"
                 value={newBrand.category}
@@ -1751,7 +1751,7 @@ function AdminContentStudioInner() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-[#303030]">Built-in Tech Icon</label>
+                <label className="text-xs font-bold text-ink">Built-in Tech Icon</label>
                 <select
                   value={newBrand.iconKey}
                   onChange={(e) =>
@@ -1767,7 +1767,7 @@ function AdminContentStudioInner() {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Accent Color</label>
+                <label className="text-xs font-bold text-ink">Accent Color</label>
                 <div className="mt-1 flex items-center gap-2">
                   <input
                     type="color"
@@ -1787,10 +1787,10 @@ function AdminContentStudioInner() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#303030]">
+                <label className="text-xs font-bold text-ink">
                   Or Upload Custom Brand Logo (Optional)
                 </label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>{uploadingBrandIcon ? "Uploading..." : "Upload Icon"}</span>
                   <input
@@ -1809,13 +1809,13 @@ function AdminContentStudioInner() {
                     alt="Uploaded icon"
                     className="h-8 w-8 rounded object-contain bg-white p-0.5"
                   />
-                  <span className="font-mono text-[10px] text-slate-500 truncate flex-1">
+                  <span className="font-mono text-xs text-slate-500 truncate flex-1">
                     {newBrand.customIconUrl}
                   </span>
                   <button
                     type="button"
                     onClick={() => setNewBrand({ ...newBrand, customIconUrl: "" })}
-                    className="text-[11px] font-bold text-red-600 cursor-pointer"
+                    className="text-xs font-bold text-red-600 cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1850,14 +1850,14 @@ function AdminContentStudioInner() {
                 />
                 <div className="flex-1 space-y-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#d4181f]">
+                    <span className="text-xs font-bold text-brand">
                       {ban.tag}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => updateBanner(ban.id, { active: !ban.active })}
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase cursor-pointer ${
                           ban.active
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-slate-200 text-slate-600"
@@ -1884,9 +1884,9 @@ function AdminContentStudioInner() {
                       </button>
                     </div>
                   </div>
-                  <h3 className="font-display text-sm font-bold text-[#1a1a1a]">{ban.title}</h3>
+                  <h3 className="font-display text-sm font-bold text-ink">{ban.title}</h3>
                   <p className="text-xs text-[#616161] line-clamp-1">{ban.subtitle}</p>
-                  <div className="text-[11px] font-mono text-slate-400">
+                  <div className="text-xs font-mono text-slate-400">
                     CTA: &ldquo;{ban.ctaText}&rdquo; → {ban.ctaLink}
                   </div>
                 </div>
@@ -1898,12 +1898,12 @@ function AdminContentStudioInner() {
             onSubmit={handleAddBanner}
             className="lg:col-span-5 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit sticky top-20"
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <Plus className="h-4 w-4 text-[#d4181f]" />
+            <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+              <Plus className="h-4 w-4 text-brand" />
               <span>Upload / Add Promotional Banner</span>
             </h2>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Tagline Label</label>
+              <label className="text-xs font-bold text-ink">Tagline Label</label>
               <input
                 type="text"
                 value={newBanner.tag}
@@ -1912,7 +1912,7 @@ function AdminContentStudioInner() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Banner Title *</label>
+              <label className="text-xs font-bold text-ink">Banner Title *</label>
               <input
                 required
                 type="text"
@@ -1923,7 +1923,7 @@ function AdminContentStudioInner() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Description</label>
+              <label className="text-xs font-bold text-ink">Description</label>
               <textarea
                 rows={2}
                 value={newBanner.subtitle}
@@ -1933,7 +1933,7 @@ function AdminContentStudioInner() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-[#303030]">Button Text</label>
+                <label className="text-xs font-bold text-ink">Button Text</label>
                 <input
                   type="text"
                   value={newBanner.ctaText}
@@ -1942,7 +1942,7 @@ function AdminContentStudioInner() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#303030]">Destination</label>
+                <label className="text-xs font-bold text-ink">Destination</label>
                 <select
                   value={newBanner.ctaLink}
                   onChange={(e) => setNewBanner({ ...newBanner, ctaLink: e.target.value })}
@@ -1957,8 +1957,8 @@ function AdminContentStudioInner() {
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#303030]">Banner Image</label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                <label className="text-xs font-bold text-ink">Banner Image</label>
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>{uploadingBanner ? "Optimizing..." : "Upload WebP"}</span>
                   <input
@@ -1991,7 +1991,7 @@ function AdminContentStudioInner() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
+              className="w-full rounded-xl bg-ink hover:bg-brand py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
               {isSuperAdmin ? "Publish Banner Live" : "Submit Banner for Approval"}
             </button>
@@ -2029,10 +2029,10 @@ function AdminContentStudioInner() {
                   </button>
                 </div>
                 <div className="p-3">
-                  <div className="text-[10px] font-bold uppercase text-[#d4181f]">
+                  <div className="text-xs font-bold uppercase text-brand">
                     {item.category}
                   </div>
-                  <div className="text-xs font-bold text-[#1a1a1a] truncate mt-0.5">
+                  <div className="text-xs font-bold text-ink truncate mt-0.5">
                     {item.title}
                   </div>
                 </div>
@@ -2044,12 +2044,12 @@ function AdminContentStudioInner() {
             onSubmit={handleAddGallery}
             className="lg:col-span-4 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit"
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+            <h2 className="font-display text-sm font-bold text-ink flex items-center gap-2">
+              <ImageIcon className="h-4 w-4 text-brand" />
               <span>Add Gallery Showcase Item</span>
             </h2>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Photo Title *</label>
+              <label className="text-xs font-bold text-ink">Photo Title *</label>
               <input
                 required
                 type="text"
@@ -2060,7 +2060,7 @@ function AdminContentStudioInner() {
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Category</label>
+              <label className="text-xs font-bold text-ink">Category</label>
               <select
                 value={newGallery.category}
                 onChange={(e) =>
@@ -2078,7 +2078,7 @@ function AdminContentStudioInner() {
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#303030]">Caption</label>
+              <label className="text-xs font-bold text-ink">Caption</label>
               <textarea
                 rows={2}
                 value={newGallery.caption}
@@ -2088,8 +2088,8 @@ function AdminContentStudioInner() {
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#303030]">Select or Upload Image</label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                <label className="text-xs font-bold text-ink">Select or Upload Image</label>
+                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer">
                   <Upload className="h-3 w-3" />
                   <span>{uploadingGallery ? "Optimizing..." : "Upload WebP"}</span>
                   <input
@@ -2115,7 +2115,7 @@ function AdminContentStudioInner() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
+              className="w-full rounded-xl bg-ink hover:bg-brand py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
               Publish to Gallery
             </button>
@@ -2130,7 +2130,7 @@ function AdminContentStudioInner() {
           <div className="rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
+                <h2 className="font-display text-base font-bold text-ink">
                   Retail &amp; Wholesale Departments — Homepage Bento Control
                 </h2>
                 <p className="text-xs text-[#616161] mt-0.5">
@@ -2143,7 +2143,7 @@ function AdminContentStudioInner() {
                 <button
                   type="button"
                   onClick={() => setDepartmentsDraft(INITIAL_HOMEPAGE_DEPARTMENTS)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3 py-2 text-xs font-bold text-[#303030] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3 py-2 text-xs font-bold text-ink cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Defaults</span>
@@ -2151,7 +2151,7 @@ function AdminContentStudioInner() {
                 <button
                   type="button"
                   onClick={handleSaveDepartments}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-ink hover:bg-brand px-4 py-2 text-xs font-bold text-white shadow-sm transition cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>
@@ -2163,7 +2163,7 @@ function AdminContentStudioInner() {
 
             {/* Live Compact Bento Color Preview */}
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-3">
-              <div className="mb-2 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+              <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500">
                 <span>Live Homepage Color &amp; Layout Preview</span>
                 <span>{departmentsDraft.filter((d) => d.active).length} Active Cards</span>
               </div>
@@ -2184,17 +2184,17 @@ function AdminContentStudioInner() {
                       >
                         <div className={`h-0.5 w-full bg-gradient-to-r ${theme.topAccentBar} mb-1.5`} />
                         <div className="flex items-center justify-between gap-1">
-                          <span className={`rounded px-1.5 py-0.5 text-[8px] font-extrabold uppercase ${theme.badgeClass} truncate`}>
+                          <span className={`rounded px-1.5 py-0.5 text-xs font-bold uppercase ${theme.badgeClass} truncate`}>
                             {dept.shortTag}
                           </span>
-                          <span className="font-mono text-[9px] text-white/75 shrink-0">
+                          <span className="font-mono text-xs text-white/75 shrink-0">
                             {skuCount} SKUs
                           </span>
                         </div>
-                        <div className="mt-1.5 font-display text-[11px] font-extrabold leading-tight truncate">
+                        <div className="mt-1.5 font-display text-xs font-bold leading-tight truncate">
                           {dept.title}
                         </div>
-                        <div className="mt-0.5 font-mono text-[9px] text-white/60 truncate">
+                        <div className="mt-0.5 font-mono text-xs text-white/60 truncate">
                           → {dept.redirectUrl || `/shop?category=${dept.categorySlug}`}
                         </div>
                       </div>
@@ -2229,10 +2229,10 @@ function AdminContentStudioInner() {
                           title={theme.label}
                         />
                         <div className="min-w-0">
-                          <div className="font-display text-sm font-extrabold text-[#1a1a1a] truncate">
+                          <div className="font-display text-sm font-bold text-ink truncate">
                             {idx + 1}. {dept.title || "Untitled Department"}
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             {skuCount} live products matched • Theme: <strong>{theme.label}</strong>
                           </div>
                         </div>
@@ -2266,7 +2266,7 @@ function AdminContentStudioInner() {
                               )
                             )
                           }
-                          className={`rounded-md px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                          className={`rounded-md px-2.5 py-1 text-xs font-bold cursor-pointer ${
                             dept.active
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               : "bg-slate-100 text-slate-600 border border-slate-200"
@@ -2301,7 +2301,7 @@ function AdminContentStudioInner() {
                     {/* Editable Fields Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[11px] font-bold text-[#303030]">
+                        <label className="text-xs font-bold text-ink">
                           Department Title
                         </label>
                         <input
@@ -2319,7 +2319,7 @@ function AdminContentStudioInner() {
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-bold text-[#303030]">
+                        <label className="text-xs font-bold text-ink">
                           Badge Short Tag
                         </label>
                         <input
@@ -2337,7 +2337,7 @@ function AdminContentStudioInner() {
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-bold text-[#303030]">
+                        <label className="text-xs font-bold text-ink">
                           Linked Catalog Category (Auto-Pulls Mini Products)
                         </label>
                         <select
@@ -2375,9 +2375,9 @@ function AdminContentStudioInner() {
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-bold text-[#303030] flex items-center justify-between">
+                        <label className="text-xs font-bold text-ink flex items-center justify-between">
                           <span className="inline-flex items-center gap-1">
-                            <Link2 className="h-3 w-3 text-[#d4181f]" />
+                            <Link2 className="h-3 w-3 text-brand" />
                             Redirect URL
                           </span>
                           {dept.categorySlug && (
@@ -2395,7 +2395,7 @@ function AdminContentStudioInner() {
                                   )
                                 )
                               }
-                              className="text-[10px] font-bold text-[#d4181f] hover:underline cursor-pointer"
+                              className="text-xs font-bold text-brand hover:underline cursor-pointer"
                             >
                               Sync Category Link
                             </button>
@@ -2420,7 +2420,7 @@ function AdminContentStudioInner() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         Hover / Tap Drawer Description
                       </label>
                       <textarea
@@ -2440,7 +2440,7 @@ function AdminContentStudioInner() {
                     {/* Color Theme Swatch Picker + Bento Card Width Toggle */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                       <div>
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        <div className="text-xs font-bold text-slate-500 mb-1.5">
                           Card Color Theme
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -2460,9 +2460,9 @@ function AdminContentStudioInner() {
                                   )
                                 }
                                 title={opt.label}
-                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-bold transition cursor-pointer ${
                                   selected
-                                    ? "border-[#0a0e16] bg-[#0a0e16] text-white shadow-xs"
+                                    ? "border-ink bg-ink text-white shadow-xs"
                                     : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
                                 }`}
                               >
@@ -2478,7 +2478,7 @@ function AdminContentStudioInner() {
                       </div>
 
                       <div className="shrink-0">
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        <div className="text-xs font-bold text-slate-500 mb-1.5">
                           Bento Card Size
                         </div>
                         <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
@@ -2493,9 +2493,9 @@ function AdminContentStudioInner() {
                                   )
                                 )
                               }
-                              className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                              className={`rounded-md px-2.5 py-1 text-xs font-bold transition cursor-pointer ${
                                 dept.size === sz
-                                  ? "bg-[#1a1a1a] text-white shadow-2xs"
+                                  ? "bg-ink text-white shadow-2xs"
                                   : "text-slate-600 hover:text-slate-900"
                               }`}
                             >
@@ -2516,18 +2516,18 @@ function AdminContentStudioInner() {
               className="lg:col-span-4 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 sticky top-6"
             >
               <div className="flex items-center gap-2">
-                <Plus className="h-4 w-4 text-[#d4181f]" />
-                <h3 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                <Plus className="h-4 w-4 text-brand" />
+                <h3 className="font-display text-sm font-bold text-ink">
                   Add Department Card
                 </h3>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Pick any parent or child category from your catalog to auto-fill title, description,
                 and verified redirect URL.
               </p>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Pick Category</label>
+                <label className="text-xs font-bold text-ink">Pick Category</label>
                 <select
                   value={newDept.categorySlug}
                   onChange={(e) => {
@@ -2554,7 +2554,7 @@ function AdminContentStudioInner() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Department Title *</label>
+                <label className="text-xs font-bold text-ink">Department Title *</label>
                 <input
                   required
                   type="text"
@@ -2567,7 +2567,7 @@ function AdminContentStudioInner() {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Badge Tag</label>
+                  <label className="text-xs font-bold text-ink">Badge Tag</label>
                   <input
                     type="text"
                     value={newDept.shortTag}
@@ -2577,7 +2577,7 @@ function AdminContentStudioInner() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Card Size</label>
+                  <label className="text-xs font-bold text-ink">Card Size</label>
                   <select
                     value={newDept.size}
                     onChange={(e) =>
@@ -2592,7 +2592,7 @@ function AdminContentStudioInner() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Redirect URL *</label>
+                <label className="text-xs font-bold text-ink">Redirect URL *</label>
                 <input
                   required
                   type="text"
@@ -2604,7 +2604,7 @@ function AdminContentStudioInner() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Drawer Description</label>
+                <label className="text-xs font-bold text-ink">Drawer Description</label>
                 <textarea
                   rows={2}
                   value={newDept.description}
@@ -2615,7 +2615,7 @@ function AdminContentStudioInner() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030] block mb-1.5">
+                <label className="text-xs font-bold text-ink block mb-1.5">
                   Color Combination
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -2624,9 +2624,9 @@ function AdminContentStudioInner() {
                       key={opt.key}
                       type="button"
                       onClick={() => setNewDept({ ...newDept, colorTheme: opt.key })}
-                      className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                      className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
                         newDept.colorTheme === opt.key
-                          ? "border-[#0a0e16] bg-[#0a0e16] text-white"
+                          ? "border-ink bg-ink text-white"
                           : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
                       }`}
                     >
@@ -2642,11 +2642,11 @@ function AdminContentStudioInner() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b11218] py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+                className="w-full rounded-xl bg-brand hover:bg-brand-dark py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
               >
                 + Add Card to Draft List
               </button>
-              <p className="text-[10px] text-center text-slate-500">
+              <p className="text-xs text-center text-slate-500">
                 Click <strong>Save Departments Live</strong> above when finished.
               </p>
             </form>

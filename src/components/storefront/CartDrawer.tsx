@@ -127,11 +127,11 @@ export function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0d1117] text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-white">
               <ShoppingBag className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="font-display text-base font-bold text-[#0d1117]">
+              <h2 className="font-display text-base font-bold text-ink">
                 {hasQuoteItems ? "Your Price Request Cart" : "Your Shopping Cart"}
               </h2>
               <p className="text-xs text-slate-500">
@@ -162,27 +162,27 @@ export function CartDrawer() {
                     </span>
                   ) : (
                     <span>
-                      Add <strong className="text-[#0d1117]">{formatLKR(amountToFree)}</strong> for{" "}
+                      Add <strong className="text-ink">{formatLKR(amountToFree)}</strong> for{" "}
                       <strong className="text-emerald-700">FREE Delivery</strong>
                     </span>
                   )}
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="font-mono text-xs text-slate-500">
                     {Math.round(freeProgress)}%
                   </span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#d4181f] to-emerald-500 transition-all duration-300"
+                    className="h-full rounded-full bg-brand transition-all duration-300"
                     style={{ width: `${freeProgress}%` }}
                   />
                 </div>
               </>
             ) : (
-              <div className="flex items-start gap-2 text-[11px] text-slate-600">
-                <Truck className="h-3.5 w-3.5 text-[#d4181f] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 text-xs text-slate-600">
+                <Truck className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" />
                 <span>
                   Delivery charges apply by district.{" "}
-                  <strong className="text-[#0d1117]">COD available in Negombo area only.</strong>{" "}
+                  <strong className="text-ink">COD available in Negombo area only.</strong>{" "}
                   Showroom pickup is FREE.
                 </span>
               </div>
@@ -197,7 +197,7 @@ export function CartDrawer() {
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 mb-4">
                 <ShoppingBag className="h-8 w-8" />
               </div>
-              <h3 className="font-display text-lg font-bold text-[#0d1117]">
+              <h3 className="font-display text-lg font-bold text-ink">
                 Your cart is empty
               </h3>
               <p className="mt-1.5 max-w-xs text-sm text-slate-500">
@@ -207,7 +207,7 @@ export function CartDrawer() {
               <Link
                 href="/shop"
                 onClick={() => setCartOpen(false)}
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0d1117] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1e293b] transition"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink transition"
               >
                 <span>Explore Catalog</span>
                 <ArrowRight className="h-4 w-4" />
@@ -236,7 +236,7 @@ export function CartDrawer() {
                       <Link
                         href={`/shop/${product.slug}`}
                         onClick={() => setCartOpen(false)}
-                        className="text-xs sm:text-sm font-semibold text-[#0d1117] line-clamp-2 hover:text-[#d4181f] transition leading-snug"
+                        className="text-xs sm:text-sm font-semibold text-ink line-clamp-2 hover:text-brand transition leading-snug"
                       >
                         {product.name}
                       </Link>
@@ -248,9 +248,9 @@ export function CartDrawer() {
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500">
                       {product.itemCode && (
-                        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="rounded bg-slate-900 px-1.5 py-0.5 text-xs font-bold text-white">
                           #{product.itemCode}
                         </span>
                       )}
@@ -260,25 +260,25 @@ export function CartDrawer() {
                       <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50">
                         <button
                           onClick={() => updateCartQty(product.id, quantity - 1)}
-                          className="p-1.5 text-slate-600 hover:text-[#0d1117] cursor-pointer"
+                          className="p-1.5 text-slate-600 hover:text-ink cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="min-w-[28px] text-center font-mono text-xs font-bold text-[#0d1117]">
+                        <span className="min-w-[28px] text-center font-mono text-xs font-bold text-ink">
                           {quantity}
                         </span>
                         <button
                           onClick={() => updateCartQty(product.id, quantity + 1)}
-                          className="p-1.5 text-slate-600 hover:text-[#0d1117] cursor-pointer"
+                          className="p-1.5 text-slate-600 hover:text-ink cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <div className="font-mono text-sm font-bold text-[#0d1117]">
+                      <div className="font-mono text-sm font-bold text-ink">
                         {product.priceOnRequest ? (
-                          <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-900">
+                          <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-xs font-bold uppercase text-amber-900">
                             Price on Request
                           </span>
                         ) : (
@@ -292,7 +292,7 @@ export function CartDrawer() {
 
               {/* Delivery Estimator inside Cart */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                <div className="text-xs font-bold text-slate-600">
                   Delivery / Pickup Estimator
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -301,7 +301,7 @@ export function CartDrawer() {
                     onClick={() => setDeliveryMethod("delivery")}
                     className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
                       deliveryMethod === "delivery"
-                        ? "border-[#0d1117] bg-[#0d1117] text-white"
+                        ? "border-ink bg-ink text-white"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                     }`}
                   >
@@ -313,7 +313,7 @@ export function CartDrawer() {
                     onClick={() => setDeliveryMethod("pickup")}
                     className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
                       deliveryMethod === "pickup"
-                        ? "border-[#0d1117] bg-[#0d1117] text-white"
+                        ? "border-ink bg-ink text-white"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                     }`}
                   >
@@ -326,7 +326,7 @@ export function CartDrawer() {
                   <select
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-[#0d1117] focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-ink focus:outline-none"
                   >
                     {SRI_LANKA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -336,7 +336,7 @@ export function CartDrawer() {
                   </select>
                 )}
 
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   {estimateDeliveryETA(district, deliveryMethod)}
                 </p>
               </div>
@@ -349,10 +349,10 @@ export function CartDrawer() {
           <div className="border-t border-slate-200 bg-white p-4 sm:p-5 space-y-3">
             {hasQuoteItems ? (
               <div className="rounded-xl border border-amber-300/80 bg-amber-50/75 p-3 space-y-1 text-xs">
-                <div className="font-extrabold text-amber-950">
+                <div className="font-bold text-amber-950">
                   Admin Price Quote → Online Slip Upload
                 </div>
-                <p className="text-[11px] text-amber-900/90 leading-relaxed">
+                <p className="text-xs text-amber-900/90 leading-relaxed">
                   Submit your request with zero upfront payment. Hands Holding will confirm exact
                   item prices &amp; send your direct slip-upload link right away.
                 </p>
@@ -361,7 +361,7 @@ export function CartDrawer() {
               <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal</span>
-                  <span className="font-mono font-medium text-[#0d1117]">
+                  <span className="font-mono font-medium text-ink">
                     {formatLKR(cartSubtotal)}
                   </span>
                 </div>
@@ -371,7 +371,7 @@ export function CartDrawer() {
                       ? "Negombo Store Pickup"
                       : `Delivery (${district.split(" / ")[0]})`}
                   </span>
-                  <span className="font-mono font-medium text-[#0d1117]">
+                  <span className="font-mono font-medium text-ink">
                     {finalDeliveryFee === 0 ? (
                       <span className="text-emerald-600 font-bold">FREE</span>
                     ) : (
@@ -379,7 +379,7 @@ export function CartDrawer() {
                     )}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-[#0d1117]">
+                <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-ink">
                   <span>Total</span>
                   <span className="font-mono text-lg">{formatLKR(grandTotal)}</span>
                 </div>
@@ -390,7 +390,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={() => setCartOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+                className="flex items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
               >
                 <span>
                   {hasQuoteItems ? "Submit Price Request & Continue" : "Checkout & Arrange Delivery"}

@@ -178,7 +178,7 @@ export default function AdminCustomersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Customer Directory &amp; Existing Customer Check
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -188,7 +188,7 @@ export default function AdminCustomersPage() {
         <button
           type="button"
           onClick={() => openAddModal()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white shadow-xs cursor-pointer self-start"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-4 py-2.5 text-xs font-bold text-white shadow-xs cursor-pointer self-start"
         >
           <Plus className="h-4 w-4" />
           <span>Add Customer</span>
@@ -196,9 +196,9 @@ export default function AdminCustomersPage() {
       </div>
 
       {/* Instant Existing vs New Customer Lookup Bar */}
-      <div className="rounded-2xl border-2 border-[#1a1a1a]/15 bg-white p-5 shadow-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#1a1a1a]">
-          <Phone className="h-4 w-4 text-[#d4181f]" />
+      <div className="rounded-2xl border-2 border-ink/15 bg-white p-5 shadow-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+          <Phone className="h-4 w-4 text-brand" />
           <span>Instant Mobile Number Check (Existing vs New Customer)</span>
         </div>
         <form onSubmit={handleQuickLookup} className="flex flex-col sm:flex-row gap-2.5">
@@ -207,12 +207,12 @@ export default function AdminCustomersPage() {
             value={checkPhone}
             onChange={(e) => setCheckPhone(e.target.value)}
             placeholder="Enter customer mobile number (e.g. 077 458 9120 or +94774589120)..."
-            className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 font-mono text-sm focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+            className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 font-mono text-sm focus:border-ink focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={checking}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-2.5 text-xs font-bold text-white cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark px-6 py-2.5 text-xs font-bold text-white cursor-pointer shrink-0"
           >
             {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
             <span>Check Customer</span>
@@ -231,11 +231,11 @@ export default function AdminCustomersPage() {
               <>
                 <div className="space-y-1 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold uppercase text-white">
                       <UserCheck className="h-3 w-3" />
                       EXISTING CUSTOMER
                     </span>
-                    <strong className="text-sm text-[#1a1a1a]">{checkResult.customer.name}</strong>
+                    <strong className="text-sm text-ink">{checkResult.customer.name}</strong>
                     <span className="font-mono text-slate-600">{checkResult.customer.phone}</span>
                   </div>
                   <div className="text-slate-700">
@@ -250,7 +250,7 @@ export default function AdminCustomersPage() {
                   <button
                     type="button"
                     onClick={() => openHistoryDrawer(checkResult.customer!)}
-                    className="rounded-lg bg-[#1a1a1a] px-3 py-2 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-lg bg-ink px-3 py-2 text-xs font-bold text-white cursor-pointer"
                   >
                     View Order History
                   </button>
@@ -272,11 +272,11 @@ export default function AdminCustomersPage() {
               <>
                 <div className="space-y-0.5 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-sky-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-sky-600 px-2.5 py-0.5 text-xs font-bold uppercase text-white">
                       <UserPlus className="h-3 w-3" />
                       NEW CUSTOMER
                     </span>
-                    <span className="font-mono font-bold text-[#1a1a1a]">{checkPhone}</span>
+                    <span className="font-mono font-bold text-ink">{checkPhone}</span>
                   </div>
                   <p className="text-slate-600">
                     No prior profile found for this mobile number. Save their details or start a new
@@ -287,13 +287,13 @@ export default function AdminCustomersPage() {
                   <button
                     type="button"
                     onClick={() => openAddModal(checkPhone)}
-                    className="rounded-lg bg-[#1a1a1a] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-lg bg-ink px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
                   >
                     Save Customer Profile
                   </button>
                   <Link
                     href={`/admin/invoices?new=1&phone=${encodeURIComponent(checkPhone)}`}
-                    className="rounded-lg bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white"
+                    className="rounded-lg bg-brand px-3.5 py-2 text-xs font-bold text-white"
                   >
                     + New Invoice
                   </Link>
@@ -308,8 +308,8 @@ export default function AdminCustomersPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase text-[#616161]">Saved Customers</div>
-            <div className="mt-1 font-mono text-2xl font-extrabold text-[#1a1a1a]">
+            <div className="text-xs font-bold uppercase text-[#616161]">Saved Customers</div>
+            <div className="mt-1 font-mono text-2xl font-bold text-ink">
               {customers.length}
             </div>
           </div>
@@ -317,8 +317,8 @@ export default function AdminCustomersPage() {
         </div>
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase text-[#616161]">Repeat Customers</div>
-            <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-700">
+            <div className="text-xs font-bold uppercase text-[#616161]">Repeat Customers</div>
+            <div className="mt-1 font-mono text-2xl font-bold text-emerald-700">
               {repeatCount}
             </div>
           </div>
@@ -326,10 +326,10 @@ export default function AdminCustomersPage() {
         </div>
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase text-[#616161]">
+            <div className="text-xs font-bold uppercase text-[#616161]">
               Combined Customer Spend
             </div>
-            <div className="mt-1 font-mono text-2xl font-extrabold text-[#1a1a1a]">
+            <div className="mt-1 font-mono text-2xl font-bold text-ink">
               {formatLKR(totalLifetimeSpend)}
             </div>
           </div>
@@ -340,7 +340,7 @@ export default function AdminCustomersPage() {
       {/* Directory Table */}
       <div className="rounded-xl border border-[#e3e3e3] bg-white shadow-2xs overflow-hidden">
         <div className="border-b border-[#ebebeb] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-xs font-bold text-[#1a1a1a]">
+          <div className="text-xs font-bold text-ink">
             All Saved Customer Profiles ({filtered.length})
           </div>
           <div className="relative w-full sm:w-72">
@@ -350,7 +350,7 @@ export default function AdminCustomersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter name, phone, city, district..."
-              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function AdminCustomersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-xs font-bold text-[#616161]">
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Mobile Number</th>
                 <th className="py-3 px-4">Location</th>
@@ -384,23 +384,23 @@ export default function AdminCustomersPage() {
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-[#1a1a1a]">{c.name}</span>
+                        <span className="font-bold text-ink">{c.name}</span>
                         {c.totalOrders > 1 && (
-                          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-800">
+                          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-bold uppercase text-emerald-800">
                             Repeat
                           </span>
                         )}
                       </div>
-                      {c.email && <div className="text-[11px] text-slate-500">{c.email}</div>}
+                      {c.email && <div className="text-xs text-slate-500">{c.email}</div>}
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">
                       {c.phone}
                     </td>
                     <td className="py-3.5 px-4 text-[#4a4a4a]">
                       <div className="truncate max-w-[210px]">{c.address || "-"}</div>
-                      <div className="text-[10px] text-slate-400">{c.district}</div>
+                      <div className="text-xs text-slate-400">{c.district}</div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#1a1a1a]">
+                    <td className="py-3.5 px-4 font-mono font-bold text-ink">
                       {c.totalOrders}
                     </td>
                     <td className="py-3.5 px-4 font-mono font-bold text-emerald-800 whitespace-nowrap">
@@ -417,7 +417,7 @@ export default function AdminCustomersPage() {
                             e.stopPropagation();
                             openHistoryDrawer(c);
                           }}
-                          className="rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer"
+                          className="rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer"
                         >
                           History
                         </button>
@@ -471,7 +471,7 @@ export default function AdminCustomersPage() {
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dcdcdc] bg-white px-5 py-4">
               <div>
-                <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
+                <h2 className="font-display text-base font-bold text-ink">
                   {drawerData.customer.name}
                 </h2>
                 <p className="font-mono text-xs text-[#616161]">{drawerData.customer.phone}</p>
@@ -487,12 +487,12 @@ export default function AdminCustomersPage() {
             <div className="p-5 space-y-4">
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-[#1a1a1a]">Profile Summary</span>
+                  <span className="font-bold text-sm text-ink">Profile Summary</span>
                   <div className="flex gap-1.5">
                     <button
                       type="button"
                       onClick={() => openEditModal(drawerData.customer)}
-                      className="rounded-lg border border-slate-300 px-2.5 py-1 text-[11px] font-bold cursor-pointer"
+                      className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold cursor-pointer"
                     >
                       Edit Info
                     </button>
@@ -505,14 +505,14 @@ export default function AdminCustomersPage() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#16a34a] px-2.5 py-1 text-[11px] font-bold text-white"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#16a34a] px-2.5 py-1 text-xs font-bold text-white"
                     >
                       <MessageCircle className="h-3 w-3" /> WhatsApp
                     </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-1.5 text-slate-600">
-                  <MapPin className="h-3.5 w-3.5 text-[#d4181f] shrink-0 mt-0.5" />
+                  <MapPin className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" />
                   <span>
                     {drawerData.customer.address || "No street address"} •{" "}
                     {drawerData.customer.district}
@@ -525,16 +525,16 @@ export default function AdminCustomersPage() {
                 )}
                 <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                   <div className="rounded-lg bg-slate-50 p-2.5">
-                    <div className="text-[10px] font-bold uppercase text-slate-500">Total Orders</div>
-                    <div className="font-mono text-lg font-extrabold text-[#1a1a1a]">
+                    <div className="text-xs font-bold uppercase text-slate-500">Total Orders</div>
+                    <div className="font-mono text-lg font-bold text-ink">
                       {drawerData.customer.totalOrders}
                     </div>
                   </div>
                   <div className="rounded-lg bg-emerald-50 p-2.5">
-                    <div className="text-[10px] font-bold uppercase text-emerald-700">
+                    <div className="text-xs font-bold uppercase text-emerald-700">
                       Lifetime Value
                     </div>
-                    <div className="font-mono text-lg font-extrabold text-emerald-900">
+                    <div className="font-mono text-lg font-bold text-emerald-900">
                       {formatLKR(drawerData.customer.totalSpentLKR)}
                     </div>
                   </div>
@@ -544,8 +544,8 @@ export default function AdminCustomersPage() {
               {/* Customer Invoices */}
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-[#1a1a1a] flex items-center gap-1.5">
-                    <FileText className="h-4 w-4 text-[#d4181f]" />
+                  <span className="font-bold text-sm text-ink flex items-center gap-1.5">
+                    <FileText className="h-4 w-4 text-brand" />
                     Invoices ({drawerData.invoices.length})
                   </span>
                   <Link
@@ -556,7 +556,7 @@ export default function AdminCustomersPage() {
                     )}&address=${encodeURIComponent(
                       drawerData.customer.address
                     )}&district=${encodeURIComponent(drawerData.customer.district)}`}
-                    className="rounded-lg bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold text-white"
+                    className="rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white"
                   >
                     + New Invoice
                   </Link>
@@ -575,10 +575,10 @@ export default function AdminCustomersPage() {
                     {drawerData.invoices.map((inv) => (
                       <div key={inv.id} className="py-2.5 flex items-center justify-between gap-2">
                         <div>
-                          <div className="font-mono font-bold text-[#1a1a1a]">
+                          <div className="font-mono font-bold text-ink">
                             {inv.invoiceNumber}{" "}
                             <span
-                              className={`ml-1 rounded px-1.5 py-0.5 text-[9px] uppercase ${
+                              className={`ml-1 rounded px-1.5 py-0.5 text-xs uppercase ${
                                 inv.paymentStatus === "paid"
                                   ? "bg-emerald-100 text-emerald-800"
                                   : "bg-amber-100 text-amber-800"
@@ -587,7 +587,7 @@ export default function AdminCustomersPage() {
                               {inv.paymentStatus}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             {inv.items.length} item(s) • {formatShortDate(inv.createdAt)}
                           </div>
                         </div>
@@ -595,13 +595,13 @@ export default function AdminCustomersPage() {
                           <span className="font-mono font-bold">{formatLKR(inv.totalLKR)}</span>
                           <Link
                             href={`/admin/invoices?edit=${inv.id}`}
-                            className="rounded border border-slate-300 px-2 py-1 text-[10px] font-bold"
+                            className="rounded border border-slate-300 px-2 py-1 text-xs font-bold"
                           >
                             Edit
                           </Link>
                           <a
                             href={`/api/invoices/${inv.id}/pdf?download=1`}
-                            className="rounded bg-[#1a1a1a] p-1.5 text-white"
+                            className="rounded bg-ink p-1.5 text-white"
                             title="Download PDF"
                           >
                             <Download className="h-3 w-3" />
@@ -628,7 +628,7 @@ export default function AdminCustomersPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="font-display text-base font-extrabold text-[#1a1a1a]">
+              <h2 className="font-display text-base font-bold text-ink">
                 {editingCustomer ? "Edit Customer Profile" : "Save New Customer Profile"}
               </h2>
               <button
@@ -641,7 +641,7 @@ export default function AdminCustomersPage() {
             <form onSubmit={handleSaveCustomer} className="p-5 space-y-3.5 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-[#303030]">Full Name *</label>
+                  <label className="font-bold text-ink">Full Name *</label>
                   <input
                     required
                     type="text"
@@ -651,7 +651,7 @@ export default function AdminCustomersPage() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-[#303030]">Mobile Number *</label>
+                  <label className="font-bold text-ink">Mobile Number *</label>
                   <input
                     required
                     type="tel"
@@ -664,7 +664,7 @@ export default function AdminCustomersPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-[#303030]">Email (Optional)</label>
+                  <label className="font-bold text-ink">Email (Optional)</label>
                   <input
                     type="email"
                     value={form.email}
@@ -673,7 +673,7 @@ export default function AdminCustomersPage() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-[#303030]">District</label>
+                  <label className="font-bold text-ink">District</label>
                   <select
                     value={form.district}
                     onChange={(e) => setForm({ ...form, district: e.target.value })}
@@ -689,7 +689,7 @@ export default function AdminCustomersPage() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="font-bold text-[#303030]">Street Address</label>
+                  <label className="font-bold text-ink">Street Address</label>
                   <input
                     type="text"
                     value={form.address}
@@ -698,7 +698,7 @@ export default function AdminCustomersPage() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-[#303030]">City</label>
+                  <label className="font-bold text-ink">City</label>
                   <input
                     type="text"
                     value={form.city}
@@ -708,7 +708,7 @@ export default function AdminCustomersPage() {
                 </div>
               </div>
               <div>
-                <label className="font-bold text-[#303030]">
+                <label className="font-bold text-ink">
                   Private Staff Notes (Wholesale tier, preferences, etc.)
                 </label>
                 <textarea
@@ -728,7 +728,7 @@ export default function AdminCustomersPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-5 py-2 font-bold text-white cursor-pointer"
+                  className="rounded-lg bg-brand hover:bg-brand-dark px-5 py-2 font-bold text-white cursor-pointer"
                 >
                   Save Customer Safely
                 </button>

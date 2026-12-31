@@ -152,18 +152,18 @@ function AdminApprovalsContent() {
         <div>
           <div className="inline-flex items-center gap-2 mb-1">
             {isSuperAdmin ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-xs font-bold text-amber-950">
                 <Crown className="h-3 w-3 text-amber-600" />
                 Super Admin Approval Authority
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-900">
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-bold text-blue-900">
                 <Shield className="h-3 w-3 text-blue-600" />
                 Admin Approval Tracker
               </span>
             )}
           </div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Change Approvals Queue
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -176,7 +176,7 @@ function AdminApprovalsContent() {
         <button
           type="button"
           onClick={() => refreshAdminData()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a] self-start cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-ink self-start cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           <span>Refresh Queue</span>
@@ -187,10 +187,10 @@ function AdminApprovalsContent() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <div className="text-xs font-bold text-amber-800">
               Pending Review
             </div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-amber-950">
+            <div className="mt-1 font-display text-2xl font-bold text-amber-950">
               {counts.pending}
             </div>
           </div>
@@ -198,10 +198,10 @@ function AdminApprovalsContent() {
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+            <div className="text-xs font-bold text-emerald-800">
               Approved &amp; Live
             </div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-emerald-950">
+            <div className="mt-1 font-display text-2xl font-bold text-emerald-950">
               {counts.approved}
             </div>
           </div>
@@ -209,10 +209,10 @@ function AdminApprovalsContent() {
         </div>
         <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4 flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
+            <div className="text-xs font-bold text-rose-800">
               Rejected
             </div>
-            <div className="mt-1 font-display text-2xl font-extrabold text-rose-950">
+            <div className="mt-1 font-display text-2xl font-bold text-rose-950">
               {counts.rejected}
             </div>
           </div>
@@ -236,7 +236,7 @@ function AdminApprovalsContent() {
             onClick={() => setStatusFilter(t.key)}
             className={`rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
               statusFilter === t.key
-                ? "bg-[#1a1a1a] text-white"
+                ? "bg-ink text-white"
                 : "bg-white border border-[#d4d4d4] text-[#4a4a4a] hover:bg-slate-50"
             }`}
           >
@@ -249,7 +249,7 @@ function AdminApprovalsContent() {
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-[#e3e3e3] bg-white p-12 text-center space-y-2">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" />
-          <h3 className="font-display text-base font-bold text-[#1a1a1a]">
+          <h3 className="font-display text-base font-bold text-ink">
             {statusFilter === "pending"
               ? "No pending approval requests"
               : "No records in this filter"}
@@ -275,7 +275,7 @@ function AdminApprovalsContent() {
                 key={req.id}
                 className={`rounded-2xl border bg-white p-5 shadow-2xs transition ${
                   isHighlighted
-                    ? "border-[#d4181f] ring-2 ring-[#d4181f]/30"
+                    ? "border-brand ring-2 ring-brand/30"
                     : isPending
                     ? "border-amber-300 ring-1 ring-amber-200/70"
                     : "border-[#e3e3e3]"
@@ -290,16 +290,16 @@ function AdminApprovalsContent() {
                     </div>
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-extrabold text-[#1a1a1a]">
+                        <span className="font-mono text-xs font-bold text-ink">
                           {req.requestNumber}
                         </span>
                         <span
-                          className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${meta.color}`}
+                          className={`rounded-md px-2 py-0.5 text-xs font-bold ${meta.color}`}
                         >
                           {meta.label}
                         </span>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${
                             req.status === "pending"
                               ? "bg-amber-100 text-amber-900"
                               : req.status === "approved"
@@ -311,7 +311,7 @@ function AdminApprovalsContent() {
                         </span>
                       </div>
 
-                      <h3 className="font-display text-sm sm:text-base font-extrabold text-[#1a1a1a]">
+                      <h3 className="font-display text-sm sm:text-base font-bold text-ink">
                         {req.targetEntity}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#4a4a4a]">{req.summary}</p>
@@ -326,7 +326,7 @@ function AdminApprovalsContent() {
                           <span className="font-mono text-slate-400 line-through">
                             {formatLKR(Number(req.payload.actualPriceLKR || 0))}
                           </span>
-                          <span className="font-mono text-sm font-extrabold text-[#d4181f]">
+                          <span className="font-mono text-sm font-bold text-brand">
                             → {formatLKR(Number(req.payload.requestedPriceLKR || 0))}
                           </span>
                           <span className="text-slate-500">
@@ -335,15 +335,15 @@ function AdminApprovalsContent() {
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#616161] pt-0.5">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#616161] pt-0.5">
                         <span>
-                          Requested by <strong className="text-[#1a1a1a]">{req.requestedBy}</strong>
+                          Requested by <strong className="text-ink">{req.requestedBy}</strong>
                         </span>
                         <span>• {formatShortDate(req.createdAt)}</span>
                         {req.reviewedBy && (
                           <span>
                             • Reviewed by{" "}
-                            <strong className="text-[#1a1a1a]">{req.reviewedBy}</strong>
+                            <strong className="text-ink">{req.reviewedBy}</strong>
                           </span>
                         )}
                       </div>
@@ -355,10 +355,10 @@ function AdminApprovalsContent() {
                       )}
 
                       <details className="pt-1" open={isHighlighted}>
-                        <summary className="text-[11px] font-bold text-[#005bd3] cursor-pointer select-none">
+                        <summary className="text-xs font-bold text-[#005bd3] cursor-pointer select-none">
                           Inspect proposed change data
                         </summary>
-                        <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-[#0f172a] p-3 font-mono text-[11px] text-slate-200">
+                        <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-ink p-3 font-mono text-xs text-slate-200">
                           {JSON.stringify(req.payload, null, 2)}
                         </pre>
                       </details>
@@ -367,7 +367,7 @@ function AdminApprovalsContent() {
 
                   {previewImg && (
                     <div className="shrink-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                      <div className="text-xs font-bold text-slate-400 mb-1">
                         Media Preview
                       </div>
                       <div className="h-24 w-40 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 flex items-center justify-center p-1">
@@ -392,7 +392,7 @@ function AdminApprovalsContent() {
                             setNotesById((prev) => ({ ...prev, [req.id]: e.target.value }))
                           }
                           placeholder="Optional review note (e.g. Approved for school bulk order)..."
-                          className="flex-1 rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs focus:border-[#1a1a1a] focus:outline-none"
+                          className="flex-1 rounded-lg border border-[#d4d4d4] px-3 py-2 text-xs focus:border-ink focus:outline-none"
                         />
                         <div className="flex items-center gap-2 shrink-0">
                           <button

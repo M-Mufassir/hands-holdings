@@ -218,7 +218,7 @@ export default function CheckoutPage() {
           }
         : {
             label: "PAYMENT PENDING",
-            cls: "bg-red-50 text-[#b91c1c] border-red-200",
+            cls: "bg-red-50 text-brand-dark border-red-200",
             note:
               placedOrder.paymentMethod === "BANK_TRANSFER"
                 ? "Please complete your bank/mobile transfer and send the receipt via our Orders WhatsApp button below for fast verification."
@@ -245,7 +245,7 @@ export default function CheckoutPage() {
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117]">
+          <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-ink">
             Thank You, {placedOrder.customerName}!
           </h1>
           <p className="mt-2 text-sm text-slate-600 max-w-xl mx-auto">
@@ -255,16 +255,16 @@ export default function CheckoutPage() {
           <div className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left space-y-3 text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-200">
               <div>
-                <div className="text-[11px] font-bold uppercase text-slate-400">Fulfillment</div>
-                <div className="font-semibold text-[#0d1117] mt-0.5">
+                <div className="text-xs font-bold uppercase text-slate-400">Fulfillment</div>
+                <div className="font-semibold text-ink mt-0.5">
                   {placedOrder.deliveryMethod === "pickup"
                     ? "Negombo Showroom Pickup (Free)"
                     : `${placedOrder.address}, ${placedOrder.city} (${placedOrder.district})`}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-bold uppercase text-slate-400">Payment Method</div>
-                <div className="font-semibold text-[#0d1117] mt-0.5">
+                <div className="text-xs font-bold uppercase text-slate-400">Payment Method</div>
+                <div className="font-semibold text-ink mt-0.5">
                   {placedOrder.paymentMethod === "BANK_TRANSFER"
                     ? "Online Bank / Mobile Transfer"
                     : "Cash on Delivery (Negombo Area)"}
@@ -277,13 +277,13 @@ export default function CheckoutPage() {
                 <div key={`${item.productId}-${idx}`} className="flex justify-between gap-2">
                   <span className="text-slate-700">
                     {item.itemCode && (
-                      <span className="mr-1.5 rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                      <span className="mr-1.5 rounded bg-slate-900 px-1.5 py-0.5 font-mono text-xs font-bold text-white">
                         #{item.itemCode}
                       </span>
                     )}
                     {item.name} × <strong className="font-mono">{item.quantity}</strong>
                   </span>
-                  <span className="font-mono font-semibold text-[#0d1117] shrink-0">
+                  <span className="font-mono font-semibold text-ink shrink-0">
                     {isAwaitingQuote || item.priceOnRequest
                       ? "Price on Request"
                       : formatLKR(item.priceLKR * item.quantity)}
@@ -309,7 +309,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0d1117]">
+                <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-ink">
                   <span>Grand Total</span>
                   <span className="font-mono text-lg">{formatLKR(placedOrder.totalLKR)}</span>
                 </div>
@@ -326,7 +326,7 @@ export default function CheckoutPage() {
                   href={getReceiptViewerUrl(placedOrder.paymentReceiptUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-bold text-[#d4181f] underline"
+                  className="text-xs font-bold text-brand underline"
                 >
                   View Receipt
                 </a>
@@ -338,7 +338,7 @@ export default function CheckoutPage() {
           <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
             <Link
               href={`/quote/${placedOrder.orderNumber}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-red-600/20 transition"
             >
               <Upload className="h-4 w-4" />
               <span>
@@ -350,7 +350,7 @@ export default function CheckoutPage() {
             {!isAwaitingQuote && invoiceId && (
               <a
                 href={`/api/invoices/${invoiceId}/pdf?download=1`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3.5 text-sm font-bold text-[#0d1117] transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-5 py-3.5 text-sm font-bold text-ink transition"
               >
                 <Download className="h-4 w-4" />
                 <span>Download Invoice PDF ({statusBanner.label})</span>
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
             </a>
             <Link
               href="/shop"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-5 py-3.5 text-sm font-bold text-white transition"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink hover:bg-ink px-5 py-3.5 text-sm font-bold text-white transition"
             >
               <span>Continue Shopping</span>
             </Link>
@@ -383,7 +383,7 @@ export default function CheckoutPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <ShoppingBag className="mx-auto h-12 w-12 text-slate-300" />
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#0d1117]">
+        <h1 className="mt-4 font-display text-2xl font-bold text-ink">
           Your checkout cart is empty
         </h1>
         <p className="mt-2 text-sm text-slate-500">
@@ -391,7 +391,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#d4181f] px-6 py-3 text-sm font-bold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white"
         >
           Browse Electronics Store
         </Link>
@@ -400,22 +400,22 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-8 sm:py-10">
+    <div className="mx-auto max-w-[1280px] lg:px-8 px-4 sm:px-6 py-8 sm:py-10">
       <Link
         href="/shop"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0d1117] mb-5"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-ink mb-5"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Shop</span>
       </Link>
 
-      <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117] mb-7">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-7">
         Checkout &amp; Delivery Arrangement
       </h1>
 
       {errorMsg && (
         <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-          <AlertCircle className="h-5 w-5 text-[#d4181f] shrink-0 mt-0.5" />
+          <AlertCircle className="h-5 w-5 text-brand shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -425,8 +425,8 @@ export default function CheckoutPage() {
         <div className="lg:col-span-7 space-y-6">
           {/* 1. Customer Information */}
           <div className="techno-card rounded-2xl p-6 space-y-4">
-            <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
+            <h2 className="font-display text-base font-bold text-ink flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-white">
                 1
               </span>
               <span>Contact Information</span>
@@ -440,7 +440,7 @@ export default function CheckoutPage() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Kasun Perera"
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                 />
               </div>
               <div>
@@ -453,7 +453,7 @@ export default function CheckoutPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="077 123 4567"
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                 />
               </div>
             </div>
@@ -466,15 +466,15 @@ export default function CheckoutPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
               />
             </div>
           </div>
 
           {/* 2. Delivery / Pickup */}
           <div className="techno-card rounded-2xl p-6 space-y-4">
-            <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
+            <h2 className="font-display text-base font-bold text-ink flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-white">
                 2
               </span>
               <span>Delivery Arrangement</span>
@@ -486,13 +486,13 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("delivery")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "delivery"
-                    ? "border-[#d4181f] bg-red-50/40"
+                    ? "border-brand bg-red-50/40"
                     : "border-slate-200 hover:border-slate-300"
                 }`}
               >
-                <Truck className="h-5 w-5 text-[#d4181f] shrink-0 mt-0.5" />
+                <Truck className="h-5 w-5 text-brand shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-bold text-[#0d1117]">Island-Wide Delivery</div>
+                  <div className="text-sm font-bold text-ink">Island-Wide Delivery</div>
                   <div className="text-xs text-slate-500 mt-0.5">
                     Negombo {formatLKR(siteContent.deliveryRates.negombo)} • Colombo{" "}
                     {formatLKR(siteContent.deliveryRates.colombo)} • Island-Wide{" "}
@@ -505,13 +505,13 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("pickup")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "pickup"
-                    ? "border-[#d4181f] bg-red-50/40"
+                    ? "border-brand bg-red-50/40"
                     : "border-slate-200 hover:border-slate-300"
                 }`}
               >
-                <Store className="h-5 w-5 text-[#d4181f] shrink-0 mt-0.5" />
+                <Store className="h-5 w-5 text-brand shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-bold text-[#0d1117]">Negombo Store Pickup</div>
+                  <div className="text-sm font-bold text-ink">Negombo Store Pickup</div>
                   <div className="text-xs text-slate-500 mt-0.5">
                     Rs. 0 • {siteContent.address}
                   </div>
@@ -530,7 +530,7 @@ export default function CheckoutPage() {
                         setDistrict(e.target.value);
                         setCity(e.target.value.split(" / ")[0]);
                       }}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                     >
                       {SRI_LANKA_DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -546,7 +546,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                     />
                   </div>
                 </div>
@@ -561,7 +561,7 @@ export default function CheckoutPage() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="House / Building No, Road, Nearest Junction"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function CheckoutPage() {
                       type="date"
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                     />
                   </div>
                   <div>
@@ -586,7 +586,7 @@ export default function CheckoutPage() {
                       value={deliveryNotes}
                       onChange={(e) => setDeliveryNotes(e.target.value)}
                       placeholder="e.g. Call before arriving, gate code"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-ink focus:outline-none"
                     />
                   </div>
                 </div>
@@ -594,11 +594,11 @@ export default function CheckoutPage() {
                 <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
                   <span>
                     Estimated Dispatch:{" "}
-                    <strong className="text-[#0d1117]">
+                    <strong className="text-ink">
                       {estimateDeliveryETA(district, deliveryMethod)}
                     </strong>
                   </span>
-                  <span className="font-mono font-bold text-[#d4181f]">
+                  <span className="font-mono font-bold text-brand">
                     Delivery Fee: {formatLKR(finalDeliveryFee)}
                   </span>
                 </div>
@@ -614,39 +614,39 @@ export default function CheckoutPage() {
 
           {/* 3. Payment Method OR Price Request Flow Notice */}
           {isPriceRequestCart ? (
-            <div className="techno-card rounded-2xl border-amber-300/90 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/50 p-6 space-y-4">
-              <h2 className="font-display text-base font-extrabold text-[#0d1117] flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-extrabold text-white">
+            <div className="techno-card rounded-2xl border-amber-300/90 bg-amber-50/90 p-6 space-y-4">
+              <h2 className="font-display text-base font-bold text-ink flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white">
                   3
                 </span>
                 <span>How Price-on-Request &amp; Slip Upload Works</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
-                  <div className="font-mono text-[10px] font-extrabold uppercase text-amber-700">
+                  <div className="font-mono text-xs font-bold uppercase text-amber-700">
                     Step 1 • Now
                   </div>
-                  <div className="font-bold text-[#0a0e16]">Submit Free Request</div>
-                  <p className="text-[11px] text-slate-600">
+                  <div className="font-bold text-ink">Submit Free Request</div>
+                  <p className="text-xs text-slate-600">
                     No payment needed now. Send your item list to Hands Holding Negombo.
                   </p>
                 </div>
                 <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
-                  <div className="font-mono text-[10px] font-extrabold uppercase text-amber-700">
+                  <div className="font-mono text-xs font-bold uppercase text-amber-700">
                     Step 2 • Quote Sent
                   </div>
-                  <div className="font-bold text-[#0a0e16]">Official Price Generated</div>
-                  <p className="text-[11px] text-slate-600">
+                  <div className="font-bold text-ink">Official Price Generated</div>
+                  <p className="text-xs text-slate-600">
                     Our team confirms exact prices &amp; sends your personal Quote Portal link via
                     WhatsApp.
                   </p>
                 </div>
                 <div className="rounded-xl border border-amber-200 bg-white p-3.5 space-y-1">
-                  <div className="font-mono text-[10px] font-extrabold uppercase text-emerald-700">
+                  <div className="font-mono text-xs font-bold uppercase text-emerald-700">
                     Step 3 • Proceed
                   </div>
-                  <div className="font-bold text-[#0a0e16]">Upload Bank Slip / COD</div>
-                  <p className="text-[11px] text-slate-600">
+                  <div className="font-bold text-ink">Upload Bank Slip / COD</div>
+                  <p className="text-xs text-slate-600">
                     Open your Quote Link to upload your Bank Transfer receipt or confirm Negombo COD.
                   </p>
                 </div>
@@ -654,8 +654,8 @@ export default function CheckoutPage() {
             </div>
           ) : (
           <div className="techno-card rounded-2xl p-6 space-y-4">
-            <h2 className="font-display text-base font-bold text-[#0d1117] flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0d1117] text-xs text-white">
+            <h2 className="font-display text-base font-bold text-ink flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-white">
                 3
               </span>
               <span>Payment Method</span>
@@ -668,16 +668,16 @@ export default function CheckoutPage() {
                 onClick={() => setPaymentMethod("BANK_TRANSFER")}
                 className={`relative flex flex-col items-start rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   paymentMethod === "BANK_TRANSFER"
-                    ? "border-[#0d1117] bg-slate-50 shadow-xs"
+                    ? "border-ink bg-slate-50 shadow-xs"
                     : "border-slate-200 hover:border-slate-300"
                 }`}
               >
-                <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-800">
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold uppercase text-emerald-800">
                   Island-Wide
                 </span>
-                <Building className="h-5 w-5 text-[#d4181f] mb-2" />
-                <div className="text-sm font-bold text-[#0d1117]">Bank / Mobile Pay</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <Building className="h-5 w-5 text-brand mb-2" />
+                <div className="text-sm font-bold text-ink">Bank / Mobile Pay</div>
+                <div className="text-xs text-slate-500 mt-0.5">
                   Transfer &amp; upload receipt for verification
                 </div>
               </button>
@@ -691,12 +691,12 @@ export default function CheckoutPage() {
                   !codAvailable
                     ? "border-slate-200 bg-slate-100/80 opacity-65 cursor-not-allowed"
                     : paymentMethod === "COD"
-                    ? "border-[#0d1117] bg-slate-50 shadow-xs cursor-pointer"
+                    ? "border-ink bg-slate-50 shadow-xs cursor-pointer"
                     : "border-slate-200 hover:border-slate-300 cursor-pointer"
                 }`}
               >
                 <span
-                  className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase ${
+                  className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-xs font-bold uppercase ${
                     codAvailable
                       ? "bg-amber-100 text-amber-800"
                       : "bg-red-100 text-red-700"
@@ -704,9 +704,9 @@ export default function CheckoutPage() {
                 >
                   Negombo Only
                 </span>
-                <Banknote className="h-5 w-5 text-[#d4181f] mb-2" />
-                <div className="text-sm font-bold text-[#0d1117]">Cash on Delivery</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">
+                <Banknote className="h-5 w-5 text-brand mb-2" />
+                <div className="text-sm font-bold text-ink">Cash on Delivery</div>
+                <div className="text-xs text-slate-500 mt-0.5">
                   {codAvailable
                     ? "COD available in Negombo area"
                     : "COD available only in Negombo area"}
@@ -718,13 +718,13 @@ export default function CheckoutPage() {
                 aria-disabled="true"
                 className="relative flex flex-col items-start rounded-2xl border-2 border-dashed border-slate-200 bg-slate-100/70 p-4 text-left opacity-70 select-none cursor-not-allowed"
               >
-                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-slate-800 px-2 py-0.5 text-[9px] font-extrabold uppercase text-white">
+                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-slate-800 px-2 py-0.5 text-xs font-bold uppercase text-white">
                   <Lock className="h-2.5 w-2.5" />
                   Coming Soon
                 </span>
                 <CreditCard className="h-5 w-5 text-slate-400 mb-2" />
                 <div className="text-sm font-bold text-slate-500">Card Payment</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-xs text-slate-400 mt-0.5">
                   Visa / Mastercard online gateway coming soon
                 </div>
               </div>
@@ -745,7 +745,7 @@ export default function CheckoutPage() {
             {paymentMethod === "BANK_TRANSFER" && (
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4 text-xs">
                 <div>
-                  <div className="font-bold text-[#0d1117] text-sm">
+                  <div className="font-bold text-ink text-sm">
                     Online Bank &amp; Mobile Transfer Details
                   </div>
                   <p className="text-slate-500 mt-0.5">
@@ -757,20 +757,20 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-white border border-slate-200 p-3.5 font-mono text-slate-700">
                   <div>
-                    <span className="text-slate-400 font-sans text-[11px] block">Bank</span>
+                    <span className="text-slate-400 font-sans text-xs block">Bank</span>
                     <strong>{siteContent.bankDetails.bankName}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-sans text-[11px] block">Branch</span>
+                    <span className="text-slate-400 font-sans text-xs block">Branch</span>
                     <strong>{siteContent.bankDetails.branch}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-sans text-[11px] block">Account Name</span>
+                    <span className="text-slate-400 font-sans text-xs block">Account Name</span>
                     <strong>{siteContent.bankDetails.accountName}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-sans text-[11px] block">Account Number</span>
-                    <strong className="text-[#d4181f] text-sm">
+                    <span className="text-slate-400 font-sans text-xs block">Account Number</span>
+                    <strong className="text-brand text-sm">
                       {siteContent.bankDetails.accountNumber}
                     </strong>
                   </div>
@@ -778,14 +778,14 @@ export default function CheckoutPage() {
 
                 {/* Upload Payment Slip / Screenshot */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold text-[#0d1117]">
+                  <label className="block text-xs font-bold text-ink">
                     Upload Payment Receipt / Transfer Slip (JPG, PNG, WebP or PDF)
                   </label>
                   {receiptUrl ? (
                     <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-3">
                       <div className="flex items-center gap-3 min-w-0">
                         {receiptKind === "pdf" ? (
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#d4181f]">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-brand">
                             <FileText className="h-6 w-6" />
                           </div>
                         ) : (
@@ -804,7 +804,7 @@ export default function CheckoutPage() {
                             href={getReceiptViewerUrl(receiptUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] text-emerald-700 underline truncate block"
+                            className="text-xs text-emerald-700 underline truncate block"
                           >
                             Preview Uploaded Slip
                           </a>
@@ -823,23 +823,23 @@ export default function CheckoutPage() {
                       </button>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-[#d4181f] hover:bg-red-50/20 px-4 py-5 text-center transition cursor-pointer">
+                    <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-brand hover:bg-red-50/20 px-4 py-5 text-center transition cursor-pointer">
                       {uploadingReceipt ? (
                         <>
-                          <Loader2 className="h-6 w-6 animate-spin text-[#d4181f]" />
+                          <Loader2 className="h-6 w-6 animate-spin text-brand" />
                           <span className="font-semibold text-slate-700">
                             Uploading &amp; securing payment slip...
                           </span>
                         </>
                       ) : (
                         <>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-[#d4181f]">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-brand">
                             <Upload className="h-5 w-5" />
                           </div>
                           <div className="font-bold text-slate-800">
                             Click to Upload Bank / Mobile Transfer Screenshot or PDF
                           </div>
-                          <div className="text-[11px] text-slate-500 flex items-center gap-1">
+                          <div className="text-xs text-slate-500 flex items-center gap-1">
                             <ImageIcon className="h-3.5 w-3.5" />
                             Sent securely to Hands Holding Admin Panel &amp; WhatsApp confirmation
                           </div>
@@ -857,7 +857,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
                     Transfer Reference Number (optional)
                   </label>
                   <input
@@ -865,7 +865,7 @@ export default function CheckoutPage() {
                     value={bankRef}
                     onChange={(e) => setBankRef(e.target.value)}
                     placeholder="e.g. FT2612345678 / Mobile Banking Ref"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-[#0d1117] focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:border-ink focus:outline-none"
                   />
                 </div>
               </div>
@@ -877,7 +877,7 @@ export default function CheckoutPage() {
         {/* Right: Sticky Summary */}
         <div className="lg:col-span-5">
           <div className="techno-card sticky top-24 rounded-2xl p-6 space-y-5">
-            <h2 className="font-display text-lg font-bold text-[#0d1117]">
+            <h2 className="font-display text-lg font-bold text-ink">
               {isPriceRequestCart ? "Price Request Summary" : "Order Summary"}
             </h2>
 
@@ -890,26 +890,26 @@ export default function CheckoutPage() {
                       alt={product.name}
                       className="h-full w-full object-contain"
                     />
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#0d1117] font-mono text-[10px] font-bold text-white">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink font-mono text-xs font-bold text-white">
                       {quantity}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-[#0d1117] line-clamp-1">
+                    <div className="text-xs font-bold text-ink line-clamp-1">
                       {product.name}
                     </div>
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+                    <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500">
                       {product.itemCode && (
-                        <span className="rounded bg-slate-900 px-1 py-0.2 text-[9px] font-bold text-white">
+                        <span className="rounded bg-slate-900 px-1 py-0.2 text-xs font-bold text-white">
                           #{product.itemCode}
                         </span>
                       )}
                       <span>{product.sku}</span>
                     </div>
                   </div>
-                  <div className="font-mono text-xs font-bold text-[#0d1117] shrink-0">
+                  <div className="font-mono text-xs font-bold text-ink shrink-0">
                     {product.priceOnRequest ? (
-                      <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-900">
+                      <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-xs font-bold uppercase text-amber-900">
                         On Request
                       </span>
                     ) : (
@@ -933,7 +933,7 @@ export default function CheckoutPage() {
                       ? "Negombo Showroom Pickup"
                       : `Estimated Delivery (${district.split(" / ")[0]})`}
                   </span>
-                  <span className="font-mono font-semibold text-[#0d1117]">
+                  <span className="font-mono font-semibold text-ink">
                     {finalDeliveryFee === 0 ? (
                       <span className="text-emerald-600 font-bold">Rs. 0</span>
                     ) : (
@@ -941,7 +941,7 @@ export default function CheckoutPage() {
                     )}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#0d1117]">
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-ink">
                   <span>Due Now</span>
                   <span className="font-mono text-lg text-emerald-700">Rs. 0 (Free Quote)</span>
                 </div>
@@ -950,7 +950,7 @@ export default function CheckoutPage() {
               <div className="space-y-2 border-t border-slate-100 pt-4 text-sm">
                 <div className="flex justify-between text-slate-600">
                   <span>Items Subtotal</span>
-                  <span className="font-mono font-semibold text-[#0d1117]">
+                  <span className="font-mono font-semibold text-ink">
                     {formatLKR(cartSubtotal)}
                   </span>
                 </div>
@@ -960,7 +960,7 @@ export default function CheckoutPage() {
                       ? "Negombo Showroom Pickup"
                       : `Delivery Charge (${district.split(" / ")[0]})`}
                   </span>
-                  <span className="font-mono font-semibold text-[#0d1117]">
+                  <span className="font-mono font-semibold text-ink">
                     {finalDeliveryFee === 0 ? (
                       <span className="text-emerald-600 font-bold">Rs. 0</span>
                     ) : (
@@ -968,7 +968,7 @@ export default function CheckoutPage() {
                     )}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-extrabold text-[#0d1117]">
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-ink">
                   <span>Total Payable</span>
                   <span className="font-mono text-xl">{formatLKR(grandTotal)}</span>
                 </div>
@@ -978,7 +978,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting || uploadingReceipt}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-60 py-4 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -998,7 +998,7 @@ export default function CheckoutPage() {
               )}
             </button>
 
-            <div className="space-y-1.5 text-[11px] text-slate-500 text-center">
+            <div className="space-y-1.5 text-xs text-slate-500 text-center">
               <div className="flex items-center justify-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span>

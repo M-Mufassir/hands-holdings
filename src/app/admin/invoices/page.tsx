@@ -593,7 +593,7 @@ function AdminInvoicesContent() {
     if (st === "paid") return "bg-emerald-100 text-emerald-800 border-emerald-200";
     if (st === "slip_uploaded") return "bg-amber-100 text-amber-900 border-amber-300";
     if (st === "partial") return "bg-blue-100 text-blue-800 border-blue-200";
-    return "bg-red-50 text-[#b91c1c] border-red-200";
+    return "bg-red-50 text-brand-dark border-red-200";
   };
 
   return (
@@ -601,7 +601,7 @@ function AdminInvoicesContent() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Invoices &amp; Billing Studio
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -612,7 +612,7 @@ function AdminInvoicesContent() {
         <button
           type="button"
           onClick={() => openCreate()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-4 py-2.5 text-xs font-bold text-white shadow-sm cursor-pointer self-start"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark px-4 py-2.5 text-xs font-bold text-white shadow-sm cursor-pointer self-start"
         >
           <Plus className="h-4 w-4" />
           <span>Create New Invoice</span>
@@ -622,24 +622,24 @@ function AdminInvoicesContent() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-[#616161]">Total Invoices</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#1a1a1a]">{stats.count}</div>
+          <div className="text-xs font-bold uppercase text-[#616161]">Total Invoices</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-ink">{stats.count}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-emerald-800">Collected (PAID)</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-emerald-900">
+          <div className="text-xs font-bold uppercase text-emerald-800">Collected (PAID)</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-emerald-900">
             {formatLKR(stats.paidTotal)}
           </div>
         </div>
         <div className="rounded-xl border border-red-200 bg-red-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-[#b91c1c]">Pending Collection</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-[#b91c1c]">
+          <div className="text-xs font-bold uppercase text-brand-dark">Pending Collection</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-brand-dark">
             {formatLKR(stats.pendingTotal)}
           </div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-4 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase text-amber-900">Slips to Verify</div>
-          <div className="mt-1 font-mono text-2xl font-extrabold text-amber-900">
+          <div className="text-xs font-bold uppercase text-amber-900">Slips to Verify</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-amber-900">
             {stats.verifyCount}
           </div>
         </div>
@@ -660,7 +660,7 @@ function AdminInvoicesContent() {
                 type="button"
                 onClick={() => setTab(t.k)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                  tab === t.k ? "bg-[#1a1a1a] text-white" : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
+                  tab === t.k ? "bg-ink text-white" : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
                 }`}
               >
                 {t.l}
@@ -675,7 +675,7 @@ function AdminInvoicesContent() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Invoice #, Order #, phone, Item Code..."
-              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -683,7 +683,7 @@ function AdminInvoicesContent() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-xs font-bold text-[#616161]">
                 <th className="py-3 px-4">Invoice #</th>
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Items (Codes)</th>
@@ -704,15 +704,15 @@ function AdminInvoicesContent() {
                 filtered.map((inv) => (
                   <tr key={inv.id} className="hover:bg-[#fafafa] transition">
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <div className="font-mono font-bold text-[#1a1a1a]">{inv.invoiceNumber}</div>
-                      <div className="text-[10px] text-[#616161]">
+                      <div className="font-mono font-bold text-ink">{inv.invoiceNumber}</div>
+                      <div className="text-xs text-[#616161]">
                         {inv.orderNumber ? `Order ${inv.orderNumber}` : "Manual Invoice"} •{" "}
                         {formatShortDate(inv.createdAt)}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#1a1a1a]">{inv.customerName}</div>
-                      <div className="font-mono text-[11px] text-[#616161]">
+                      <div className="font-semibold text-ink">{inv.customerName}</div>
+                      <div className="font-mono text-xs text-[#616161]">
                         {inv.customerPhone}
                       </div>
                     </td>
@@ -721,20 +721,20 @@ function AdminInvoicesContent() {
                         {inv.items.slice(0, 3).map((it, idx) => (
                           <span
                             key={idx}
-                            className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                            className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-xs font-bold text-white"
                             title={it.name}
                           >
                             #{it.itemCode || it.sku || "-"} ×{it.quantity}
                           </span>
                         ))}
                         {inv.items.length > 3 && (
-                          <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                          <span className="rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700">
                             +{inv.items.length - 3}
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-mono text-xs whitespace-nowrap">
                       {inv.discountLKR > 0 && (
                         <div className="text-emerald-700 font-bold">
                           Disc: -{formatLKR(inv.discountLKR)}
@@ -742,13 +742,13 @@ function AdminInvoicesContent() {
                       )}
                       <div className="text-slate-500">Del: {formatLKR(inv.deliveryFeeLKR)}</div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-extrabold text-[#1a1a1a] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">
                       {formatLKR(inv.totalLKR)}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex flex-col items-start gap-1">
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeStyle(
+                          className={`rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase ${badgeStyle(
                             inv.paymentStatus
                           )}`}
                         >
@@ -765,7 +765,7 @@ function AdminInvoicesContent() {
                             href={getReceiptViewerUrl(inv.paymentReceiptUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
                           >
                             <Receipt className="h-3 w-3" /> View Slip
                           </a>
@@ -779,7 +779,7 @@ function AdminInvoicesContent() {
                             type="button"
                             onClick={() => handleQuickMarkPaid(inv)}
                             title="Confirm & Mark Paid"
-                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-bold text-white cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-xs font-bold text-white cursor-pointer"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span>Mark Paid</span>
@@ -789,7 +789,7 @@ function AdminInvoicesContent() {
                             type="button"
                             onClick={() => handleQuickMarkUnpaid(inv)}
                             title="Revert to Unpaid (Reason Required)"
-                            className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 text-[11px] font-bold text-amber-900 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 text-xs font-bold text-amber-900 cursor-pointer"
                           >
                             <RotateCcw className="h-3 w-3" />
                             <span>Unpaid</span>
@@ -798,7 +798,7 @@ function AdminInvoicesContent() {
                         <button
                           type="button"
                           onClick={() => openEdit(inv)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-[#1a1a1a] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-ink cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Edit</span>
@@ -806,7 +806,7 @@ function AdminInvoicesContent() {
                         <a
                           href={`/api/invoices/${inv.id}/pdf?download=1`}
                           title="Download Branded Invoice PDF"
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-2.5 py-1.5 text-[11px] font-bold text-white"
+                          className="inline-flex items-center gap-1 rounded-lg bg-ink hover:bg-brand px-2.5 py-1.5 text-xs font-bold text-white"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>PDF</span>
@@ -850,14 +850,14 @@ function AdminInvoicesContent() {
             {/* Modal Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dcdcdc] bg-white px-5 py-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4181f] text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
-                  <h2 className="font-display text-base sm:text-lg font-extrabold text-[#1a1a1a]">
+                  <h2 className="font-display text-base sm:text-lg font-bold text-ink">
                     {editingId ? `Edit Invoice ${editingNumber}` : "Create New Customer Invoice"}
                   </h2>
-                  <p className="text-[11px] text-[#616161]">
+                  <p className="text-xs text-[#616161]">
                     Auto-fetch catalog products by Item Code • Official prices are locked (override
                     requires Super Admin approval).
                   </p>
@@ -869,8 +869,8 @@ function AdminInvoicesContent() {
                   onClick={() => setTouchKeypadOpen((v) => !v)}
                   className={`hidden md:inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
                     touchKeypadOpen
-                      ? "border-[#d4181f] bg-red-50 text-[#d4181f]"
-                      : "border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 text-[#1a1a1a]"
+                      ? "border-brand bg-red-50 text-brand"
+                      : "border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 text-ink"
                   }`}
                   title="Toggle Tablet POS Touch Numpad"
                 >
@@ -881,7 +881,7 @@ function AdminInvoicesContent() {
                   <>
                     <a
                       href={`/api/invoices/${editingId}/pdf?download=1`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-3 py-2 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark px-3 py-2 text-xs font-bold text-white"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>
@@ -947,18 +947,18 @@ function AdminInvoicesContent() {
                 {/* 1. Customer Details + Existing Customer Lookup */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                    <span className="text-xs font-bold text-[#616161]">
                       Customer Information (Auto-Saved to CRM)
                     </span>
                     {custLookupState.status === "existing" && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                         <UserCheck className="h-3 w-3" />
                         Existing Customer • {custLookupState.totalOrders} orders (
                         {formatLKR(custLookupState.totalSpentLKR)})
                       </span>
                     )}
                     {custLookupState.status === "new" && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-[10px] font-extrabold text-sky-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-xs font-bold text-sky-800">
                         <UserPlus className="h-3 w-3" />
                         New Customer (Will be saved safely)
                       </span>
@@ -967,7 +967,7 @@ function AdminInvoicesContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         Mobile Number * (Check Existing)
                       </label>
                       <div className="mt-1 flex gap-1">
@@ -983,14 +983,14 @@ function AdminInvoicesContent() {
                         <button
                           type="button"
                           onClick={() => handleCheckPhone(form.customerPhone)}
-                          className="shrink-0 rounded-lg bg-[#1a1a1a] px-2.5 py-2 text-[11px] font-bold text-white cursor-pointer"
+                          className="shrink-0 rounded-lg bg-ink px-2.5 py-2 text-xs font-bold text-white cursor-pointer"
                         >
                           Check
                         </button>
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">Customer Name *</label>
+                      <label className="text-xs font-bold text-ink">Customer Name *</label>
                       <input
                         required
                         type="text"
@@ -1001,7 +1001,7 @@ function AdminInvoicesContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">Email (Optional)</label>
+                      <label className="text-xs font-bold text-ink">Email (Optional)</label>
                       <input
                         type="email"
                         value={form.customerEmail || ""}
@@ -1014,7 +1014,7 @@ function AdminInvoicesContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className="text-[11px] font-bold text-[#303030]">Delivery Address</label>
+                      <label className="text-xs font-bold text-ink">Delivery Address</label>
                       <input
                         type="text"
                         value={form.customerAddress}
@@ -1024,7 +1024,7 @@ function AdminInvoicesContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">District</label>
+                      <label className="text-xs font-bold text-ink">District</label>
                       <select
                         value={form.district}
                         onChange={(e) => setForm({ ...form, district: e.target.value })}
@@ -1043,15 +1043,15 @@ function AdminInvoicesContent() {
                 {/* 2. Add Products by Item Code or Name (Auto-Suggest + Locked Catalog Price) */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                    <span className="text-xs font-bold text-[#616161]">
                       Invoice Products &amp; Line Items ({form.items.length})
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowCustomRow((v) => !v)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer"
                     >
-                      <Sparkles className="h-3 w-3 text-[#d4181f]" />
+                      <Sparkles className="h-3 w-3 text-brand" />
                       <span>+ Add Custom Item / Service</span>
                     </button>
                   </div>
@@ -1064,7 +1064,7 @@ function AdminInvoicesContent() {
                       value={prodQuery}
                       onChange={(e) => setProdQuery(e.target.value)}
                       placeholder="Type Item Code (e.g. 01209, 01257) or Product Name — auto-fetches official price..."
-                      className="w-full rounded-lg border border-[#1a1a1a]/30 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:border-[#d4181f] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-ink/30 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:border-brand focus:bg-white focus:outline-none"
                     />
                     {prodQuery.trim().length > 0 && (
                       <div className="absolute left-0 right-0 top-full z-30 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl divide-y divide-slate-100">
@@ -1089,20 +1089,20 @@ function AdminInvoicesContent() {
                                 />
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="rounded bg-[#d4181f] px-1.5 py-0.2 font-mono text-[10px] font-bold text-white shrink-0">
+                                    <span className="rounded bg-brand px-1.5 py-0.2 font-mono text-xs font-bold text-white shrink-0">
                                       #{p.itemCode || p.sku}
                                     </span>
-                                    <span className="text-xs font-bold text-[#1a1a1a] truncate">
+                                    <span className="text-xs font-bold text-ink truncate">
                                       {p.name}
                                     </span>
                                   </div>
-                                  <div className="text-[10px] text-slate-500">
+                                  <div className="text-xs text-slate-500">
                                     Stock: {p.stock} • {p.brand} • Official Price Locked
                                   </div>
                                 </div>
                               </div>
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="font-mono text-xs font-bold text-[#1a1a1a]">
+                                <span className="font-mono text-xs font-bold text-ink">
                                   {formatLKR(p.priceLKR)}
                                 </span>
                                 <PackagePlus className="h-4 w-4 text-emerald-600" />
@@ -1119,7 +1119,7 @@ function AdminInvoicesContent() {
                     <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-3 space-y-2.5">
                       <div className="grid grid-cols-12 gap-2 items-end">
                         <div className="col-span-3 sm:col-span-2">
-                          <label className="text-[10px] font-bold text-slate-600">Code</label>
+                          <label className="text-xs font-bold text-slate-600">Code</label>
                           <input
                             type="text"
                             value={customItem.itemCode}
@@ -1131,7 +1131,7 @@ function AdminInvoicesContent() {
                           />
                         </div>
                         <div className="col-span-9 sm:col-span-5">
-                          <label className="text-[10px] font-bold text-slate-600">
+                          <label className="text-xs font-bold text-slate-600">
                             Item / Service Name *
                           </label>
                           <input
@@ -1143,7 +1143,7 @@ function AdminInvoicesContent() {
                           />
                         </div>
                         <div className="col-span-4 sm:col-span-1">
-                          <label className="text-[10px] font-bold text-slate-600">Qty</label>
+                          <label className="text-xs font-bold text-slate-600">Qty</label>
                           <input
                             type="number"
                             min={1}
@@ -1155,7 +1155,7 @@ function AdminInvoicesContent() {
                           />
                         </div>
                         <div className="col-span-5 sm:col-span-2">
-                          <label className="text-[10px] font-bold text-slate-600">Price (LKR)</label>
+                          <label className="text-xs font-bold text-slate-600">Price (LKR)</label>
                           <input
                             type="number"
                             min={0}
@@ -1173,7 +1173,7 @@ function AdminInvoicesContent() {
                           <button
                             type="button"
                             onClick={addCustomLineItem}
-                            className="w-full rounded-lg bg-[#1a1a1a] py-1.5 text-xs font-bold text-white cursor-pointer"
+                            className="w-full rounded-lg bg-ink py-1.5 text-xs font-bold text-white cursor-pointer"
                           >
                             Add
                           </button>
@@ -1183,7 +1183,7 @@ function AdminInvoicesContent() {
                       {/* Instant Auto-Suggest Catalog Matches when typing Code or Name */}
                       {customRowSuggestions.length > 0 && (
                         <div className="rounded-lg border border-emerald-200 bg-white overflow-hidden divide-y divide-slate-100">
-                          <div className="bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 flex items-center justify-between">
+                          <div className="bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 flex items-center justify-between">
                             <span>Matching Catalog Products Found — Click to Auto-Add with Official Price</span>
                             <span>{customRowSuggestions.length} match(es)</span>
                           </div>
@@ -1198,10 +1198,10 @@ function AdminInvoicesContent() {
                               className="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left hover:bg-emerald-50/50 cursor-pointer text-xs"
                             >
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="rounded bg-[#d4181f] px-1.5 py-0.2 font-mono text-[10px] font-bold text-white shrink-0">
+                                <span className="rounded bg-brand px-1.5 py-0.2 font-mono text-xs font-bold text-white shrink-0">
                                   #{p.itemCode}
                                 </span>
-                                <span className="font-bold text-[#1a1a1a] truncate">{p.name}</span>
+                                <span className="font-bold text-ink truncate">{p.name}</span>
                               </div>
                               <span className="inline-flex items-center gap-1.5 shrink-0 font-mono font-bold text-emerald-800">
                                 {formatLKR(p.priceLKR)}
@@ -1215,8 +1215,8 @@ function AdminInvoicesContent() {
                   )}
 
                   {/* Price Lock Policy Strip */}
-                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                    <Lock className="h-3.5 w-3.5 text-[#d4181f] shrink-0" />
+                  <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                    <Lock className="h-3.5 w-3.5 text-brand shrink-0" />
                     <span>
                       {isSuperAdmin ? (
                         <>
@@ -1238,7 +1238,7 @@ function AdminInvoicesContent() {
                   <div className="overflow-x-auto rounded-lg border border-slate-200">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-slate-100 text-[10px] font-bold uppercase text-slate-600">
+                        <tr className="bg-slate-100 text-xs font-bold uppercase text-slate-600">
                           <th className="py-2 px-2.5 w-20">Code</th>
                           <th className="py-2 px-2.5">Description</th>
                           <th className="py-2 px-2.5 w-16 text-center">Qty</th>
@@ -1267,7 +1267,7 @@ function AdminInvoicesContent() {
                               <tr key={idx}>
                                 <td className="p-2">
                                   {isCatalogItem ? (
-                                    <span className="inline-block rounded bg-red-50 border border-red-200 px-1.5 py-1 font-mono text-[11px] font-bold text-[#d4181f]">
+                                    <span className="inline-block rounded bg-red-50 border border-red-200 px-1.5 py-1 font-mono text-xs font-bold text-brand">
                                       {item.itemCode || item.sku}
                                     </span>
                                   ) : (
@@ -1277,13 +1277,13 @@ function AdminInvoicesContent() {
                                       onChange={(e) =>
                                         updateItemField(idx, { itemCode: e.target.value })
                                       }
-                                      className="w-full rounded border border-slate-200 px-1.5 py-1 font-mono text-[11px] font-bold text-[#d4181f]"
+                                      className="w-full rounded border border-slate-200 px-1.5 py-1 font-mono text-xs font-bold text-brand"
                                     />
                                   )}
                                 </td>
                                 <td className="p-2">
                                   {isCatalogItem ? (
-                                    <div className="font-semibold text-[#1a1a1a] leading-snug">
+                                    <div className="font-semibold text-ink leading-snug">
                                       {item.name}
                                     </div>
                                   ) : (
@@ -1293,7 +1293,7 @@ function AdminInvoicesContent() {
                                       onChange={(e) =>
                                         updateItemField(idx, { name: e.target.value })
                                       }
-                                      className="w-full rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-[#1a1a1a]"
+                                      className="w-full rounded border border-slate-200 px-2 py-1 text-xs font-semibold text-ink"
                                     />
                                   )}
                                 </td>
@@ -1313,13 +1313,13 @@ function AdminInvoicesContent() {
                                     <div className="flex flex-col items-end gap-1">
                                       <div className="flex items-center gap-1.5 font-mono">
                                         {hasOverride && item.originalPriceLKR && (
-                                          <span className="text-[11px] text-slate-400 line-through">
+                                          <span className="text-xs text-slate-400 line-through">
                                             {formatLKR(item.originalPriceLKR)}
                                           </span>
                                         )}
                                         <span
                                           className={`font-bold ${
-                                            hasOverride ? "text-[#d4181f]" : "text-[#1a1a1a]"
+                                            hasOverride ? "text-brand" : "text-ink"
                                           }`}
                                         >
                                           {formatLKR(item.unitPriceLKR)}
@@ -1328,7 +1328,7 @@ function AdminInvoicesContent() {
                                       <button
                                         type="button"
                                         onClick={() => openPriceOverrideModal(idx)}
-                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-bold transition cursor-pointer ${
                                           isSuperAdmin
                                             ? "bg-amber-100 text-amber-900 hover:bg-amber-200"
                                             : "bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900"
@@ -1361,7 +1361,7 @@ function AdminInvoicesContent() {
                                     />
                                   )}
                                 </td>
-                                <td className="p-2 text-right font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
+                                <td className="p-2 text-right font-mono font-bold text-ink whitespace-nowrap">
                                   {formatLKR(item.quantity * item.unitPriceLKR)}
                                 </td>
                                 <td className="p-2 text-center">
@@ -1387,12 +1387,12 @@ function AdminInvoicesContent() {
               <div className="lg:col-span-4 space-y-4">
                 {/* Payment & Fulfillment Controls */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                  <div className="text-xs font-bold text-[#616161]">
                     Payment Status &amp; Receipt
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-[#303030]">
+                    <label className="text-xs font-bold text-ink">
                       Invoice Payment Stamp
                     </label>
                     <select
@@ -1411,7 +1411,7 @@ function AdminInvoicesContent() {
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">Method</label>
+                      <label className="text-xs font-bold text-ink">Method</label>
                       <select
                         value={form.paymentMethod}
                         onChange={(e) =>
@@ -1424,7 +1424,7 @@ function AdminInvoicesContent() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-[#303030]">Fulfillment</label>
+                      <label className="text-xs font-bold text-ink">Fulfillment</label>
                       <select
                         value={form.deliveryMethod}
                         onChange={(e) => {
@@ -1448,14 +1448,14 @@ function AdminInvoicesContent() {
 
                   {/* Payment Slip Attachment — Uses ACL-Proof Signed Receipt Viewer */}
                   <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-2">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-slate-700">Payment Receipt</span>
                       {form.paymentReceiptUrl && (
                         <a
                           href={getReceiptViewerUrl(form.paymentReceiptUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-bold text-[#d4181f] hover:underline"
+                          className="inline-flex items-center gap-1 font-bold text-brand hover:underline"
                         >
                           <ExternalLink className="h-3 w-3" /> Open Slip
                         </a>
@@ -1467,7 +1467,7 @@ function AdminInvoicesContent() {
                           href={getReceiptViewerUrl(form.paymentReceiptUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-[#b91c1c] hover:bg-red-100/70 transition"
+                          className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50/70 p-2.5 text-xs font-bold text-brand-dark hover:bg-red-100/70 transition"
                         >
                           <FileText className="h-5 w-5 shrink-0" />
                           <span className="truncate">PDF Receipt Attached — Click to View</span>
@@ -1479,7 +1479,7 @@ function AdminInvoicesContent() {
                           className="h-24 w-full object-contain rounded border border-slate-200 bg-white"
                         />
                       ))}
-                    <label className="block text-center rounded-lg border border-dashed border-slate-300 bg-white hover:border-[#1a1a1a] py-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                    <label className="block text-center rounded-lg border border-dashed border-slate-300 bg-white hover:border-ink py-1.5 text-xs font-bold text-slate-700 cursor-pointer">
                       {uploadingSlip
                         ? "Uploading..."
                         : form.paymentReceiptUrl
@@ -1497,20 +1497,20 @@ function AdminInvoicesContent() {
 
                 {/* Discounts, Delivery Fee & Totals */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                  <div className="text-xs font-bold text-[#616161]">
                     Discounts, Delivery &amp; Total
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-[#303030]">Discount</label>
+                    <label className="text-xs font-bold text-ink">Discount</label>
                     <div className="mt-1 flex gap-1.5">
                       <div className="inline-flex rounded-lg border border-[#d4d4d4] p-0.5 bg-slate-50 shrink-0">
                         <button
                           type="button"
                           onClick={() => setForm({ ...form, discountType: "fixed" })}
-                          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold cursor-pointer ${
+                          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold cursor-pointer ${
                             form.discountType === "fixed"
-                              ? "bg-[#1a1a1a] text-white"
+                              ? "bg-ink text-white"
                               : "text-slate-600"
                           }`}
                         >
@@ -1519,9 +1519,9 @@ function AdminInvoicesContent() {
                         <button
                           type="button"
                           onClick={() => setForm({ ...form, discountType: "percent" })}
-                          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-bold cursor-pointer ${
+                          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold cursor-pointer ${
                             form.discountType === "percent"
-                              ? "bg-[#1a1a1a] text-white"
+                              ? "bg-ink text-white"
                               : "text-slate-600"
                           }`}
                         >
@@ -1542,7 +1542,7 @@ function AdminInvoicesContent() {
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-[#303030]">
+                    <label className="text-xs font-bold text-ink">
                       Delivery Charge (LKR)
                     </label>
                     <input
@@ -1558,7 +1558,7 @@ function AdminInvoicesContent() {
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-[#303030]">
+                    <label className="text-xs font-bold text-ink">
                       Invoice Notes (Printed on PDF)
                     </label>
                     <textarea
@@ -1589,7 +1589,7 @@ function AdminInvoicesContent() {
                       <span>Delivery Charge</span>
                       <span className="font-mono">{formatLKR(liveDelivery)}</span>
                     </div>
-                    <div className="flex justify-between border-t border-white/15 pt-2 text-base font-extrabold">
+                    <div className="flex justify-between border-t border-white/15 pt-2 text-base font-bold">
                       <span>Net Total</span>
                       <span className="font-mono text-amber-300">{formatLKR(liveGrandTotal)}</span>
                     </div>
@@ -1598,7 +1598,7 @@ function AdminInvoicesContent() {
                   <button
                     type="submit"
                     disabled={saving || form.items.length === 0}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-50 py-3 text-xs font-bold text-white shadow-sm cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-50 py-3 text-xs font-bold text-white shadow-sm cursor-pointer"
                   >
                     {saving ? (
                       <>
@@ -1640,7 +1640,7 @@ function AdminInvoicesContent() {
                 ) : (
                   <ShieldAlert className="h-4 w-4 text-amber-700" />
                 )}
-                <h3 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                <h3 className="font-display text-sm font-bold text-ink">
                   {isSuperAdmin
                     ? "Super Admin Direct Price Override"
                     : "Request Super Admin Price Override"}
@@ -1658,14 +1658,14 @@ function AdminInvoicesContent() {
             <form onSubmit={handleSubmitPriceOverride} className="p-5 space-y-3.5 text-xs">
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-[#d4181f] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                  <span className="rounded bg-brand px-1.5 py-0.5 font-mono text-xs font-bold text-white">
                     #{overrideModal.item.itemCode || overrideModal.item.sku}
                   </span>
-                  <span className="font-bold text-[#1a1a1a] truncate">
+                  <span className="font-bold text-ink truncate">
                     {overrideModal.item.name}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-1 text-[11px]">
+                <div className="flex items-center justify-between pt-1 text-xs">
                   <span className="text-slate-500">Actual Catalog Price:</span>
                   <span className="font-mono font-bold text-slate-800">
                     {formatLKR(overrideModal.actualPriceLKR)}
@@ -1674,7 +1674,7 @@ function AdminInvoicesContent() {
               </div>
 
               <div>
-                <label className="font-bold text-[#303030]">New Unit Price (LKR) *</label>
+                <label className="font-bold text-ink">New Unit Price (LKR) *</label>
                 <input
                   required
                   autoFocus
@@ -1684,16 +1684,16 @@ function AdminInvoicesContent() {
                   onChange={(e) =>
                     setOverrideModal({ ...overrideModal, requestedPrice: e.target.value, error: "" })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm font-bold focus:border-[#1a1a1a] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm font-bold focus:border-ink focus:outline-none"
                 />
                 {Number(overrideModal.requestedPrice) > 0 &&
                   Number(overrideModal.requestedPrice) !== overrideModal.actualPriceLKR && (
-                    <div className="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 text-[11px]">
+                    <div className="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 text-xs">
                       <span className="text-slate-500">Invoice &amp; PDF Display:</span>
                       <span className="font-mono text-slate-400 line-through">
                         {formatLKR(overrideModal.actualPriceLKR)}
                       </span>
-                      <span className="font-mono font-extrabold text-[#d4181f]">
+                      <span className="font-mono font-bold text-brand">
                         {formatLKR(Number(overrideModal.requestedPrice))}
                       </span>
                     </div>
@@ -1702,7 +1702,7 @@ function AdminInvoicesContent() {
 
               {!isSuperAdmin && (
                 <div>
-                  <label className="font-bold text-[#303030]">
+                  <label className="font-bold text-ink">
                     Reason for Super Admin Approval *
                   </label>
                   <textarea
@@ -1713,13 +1713,13 @@ function AdminInvoicesContent() {
                       setOverrideModal({ ...overrideModal, reason: e.target.value, error: "" })
                     }
                     placeholder="e.g. Wholesale school bulk order special rate agreed with manager..."
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-[#1a1a1a] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-ink focus:outline-none"
                   />
                 </div>
               )}
 
               {overrideModal.error && (
-                <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[11px] font-semibold text-red-700">
+                <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700">
                   {overrideModal.error}
                 </div>
               )}
@@ -1735,7 +1735,7 @@ function AdminInvoicesContent() {
                 <button
                   type="submit"
                   disabled={overrideModal.submitting}
-                  className="rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-50 px-5 py-2 font-bold text-white cursor-pointer"
+                  className="rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-50 px-5 py-2 font-bold text-white cursor-pointer"
                 >
                   {overrideModal.submitting
                     ? "Processing..."

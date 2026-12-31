@@ -1,308 +1,86 @@
 @import "tailwindcss";
 
-/* Tablet Landscape (>= 820px wide in landscape) + Laptop/Desktop (>= 1024px) */
 @custom-variant desk {
-  @media (min-width: 1024px) {
-    @slot;
-  }
-  @media (min-width: 820px) and (orientation: landscape) {
-    @slot;
-  }
+  @media (min-width: 1024px) { @slot; }
+  @media (min-width: 820px) and (orientation: landscape) { @slot; }
 }
 
+/* ===== Hands Holding design system ===== */
 @theme inline {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-mono: "Figtree", system-ui, sans-serif;
 
-  /* Official Hands Holding Brand Crimson-to-Carbon Gradient Scale */
-  --color-brand-crimson: #d91a1a;
-  --color-brand-crimson-dark: #b41c1c;
-  --color-brand-maroon: #8f1d1e;
-  --color-brand-oxblood: #6b1f20;
-  --color-brand-garnet: #462022;
-  --color-brand-carbon: #212224;
-  --color-brand-obsidian: #0d0d0e;
-  --color-brand-slate: #262626;
-  --color-brand-graphite: #7f7f7f;
-  --color-brand-silver: #bfbfbf;
-  --color-surface-canvas: #f2f2f3;
-  --color-admin-canvas: #ececed;
+  --color-ink: #14213d;
+  --color-muted: #5a6582;
+  --color-line: #e2e7f1;
+  --color-mist: #f4f6fb;
+  --color-brand: #e11d2e;
+  --color-brand-dark: #b81424;
+  --color-cobalt: #2346c9;
+  --color-cobalt-dark: #182f8f;
+  --color-sun: #ffc61a;
+  --color-jade: #07806f;
+  --color-tangerine: #ff6b2c;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    background-color: #f2f2f3;
-    color: #212224;
-    font-family: var(--font-sans);
-  }
-
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
-  }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  h1, h2 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 2px; }
 }
 
-/* === HANDS HOLDING BRAND MONOCHROME & CRIMSON ARCHITECTURAL SURFACES === */
+@layer components {
+  /* One content width for header, every section and footer */
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 640px) { .wrap { padding-inline: 24px; } }
 
-/* Light crisp studio canvas (White -> Silver Gray with ultra-subtle crimson warmth) */
-.bg-techno-canvas {
-  background-color: #f2f2f3;
-  background-image:
-    radial-gradient(circle at 12% 6%, rgba(217, 26, 26, 0.04), transparent 34%),
-    radial-gradient(circle at 88% 18%, rgba(33, 34, 36, 0.04), transparent 36%),
-    linear-gradient(to right, rgba(127, 127, 127, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(127, 127, 127, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-}
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+  .btn-brand { background: var(--color-brand); color: #fff; }
+  .btn-brand:hover { background: var(--color-brand-dark); }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: var(--color-cobalt); }
+  .btn-light { background: #fff; color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-mist); }
+  .btn-line { border: 1.5px solid var(--color-line); background: #fff; color: var(--color-ink); }
+  .btn-line:hover { border-color: var(--color-ink); }
+  .btn-wa { background: #0f7a3d; color: #fff; }
+  .btn-wa:hover { background: #0b6231; }
 
-/* Precision diagonal stripe band (pure monochrome silver-gray + subtle crimson sheen) */
-.bg-techno-stripes-light {
-  background-color: #e8e8e9;
-  background-image:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(33, 34, 36, 0.035) 0px,
-      rgba(33, 34, 36, 0.035) 1px,
-      transparent 1px,
-      transparent 14px
-    ),
-    radial-gradient(circle at 82% 0%, rgba(217, 26, 26, 0.065), transparent 44%),
-    linear-gradient(180deg, #ededee 0%, #e1e1e3 100%);
+  .section { padding-block: 40px; }
+  @media (min-width: 1024px) { .section { padding-block: 64px; } }
+  .h-section { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+    font-weight: 700; line-height: 1.15; }
 }
 
-/* Deep carbon dark brand surface (Jet Black -> #212224 Carbon -> #462022 Garnet -> #6B1F20 glow) */
-.bg-techno-dark {
-  background-color: #0d0d0e;
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(217, 26, 26, 0.16), transparent 42%),
-    radial-gradient(circle at 85% 80%, rgba(107, 31, 32, 0.22), transparent 46%),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 255, 255, 0.022) 0px,
-      rgba(255, 255, 255, 0.022) 1px,
-      transparent 1px,
-      transparent 16px
-    ),
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, auto, 44px 44px, 44px 44px;
-}
+/* Surfaces shared with inner pages and admin */
+.bg-techno-canvas { background: #fff; }
+.bg-techno-stripes-light { background: var(--color-mist); }
+.bg-techno-dark { background: var(--color-cobalt); }
+.techno-card { background: #fff; border: 1px solid var(--color-line); }
+.techno-card:hover { border-color: #b9c4dd; }
+.techno-card-dark { background: var(--color-cobalt-dark); border: 1px solid rgb(255 255 255 / .16); }
+.product-stage-bg { background: #fff; }
+.bg-admin-studio { background: var(--color-mist); }
+.admin-studio-main table thead { background: var(--color-mist); }
+.shimmer-hover { position: relative; }
 
-/* === BRAND PALETTE CARDS === */
+@keyframes fadeInScale { from { opacity: 0; transform: scale(.97) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: none; } }
+.animate-fade-scale { animation: fadeInScale .2s ease-out forwards; }
+.animate-slide-right { animation: slideInRight .25s ease-out forwards; }
 
-/* Light mode card with crisp white surface & neutral silver outline */
-.techno-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-  border: 1px solid rgba(191, 191, 191, 0.58);
-  box-shadow:
-    0 3px 12px -4px rgba(0, 0, 0, 0.07),
-    0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #c3cbdc; border-radius: 99px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.techno-card:hover {
-  border-color: rgba(217, 26, 26, 0.48);
-  box-shadow:
-    0 16px 32px -12px rgba(0, 0, 0, 0.14),
-    0 4px 12px -4px rgba(217, 26, 26, 0.12);
-}
-
-/* Dark mode carbon-garnet card with crisp neutral hairline outline */
-.techno-card-dark {
-  background: linear-gradient(165deg, rgba(33, 34, 36, 0.96) 0%, rgba(16, 16, 18, 0.98) 100%);
-  border: 1.5px solid rgba(191, 191, 191, 0.18);
-  box-shadow:
-    0 12px 30px -10px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.techno-card-dark:hover {
-  border-color: rgba(217, 26, 26, 0.72);
-  box-shadow:
-    0 18px 36px -10px rgba(0, 0, 0, 0.75),
-    0 0 24px -6px rgba(217, 26, 26, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* Seamless pure-white studio stage inside product cards (eliminates crop box edges) */
-.product-stage-bg {
-  background-color: #ffffff;
-  background-image: radial-gradient(
-    circle at 50% 50%,
-    #ffffff 62%,
-    rgba(241, 245, 249, 0.55) 100%
-  );
-}
-
-/* Horizontal techno ticker marquee */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes shimmerSlide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-@keyframes fadeInScale {
-  0% {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes slideInRight {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 5s ease-in-out infinite;
-}
-
-.animate-fade-scale {
-  animation: fadeInScale 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slide-right {
-  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.shimmer-hover {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-hover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.22),
-    transparent
-  );
-  transform: translateX(-100%);
-}
-
-.shimmer-hover:hover::after {
-  animation: shimmerSlide 0.85s ease forwards;
-}
-
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
-}
-
-/* Hide scrollbars cleanly for horizontal pill docks on mobile */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* === FOOTER THEME-MATCHED CRIMSON & MONOCHROME HOVER SYSTEM === */
-
-/* Smooth crimson-red + white blended hover sweep for footer links & rows */
-.footer-hover-blend {
-  color: #bfbfbf;
-  background-image: linear-gradient(
-    90deg,
-    #d91a1a 0%,
-    #b41c1c 26%,
-    #ffffff 48%,
-    #bfbfbf 56%,
-    #7f7f7f 100%
-  );
-  background-size: 230% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer-hover-blend:hover,
-.group:hover > .footer-hover-blend,
-.group:hover .footer-hover-blend {
-  background-position: 0% 0;
-}
-
-/* Gentle animated float for social media icons */
-@keyframes socialIconFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-.animate-social-float {
-  animation: socialIconFloat 3.6s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
 /* === 3D INTERACTIVE SHOWROOM MAP & FLOATING COMPANY LOGO BEACON === */
@@ -510,31 +288,6 @@
 }
 .maplibregl-canvas {
   outline: none !important;
-}
-
-/* === EXECUTIVE HANDS HOLDING BRAND PALETTE ADMIN CANVAS & SURFACE SYSTEM === */
-.bg-admin-studio {
-  background-color: #ebebec;
-  background-image:
-    radial-gradient(circle at 8% 4%, rgba(217, 26, 26, 0.075), transparent 34%),
-    radial-gradient(circle at 92% 10%, rgba(107, 31, 32, 0.085), transparent 38%),
-    radial-gradient(circle at 55% 94%, rgba(33, 34, 36, 0.065), transparent 40%),
-    radial-gradient(circle at 1px 1px, rgba(127, 127, 127, 0.14) 1px, transparent 0);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-}
-
-/* Crisp elevated cards inside Admin Studio using pure monochrome + crimson brand tokens */
-.admin-studio-main .bg-white.border-\[\#e3e3e3\],
-.admin-studio-main .border-\[\#e3e3e3\].bg-white {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: rgba(191, 191, 191, 0.72);
-  box-shadow:
-    0 8px 24px -14px rgba(0, 0, 0, 0.16),
-    0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.admin-studio-main table thead {
-  background: linear-gradient(90deg, #f3f3f4 0%, #eaeaea 100%);
 }
 
 /* Active target input highlight when typing with the Tablet POS Touch Keypad (OS Keyboard Blocked) */

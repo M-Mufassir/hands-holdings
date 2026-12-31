@@ -263,7 +263,7 @@ export default function AdminOrdersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Orders, Receipt Verification &amp; Delivery
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -274,7 +274,7 @@ export default function AdminOrdersPage() {
         <div className="flex flex-wrap items-center gap-2 self-start">
           <Link
             href="/admin/invoices"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Open Billing Studio</span>
@@ -282,7 +282,7 @@ export default function AdminOrdersPage() {
           <button
             type="button"
             onClick={markAllOrdersRead}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-ink cursor-pointer"
           >
             <CheckCheck className="h-4 w-4 text-emerald-600" />
             <span>Mark All Read</span>
@@ -307,18 +307,18 @@ export default function AdminOrdersPage() {
                 onClick={() => setTab(t.key)}
                 className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   tab === t.key
-                    ? "bg-gradient-to-r from-[#212224] to-[#462022] text-white shadow-sm"
-                    : "text-[#7F7F7F] hover:bg-[#E5E5E6] hover:text-[#212224]"
+                    ? "bg-ink text-white shadow-sm"
+                    : "text-[#7F7F7F] hover:bg-[#E5E5E6] hover:text-ink"
                 }`}
               >
                 <span>{t.label}</span>
                 {t.key === "quotes" && quoteRequestsCount > 0 && (
-                  <span className="rounded-full bg-[#d4181f] px-1.5 py-0.2 font-mono text-[10px] font-bold text-white animate-pulse">
+                  <span className="rounded-full bg-brand px-1.5 py-0.2 font-mono text-xs font-bold text-white animate-pulse">
                     {quoteRequestsCount}
                   </span>
                 )}
                 {t.key === "verify" && slipPendingCount > 0 && (
-                  <span className="rounded-full bg-amber-400 px-1.5 py-0.2 font-mono text-[10px] font-bold text-slate-950">
+                  <span className="rounded-full bg-amber-400 px-1.5 py-0.2 font-mono text-xs font-bold text-slate-950">
                     {slipPendingCount}
                   </span>
                 )}
@@ -333,7 +333,7 @@ export default function AdminOrdersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Order #, Item Code, phone, customer..."
-              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function AdminOrdersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-xs font-bold text-[#616161]">
                 <th className="py-3 px-4">Order / Invoice</th>
                 <th className="py-3 px-4">Customer</th>
                 <th className="py-3 px-4">Items (Codes)</th>
@@ -374,63 +374,63 @@ export default function AdminOrdersPage() {
                       }`}
                     >
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-mono font-bold text-[#1a1a1a] flex items-center gap-1.5">
+                        <div className="font-mono font-bold text-ink flex items-center gap-1.5">
                           {!ord.isReadByAdmin && (
-                            <span className="h-2 w-2 rounded-full bg-[#d4181f]" />
+                            <span className="h-2 w-2 rounded-full bg-brand" />
                           )}
                           {ord.orderNumber}
                         </div>
-                        <div className="text-[10px] text-[#616161] font-mono mt-0.5">
+                        <div className="text-xs text-[#616161] font-mono mt-0.5">
                           {ord.invoiceNumber || formatShortDate(ord.createdAt)}
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-[#1a1a1a]">{ord.customerName}</span>
+                          <span className="font-semibold text-ink">{ord.customerName}</span>
                           {isReturning ? (
                             <span
                               title={`Returning Customer (${orderCount} orders)`}
-                              className="inline-flex items-center gap-0.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-800"
+                              className="inline-flex items-center gap-0.5 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-bold uppercase text-emerald-800"
                             >
                               <UserCheck className="h-2.5 w-2.5" />
                               Existing ({orderCount})
                             </span>
                           ) : (
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-slate-600">
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-bold uppercase text-slate-600">
                               New
                             </span>
                           )}
                         </div>
-                        <div className="font-mono text-[11px] text-[#616161]">{ord.phone}</div>
+                        <div className="font-mono text-xs text-[#616161]">{ord.phone}</div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex flex-wrap gap-1 max-w-[190px]">
                           {ord.items.slice(0, 3).map((item, idx) => (
                             <span
                               key={`${item.productId}-${idx}`}
-                              className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                              className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-xs font-bold text-white"
                               title={item.name}
                             >
                               #{item.itemCode || item.sku} ×{item.quantity}
                             </span>
                           ))}
                           {ord.items.length > 3 && (
-                            <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                            <span className="rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700">
                               +{ord.items.length - 3}
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">
                         {ord.paymentStatus === "awaiting_quote" ||
                         ord.orderStatus === "quote_requested" ? (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-[10px] font-extrabold uppercase text-amber-950">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-sans text-xs font-bold uppercase text-amber-950">
                             Set Quote Price
                           </span>
                         ) : (
                           <>
                             <div>{formatLKR(ord.totalLKR)}</div>
-                            <div className="text-[10px] font-normal text-slate-500">
+                            <div className="text-xs font-normal text-slate-500">
                               Del: {formatLKR(ord.deliveryFeeLKR)}
                             </div>
                           </>
@@ -439,7 +439,7 @@ export default function AdminOrdersPage() {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex flex-col items-start gap-1">
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${paymentBadge(
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${paymentBadge(
                               ord.paymentStatus
                             )}`}
                           >
@@ -449,7 +449,7 @@ export default function AdminOrdersPage() {
                               : ord.paymentStatus}
                           </span>
                           {ord.paymentReceiptUrl && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
                               <Receipt className="h-3 w-3" /> Slip Attached
                             </span>
                           )}
@@ -457,7 +457,7 @@ export default function AdminOrdersPage() {
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusBadge(
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${statusBadge(
                             ord.orderStatus
                           )}`}
                         >
@@ -483,7 +483,7 @@ export default function AdminOrdersPage() {
                             e.stopPropagation();
                             openInspector(ord);
                           }}
-                          className="rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-[#1a1a1a] cursor-pointer"
+                          className="rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-ink cursor-pointer"
                         >
                           Manage
                         </button>
@@ -511,11 +511,11 @@ export default function AdminOrdersPage() {
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dcdcdc] bg-white px-5 py-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-mono text-base font-extrabold text-[#1a1a1a]">
+                  <h2 className="font-mono text-base font-bold text-ink">
                     {selectedOrder.orderNumber}
                   </h2>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusBadge(
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${statusBadge(
                       selectedOrder.orderStatus
                     )}`}
                   >
@@ -543,22 +543,22 @@ export default function AdminOrdersPage() {
                 return (
                   <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-2 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="font-bold text-[#1a1a1a] text-sm">
+                      <div className="font-bold text-ink text-sm">
                         Customer &amp; Destination
                       </div>
                       {count > 1 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                           <UserCheck className="h-3 w-3" />
                           Existing Customer ({count} orders)
                         </span>
                       ) : (
-                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
                           First-Time Customer
                         </span>
                       )}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#4a4a4a]">
-                      <div className="font-semibold text-[#1a1a1a]">
+                      <div className="font-semibold text-ink">
                         {selectedOrder.customerName}
                       </div>
                       <div className="flex items-center gap-1.5 font-mono">
@@ -566,7 +566,7 @@ export default function AdminOrdersPage() {
                         {selectedOrder.phone}
                       </div>
                       <div className="sm:col-span-2 flex items-start gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#d4181f] shrink-0 mt-0.5" />
+                        <MapPin className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" />
                         <span>
                           {selectedOrder.address}, {selectedOrder.city} ({selectedOrder.district})
                         </span>
@@ -583,11 +583,11 @@ export default function AdminOrdersPage() {
                 selectedOrder.paymentStatus === "awaiting_quote") && (
                 <form
                   onSubmit={handleSaveAndSendQuote}
-                  className="rounded-xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/40 p-4 space-y-3.5 shadow-sm"
+                  className="rounded-xl border-2 border-amber-300 bg-amber-50/90 p-4 space-y-3.5 shadow-sm"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 font-display text-sm font-extrabold text-amber-950">
-                      <Sparkles className="h-4 w-4 text-[#d4181f]" />
+                    <div className="flex items-center gap-1.5 font-display text-sm font-bold text-amber-950">
+                      <Sparkles className="h-4 w-4 text-brand" />
                       <span>
                         {selectedOrder.paymentStatus === "awaiting_quote"
                           ? "Set Official Prices & Unlock Customer Slip Upload"
@@ -603,7 +603,7 @@ export default function AdminOrdersPage() {
                         navigator.clipboard?.writeText(link);
                         showToast("Customer Quote & Slip Upload link copied!");
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-[10.5px] font-bold text-slate-700 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 cursor-pointer"
                     >
                       <Copy className="h-3 w-3" />
                       <span>Copy Customer Link</span>
@@ -618,20 +618,20 @@ export default function AdminOrdersPage() {
                         className="flex items-center justify-between gap-2 rounded-lg border border-amber-200/80 bg-white p-2.5 text-xs"
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="font-bold text-[#1a1a1a] truncate">
+                          <div className="font-bold text-ink truncate">
                             {item.itemCode && (
-                              <span className="mr-1 rounded bg-slate-900 px-1 py-0.2 font-mono text-[9px] text-white">
+                              <span className="mr-1 rounded bg-slate-900 px-1 py-0.2 font-mono text-xs text-white">
                                 #{item.itemCode}
                               </span>
                             )}
                             {item.name}
                           </div>
-                          <div className="text-[10.5px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             Qty: <strong className="font-mono">{item.quantity}</strong>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-[10px] font-bold text-slate-500">Rs.</span>
+                          <span className="text-xs font-bold text-slate-500">Rs.</span>
                           <input
                             type="number"
                             min={0}
@@ -642,7 +642,7 @@ export default function AdminOrdersPage() {
                               next[idx] = Number(e.target.value);
                               setQuoteItemPrices(next);
                             }}
-                            className="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs font-bold text-right focus:border-[#d4181f] focus:bg-white focus:outline-none"
+                            className="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs font-bold text-right focus:border-brand focus:bg-white focus:outline-none"
                           />
                         </div>
                       </div>
@@ -651,7 +651,7 @@ export default function AdminOrdersPage() {
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <div>
-                      <label className="text-[10.5px] font-bold text-slate-600">
+                      <label className="text-xs font-bold text-slate-600">
                         Discount (LKR)
                       </label>
                       <input
@@ -663,7 +663,7 @@ export default function AdminOrdersPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-[10.5px] font-bold text-slate-600">
+                      <label className="text-xs font-bold text-slate-600">
                         Delivery Charge (LKR)
                       </label>
                       <input
@@ -704,7 +704,7 @@ export default function AdminOrdersPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/80">
                         <div className="text-xs">
                           <span className="text-slate-600">Quoted Total: </span>
-                          <strong className="font-mono text-sm text-[#d4181f]">
+                          <strong className="font-mono text-sm text-brand">
                             {formatLKR(estTotal)}
                           </strong>
                         </div>
@@ -712,7 +712,7 @@ export default function AdminOrdersPage() {
                           <button
                             type="submit"
                             disabled={savingQuote || estSubtotal <= 0}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b11218] disabled:opacity-50 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark disabled:opacity-50 px-3.5 py-2 text-xs font-bold text-white shadow-xs cursor-pointer"
                           >
                             <Send className="h-3.5 w-3.5" />
                             <span>
@@ -742,7 +742,7 @@ export default function AdminOrdersPage() {
                               )}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-bold text-white shadow-xs"
                             >
                               <MessageCircle className="h-3.5 w-3.5" />
                               <span>WhatsApp Quote + Slip Link</span>
@@ -758,12 +758,12 @@ export default function AdminOrdersPage() {
               {/* Payment Receipt Verification Panel */}
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-bold text-[#1a1a1a] text-sm flex items-center gap-1.5">
-                    <Receipt className="h-4 w-4 text-[#d4181f]" />
+                  <div className="font-bold text-ink text-sm flex items-center gap-1.5">
+                    <Receipt className="h-4 w-4 text-brand" />
                     <span>Payment Verification &amp; Invoice</span>
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${paymentBadge(
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${paymentBadge(
                       selectedOrder.paymentStatus
                     )}`}
                   >
@@ -778,7 +778,7 @@ export default function AdminOrdersPage() {
                   <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       {isPdfReceiptUrl(selectedOrder.paymentReceiptUrl) ? (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#d4181f]">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-red-100 text-brand">
                           <FileText className="h-6 w-6" />
                         </div>
                       ) : (
@@ -794,7 +794,7 @@ export default function AdminOrdersPage() {
                         />
                       )}
                       <div className="min-w-0 text-xs">
-                        <div className="font-bold text-[#1a1a1a]">
+                        <div className="font-bold text-ink">
                           Customer Transfer Slip Attached
                         </div>
                         <button
@@ -807,7 +807,7 @@ export default function AdminOrdersPage() {
                               setPreviewReceiptUrl(viewerUrl);
                             }
                           }}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#d4181f] hover:underline cursor-pointer mt-0.5"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline cursor-pointer mt-0.5"
                         >
                           <ExternalLink className="h-3 w-3" />
                           <span>
@@ -840,7 +840,7 @@ export default function AdminOrdersPage() {
                     )}
                   </div>
                 ) : (
-                  <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600">
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600">
                     No receipt uploaded on website yet (customer may send slip via WhatsApp 072 202
                     2402 or pay cash on Negombo COD).
                   </div>
@@ -849,7 +849,7 @@ export default function AdminOrdersPage() {
                 {/* Status Selectors */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    <label className="text-xs font-bold uppercase text-[#616161]">
                       Fulfillment Stage
                     </label>
                     <select
@@ -870,7 +870,7 @@ export default function AdminOrdersPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    <label className="text-xs font-bold uppercase text-[#616161]">
                       Payment Status ({selectedOrder.paymentMethod})
                     </label>
                     <select
@@ -897,7 +897,7 @@ export default function AdminOrdersPage() {
                   <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                     <a
                       href={`/api/invoices/${selectedOrder.invoiceId}/pdf?download=1`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-3.5 py-2 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark px-3.5 py-2 text-xs font-bold text-white"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>
@@ -907,7 +907,7 @@ export default function AdminOrdersPage() {
                     </a>
                     <Link
                       href={`/admin/invoices?edit=${selectedOrder.invoiceId}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1a1a1a] bg-white hover:bg-[#1a1a1a] hover:text-white px-3.5 py-2 text-xs font-bold text-[#1a1a1a] transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-ink bg-white hover:bg-ink hover:text-white px-3.5 py-2 text-xs font-bold text-ink transition"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       <span>Edit Products / Discount in Billing Studio</span>
@@ -921,13 +921,13 @@ export default function AdminOrdersPage() {
                 onSubmit={handleSaveDelivery}
                 className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3"
               >
-                <div className="flex items-center gap-2 font-bold text-[#1a1a1a] text-sm">
-                  <Truck className="h-4 w-4 text-[#d4181f]" />
+                <div className="flex items-center gap-2 font-bold text-ink text-sm">
+                  <Truck className="h-4 w-4 text-brand" />
                   <span>Arrange Delivery &amp; Courier Dispatch</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    <label className="text-xs font-bold uppercase text-[#616161]">
                       Courier / Fleet
                     </label>
                     <select
@@ -943,7 +943,7 @@ export default function AdminOrdersPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    <label className="text-xs font-bold uppercase text-[#616161]">
                       Tracking / Waybill #
                     </label>
                     <input
@@ -957,7 +957,7 @@ export default function AdminOrdersPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161] flex items-center gap-1">
+                    <label className="text-xs font-bold uppercase text-[#616161] flex items-center gap-1">
                       <Calendar className="h-3 w-3" /> Scheduled Date
                     </label>
                     <input
@@ -968,7 +968,7 @@ export default function AdminOrdersPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold uppercase text-[#616161]">
+                    <label className="text-xs font-bold uppercase text-[#616161]">
                       Dispatch Notes
                     </label>
                     <input
@@ -984,7 +984,7 @@ export default function AdminOrdersPage() {
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     type="submit"
-                    className="rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-lg bg-ink hover:bg-ink px-4 py-2 text-xs font-bold text-white cursor-pointer"
                   >
                     Save Delivery Details
                   </button>
@@ -1023,7 +1023,7 @@ export default function AdminOrdersPage() {
 
               {/* Line Items with Official Item Codes */}
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                <div className="font-bold text-[#1a1a1a] text-sm">
+                <div className="font-bold text-ink text-sm">
                   Ordered Items ({selectedOrder.items.length})
                 </div>
                 <div className="divide-y divide-[#f1f2f4]">
@@ -1037,19 +1037,19 @@ export default function AdminOrdersPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           {item.itemCode && (
-                            <span className="rounded bg-[#d4181f] px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-white shrink-0">
+                            <span className="rounded bg-brand px-1.5 py-0.5 font-mono text-xs font-bold text-white shrink-0">
                               CODE {item.itemCode}
                             </span>
                           )}
-                          <span className="text-xs font-bold text-[#1a1a1a] truncate">
+                          <span className="text-xs font-bold text-ink truncate">
                             {item.name}
                           </span>
                         </div>
-                        <div className="font-mono text-[11px] text-[#616161] mt-0.5">
+                        <div className="font-mono text-xs text-[#616161] mt-0.5">
                           {item.sku} • {formatLKR(item.priceLKR)} × {item.quantity}
                         </div>
                       </div>
-                      <div className="font-mono text-xs font-bold text-[#1a1a1a]">
+                      <div className="font-mono text-xs font-bold text-ink">
                         {formatLKR(item.priceLKR * item.quantity)}
                       </div>
                     </div>
@@ -1074,7 +1074,7 @@ export default function AdminOrdersPage() {
                         : formatLKR(selectedOrder.deliveryFeeLKR)}
                     </span>
                   </div>
-                  <div className="flex justify-between font-bold text-sm text-[#1a1a1a] pt-1.5 border-t border-[#f1f2f4]">
+                  <div className="flex justify-between font-bold text-sm text-ink pt-1.5 border-t border-[#f1f2f4]">
                     <span>Grand Total</span>
                     <span className="font-mono">{formatLKR(selectedOrder.totalLKR)}</span>
                   </div>
@@ -1096,7 +1096,7 @@ export default function AdminOrdersPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 px-2">
-              <span className="text-xs font-bold text-[#1a1a1a]">
+              <span className="text-xs font-bold text-ink">
                 Uploaded Bank / Mobile Payment Slip
               </span>
               <button

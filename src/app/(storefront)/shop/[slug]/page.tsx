@@ -61,7 +61,7 @@ export default function ProductDetailPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-24 text-center">
         <Package className="mx-auto h-12 w-12 text-slate-300" />
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#0d1117]">
+        <h1 className="mt-4 font-display text-2xl font-bold text-ink">
           Product not found
         </h1>
         <p className="mt-2 text-sm text-slate-500">
@@ -69,7 +69,7 @@ export default function ProductDetailPage() {
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0d1117] px-6 py-3 text-sm font-bold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-bold text-white"
         >
           Back to Shop Catalog
         </Link>
@@ -194,14 +194,14 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1800px] lg:px-8 px-3 sm:px-6 py-5 sm:py-10">
+    <div className="mx-auto max-w-[1280px] lg:px-8 px-3 sm:px-6 py-5 sm:py-10">
       {/* Breadcrumbs */}
       <nav className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 mb-6">
-        <Link href="/" className="hover:text-[#0d1117]">
+        <Link href="/" className="hover:text-ink">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <Link href="/shop" className="hover:text-[#0d1117]">
+        <Link href="/shop" className="hover:text-ink">
           Shop
         </Link>
         {getCategoryBreadcrumb(categories, product.categorySlug).map((crumb) => (
@@ -209,14 +209,14 @@ export default function ProductDetailPage() {
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
               href={`/shop?category=${crumb.slug}`}
-              className="hover:text-[#0d1117]"
+              className="hover:text-ink"
             >
               {crumb.name}
             </Link>
           </React.Fragment>
         ))}
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="text-[#0d1117] font-semibold truncate max-w-xs">{product.name}</span>
+        <span className="text-ink font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
 
       {/* Product Top Split */}
@@ -231,7 +231,7 @@ export default function ProductDetailPage() {
             />
             {visibleBadge && (
               <span
-                className={`absolute left-5 top-5 rounded-xl px-3 py-1.5 text-xs font-bold uppercase tracking-wider shadow ${resolveBadgeClass(
+                className={`absolute left-5 top-5 rounded-xl px-3 py-1.5 text-xs font-bold shadow ${resolveBadgeClass(
                   visibleBadge,
                   siteContent.productSettings?.badges
                 )}`}
@@ -240,7 +240,7 @@ export default function ProductDetailPage() {
               </span>
             )}
             {discountPct > 0 && (
-              <span className="absolute right-5 top-5 rounded-xl bg-[#0d1117] px-3 py-1.5 font-mono text-xs font-bold text-white">
+              <span className="absolute right-5 top-5 rounded-xl bg-ink px-3 py-1.5 font-mono text-xs font-bold text-white">
                 SAVE {discountPct}%
               </span>
             )}
@@ -255,7 +255,7 @@ export default function ProductDetailPage() {
                   onClick={() => setActiveImage(i)}
                   className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-white p-1.5 transition cursor-pointer ${
                     activeImage === i
-                      ? "border-[#d4181f] shadow-sm"
+                      ? "border-brand shadow-sm"
                       : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
@@ -270,7 +270,7 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-              <span className="rounded-md bg-red-50 px-2.5 py-1 uppercase tracking-wider text-[#d4181f] font-bold">
+              <span className="rounded-md bg-red-50 px-2.5 py-1 text-brand font-bold">
                 {product.brand}
               </span>
               {product.itemCode && (
@@ -286,25 +286,25 @@ export default function ProductDetailPage() {
               </span>
             </div>
 
-            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117] leading-tight">
+            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">
               {product.name}
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {isPriceOnRequest ? (
-                <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 space-y-0.5">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-950">
+                <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 space-y-0.5">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-950">
                     <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
                     <span>Price on Request</span>
                   </div>
-                  <p className="text-[11px] font-medium text-amber-900/90">
+                  <p className="text-xs font-medium text-amber-900/90">
                     Submit a quick quote request — Hands Holding confirms exact pricing &amp; sends
                     your online slip upload link.
                   </p>
                 </div>
               ) : (
                 <>
-                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
+                  <span className="font-mono text-3xl sm:text-4xl font-bold text-ink">
                     {formatLKR(product.priceLKR)}
                   </span>
                   {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
@@ -334,7 +334,7 @@ export default function ProductDetailPage() {
                   : "Pre-Order Available"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700">
-                <ShieldCheck className="h-4 w-4 text-[#d4181f]" />
+                <ShieldCheck className="h-4 w-4 text-brand" />
                 {product.warranty}
               </span>
             </div>
@@ -343,7 +343,7 @@ export default function ProductDetailPage() {
           {/* Delivery & Quantity Arrangement Box */}
           <div className="techno-card rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold text-slate-500">
                 Arrange Quantity &amp; Delivery
               </span>
               <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
@@ -373,7 +373,7 @@ export default function ProductDetailPage() {
                 onClick={() => setDeliveryMethod("delivery")}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "delivery"
-                    ? "border-[#0d1117] bg-[#0d1117] text-white"
+                    ? "border-ink bg-ink text-white"
                     : "border-slate-200 bg-slate-50 text-slate-700"
                 }`}
               >
@@ -385,7 +385,7 @@ export default function ProductDetailPage() {
                 onClick={() => setDeliveryMethod("pickup")}
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "pickup"
-                    ? "border-[#0d1117] bg-[#0d1117] text-white"
+                    ? "border-ink bg-ink text-white"
                     : "border-slate-200 bg-slate-50 text-slate-700"
                 }`}
               >
@@ -409,7 +409,7 @@ export default function ProductDetailPage() {
                 </select>
                 <div className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs">
                   <span className="text-slate-500">Shipping:</span>
-                  <span className="font-mono font-bold text-[#0d1117]">
+                  <span className="font-mono font-bold text-ink">
                     {deliveryFee === 0 ? (
                       <span className="text-emerald-600">FREE</span>
                     ) : (
@@ -421,7 +421,7 @@ export default function ProductDetailPage() {
             )}
 
             <p className="text-xs text-slate-500 flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5 text-[#d4181f] shrink-0" />
+              <Truck className="h-3.5 w-3.5 text-brand shrink-0" />
               <span>
                 {estimateDeliveryETA(district, deliveryMethod)} •{" "}
                 <strong className="text-slate-700">COD available in Negombo area only</strong>
@@ -445,14 +445,14 @@ export default function ProductDetailPage() {
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={`/quote/${submittedOrder.orderNumber}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0d1117] hover:bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-3 py-1.5 text-xs font-bold text-white transition"
                     >
                       {isPriceOnRequest ? "Open Quote & Slip Portal →" : "Track Order & Slip →"}
                     </Link>
                     {!isPriceOnRequest && submittedOrder.invoiceId && (
                       <a
                         href={`/api/invoices/${submittedOrder.invoiceId}/pdf?download=1`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] px-3 py-1.5 text-xs font-bold text-white"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white"
                       >
                         Download Invoice PDF (Payment Pending)
                       </a>
@@ -466,9 +466,9 @@ export default function ProductDetailPage() {
             {showExpressForm && (
               <form
                 onSubmit={handleExpressOrderSubmit}
-                className="rounded-2xl border border-[#d4181f]/30 bg-red-50/40 p-4 space-y-3"
+                className="rounded-2xl border border-brand/30 bg-red-50/40 p-4 space-y-3"
               >
-                <div className="text-xs font-bold uppercase tracking-wider text-[#d4181f]">
+                <div className="text-xs font-bold text-brand">
                   {isPriceOnRequest
                     ? "Instant Price Request (Admin Confirms Price → Upload Slip)"
                     : codAllowed
@@ -476,7 +476,7 @@ export default function ProductDetailPage() {
                     : "Direct Express Order — Bank Transfer (COD is Negombo Only)"}
                 </div>
                 {!codAllowed && (
-                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
                     Cash on Delivery is available only in the Negombo area. For {district}, please
                     use full Checkout to upload your bank/mobile transfer slip, or submit here to
                     receive a Pending Invoice PDF.
@@ -489,7 +489,7 @@ export default function ProductDetailPage() {
                     placeholder="Full Name *"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-[#0d1117] focus:outline-none"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-ink focus:outline-none"
                   />
                   <input
                     required
@@ -497,7 +497,7 @@ export default function ProductDetailPage() {
                     placeholder="Phone / WhatsApp Number *"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-[#0d1117] focus:outline-none"
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-ink focus:outline-none"
                   />
                 </div>
                 {deliveryMethod === "delivery" && (
@@ -508,20 +508,20 @@ export default function ProductDetailPage() {
                       placeholder="Delivery Address *"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-[#0d1117] focus:outline-none"
+                      className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-ink focus:outline-none"
                     />
                     <input
                       type="date"
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-[#0d1117] focus:outline-none"
+                      className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs focus:border-ink focus:outline-none"
                     />
                   </div>
                 )}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-xl bg-[#d4181f] hover:bg-[#b51218] disabled:opacity-60 py-3 text-xs font-bold text-white transition cursor-pointer"
+                  className="w-full rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-60 py-3 text-xs font-bold text-white transition cursor-pointer"
                 >
                   {submitting
                     ? "Submitting..."
@@ -539,7 +539,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => addToCart(product.id, qty, true)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-5 py-3.5 text-sm font-bold text-white transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-ink hover:bg-ink px-5 py-3.5 text-sm font-bold text-white transition cursor-pointer"
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>
@@ -551,7 +551,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowExpressForm((v) => !v)}
-                className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#d4181f] bg-red-50/40 hover:bg-[#d4181f] text-[#d4181f] hover:text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl border-2 border-brand bg-red-50/40 hover:bg-brand text-brand hover:text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
               >
                 <Zap className="h-4 w-4" />
                 <span>{isPriceOnRequest ? "Instant Price Request" : "Quick Order & Delivery"}</span>
@@ -571,7 +571,7 @@ export default function ProductDetailPage() {
           {/* Technical Specifications */}
           {product.specs.length > 0 && (
             <div className="techno-card rounded-2xl overflow-hidden">
-              <div className="border-b border-slate-300/70 bg-slate-200/60 px-5 py-3.5 font-display text-sm font-bold text-[#0a0e16]">
+              <div className="border-b border-slate-300/70 bg-slate-200/60 px-5 py-3.5 font-display text-sm font-bold text-ink">
                 Technical Specifications
               </div>
               <div className="divide-y divide-slate-100">
@@ -583,7 +583,7 @@ export default function ProductDetailPage() {
                     <span className="col-span-2 font-semibold text-slate-500">
                       {spec.label}
                     </span>
-                    <span className="col-span-3 font-medium text-[#0d1117]">{spec.value}</span>
+                    <span className="col-span-3 font-medium text-ink">{spec.value}</span>
                   </div>
                 ))}
               </div>
@@ -594,7 +594,7 @@ export default function ProductDetailPage() {
 
       {/* Related Products */}
       <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-200">
-        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0d1117] mb-5 sm:mb-6">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-ink mb-5 sm:mb-6">
           Customers Also Ordered
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">

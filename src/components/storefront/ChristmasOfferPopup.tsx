@@ -59,7 +59,7 @@ export function ChristmasOfferCard({
   if (!config.showOverlayText) {
     return (
       <div
-        className={`relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0d1117] shadow-2xl ${
+        className={`relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-ink shadow-2xl ${
           isPreview ? "max-w-xl" : "max-w-2xl animate-fade-scale"
         }`}
       >
@@ -73,7 +73,7 @@ export function ChristmasOfferCard({
           </button>
         )}
 
-        <div className="relative bg-[#0a0d12] flex items-center justify-center">
+        <div className="relative bg-ink flex items-center justify-center">
           <img
             src={config.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
             alt={config.title || "Special Offer Banner"}
@@ -81,9 +81,9 @@ export function ChristmasOfferCard({
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-t border-white/10 bg-[#0d1117] p-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-t border-white/10 bg-ink p-4">
           {isPreview ? (
-            <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4181f] px-5 py-3 text-sm font-bold text-white">
+            <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white">
               <span>{config.ctaText || "Explore Special Offers"}</span>
               <ArrowRight className="h-4 w-4" />
             </span>
@@ -91,7 +91,7 @@ export function ChristmasOfferCard({
             <Link
               href={config.ctaLink || "/offers"}
               onClick={onClose}
-              className="shimmer-hover inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-3 text-sm font-bold text-white transition"
+              className="shimmer-hover inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark px-5 py-3 text-sm font-bold text-white transition"
             >
               <span>{config.ctaText || "Explore Special Offers"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -125,7 +125,7 @@ export function ChristmasOfferCard({
           alt={config.title || "Special Offer Banner"}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080d0c] via-[#091612]/78 to-[#091612]/40" />
+        <div className="absolute inset-0 bg-ink via-[#091612]/78 to-[#091612]/40" />
       </div>
 
       <div className="relative h-1 w-full bg-gradient-to-r from-transparent via-[#e8c56b] to-transparent opacity-80" />
@@ -142,7 +142,7 @@ export function ChristmasOfferCard({
 
       <div className="relative z-10 p-6 sm:p-8 md:p-9 pt-10 sm:pt-12">
         {config.badgeText && (
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c56b]/40 bg-[#e8c56b]/15 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] uppercase text-[#f6d98a] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c56b]/40 bg-[#e8c56b]/15 px-3.5 py-1 text-xs font-bold text-[#f6d98a] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{config.badgeText}</span>
           </div>
@@ -151,13 +151,13 @@ export function ChristmasOfferCard({
         <div className="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             {config.title && (
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-[1.1]">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-[1.1]">
                 {config.title}
               </h2>
             )}
             {config.highlightText && (
               <div className="mt-2">
-                <span className="bg-gradient-to-r from-[#f8df9b] via-[#e4b952] to-[#f9e7b2] bg-clip-text font-display text-3xl sm:text-4xl font-extrabold text-transparent">
+                <span className="bg-gradient-to-r from-[#f8df9b] via-[#e4b952] to-[#f9e7b2] bg-clip-text font-display text-3xl sm:text-4xl font-bold text-transparent">
                   {config.highlightText}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export function ChristmasOfferCard({
 
           {config.showCountdown && (
             <div className="shrink-0 self-start sm:self-end rounded-2xl border border-white/15 bg-black/45 px-3 py-2 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#f6d98a]/90 mb-1">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f6d98a]/90 mb-1">
                 <Clock className="h-3 w-3" />
                 <span>Ends In</span>
               </div>
@@ -184,7 +184,7 @@ export function ChristmasOfferCard({
                     <div className="text-xs sm:text-sm font-bold text-white leading-none">
                       {String(t.val).padStart(2, "0")}
                     </div>
-                    <div className="text-[9px] text-white/60 mt-0.5">{t.label}</div>
+                    <div className="text-xs text-white/60 mt-0.5">{t.label}</div>
                   </div>
                 ))}
               </div>
@@ -200,7 +200,7 @@ export function ChristmasOfferCard({
 
         <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {isPreview ? (
-            <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4181f] px-5 py-3.5 text-sm font-bold text-white shadow-lg">
+            <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white shadow-lg">
               <span>{config.ctaText || "Explore Special Offers"}</span>
               <ArrowRight className="h-4 w-4" />
             </span>
@@ -208,7 +208,7 @@ export function ChristmasOfferCard({
             <Link
               href={config.ctaLink || "/offers"}
               onClick={onClose}
-              className="shimmer-hover inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/40 transition"
+              className="shimmer-hover inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-950/40 transition"
             >
               <span>{config.ctaText || "Explore Special Offers"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -226,7 +226,7 @@ export function ChristmasOfferCard({
           </a>
         </div>
 
-        <p className="mt-4 text-center sm:text-left text-[11px] text-white/60">
+        <p className="mt-4 text-center sm:text-left text-xs text-white/60">
           Available online &amp; at Hands Holding Showroom — 156/1, Mirigama Road, Deen Junction,
           Negombo.
         </p>
@@ -252,7 +252,7 @@ export function ChristmasOfferPopup({ autoOpen = true }: { autoOpen?: boolean } 
         const timer = setTimeout(() => {
           setChristmasModalOpen(true);
           sessionStorage.setItem("hh_offer_popup_seen_v2", "1");
-        }, 2600);
+        }, 15000);
         return () => clearTimeout(timer);
       }
     } catch {

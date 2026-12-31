@@ -73,7 +73,7 @@ export default function AdminInquiriesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+        <h1 className="font-display text-2xl font-bold text-ink">
           AC Service, Lift &amp; Customer Requests
         </h1>
         <p className="text-xs sm:text-sm text-[#616161]">
@@ -92,7 +92,7 @@ export default function AdminInquiriesPage() {
                 onClick={() => setStatusFilter(st)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize cursor-pointer ${
                   statusFilter === st
-                    ? "bg-[#1a1a1a] text-white"
+                    ? "bg-ink text-white"
                     : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
                 }`}
               >
@@ -114,7 +114,7 @@ export default function AdminInquiriesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search ticket, company, service..."
-              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function AdminInquiriesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+              <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-xs font-bold text-[#616161]">
                 <th className="py-3 px-4">Ticket</th>
                 <th className="py-3 px-4">Company / Client</th>
                 <th className="py-3 px-4">Service &amp; Type</th>
@@ -148,38 +148,38 @@ export default function AdminInquiriesPage() {
                       !inq.isReadByAdmin ? "bg-red-50/35" : ""
                     }`}
                   >
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#1a1a1a] whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-mono font-bold text-ink whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5">
                         {!inq.isReadByAdmin && (
-                          <span className="h-2 w-2 rounded-full bg-[#d4181f]" />
+                          <span className="h-2 w-2 rounded-full bg-brand" />
                         )}
                         {inq.ticketNumber}
                       </span>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-[#1a1a1a]">{inq.companyName}</div>
-                      <div className="text-[11px] text-[#616161]">
+                      <div className="font-bold text-ink">{inq.companyName}</div>
+                      <div className="text-xs text-[#616161]">
                         {inq.contactPerson} • {inq.phone}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-[#303030]">
+                      <div className="font-bold text-ink">
                         {inq.serviceType.replace(/_/g, " ")}
                       </div>
-                      <div className="text-[11px] text-[#616161]">
+                      <div className="text-xs text-[#616161]">
                         {inq.requestType.replace(/_/g, " ")}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#1a1a1a]">
-                        <Globe2 className="h-3 w-3 text-[#d4181f]" />
+                      <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                        <Globe2 className="h-3 w-3 text-brand" />
                         {inq.region}
                       </span>
-                      <div className="text-[11px] text-[#616161]">{inq.projectLocation}</div>
+                      <div className="text-xs text-[#616161]">{inq.projectLocation}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${badgeColor(
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${badgeColor(
                           inq.status
                         )}`}
                       >
@@ -221,7 +221,7 @@ export default function AdminInquiriesPage() {
           >
             <div className="sticky top-0 flex items-center justify-between border-b border-[#dcdcdc] bg-white px-5 py-4">
               <div>
-                <div className="font-mono text-base font-extrabold text-[#1a1a1a]">
+                <div className="font-mono text-base font-bold text-ink">
                   {selected.ticketNumber}
                 </div>
                 <div className="text-xs text-[#616161]">
@@ -238,7 +238,7 @@ export default function AdminInquiriesPage() {
 
             <div className="p-5 space-y-4">
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-2.5 text-xs">
-                <div className="font-bold text-sm text-[#1a1a1a]">{selected.companyName}</div>
+                <div className="font-bold text-sm text-ink">{selected.companyName}</div>
                 <div className="text-[#4a4a4a] font-semibold">{selected.contactPerson}</div>
                 <div className="flex flex-wrap gap-3 text-[#616161]">
                   <span className="inline-flex items-center gap-1 font-mono">
@@ -248,29 +248,29 @@ export default function AdminInquiriesPage() {
                     <Mail className="h-3.5 w-3.5" /> {selected.email}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[#303030]">
-                  <MapPin className="h-3.5 w-3.5 text-[#d4181f]" />
+                <div className="flex items-center gap-1.5 text-ink">
+                  <MapPin className="h-3.5 w-3.5 text-brand" />
                   <span>
                     {selected.projectLocation} ({selected.region})
                   </span>
                 </div>
                 {selected.floorsOrCapacity && (
-                  <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 font-semibold text-[#1a1a1a]">
+                  <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 font-semibold text-ink">
                     Scale / Specs: {selected.floorsOrCapacity}
                   </div>
                 )}
-                <div className="rounded-lg bg-[#fafafa] border border-[#ebebeb] p-3 text-[#303030] leading-relaxed">
+                <div className="rounded-lg bg-[#fafafa] border border-[#ebebeb] p-3 text-ink leading-relaxed">
                   {selected.details}
                 </div>
               </div>
 
               <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm text-[#1a1a1a]">
-                  <Wrench className="h-4 w-4 text-[#d4181f]" />
+                <div className="flex items-center gap-2 font-bold text-sm text-ink">
+                  <Wrench className="h-4 w-4 text-brand" />
                   <span>Workflow &amp; Technician Assignment</span>
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-[#616161]">Stage</label>
+                  <label className="text-xs font-bold uppercase text-[#616161]">Stage</label>
                   <select
                     value={selected.status}
                     onChange={(e) =>
@@ -289,7 +289,7 @@ export default function AdminInquiriesPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-[#616161]">
+                  <label className="text-xs font-bold uppercase text-[#616161]">
                     Assigned Team / Engineer
                   </label>
                   <input
@@ -301,7 +301,7 @@ export default function AdminInquiriesPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-[#616161]">
+                  <label className="text-xs font-bold uppercase text-[#616161]">
                     Internal Notes / BOQ Status
                   </label>
                   <textarea
@@ -322,7 +322,7 @@ export default function AdminInquiriesPage() {
                         adminNotes: notes,
                       })
                     }
-                    className="rounded-lg bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-lg bg-ink hover:bg-ink px-4 py-2 text-xs font-bold text-white cursor-pointer"
                   >
                     Save Notes
                   </button>

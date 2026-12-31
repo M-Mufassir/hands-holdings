@@ -219,9 +219,9 @@ export function CategoryTreeManager() {
 
     const depthBadge =
       node.depth === 0
-        ? { label: "Parent", cls: "bg-[#0d1117] text-white" }
+        ? { label: "Parent", cls: "bg-ink text-white" }
         : node.depth === 1
-          ? { label: "Child", cls: "bg-red-50 text-[#c4141b] border border-red-200" }
+          ? { label: "Child", cls: "bg-red-50 text-brand-dark border border-red-200" }
           : { label: "Sub-Child", cls: "bg-indigo-50 text-indigo-700 border border-indigo-200" };
 
     return (
@@ -265,23 +265,23 @@ export function CategoryTreeManager() {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-display text-xs sm:text-sm font-extrabold text-[#1a1a1a] truncate">
+                <span className="font-display text-xs sm:text-sm font-bold text-ink truncate">
                   {node.name}
                 </span>
                 <span
-                  className={`rounded-md px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${depthBadge.cls}`}
+                  className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${depthBadge.cls}`}
                 >
                   {depthBadge.label}
                 </span>
                 {node.shortTag && (
-                  <span className="hidden md:inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                  <span className="hidden md:inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-600">
                     <Tag className="h-2.5 w-2.5" />
                     {node.shortTag}
                   </span>
                 )}
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                <span className="font-mono text-[10px] text-slate-400">/{node.slug}</span>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span className="font-mono text-xs text-slate-400">/{node.slug}</span>
                 <span>•</span>
                 <span className="font-semibold text-slate-700">
                   {totalCount} {totalCount === 1 ? "item" : "items"}
@@ -298,7 +298,7 @@ export function CategoryTreeManager() {
               <button
                 type="button"
                 onClick={() => openCreateModal(node.id)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:border-[#d4181f] hover:text-[#d4181f] px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:border-brand hover:text-brand px-2.5 py-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
                 title={`Add child category inside ${node.name}`}
               >
                 <Plus className="h-3 w-3" />
@@ -340,8 +340,8 @@ export function CategoryTreeManager() {
       {/* Header Summary Bar */}
       <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 sm:p-5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 font-display text-sm sm:text-base font-extrabold text-[#1a1a1a]">
-            <FolderTree className="h-4 w-4 text-[#d4181f]" />
+          <div className="flex items-center gap-2 font-display text-sm sm:text-base font-bold text-ink">
+            <FolderTree className="h-4 w-4 text-brand" />
             <span>Hierarchical Category Tree (Parent → Child → Sub-Child)</span>
           </div>
           <p className="text-xs text-[#616161]">
@@ -355,21 +355,21 @@ export function CategoryTreeManager() {
           <button
             type="button"
             onClick={expandAll}
-            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-700 cursor-pointer"
+            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700 cursor-pointer"
           >
             Expand All
           </button>
           <button
             type="button"
             onClick={collapseAll}
-            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-[11px] font-bold text-slate-700 cursor-pointer"
+            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-xs font-bold text-slate-700 cursor-pointer"
           >
             Collapse All
           </button>
           <button
             type="button"
             onClick={() => openCreateModal(null)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-3.5 py-2 text-xs font-bold text-white transition cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Parent Category</span>
@@ -380,26 +380,26 @@ export function CategoryTreeManager() {
       {/* Quick Stats */}
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-xs font-bold text-slate-500">
             Total Categories
           </div>
-          <div className="mt-0.5 font-mono text-xl font-extrabold text-[#1a1a1a]">
+          <div className="mt-0.5 font-mono text-xl font-bold text-ink">
             {categories.length}
           </div>
         </div>
         <div className="rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-xs font-bold text-slate-500">
             Parent Groups
           </div>
-          <div className="mt-0.5 font-mono text-xl font-extrabold text-[#d4181f]">
+          <div className="mt-0.5 font-mono text-xl font-bold text-brand">
             {rootCount}
           </div>
         </div>
         <div className="rounded-xl border border-[#e3e3e3] bg-white px-4 py-3 shadow-2xs">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="text-xs font-bold text-slate-500">
             Child / Sub-Child
           </div>
-          <div className="mt-0.5 font-mono text-xl font-extrabold text-indigo-700">
+          <div className="mt-0.5 font-mono text-xl font-bold text-indigo-700">
             {subCount}
           </div>
         </div>
@@ -429,8 +429,8 @@ export function CategoryTreeManager() {
           >
             <div className="flex items-center justify-between border-b border-[#ebebeb] px-5 py-4">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#d4181f]" />
-                <h3 className="font-display text-base font-extrabold text-[#1a1a1a]">
+                <Layers className="h-4 w-4 text-brand" />
+                <h3 className="font-display text-base font-bold text-ink">
                   {editingId ? "Edit Category" : "Create Category"}
                 </h3>
               </div>
@@ -451,19 +451,19 @@ export function CategoryTreeManager() {
               )}
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Category Name *</label>
+                <label className="text-xs font-bold text-ink">Category Name *</label>
                 <input
                   required
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g. Micro Controllers or Arduino"
-                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-sm focus:border-[#1a1a1a] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-sm focus:border-ink focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">
+                <label className="text-xs font-bold text-ink">
                   Parent Category (Leave blank for Top-Level Parent)
                 </label>
                 <select
@@ -478,16 +478,16 @@ export function CategoryTreeManager() {
                     </option>
                   ))}
                 </select>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-xs text-slate-500">
                   Supports up to 3 levels: Parent → Child → Sub-Child.
                 </p>
               </div>
 
               {/* Category Switch Icon Picker */}
               <div>
-                <label className="text-xs font-bold text-[#303030] flex items-center justify-between">
+                <label className="text-xs font-bold text-ink flex items-center justify-between">
                   <span>Category Icon (Displayed on Live Shop Switchboard)</span>
-                  <span className="font-mono text-[10px] text-[#d4181f]">{form.iconKey}</span>
+                  <span className="font-mono text-xs text-brand">{form.iconKey}</span>
                 </label>
                 <div className="mt-1.5 grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-36 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
                   {CATEGORY_ICON_OPTIONS.map((opt) => {
@@ -501,7 +501,7 @@ export function CategoryTreeManager() {
                         title={opt.label}
                         className={`flex flex-col items-center justify-center rounded-lg border p-2 transition cursor-pointer ${
                           selected
-                            ? "border-[#d4181f] bg-[#d4181f] text-white shadow-xs"
+                            ? "border-brand bg-brand text-white shadow-xs"
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
                         }`}
                       >
@@ -514,7 +514,7 @@ export function CategoryTreeManager() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-bold text-[#303030]">
+                  <label className="text-xs font-bold text-ink">
                     URL Slug (auto-generated if empty)
                   </label>
                   <input
@@ -526,7 +526,7 @@ export function CategoryTreeManager() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Sort Order</label>
+                  <label className="text-xs font-bold text-ink">Sort Order</label>
                   <input
                     type="number"
                     value={form.sortOrder}
@@ -538,7 +538,7 @@ export function CategoryTreeManager() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Short Badge Tag</label>
+                  <label className="text-xs font-bold text-ink">Short Badge Tag</label>
                   <input
                     type="text"
                     value={form.shortTag}
@@ -553,7 +553,7 @@ export function CategoryTreeManager() {
                       type="checkbox"
                       checked={form.featured}
                       onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                      className="h-4 w-4 accent-[#d4181f]"
+                      className="h-4 w-4 accent-brand"
                     />
                     <span>Highlight as Featured</span>
                   </label>
@@ -561,7 +561,7 @@ export function CategoryTreeManager() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Description</label>
+                <label className="text-xs font-bold text-ink">Description</label>
                 <textarea
                   rows={2}
                   value={form.description}
@@ -572,7 +572,7 @@ export function CategoryTreeManager() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Thumbnail Image</label>
+                <label className="text-xs font-bold text-ink">Thumbnail Image</label>
                 <div className="mt-1 flex items-center gap-2">
                   <img
                     src={form.image}
@@ -583,7 +583,7 @@ export function CategoryTreeManager() {
                     type="text"
                     value={form.image}
                     onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    className="flex-1 rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-[11px]"
+                    className="flex-1 rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-xs"
                   />
                   <label className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-xs font-bold cursor-pointer shrink-0">
                     <Upload className="h-3.5 w-3.5" />
@@ -610,7 +610,7 @@ export function CategoryTreeManager() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] disabled:opacity-60 px-5 py-2 text-xs font-bold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand disabled:opacity-60 px-5 py-2 text-xs font-bold text-white cursor-pointer"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>{saving ? "Saving..." : editingId ? "Save Changes" : "Create Category"}</span>

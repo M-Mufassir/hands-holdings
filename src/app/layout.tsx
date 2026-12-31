@@ -12,7 +12,7 @@ import {
 } from "@/lib/seo";
 
 export const viewport: Viewport = {
-  themeColor: "#090d14",
+  themeColor: "#14213d",
   width: "device-width",
   initialScale: 1,
 };
@@ -107,7 +107,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://tiles.openfreemap.org" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://server.arcgisonline.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script
@@ -119,7 +119,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#f2f2f3] text-[#212224] antialiased selection:bg-[#d91a1a]/15 selection:text-[#d91a1a]">
+      <body className="min-h-screen antialiased selection:bg-sun/50">
         <ConfirmDialogProvider>
           <StoreProvider>
             {children}

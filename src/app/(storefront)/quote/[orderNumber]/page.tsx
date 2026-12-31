@@ -201,9 +201,9 @@ export default function CustomerQuotePortalPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center space-y-3">
-        <Loader2 className="mx-auto h-9 w-9 animate-spin text-[#d4181f]" />
+        <Loader2 className="mx-auto h-9 w-9 animate-spin text-brand" />
         <p className="text-sm font-semibold text-slate-600">
-          Loading quote <span className="font-mono font-bold text-[#0a0e16]">{orderNumber}</span>...
+          Loading quote <span className="font-mono font-bold text-ink">{orderNumber}</span>...
         </p>
       </div>
     );
@@ -212,23 +212,23 @@ export default function CustomerQuotePortalPage() {
   if (!data) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 border border-red-200 text-[#d4181f]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 border border-red-200 text-brand">
           <FileText className="h-7 w-7" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold text-[#0a0e16]">
+        <h1 className="font-display text-2xl font-bold text-ink">
           Quote Reference Not Found
         </h1>
         <p className="text-sm text-slate-600">{errorMsg}</p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/quote"
-            className="rounded-xl bg-[#0a0e16] px-5 py-2.5 text-xs font-bold text-white"
+            className="rounded-xl bg-ink px-5 py-2.5 text-xs font-bold text-white"
           >
             Try Another Reference
           </Link>
           <Link
             href="/shop"
-            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-[#0a0e16]"
+            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-ink"
           >
             Back to Shop
           </Link>
@@ -269,7 +269,7 @@ export default function CustomerQuotePortalPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0a0e16]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Shop</span>
@@ -288,20 +288,20 @@ export default function CustomerQuotePortalPage() {
       <div className="bg-techno-dark overflow-hidden rounded-3xl border border-slate-700/80 p-5 sm:p-8 text-white shadow-xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-amber-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-bold text-amber-200">
               <span>{quote.isPriceRequest ? "Price Request & Slip Portal" : "Order & Payment Portal"}</span>
             </div>
-            <h1 className="mt-2.5 font-display text-2xl sm:text-3xl font-extrabold flex flex-wrap items-center gap-2.5">
+            <h1 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold flex flex-wrap items-center gap-2.5">
               <span className="font-mono">{quote.orderNumber}</span>
               <span
-                className={`rounded-lg px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
                   isPaid
                     ? "bg-emerald-500/20 border border-emerald-400/50 text-emerald-200"
                     : isSlipUploaded
                     ? "bg-sky-500/20 border border-sky-400/50 text-sky-200"
                     : quote.awaitingQuote
                     ? "bg-amber-500/20 border border-amber-400/50 text-amber-200"
-                    : "bg-[#d4181f]/30 border border-[#ff7a82]/50 text-[#ffd1d4]"
+                    : "bg-brand/30 border border-[#ff7a82]/50 text-[#ffd1d4]"
                 }`}
               >
                 {isPaid
@@ -326,7 +326,7 @@ export default function CustomerQuotePortalPage() {
             href={whatsappFollowUp}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs font-extrabold text-white shadow-md transition self-start"
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs font-bold text-white shadow-md transition self-start"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Message Orders Desk</span>
@@ -349,26 +349,26 @@ export default function CustomerQuotePortalPage() {
                 className={`rounded-2xl border p-3 transition ${
                   done
                     ? current
-                      ? "border-[#ff6b72] bg-[#d4181f]/20"
+                      ? "border-[#ff6b72] bg-brand/20"
                       : "border-emerald-400/40 bg-emerald-500/12"
                     : "border-white/10 bg-white/[0.04] opacity-60"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-extrabold ${
+                    className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                       done
                         ? current
-                          ? "bg-[#d4181f] text-white"
+                          ? "bg-brand text-white"
                           : "bg-emerald-500 text-white"
                         : "bg-white/10 text-slate-400"
                     }`}
                   >
                     {done && !current ? <Check className="h-3.5 w-3.5" /> : st.step}
                   </span>
-                  <span className="font-display text-xs font-extrabold text-white">{st.title}</span>
+                  <span className="font-display text-xs font-bold text-white">{st.title}</span>
                 </div>
-                <div className="mt-1 text-[10.5px] text-slate-300">{st.desc}</div>
+                <div className="mt-1 text-xs text-slate-300">{st.desc}</div>
               </div>
             );
           })}
@@ -393,20 +393,20 @@ export default function CustomerQuotePortalPage() {
         <div className="lg:col-span-7 techno-card rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#0a0e16]">
+              <h2 className="font-display text-base sm:text-lg font-bold text-ink">
                 {quote.awaitingQuote ? "Requested Items (Pricing Pending)" : "Confirmed Quotation Summary"}
               </h2>
               {quote.invoiceNumber && (
                 <p className="text-xs text-slate-500">
                   Invoice / Quote Ref:{" "}
-                  <strong className="font-mono text-[#0a0e16]">{quote.invoiceNumber}</strong>
+                  <strong className="font-mono text-ink">{quote.invoiceNumber}</strong>
                 </p>
               )}
             </div>
             {!quote.awaitingQuote && quote.invoiceId && (
               <a
                 href={`/api/invoices/${quote.invoiceId}/pdf?download=1`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-brand px-3.5 py-2 text-xs font-bold text-white transition"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{isPaid ? "Download PAID Invoice PDF" : "Download Quotation PDF"}</span>
@@ -425,7 +425,7 @@ export default function CustomerQuotePortalPage() {
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
                     {item.itemCode && (
                       <span className="rounded bg-slate-900 px-1.5 py-0.5 font-bold text-white">
                         #{item.itemCode}
@@ -433,11 +433,11 @@ export default function CustomerQuotePortalPage() {
                     )}
                     <span className="text-slate-500">{item.sku}</span>
                   </div>
-                  <div className="mt-0.5 text-xs sm:text-sm font-bold text-[#0a0e16]">
+                  <div className="mt-0.5 text-xs sm:text-sm font-bold text-ink">
                     {item.name}
                   </div>
                   <div className="text-xs text-slate-500">
-                    Qty: <strong className="font-mono text-[#0a0e16]">{item.quantity}</strong>
+                    Qty: <strong className="font-mono text-ink">{item.quantity}</strong>
                     {!quote.awaitingQuote && item.priceLKR > 0 && (
                       <>
                         {" "}
@@ -448,12 +448,12 @@ export default function CustomerQuotePortalPage() {
                 </div>
                 <div className="text-right shrink-0">
                   {quote.awaitingQuote || item.priceOnRequest ? (
-                    <span className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-extrabold uppercase text-amber-900">
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold uppercase text-amber-900">
                       <Clock className="h-3 w-3" />
                       Quoting
                     </span>
                   ) : (
-                    <div className="font-mono text-sm font-extrabold text-[#0a0e16]">
+                    <div className="font-mono text-sm font-bold text-ink">
                       {formatLKR(item.priceLKR * item.quantity)}
                     </div>
                   )}
@@ -466,7 +466,7 @@ export default function CustomerQuotePortalPage() {
             <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 flex items-start gap-3 text-xs text-amber-950">
               <Clock className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <div className="font-extrabold text-sm">
+                <div className="font-bold text-sm">
                   Hands Holding is Preparing Your Exact Prices
                 </div>
                 <p className="leading-relaxed">
@@ -481,7 +481,7 @@ export default function CustomerQuotePortalPage() {
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Items Subtotal</span>
-                <span className="font-mono font-bold text-[#0a0e16]">
+                <span className="font-mono font-bold text-ink">
                   {formatLKR(quote.subtotalLKR)}
                 </span>
               </div>
@@ -497,13 +497,13 @@ export default function CustomerQuotePortalPage() {
                     ? "Negombo Showroom Pickup"
                     : `Delivery Charge (${quote.district})`}
                 </span>
-                <span className="font-mono font-bold text-[#0a0e16]">
+                <span className="font-mono font-bold text-ink">
                   {quote.deliveryFeeLKR === 0 ? "FREE" : formatLKR(quote.deliveryFeeLKR)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2.5 text-base sm:text-lg font-extrabold text-[#0a0e16]">
+              <div className="flex justify-between border-t border-slate-200 pt-2.5 text-base sm:text-lg font-bold text-ink">
                 <span>Total Payable</span>
-                <span className="font-mono text-[#d4181f]">{formatLKR(quote.totalLKR)}</span>
+                <span className="font-mono text-brand">{formatLKR(quote.totalLKR)}</span>
               </div>
               {quote.invoiceNotes && (
                 <p className="pt-1 text-xs text-slate-500">Note: {quote.invoiceNotes}</p>
@@ -519,7 +519,7 @@ export default function CustomerQuotePortalPage() {
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
                 <Clock className="h-6 w-6" />
               </div>
-              <h3 className="font-display text-base font-extrabold text-[#0a0e16]">
+              <h3 className="font-display text-base font-bold text-ink">
                 Payment Unlocks After Quote Confirmation
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -529,7 +529,7 @@ export default function CustomerQuotePortalPage() {
               <button
                 type="button"
                 onClick={loadQuote}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-brand px-4 py-2.5 text-xs font-bold text-white transition cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Check If Quote Is Ready</span>
@@ -540,7 +540,7 @@ export default function CustomerQuotePortalPage() {
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
-              <h3 className="font-display text-lg font-extrabold text-emerald-950">
+              <h3 className="font-display text-lg font-bold text-emerald-950">
                 Payment Verified — Order PAID!
               </h3>
               <p className="text-xs text-emerald-900 leading-relaxed">
@@ -564,11 +564,11 @@ export default function CustomerQuotePortalPage() {
               className="techno-card rounded-2xl p-5 sm:p-6 space-y-4"
             >
               <div>
-                <h2 className="font-display text-base sm:text-lg font-extrabold text-[#0a0e16]">
+                <h2 className="font-display text-base sm:text-lg font-bold text-ink">
                   Proceed with Payment &amp; Slip Upload
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Transfer <strong className="font-mono text-[#d4181f]">{formatLKR(quote.totalLKR)}</strong>{" "}
+                  Transfer <strong className="font-mono text-brand">{formatLKR(quote.totalLKR)}</strong>{" "}
                   and upload your receipt below for fast verification.
                 </p>
               </div>
@@ -582,7 +582,7 @@ export default function CustomerQuotePortalPage() {
                       href={getReceiptViewerUrl(quote.paymentReceiptUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline text-[#d4181f]"
+                      className="underline text-brand"
                     >
                       View Slip ↗
                     </a>
@@ -594,7 +594,7 @@ export default function CustomerQuotePortalPage() {
                       className="h-28 w-full rounded-lg border border-sky-200 bg-white object-contain p-1"
                     />
                   )}
-                  <p className="text-[11px] text-sky-800">
+                  <p className="text-xs text-sky-800">
                     Need to replace the slip? Upload a new file below.
                   </p>
                 </div>
@@ -605,9 +605,9 @@ export default function CustomerQuotePortalPage() {
                 <button
                   type="button"
                   onClick={() => setPayOption("BANK_TRANSFER")}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                     payOption === "BANK_TRANSFER"
-                      ? "border-[#0a0e16] bg-[#0a0e16] text-white"
+                      ? "border-ink bg-ink text-white"
                       : "border-slate-200 bg-slate-50 text-slate-700"
                   }`}
                 >
@@ -618,11 +618,11 @@ export default function CustomerQuotePortalPage() {
                   type="button"
                   disabled={!quote.codEligible}
                   onClick={() => quote.codEligible && setPayOption("COD")}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-extrabold transition ${
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                     !quote.codEligible
                       ? "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed"
                       : payOption === "COD"
-                      ? "border-[#0a0e16] bg-[#0a0e16] text-white cursor-pointer"
+                      ? "border-ink bg-ink text-white cursor-pointer"
                       : "border-slate-200 bg-slate-50 text-slate-700 cursor-pointer"
                   }`}
                 >
@@ -636,13 +636,13 @@ export default function CustomerQuotePortalPage() {
                   {/* Bank Account Details Box */}
                   <div className="rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#ff8b92]">
+                      <span className="text-xs font-bold text-[#ff8b92]">
                         Official Bank Account
                       </span>
                       <button
                         type="button"
                         onClick={handleCopyAccount}
-                        className="inline-flex items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 px-2 py-1 text-[10px] font-bold text-white cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 px-2 py-1 text-xs font-bold text-white cursor-pointer"
                       >
                         {copiedAcct ? (
                           <>
@@ -661,7 +661,7 @@ export default function CustomerQuotePortalPage() {
                       {bankDetails.bankName} — {bankDetails.branch}
                     </div>
                     <div className="text-xs font-bold text-white">{bankDetails.accountName}</div>
-                    <div className="font-mono text-base font-extrabold tracking-wider text-amber-300">
+                    <div className="font-mono text-base font-bold tracking-wider text-amber-300">
                       {bankDetails.accountNumber}
                     </div>
                   </div>
@@ -675,7 +675,7 @@ export default function CustomerQuotePortalPage() {
                       <div className="relative rounded-xl border border-emerald-300 bg-emerald-50/60 p-3 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
                           {receiptKind === "pdf" ? (
-                            <FileText className="h-7 w-7 text-[#d4181f] shrink-0" />
+                            <FileText className="h-7 w-7 text-brand shrink-0" />
                           ) : (
                             <ImageIcon className="h-7 w-7 text-emerald-600 shrink-0" />
                           )}
@@ -687,7 +687,7 @@ export default function CustomerQuotePortalPage() {
                               href={getReceiptViewerUrl(receiptUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] font-semibold text-[#d4181f] underline"
+                              className="text-xs font-semibold text-brand underline"
                             >
                               Preview Uploaded File ↗
                             </a>
@@ -705,16 +705,16 @@ export default function CustomerQuotePortalPage() {
                         </button>
                       </div>
                     ) : (
-                      <label className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-[#d4181f] hover:bg-red-50/30 p-5 text-center transition cursor-pointer">
+                      <label className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-brand hover:bg-red-50/30 p-5 text-center transition cursor-pointer">
                         {uploading ? (
-                          <Loader2 className="h-6 w-6 animate-spin text-[#d4181f]" />
+                          <Loader2 className="h-6 w-6 animate-spin text-brand" />
                         ) : (
-                          <Upload className="h-6 w-6 text-[#d4181f]" />
+                          <Upload className="h-6 w-6 text-brand" />
                         )}
-                        <span className="text-xs font-extrabold text-[#0a0e16]">
+                        <span className="text-xs font-bold text-ink">
                           {uploading ? "Uploading & Optimizing..." : "Tap to Upload Bank / Mobile Receipt"}
                         </span>
-                        <span className="text-[10.5px] text-slate-500">
+                        <span className="text-xs text-slate-500">
                           Supports Screenshots, Photos &amp; PDF Slips
                         </span>
                         <input
@@ -744,7 +744,7 @@ export default function CustomerQuotePortalPage() {
                   <button
                     type="submit"
                     disabled={!canSubmitPayment || !receiptUrl || submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b11218] disabled:opacity-50 py-3.5 text-sm font-extrabold text-white shadow-md transition cursor-pointer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-dark disabled:opacity-50 py-3.5 text-sm font-bold text-white shadow-md transition cursor-pointer"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     <span>
@@ -757,7 +757,7 @@ export default function CustomerQuotePortalPage() {
               ) : (
                 <div className="space-y-3.5">
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950 space-y-1">
-                    <div className="font-extrabold flex items-center gap-1.5">
+                    <div className="font-bold flex items-center gap-1.5">
                       {quote.deliveryMethod === "pickup" ? (
                         <Store className="h-4 w-4 text-emerald-700" />
                       ) : (
@@ -769,7 +769,7 @@ export default function CustomerQuotePortalPage() {
                           : "Cash on Delivery — Negombo Area"}
                       </span>
                     </div>
-                    <p className="text-[11px] leading-relaxed">
+                    <p className="text-xs leading-relaxed">
                       Confirm below to lock in your quoted total of{" "}
                       <strong className="font-mono">{formatLKR(quote.totalLKR)}</strong> and pay in
                       cash when receiving your items.
@@ -778,7 +778,7 @@ export default function CustomerQuotePortalPage() {
                   <button
                     type="submit"
                     disabled={!canSubmitPayment || submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] disabled:opacity-50 py-3.5 text-sm font-extrabold text-white shadow-md transition cursor-pointer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink hover:bg-brand disabled:opacity-50 py-3.5 text-sm font-bold text-white shadow-md transition cursor-pointer"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     <span>

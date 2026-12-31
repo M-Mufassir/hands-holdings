@@ -70,42 +70,19 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
   const activeBrands = (brands && brands.length > 0 ? brands : INITIAL_BRAND_MARQUEE).filter(
     (b) => b.active !== false
   );
-
   if (activeBrands.length === 0) return null;
 
-  const loopList = [...activeBrands, ...activeBrands];
-
   return (
-    <div className="relative overflow-hidden border-y border-[#262626] bg-[#0D0D0E] py-4 sm:py-5 lg:py-6 text-white">
-      {/* Subtle left & right fade masks */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 lg:w-28 bg-gradient-to-r from-[#0D0D0E] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 lg:w-28 bg-gradient-to-l from-[#0D0D0E] to-transparent" />
-
-      <div className="animate-marquee items-center gap-3.5 sm:gap-5 lg:gap-6 px-3">
-        {loopList.map((brand, idx) => (
-          <div
-            key={`${brand.id}-${idx}`}
-            className="group shrink-0 inline-flex items-center gap-3 sm:gap-3.5 lg:gap-4 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] to-[#141416] hover:from-[#2c1a1c] hover:to-[#212224] hover:border-[#D91A1A]/65 px-3.5 py-2.5 sm:px-4.5 sm:py-3 lg:px-5 lg:py-3.5 transition backdrop-blur-sm shadow-sm"
-          >
-            <span className="flex h-12 sm:h-13 lg:h-14 min-w-[54px] sm:min-w-[64px] items-center justify-center rounded-lg border border-white/10 bg-[#0D0D0E] px-2.5 sm:px-3 shadow-inner shrink-0">
-              <BrandLogoMark
-                iconKey={brand.iconKey}
-                color={brand.accentColor || "#D91A1A"}
-                customUrl={brand.customIconUrl}
-                name={brand.name}
-              />
-            </span>
-            <div className="leading-tight pr-1">
-              <div className="font-display text-sm sm:text-[15px] lg:text-base font-extrabold tracking-tight text-white whitespace-nowrap">
-                {brand.name}
-              </div>
-              <div className="mt-0.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#BFBFBF] whitespace-nowrap">
-                {brand.category}
-              </div>
-            </div>
-          </div>
+    <section className="wrap section !pt-0">
+      <h2 className="h-section">Brands we stock</h2>
+      <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-6">
+        {activeBrands.map((brand) => (
+          <li key={brand.id} className="flex min-h-24 flex-col items-center justify-center gap-2 bg-white p-4 text-center last:grow">
+            <BrandLogoMark iconKey={brand.iconKey} color={brand.accentColor || "#e11d2e"} customUrl={brand.customIconUrl} name={brand.name} compact />
+            <span className="text-sm font-bold">{brand.name}</span>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

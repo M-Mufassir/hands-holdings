@@ -66,7 +66,7 @@ export default function AdminReviewsPage() {
     <div className="space-y-5 max-w-5xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Customer &amp; Google Maps Reviews
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -88,7 +88,7 @@ export default function AdminReviewsPage() {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Google Review</span>
@@ -110,7 +110,7 @@ export default function AdminReviewsPage() {
             onClick={() => setFilter(t.k)}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
               filter === t.k
-                ? "bg-[#1a1a1a] text-white"
+                ? "bg-ink text-white"
                 : "text-slate-600 hover:bg-slate-100"
             }`}
           >
@@ -138,12 +138,12 @@ export default function AdminReviewsPage() {
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                    <span className="font-display text-sm font-bold text-ink">
                       {rev.authorName}
                     </span>
                     <span className="text-xs text-slate-500">· {rev.authorRole}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                      className={`rounded-full px-2 py-0.5 text-xs font-bold uppercase ${
                         rev.status === "approved"
                           ? "bg-emerald-100 text-emerald-800"
                           : rev.status === "pending"
@@ -153,11 +153,11 @@ export default function AdminReviewsPage() {
                     >
                       {rev.status}
                     </span>
-                    <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                    <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-bold text-slate-600">
                       {rev.source === "google" ? "Google Maps" : "Website Form"}
                     </span>
                     {rev.featured && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-xs font-bold text-indigo-700">
                         <Sparkles className="h-2.5 w-2.5" />
                         Featured
                       </span>
@@ -175,7 +175,7 @@ export default function AdminReviewsPage() {
                         }`}
                       />
                     ))}
-                    <span className="ml-2 inline-flex items-center gap-1 text-[11px] text-slate-400">
+                    <span className="ml-2 inline-flex items-center gap-1 text-xs text-slate-400">
                       <Clock className="h-3 w-3" />
                       {new Date(rev.createdAt).toLocaleDateString("en-GB", {
                         day: "2-digit",
@@ -260,7 +260,7 @@ export default function AdminReviewsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#ebebeb] px-5 py-4">
-              <h3 className="font-display text-base font-extrabold text-[#1a1a1a]">
+              <h3 className="font-display text-base font-bold text-ink">
                 Add Google Maps / Verified Review
               </h3>
               <button
@@ -275,7 +275,7 @@ export default function AdminReviewsPage() {
             <form onSubmit={handleAdd} className="p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Reviewer Name *</label>
+                  <label className="text-xs font-bold text-ink">Reviewer Name *</label>
                   <input
                     required
                     type="text"
@@ -286,7 +286,7 @@ export default function AdminReviewsPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">City / Role</label>
+                  <label className="text-xs font-bold text-ink">City / Role</label>
                   <input
                     type="text"
                     value={authorRole}
@@ -298,7 +298,7 @@ export default function AdminReviewsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Star Rating</label>
+                  <label className="text-xs font-bold text-ink">Star Rating</label>
                   <select
                     value={rating}
                     onChange={(e) => setRating(Number(e.target.value))}
@@ -312,7 +312,7 @@ export default function AdminReviewsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Source Badge</label>
+                  <label className="text-xs font-bold text-ink">Source Badge</label>
                   <select
                     value={source}
                     onChange={(e) => setSource(e.target.value as ReviewSource)}
@@ -325,7 +325,7 @@ export default function AdminReviewsPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#303030]">Review Comment *</label>
+                <label className="text-xs font-bold text-ink">Review Comment *</label>
                 <textarea
                   required
                   rows={4}
@@ -347,7 +347,7 @@ export default function AdminReviewsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] disabled:opacity-60 px-5 py-2 text-xs font-bold text-white cursor-pointer"
+                  className="rounded-lg bg-ink hover:bg-brand disabled:opacity-60 px-5 py-2 text-xs font-bold text-white cursor-pointer"
                 >
                   {saving ? "Publishing..." : "Publish Review Live"}
                 </button>

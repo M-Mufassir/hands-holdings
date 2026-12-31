@@ -336,7 +336,7 @@ export default function AdminOffersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Offer Campaigns Manager
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -348,7 +348,7 @@ export default function AdminOffersPage() {
           <Link
             href="/offers"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#1a1a1a]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-bold text-ink"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>View /offers</span>
@@ -356,7 +356,7 @@ export default function AdminOffersPage() {
           <button
             type="button"
             onClick={openCreateCampaign}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#d4181f] hover:bg-[#b51218] px-4 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand hover:bg-brand-dark px-4 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Create New Offer</span>
@@ -377,7 +377,7 @@ export default function AdminOffersPage() {
           </div>
           <Link
             href="/admin/approvals"
-            className="shrink-0 rounded-lg bg-amber-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-amber-950"
+            className="shrink-0 rounded-lg bg-amber-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-950"
           >
             View Approvals →
           </Link>
@@ -386,7 +386,7 @@ export default function AdminOffersPage() {
 
       {/* GLOBAL SYSTEM-WIDE OFFER STATUS CONTROL BANNER */}
       {activeOfferCampaign && christmasPopup.enabled ? (
-        <div className="rounded-2xl border-2 border-emerald-400 bg-gradient-to-r from-emerald-950 via-[#0d281f] to-[#0f172a] p-5 text-white shadow-lg">
+        <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-950 p-5 text-white shadow-lg">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start gap-4 min-w-0">
               <div className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-black/40">
@@ -398,15 +398,15 @@ export default function AdminOffersPage() {
               </div>
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-2.5 py-0.5 text-xs font-bold text-emerald-950">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-950 animate-pulse" />
                     LIVE ACROSS STOREFRONT
                   </span>
-                  <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#f8df9b]">
+                  <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs font-bold text-[#f8df9b]">
                     {activeOfferCampaign.productIds.length} Selected Offer Products
                   </span>
                 </div>
-                <h2 className="font-display text-lg sm:text-xl font-extrabold text-white truncate">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-white truncate">
                   {activeOfferCampaign.name}
                   {activeOfferCampaign.highlightText ? ` — ${activeOfferCampaign.highlightText}` : ""}
                 </h2>
@@ -428,7 +428,7 @@ export default function AdminOffersPage() {
               <button
                 type="button"
                 onClick={() => openEditCampaign(activeOfferCampaign)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white text-[#0d1117] hover:bg-slate-100 px-4 py-2 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white text-ink hover:bg-slate-100 px-4 py-2 text-xs font-bold cursor-pointer"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 <span>Edit Active Offer</span>
@@ -437,7 +437,7 @@ export default function AdminOffersPage() {
                 type="button"
                 disabled={busyId === "pause-all"}
                 onClick={handlePauseAll}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-extrabold text-amber-950 shadow-sm cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-bold text-amber-950 shadow-sm cursor-pointer disabled:opacity-50"
               >
                 <PauseCircle className="h-4 w-4" />
                 <span>Pause / Hold Offers</span>
@@ -446,17 +446,17 @@ export default function AdminOffersPage() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-white to-slate-50 p-5 shadow-xs">
+        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 border border-amber-200">
                 <PauseCircle className="h-6 w-6" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-200/80 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-200/80 px-2.5 py-0.5 text-xs font-bold text-amber-950">
                   ALL OFFERS ON HOLD / PAUSED
                 </div>
-                <h2 className="mt-1 font-display text-lg font-extrabold text-[#1a1a1a]">
+                <h2 className="mt-1 font-display text-lg font-bold text-ink">
                   No Offers Currently Active on the Storefront
                 </h2>
                 <p className="text-xs text-[#616161]">
@@ -472,7 +472,7 @@ export default function AdminOffersPage() {
                   type="button"
                   disabled={busyId === lastUsedOfferCampaign.id}
                   onClick={() => handleActivate(lastUsedOfferCampaign)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Resume Last Used: {lastUsedOfferCampaign.name}</span>
@@ -481,7 +481,7 @@ export default function AdminOffersPage() {
               <button
                 type="button"
                 onClick={openCreateCampaign}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-brand px-4 py-2.5 text-xs font-bold text-white transition cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>New Offer Campaign</span>
@@ -494,7 +494,7 @@ export default function AdminOffersPage() {
       {/* CAMPAIGNS LIBRARY GRID (Active, Last Used, Paused, Drafts) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-[#4a4a4a]">
+          <h2 className="font-display text-sm font-bold text-[#4a4a4a]">
             All Offer Campaigns ({sortedCampaigns.length})
           </h2>
           {lastUsedOfferCampaign && activeOfferCampaign && (
@@ -513,7 +513,7 @@ export default function AdminOffersPage() {
         {sortedCampaigns.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
             <Gift className="mx-auto h-10 w-10 text-slate-300" />
-            <h3 className="font-display text-base font-bold text-[#1a1a1a]">
+            <h3 className="font-display text-base font-bold text-ink">
               No offer campaigns created yet
             </h3>
             <p className="text-xs text-[#616161] max-w-md mx-auto">
@@ -523,7 +523,7 @@ export default function AdminOffersPage() {
             <button
               type="button"
               onClick={openCreateCampaign}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-ink hover:bg-brand px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Create First Offer Campaign</span>
@@ -548,7 +548,7 @@ export default function AdminOffersPage() {
                   }`}
                 >
                   {/* Thumbnail Header */}
-                  <div className="relative h-36 bg-[#0d1117] overflow-hidden border-b border-slate-200">
+                  <div className="relative h-36 bg-ink overflow-hidden border-b border-slate-200">
                     <img
                       src={c.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
                       alt={c.name}
@@ -560,32 +560,32 @@ export default function AdminOffersPage() {
 
                     <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
                       {isActive ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-950 shadow">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-0.5 text-xs font-bold uppercase text-emerald-950 shadow">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-950 animate-pulse" />
                           LIVE NOW
                         </span>
                       ) : isLastUsed ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-amber-950 shadow">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-bold uppercase text-amber-950 shadow">
                           <RotateCcw className="h-2.5 w-2.5" />
                           LAST USED • ON HOLD
                         </span>
                       ) : (
-                        <span className="rounded-full bg-slate-900/90 border border-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-200">
+                        <span className="rounded-full bg-slate-900/90 border border-white/20 px-2.5 py-0.5 text-xs font-bold uppercase text-slate-200">
                           {c.status === "draft" ? "DRAFT" : "PAUSED / HOLD"}
                         </span>
                       )}
                     </div>
 
-                    <div className="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-0.5 font-mono text-[10px] font-bold text-[#f8df9b] backdrop-blur-sm">
+                    <div className="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-0.5 font-mono text-xs font-bold text-[#f8df9b] backdrop-blur-sm">
                       {c.productIds.length} products
                     </div>
 
                     <div className="absolute bottom-2.5 left-3 right-3">
-                      <div className="font-display text-sm font-extrabold text-white truncate">
+                      <div className="font-display text-sm font-bold text-white truncate">
                         {c.name}
                       </div>
                       {c.highlightText && (
-                        <div className="text-[11px] font-bold text-[#f8df9b] truncate">
+                        <div className="text-xs font-bold text-[#f8df9b] truncate">
                           {c.highlightText}
                         </div>
                       )}
@@ -595,15 +595,15 @@ export default function AdminOffersPage() {
                   {/* Body */}
                   <div className="flex flex-1 flex-col p-4 space-y-3">
                     <div className="space-y-1">
-                      <div className="text-xs font-bold text-[#1a1a1a] line-clamp-1">
+                      <div className="text-xs font-bold text-ink line-clamp-1">
                         {c.title}
                       </div>
-                      <p className="text-[11px] text-[#616161] line-clamp-2 min-h-[30px]">
+                      <p className="text-xs text-[#616161] line-clamp-2 min-h-[30px]">
                         {c.subtitle || "Full custom banner offer without overlay subtitle."}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {c.lastUsedAt
@@ -622,7 +622,7 @@ export default function AdminOffersPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handlePauseCampaign(c)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 text-xs font-extrabold text-amber-950 transition cursor-pointer disabled:opacity-50"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 text-xs font-bold text-amber-950 transition cursor-pointer disabled:opacity-50"
                         >
                           <PauseCircle className="h-3.5 w-3.5" />
                           <span>Pause / Hold</span>
@@ -632,7 +632,7 @@ export default function AdminOffersPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleActivate(c)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-extrabold text-white transition cursor-pointer disabled:opacity-50"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white transition cursor-pointer disabled:opacity-50"
                         >
                           <PlayCircle className="h-3.5 w-3.5" />
                           <span>{isLastUsed ? "Reuse & Activate" : "Activate Live"}</span>
@@ -642,7 +642,7 @@ export default function AdminOffersPage() {
                       <button
                         type="button"
                         onClick={() => openEditCampaign(c)}
-                        className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#d4d4d4] bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-[#1a1a1a] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#d4d4d4] bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-ink cursor-pointer"
                         title="Edit banner, text & selected products"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
@@ -678,17 +678,17 @@ export default function AdminOffersPage() {
 
       {/* CAMPAIGN STUDIO EDITOR (Create New or Edit Existing Campaign + Select Products & Prices) */}
       {editorOpen && (
-        <div className="rounded-2xl border-2 border-[#1a1a1a] bg-white shadow-xl overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3e3e3] bg-[#0d1117] px-5 py-4 text-white">
+        <div className="rounded-2xl border-2 border-ink bg-white shadow-xl overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3e3e3] bg-ink px-5 py-4 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4181f] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">
                 <Tag className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="font-display text-base font-extrabold">
+                <h2 className="font-display text-base font-bold">
                   {draft.id ? `Editing Campaign: ${draft.name}` : "Create New Offer Campaign"}
                 </h2>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-xs text-slate-300">
                   Configure campaign banner, overlay text, schedule &amp; handpicked offer products
                   below.
                 </p>
@@ -709,7 +709,7 @@ export default function AdminOffersPage() {
               <div className="xl:col-span-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">Campaign Name *</label>
+                    <label className="text-xs font-bold text-ink">Campaign Name *</label>
                     <input
                       required
                       type="text"
@@ -726,7 +726,7 @@ export default function AdminOffersPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">Initial State</label>
+                    <label className="text-xs font-bold text-ink">Initial State</label>
                     <select
                       value={draft.status}
                       onChange={(e) =>
@@ -747,8 +747,8 @@ export default function AdminOffersPage() {
                 {/* Banner Upload + Library */}
                 <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1a1a1a] flex items-center gap-1.5">
-                      <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+                    <span className="text-xs font-bold text-ink flex items-center gap-1.5">
+                      <ImageIcon className="h-4 w-4 text-brand" />
                       <span>Campaign Offer Banner</span>
                     </span>
                     <button
@@ -760,7 +760,7 @@ export default function AdminOffersPage() {
                     </button>
                   </div>
 
-                  <label className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#303030] px-4 py-2.5 text-xs font-bold text-white cursor-pointer transition">
+                  <label className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-ink hover:bg-ink px-4 py-2.5 text-xs font-bold text-white cursor-pointer transition">
                     <Upload className="h-4 w-4" />
                     <span>
                       {uploadingBanner
@@ -781,7 +781,7 @@ export default function AdminOffersPage() {
                     value={draft.bannerImage}
                     onChange={(e) => setDraft({ ...draft, bannerImage: e.target.value })}
                     placeholder="Or paste banner image URL..."
-                    className="w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 font-mono text-[11px]"
+                    className="w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 font-mono text-xs"
                   />
 
                   {showLibrary && (
@@ -795,7 +795,7 @@ export default function AdminOffersPage() {
                             setShowLibrary(false);
                           }}
                           className={`relative aspect-video overflow-hidden rounded-md border-2 bg-slate-900 cursor-pointer ${
-                            draft.bannerImage === img.url ? "border-[#d4181f]" : "border-slate-200"
+                            draft.bannerImage === img.url ? "border-brand" : "border-slate-200"
                           }`}
                           title={img.label}
                         >
@@ -805,7 +805,7 @@ export default function AdminOffersPage() {
                             className="h-full w-full object-cover"
                           />
                           {draft.bannerImage === img.url && (
-                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
+                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-white">
                               <Check className="h-2.5 w-2.5" />
                             </span>
                           )}
@@ -818,8 +818,8 @@ export default function AdminOffersPage() {
                 {/* Overlay Toggle */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-[#fafafa] p-3.5 space-y-1.5">
                   <label className="flex items-center justify-between gap-3 cursor-pointer">
-                    <span className="flex items-center gap-2 text-xs font-bold text-[#1a1a1a]">
-                      <Type className="h-4 w-4 text-[#d4181f]" />
+                    <span className="flex items-center gap-2 text-xs font-bold text-ink">
+                      <Type className="h-4 w-4 text-brand" />
                       <span>Show Heading &amp; Text Overlay on Banner</span>
                     </span>
                     <input
@@ -828,10 +828,10 @@ export default function AdminOffersPage() {
                       onChange={(e) =>
                         setDraft({ ...draft, showOverlayText: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#1a1a1a]"
+                      className="h-4 w-4 accent-ink"
                     />
                   </label>
-                  <p className="text-[11px] text-[#616161]">
+                  <p className="text-xs text-[#616161]">
                     Turn OFF if your uploaded flyer already contains designed text.
                   </p>
                 </div>
@@ -840,7 +840,7 @@ export default function AdminOffersPage() {
                   <div className="space-y-3 rounded-xl border border-[#e3e3e3] p-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-xs font-bold text-[#303030]">Badge Label</label>
+                        <label className="text-xs font-bold text-ink">Badge Label</label>
                         <input
                           type="text"
                           value={draft.badgeText}
@@ -849,7 +849,7 @@ export default function AdminOffersPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-[#303030]">
+                        <label className="text-xs font-bold text-ink">
                           Discount Highlight
                         </label>
                         <input
@@ -863,7 +863,7 @@ export default function AdminOffersPage() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         Storefront Headline *
                       </label>
                       <input
@@ -877,7 +877,7 @@ export default function AdminOffersPage() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Subtitle</label>
+                      <label className="text-xs font-bold text-ink">Subtitle</label>
                       <textarea
                         rows={2}
                         value={draft.subtitle}
@@ -887,14 +887,14 @@ export default function AdminOffersPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <label className="flex items-center gap-2 text-xs font-bold text-[#303030] cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs font-bold text-ink cursor-pointer">
                         <input
                           type="checkbox"
                           checked={draft.showCountdown}
                           onChange={(e) =>
                             setDraft({ ...draft, showCountdown: e.target.checked })
                           }
-                          className="h-4 w-4 accent-[#1a1a1a]"
+                          className="h-4 w-4 accent-ink"
                         />
                         <span>Show Countdown</span>
                       </label>
@@ -904,7 +904,7 @@ export default function AdminOffersPage() {
                           value={draft.endDate}
                           onChange={(e) => setDraft({ ...draft, endDate: e.target.value })}
                           placeholder="2026-12-31T23:59:59"
-                          className="w-44 rounded-lg border border-[#d4d4d4] px-2.5 py-1 font-mono text-[11px]"
+                          className="w-44 rounded-lg border border-[#d4d4d4] px-2.5 py-1 font-mono text-xs"
                         />
                       )}
                     </div>
@@ -912,7 +912,7 @@ export default function AdminOffersPage() {
                 )}
 
                 <div>
-                  <label className="text-xs font-bold text-[#303030]">Action Button Label</label>
+                  <label className="text-xs font-bold text-ink">Action Button Label</label>
                   <input
                     type="text"
                     value={draft.ctaText}
@@ -925,15 +925,15 @@ export default function AdminOffersPage() {
               {/* Right Live Preview */}
               <div className="xl:col-span-7 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#616161]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#d4181f]" />
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#616161]">
+                    <Sparkles className="h-3.5 w-3.5 text-brand" />
                     <span>Live Popup &amp; Banner Preview</span>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-700">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-bold text-slate-700">
                     {draft.productIds.length} Products Selected
                   </span>
                 </div>
-                <div className="rounded-2xl bg-[#11151c] p-4 sm:p-6 flex justify-center border border-slate-800">
+                <div className="rounded-2xl bg-ink p-4 sm:p-6 flex justify-center border border-slate-800">
                   <ChristmasOfferCard
                     config={previewConfig}
                     whatsappNumber={siteContent.whatsappNumber}
@@ -947,10 +947,10 @@ export default function AdminOffersPage() {
             <div className="rounded-xl border border-[#e3e3e3] overflow-hidden">
               <div className="border-b border-[#ebebeb] bg-[#fafafa] px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                  <h3 className="font-display text-sm font-bold text-ink">
                     Select Offer Products for This Campaign ({draft.productIds.length} Selected)
                   </h3>
-                  <p className="text-[11px] text-[#616161]">
+                  <p className="text-xs text-[#616161]">
                     Offer product membership is managed exclusively here (no conflict with Products
                     page). Adjust Offer &amp; Compare-At prices inline if needed.
                   </p>
@@ -963,7 +963,7 @@ export default function AdminOffersPage() {
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                       filterSelectedOnly
                         ? "bg-emerald-800 text-white"
-                        : "border border-[#d4d4d4] bg-white text-[#303030] hover:bg-slate-50"
+                        : "border border-[#d4d4d4] bg-white text-ink hover:bg-slate-50"
                     }`}
                   >
                     {filterSelectedOnly
@@ -977,7 +977,7 @@ export default function AdminOffersPage() {
                       value={productSearch}
                       onChange={(e) => setProductSearch(e.target.value)}
                       placeholder="Item Code (01209), name, SKU..."
-                      className="w-full rounded-lg border border-[#d4d4d4] bg-white py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:outline-none"
+                      className="w-full rounded-lg border border-[#d4d4d4] bg-white py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:outline-none"
                     />
                   </div>
                 </div>
@@ -986,7 +986,7 @@ export default function AdminOffersPage() {
               <div className="max-h-[420px] overflow-auto">
                 <table className="w-full text-left border-collapse">
                   <thead className="sticky top-0 z-10 bg-[#f7f7f7] border-b border-[#ebebeb]">
-                    <tr className="text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+                    <tr className="text-xs font-bold text-[#616161]">
                       <th className="py-2.5 px-4">Include</th>
                       <th className="py-2.5 px-4">Item Code &amp; Product</th>
                       <th className="py-2.5 px-4">Offer Price (LKR)</th>
@@ -1017,7 +1017,7 @@ export default function AdminOffersPage() {
                             <button
                               type="button"
                               onClick={() => toggleProductInDraft(p.id)}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                                 included
                                   ? "bg-emerald-700 text-white shadow-xs"
                                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -1043,15 +1043,15 @@ export default function AdminOffersPage() {
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
                                   {p.itemCode && (
-                                    <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                                    <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-xs font-bold text-white">
                                       {p.itemCode}
                                     </span>
                                   )}
-                                  <span className="font-bold text-[#1a1a1a] line-clamp-1">
+                                  <span className="font-bold text-ink line-clamp-1">
                                     {p.name}
                                   </span>
                                 </div>
-                                <div className="font-mono text-[10px] text-[#616161]">
+                                <div className="font-mono text-xs text-[#616161]">
                                   {p.sku} • {p.brand}
                                 </div>
                               </div>
@@ -1071,7 +1071,7 @@ export default function AdminOffersPage() {
                                   },
                                 }))
                               }
-                              className="w-24 rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-[#1a1a1a]"
+                              className="w-24 rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-ink"
                             />
                           </td>
                           <td className="py-2.5 px-4 whitespace-nowrap">
@@ -1094,11 +1094,11 @@ export default function AdminOffersPage() {
                           <td className="py-2.5 px-4 whitespace-nowrap">
                             <div className="flex items-center gap-2">
                               {disc > 0 ? (
-                                <span className="rounded-md bg-red-50 border border-red-200 px-2 py-1 font-mono text-[10px] font-bold text-[#d4181f]">
+                                <span className="rounded-md bg-red-50 border border-red-200 px-2 py-1 font-mono text-xs font-bold text-brand">
                                   -{disc}% ({formatLKR(curCompare - curPrice)})
                                 </span>
                               ) : (
-                                <span className="text-[11px] text-slate-400">Regular</span>
+                                <span className="text-xs text-slate-400">Regular</span>
                               )}
                               {dirty && (
                                 <button
@@ -1114,7 +1114,7 @@ export default function AdminOffersPage() {
                                       return copy;
                                     });
                                   }}
-                                  className="rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                                  className="rounded-lg bg-ink hover:bg-brand px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
                                 >
                                   {isSuperAdmin ? "Apply Price" : "Submit Price"}
                                 </button>
@@ -1134,14 +1134,14 @@ export default function AdminOffersPage() {
               <button
                 type="button"
                 onClick={() => setEditorOpen(false)}
-                className="rounded-xl border border-[#d4d4d4] bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-bold text-[#303030] cursor-pointer"
+                className="rounded-xl border border-[#d4d4d4] bg-white hover:bg-slate-50 px-5 py-2.5 text-xs font-bold text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-2.5 text-xs font-extrabold text-white shadow-sm transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-ink hover:bg-brand px-6 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-50"
               >
                 <Save className="h-4 w-4" />
                 <span>

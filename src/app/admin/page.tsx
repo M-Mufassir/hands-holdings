@@ -26,7 +26,6 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ApprovalRequest } from "@/lib/types";
-import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { formatLKR, formatShortDate } from "@/lib/utils";
 
 export default function AdminOverviewPage() {
@@ -111,22 +110,20 @@ export default function AdminOverviewPage() {
     };
   }, [orders, products, inquiries]);
 
-  // Aggregate all descendant child & sub-child SKUs under each Main Department!
   const categoryBreakdown = useMemo(() => {
     const topCats = categories.filter((c) => !c.parentId);
     const source = topCats.length > 0 ? topCats : categories;
     return source.slice(0, 7).map((cat, idx) => {
-      const slugSet = getDescendantCategorySlugs(categories, cat.slug);
-      const catProds = products.filter((p) => slugSet.has(p.categorySlug));
+      const catProds = products.filter((p) => p.categorySlug === cat.slug);
       const invValue = catProds.reduce((s, p) => s + p.priceLKR * Math.min(p.stock, 5), 0);
       const gradients = [
-        "from-[#D91A1A] to-[#B41C1C]",
-        "from-[#B41C1C] to-[#8F1D1E]",
-        "from-[#8F1D1E] to-[#6B1F20]",
-        "from-[#0284C7] to-[#0EA5E9]",
-        "from-[#462022] to-[#212224]",
-        "from-[#262626] to-[#7F7F7F]",
-        "from-[#D91A1A] to-[#462022]",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
       ];
       return {
         name: cat.name.split(" ")[0],
@@ -139,15 +136,14 @@ export default function AdminOverviewPage() {
   }, [categories, products]);
 
   const maxCatVal = Math.max(...categoryBreakdown.map((c) => c.invValue), 1);
-  const maxCatCount = Math.max(...categoryBreakdown.map((c) => c.count), 1);
 
   return (
     <div className="space-y-6">
       {/* Executive Brand Crimson-Carbon Hero Command Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#6B1F20] p-5 sm:p-6 text-white shadow-xl border border-white/10">
+      <div className="relative overflow-hidden rounded-2xl bg-brand p-5 sm:p-6 text-white shadow-xl border border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#D91A1A]/30 blur-3xl"
+          className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/30 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -155,10 +151,10 @@ export default function AdminOverviewPage() {
         />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#FFFFFF]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-xs font-bold text-[#FFFFFF]">
               <span>{isSuperAdmin ? "Super Admin Command Center" : "Admin Operations Studio"}</span>
             </div>
-            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Hands Holding Store Overview
             </h1>
             <p className="text-xs sm:text-sm text-[#BFBFBF] mt-1">
@@ -169,21 +165,21 @@ export default function AdminOverviewPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/admin/offers"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#212224]/85 hover:bg-[#462022] px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-ink/85 hover:bg-cobalt-dark px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition"
             >
               <Gift className="h-3.5 w-3.5 text-amber-400" />
               <span>Special Offers</span>
             </Link>
             <Link
               href="/admin/content"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#212224]/85 hover:bg-[#462022] px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-ink/85 hover:bg-cobalt-dark px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition"
             >
               <ImageIcon className="h-3.5 w-3.5 text-[#ff8f8f]" />
               <span>Page Content Studio</span>
             </Link>
             <Link
               href="/admin/products?new=1"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-lg shadow-black/45 transition"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-black/45 transition"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Product</span>
@@ -194,27 +190,27 @@ export default function AdminOverviewPage() {
 
       {/* Brand Neutral & Crimson Priority Action Strip */}
       <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#BFBFBF]/80 bg-white p-3.5 shadow-sm">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-[#7F7F7F] mr-1">
+        <span className="text-xs font-bold text-[#7F7F7F] mr-1">
           Action Queue:
         </span>
         <Link
           href="/admin/orders"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-[#462022] hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-[#212224] transition"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-cobalt-dark hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-ink transition"
         >
-          <Truck className="h-3.5 w-3.5 text-[#D91A1A]" />
+          <Truck className="h-3.5 w-3.5 text-brand" />
           <span>{stats.pendingOrders} orders ready to dispatch</span>
         </Link>
         <Link
           href="/admin/inquiries"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-[#462022] hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-[#212224] transition"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-cobalt-dark hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-ink transition"
         >
-          <Wrench className="h-3.5 w-3.5 text-[#B41C1C]" />
+          <Wrench className="h-3.5 w-3.5 text-brand-dark" />
           <span>{stats.newLeads} new AC / service requests</span>
         </Link>
         {pendingApprovalsCount > 0 && (
           <Link
             href="/admin/approvals"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFF5F5] hover:bg-[#D91A1A] hover:text-white border border-[#D91A1A]/40 px-3 py-1.5 text-xs font-bold text-[#8F1D1E] transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFF5F5] hover:bg-brand hover:text-white border border-brand/40 px-3 py-1.5 text-xs font-bold text-[#8F1D1E] transition"
           >
             <CheckSquare className="h-3.5 w-3.5" />
             <span>{pendingApprovalsCount} pending approvals</span>
@@ -224,7 +220,7 @@ export default function AdminOverviewPage() {
           href="/admin/offers"
           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold border transition ${
             christmasPopup.enabled
-              ? "bg-[#212224] border-[#212224] text-white hover:bg-[#D91A1A]"
+              ? "bg-ink border-ink text-white hover:bg-brand"
               : "bg-[#F2F2F3] border-[#BFBFBF] text-[#7F7F7F]"
           }`}
         >
@@ -238,7 +234,7 @@ export default function AdminOverviewPage() {
         {stats.lowStock > 0 && (
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-[#E5E5E6] border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-[#212224] transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2F2F3] hover:bg-[#E5E5E6] border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-ink transition"
           >
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
             <span>{stats.lowStock} low-stock items</span>
@@ -246,84 +242,84 @@ export default function AdminOverviewPage() {
         )}
       </div>
 
-      {/* 4 Brand Core + Functional Accent KPI Stat Cards */}
+      {/* 4 Brand Crimson-Carbon Graded KPI Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 desk:grid-cols-4 gap-4">
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-emerald-50/45 p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 to-emerald-400" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-[#FFFFFF] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-[#FFFFFF] " />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Total Store Revenue</span>
-            <span className="inline-flex items-center gap-0.5 rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono text-[11px] font-extrabold text-emerald-700">
+            <span className="inline-flex items-center gap-0.5 rounded-lg bg-[#F2F2F3] border border-[#BFBFBF]/70 px-2 py-0.5 font-mono text-xs font-bold text-emerald-700">
               <TrendingUp className="h-3 w-3" /> Live
             </span>
           </div>
-          <div className="mt-2.5 font-mono text-2xl font-extrabold text-[#212224]">
+          <div className="mt-2.5 font-mono text-2xl font-bold text-ink">
             {formatLKR(stats.totalRevenue)}
           </div>
-          <div className="mt-1.5 text-[11px] font-medium text-[#7F7F7F]">
+          <div className="mt-1.5 text-xs font-medium text-[#7F7F7F]">
             Across {orders.length} storefront &amp; WhatsApp orders
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#FFF5F5] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D91A1A] to-[#B41C1C]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-[#FFFFFF] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-[#FFFFFF] " />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Total Orders &amp; Quotes</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 border border-red-200 text-[#D91A1A]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-brand">
               <ShoppingBag className="h-4 w-4" />
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-extrabold text-[#212224]">
+            <span className="font-mono text-2xl font-bold text-ink">
               {orders.length}
             </span>
             {unreadOrdersCount > 0 && (
-              <span className="rounded-full bg-[#D91A1A] px-2 py-0.5 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">
                 {unreadOrdersCount} New
               </span>
             )}
           </div>
-          <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#7F7F7F]">
+          <div className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#7F7F7F]">
             <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
             <span>{stats.whatsappOrders} via WhatsApp Direct</span>
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-[#F4F4F5] p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#462022] to-[#212224]" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-[#FFFFFF] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-[#FFFFFF] " />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>Active Catalog SKUs</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#212224] text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-ink">
               <Package className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-extrabold text-[#212224]">
+          <div className="mt-2 font-mono text-2xl font-bold text-ink">
             {stats.activeProducts}{" "}
             <span className="text-sm font-semibold text-[#7F7F7F]">/ {products.length}</span>
           </div>
-          <div className="mt-1.5 text-[11px] font-medium text-[#7F7F7F]">
+          <div className="mt-1.5 text-xs font-medium text-[#7F7F7F]">
             {stats.offerProductsCount} featured on Offers page
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-gradient-to-br from-[#FFFFFF] via-[#FFFFFF] to-sky-50/55 p-5 shadow-md">
-          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-600 to-cyan-500" />
+        <div className="relative overflow-hidden rounded-2xl border border-[#BFBFBF]/80 bg-[#FFFFFF] p-5 shadow-md">
+          <span className="absolute inset-x-0 top-0 h-1 bg-[#FFFFFF] " />
           <div className="flex items-center justify-between text-xs font-bold text-[#7F7F7F]">
             <span>AC &amp; Lift Service Leads</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-sky-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2F2F3] border border-[#BFBFBF]/60 text-[#6B1F20]">
               <Wrench className="h-4 w-4" />
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-extrabold text-[#212224]">
+            <span className="font-mono text-2xl font-bold text-ink">
               {inquiries.length}
             </span>
             {unreadInquiriesCount > 0 && (
-              <span className="rounded-full bg-sky-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
+              <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">
                 {unreadInquiriesCount} New
               </span>
             )}
           </div>
-          <div className="mt-1.5 text-[11px] font-medium text-[#7F7F7F]">
+          <div className="mt-1.5 text-xs font-medium text-[#7F7F7F]">
             Negombo &amp; Island-Wide service requests
           </div>
         </div>
@@ -335,7 +331,7 @@ export default function AdminOverviewPage() {
         <div className="desk:col-span-7 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 shadow-md">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="font-display text-sm font-extrabold text-[#212224]">
+              <h2 className="font-display text-sm font-bold text-ink">
                 Main Department Catalog Coverage
               </h2>
               <p className="text-xs text-[#7F7F7F]">
@@ -344,7 +340,7 @@ export default function AdminOverviewPage() {
             </div>
             <Link
               href="/admin/products"
-              className="rounded-lg bg-[#F2F2F3] hover:bg-[#212224] hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-[#212224] transition"
+              className="rounded-lg bg-[#F2F2F3] hover:bg-ink hover:text-white border border-[#BFBFBF]/80 px-3 py-1.5 text-xs font-bold text-ink transition"
             >
               Manage Products →
             </Link>
@@ -352,22 +348,13 @@ export default function AdminOverviewPage() {
 
           <div className="space-y-3.5">
             {categoryBreakdown.map((c) => {
-              const pct =
-                c.count === 0
-                  ? 4
-                  : Math.max(
-                      12,
-                      c.invValue > 0
-                        ? Math.round((c.invValue / maxCatVal) * 100)
-                        : Math.round((c.count / maxCatCount) * 100)
-                    );
+              const pct = Math.max(10, Math.round((c.invValue / maxCatVal) * 100));
               return (
                 <div key={c.fullName} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#212224]">{c.fullName}</span>
+                    <span className="font-bold text-ink">{c.fullName}</span>
                     <span className="font-mono text-[#7F7F7F]">
-                      <strong className="text-[#212224]">{c.count}</strong> SKUs
-                      {c.invValue > 0 ? ` • ${formatLKR(c.invValue)}` : ""}
+                      {c.count} direct SKUs • {formatLKR(c.invValue)}
                     </span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECECED] border border-[#BFBFBF]/50">
@@ -385,7 +372,7 @@ export default function AdminOverviewPage() {
         {/* Storefront Conversion Channels */}
         <div className="desk:col-span-5 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 shadow-md flex flex-col justify-between">
           <div>
-            <h2 className="font-display text-sm font-extrabold text-[#212224]">
+            <h2 className="font-display text-sm font-bold text-ink">
               Order Channels &amp; Quick Page Controls
             </h2>
             <p className="text-xs text-[#7F7F7F] mt-0.5">
@@ -397,7 +384,7 @@ export default function AdminOverviewPage() {
                 {
                   title: "Storefront Online Checkout",
                   count: orders.filter((o) => o.source === "storefront").length,
-                  color: "bg-[#212224]",
+                  color: "bg-ink",
                 },
                 {
                   title: "WhatsApp Direct Orders",
@@ -407,18 +394,18 @@ export default function AdminOverviewPage() {
                 {
                   title: "Product Page Express Requests",
                   count: orders.filter((o) => o.source === "express").length,
-                  color: "bg-[#D91A1A]",
+                  color: "bg-brand",
                 },
               ].map((ch) => (
                 <div
                   key={ch.title}
                   className="flex items-center justify-between rounded-xl border border-[#BFBFBF]/70 bg-[#F7F7F8] px-3.5 py-2.5 text-xs"
                 >
-                  <span className="flex items-center gap-2 font-bold text-[#212224]">
+                  <span className="flex items-center gap-2 font-bold text-ink">
                     <span className={`h-2.5 w-2.5 rounded-full ${ch.color}`} />
                     {ch.title}
                   </span>
-                  <span className="font-mono font-extrabold text-[#212224]">{ch.count} orders</span>
+                  <span className="font-mono font-bold text-ink">{ch.count} orders</span>
                 </div>
               ))}
             </div>
@@ -427,14 +414,14 @@ export default function AdminOverviewPage() {
           <div className="mt-5 grid grid-cols-2 gap-2.5 pt-4 border-t border-[#E5E5E6]">
             <Link
               href="/admin/content?page=home"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#212224] bg-[#212224] hover:bg-[#D91A1A] hover:border-[#D91A1A] py-2.5 text-xs font-extrabold text-white transition"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-ink bg-ink hover:bg-brand hover:border-brand py-2.5 text-xs font-bold text-white transition"
             >
               <span>Edit Pages</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/admin/settings?section=delivery"
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#BFBFBF] bg-[#F2F2F3] hover:bg-[#462022] hover:border-[#462022] hover:text-white py-2.5 text-xs font-extrabold text-[#212224] transition"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#BFBFBF] bg-[#F2F2F3] hover:bg-cobalt-dark hover:border-cobalt-dark hover:text-white py-2.5 text-xs font-bold text-ink transition"
             >
               <span>Delivery Rates</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -447,13 +434,13 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 desk:grid-cols-12 gap-5">
         {/* Recent Orders */}
         <div className="desk:col-span-7 rounded-2xl border border-[#BFBFBF]/80 bg-white shadow-md overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#E5E5E6] bg-gradient-to-r from-[#F5F5F6] via-[#FFFFFF] to-[#FFFFFF] px-5 py-3.5">
-            <h2 className="font-display text-sm font-extrabold text-[#212224]">
+          <div className="flex items-center justify-between border-b border-[#E5E5E6] bg-[#F5F5F6] px-5 py-3.5">
+            <h2 className="font-display text-sm font-bold text-ink">
               Recent Customer Orders &amp; Price Requests
             </h2>
             <Link
               href="/admin/orders"
-              className="text-xs font-bold text-[#D91A1A] hover:underline"
+              className="text-xs font-bold text-brand hover:underline"
             >
               View All Orders →
             </Link>
@@ -467,13 +454,13 @@ export default function AdminOverviewPage() {
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#1a1a1a]">
+                    <span className="font-mono text-xs font-bold text-ink">
                       {ord.orderNumber}
                     </span>
                     {!ord.isReadByAdmin && (
-                      <span className="h-2 w-2 rounded-full bg-[#d4181f]" />
+                      <span className="h-2 w-2 rounded-full bg-brand" />
                     )}
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-600">
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-bold uppercase text-slate-600">
                       {ord.source}
                     </span>
                   </div>
@@ -482,11 +469,11 @@ export default function AdminOverviewPage() {
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-mono text-xs font-bold text-[#1a1a1a]">
+                  <div className="font-mono text-xs font-bold text-ink">
                     {formatLKR(ord.totalLKR)}
                   </div>
                   <span
-                    className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                    className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold uppercase ${
                       ord.orderStatus === "delivered"
                         ? "bg-emerald-100 text-emerald-800"
                         : ord.orderStatus === "out_for_delivery"
@@ -506,13 +493,13 @@ export default function AdminOverviewPage() {
 
         {/* Recent Engineering Leads */}
         <div className="desk:col-span-5 rounded-2xl border border-[#BFBFBF]/80 bg-white shadow-md overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#E5E5E6] bg-gradient-to-r from-[#F5F5F6] via-[#FFFFFF] to-[#FFFFFF] px-5 py-3.5">
-            <h2 className="font-display text-sm font-extrabold text-[#212224]">
+          <div className="flex items-center justify-between border-b border-[#E5E5E6] bg-[#F5F5F6] px-5 py-3.5">
+            <h2 className="font-display text-sm font-bold text-ink">
               Recent Service &amp; Quote Leads
             </h2>
             <Link
               href="/admin/inquiries"
-              className="text-xs font-bold text-[#B41C1C] hover:underline"
+              className="text-xs font-bold text-brand-dark hover:underline"
             >
               Manage Leads →
             </Link>
@@ -525,24 +512,24 @@ export default function AdminOverviewPage() {
                 className="block px-5 py-3.5 hover:bg-[#fafafa] transition"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[#1a1a1a] flex items-center gap-1.5">
+                  <span className="font-mono text-xs font-bold text-ink flex items-center gap-1.5">
                     {inq.ticketNumber}
                     {!inq.isReadByAdmin && (
-                      <span className="h-2 w-2 rounded-full bg-[#d4181f]" />
+                      <span className="h-2 w-2 rounded-full bg-brand" />
                     )}
                   </span>
-                  <span className="text-[10px] font-semibold text-[#616161]">
+                  <span className="text-xs font-semibold text-[#616161]">
                     {formatShortDate(inq.createdAt)}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#303030] truncate">
+                <div className="mt-1 text-xs font-semibold text-ink truncate">
                   {inq.companyName} — {inq.serviceType.replace(/_/g, " ")}
                 </div>
-                <div className="mt-1 flex items-center justify-between text-[11px] text-[#616161]">
+                <div className="mt-1 flex items-center justify-between text-xs text-[#616161]">
                   <span>
                     {inq.region} • {inq.projectLocation}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold uppercase text-slate-700">
                     {inq.status.replace(/_/g, " ")}
                   </span>
                 </div>
@@ -560,23 +547,23 @@ export default function AdminOverviewPage() {
             : "border-[#e3e3e3]"
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebeb] bg-gradient-to-r from-amber-50/60 via-white to-white px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebebeb] bg-amber-50/60 px-5 py-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
               {isSuperAdmin ? <Crown className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-sm font-extrabold text-[#1a1a1a]">
+                <h2 className="font-display text-sm font-bold text-ink">
                   {isSuperAdmin ? "Super Admin Approvals & Recent Requests" : "Recent Approval Requests"}
                 </h2>
                 {pendingApprovalsCount > 0 && (
-                  <span className="rounded-full bg-amber-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-black">
+                  <span className="rounded-full bg-amber-500 px-2 py-0.5 font-mono text-xs font-bold text-black">
                     {pendingApprovalsCount} Pending
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-[#616161]">
+              <p className="text-xs text-[#616161]">
                 Click Inspect to review &amp; approve directly, or open the full Approvals Queue.
               </p>
             </div>
@@ -584,7 +571,7 @@ export default function AdminOverviewPage() {
 
           <Link
             href="/admin/approvals"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <span>Open Approvals Page</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -610,14 +597,14 @@ export default function AdminOverviewPage() {
                   className="min-w-0 flex-1 group"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-[#1a1a1a] group-hover:text-[#d4181f] transition">
+                    <span className="font-mono text-xs font-bold text-ink group-hover:text-brand transition">
                       {req.requestNumber}
                     </span>
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-bold uppercase text-slate-700">
                       {req.actionType.replace(/_/g, " ")}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold uppercase ${
                         req.status === "pending"
                           ? "bg-amber-100 text-amber-900"
                           : req.status === "approved"
@@ -635,10 +622,10 @@ export default function AdminOverviewPage() {
                       {req.status}
                     </span>
                   </div>
-                  <div className="mt-1 text-xs font-bold text-[#1a1a1a] truncate">
+                  <div className="mt-1 text-xs font-bold text-ink truncate">
                     {req.targetEntity}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-[#616161] truncate">
+                  <div className="mt-0.5 text-xs text-[#616161] truncate">
                     {req.summary} • by <strong>{req.requestedBy}</strong> (
                     {formatShortDate(req.createdAt)})
                   </div>
@@ -648,14 +635,14 @@ export default function AdminOverviewPage() {
                   <button
                     type="button"
                     onClick={() => setInspectReq(req)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-[#1a1a1a] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-ink cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Inspect</span>
                   </button>
                   <Link
                     href={`/admin/approvals?inspect=${req.id}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-[#d4181f] px-3 py-1.5 text-[11px] font-bold text-white transition"
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-brand px-3 py-1.5 text-xs font-bold text-white transition"
                   >
                     <span>Open</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -680,14 +667,14 @@ export default function AdminOverviewPage() {
             <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-[#1a1a1a]">
+                  <span className="font-mono text-xs font-bold text-ink">
                     {inspectReq.requestNumber}
                   </span>
-                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                  <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase text-amber-900">
                     {inspectReq.actionType.replace(/_/g, " ")}
                   </span>
                 </div>
-                <h3 className="mt-0.5 font-display text-sm font-extrabold text-[#1a1a1a]">
+                <h3 className="mt-0.5 font-display text-sm font-bold text-ink">
                   {inspectReq.targetEntity}
                 </h3>
               </div>
@@ -702,27 +689,27 @@ export default function AdminOverviewPage() {
 
             <div className="p-5 space-y-3.5 text-xs max-h-[75vh] overflow-y-auto">
               <p className="text-slate-700 font-medium">{inspectReq.summary}</p>
-              <div className="text-[11px] text-slate-500">
-                Submitted by <strong className="text-[#1a1a1a]">{inspectReq.requestedBy}</strong> •{" "}
+              <div className="text-xs text-slate-500">
+                Submitted by <strong className="text-ink">{inspectReq.requestedBy}</strong> •{" "}
                 {formatShortDate(inspectReq.createdAt)}
               </div>
 
               {inspectReq.actionType === "INVOICE_PRICE_OVERRIDE" && (
                 <div className="rounded-xl border border-red-200 bg-red-50/60 p-3.5 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[10px] font-bold uppercase text-slate-500">
+                    <div className="text-xs font-bold uppercase text-slate-500">
                       Requested Unit Price Change
                     </div>
                     <div className="mt-1 flex items-center gap-2">
                       <span className="font-mono text-sm text-slate-400 line-through">
                         {formatLKR(Number(inspectReq.payload.actualPriceLKR || 0))}
                       </span>
-                      <span className="font-mono text-base font-extrabold text-[#d4181f]">
+                      <span className="font-mono text-base font-bold text-brand">
                         → {formatLKR(Number(inspectReq.payload.requestedPriceLKR || 0))}
                       </span>
                     </div>
                   </div>
-                  <div className="text-right text-[11px] text-slate-600">
+                  <div className="text-right text-xs text-slate-600">
                     <div>Invoice: <strong>{String(inspectReq.payload.invoiceNumber || "")}</strong></div>
                     <div>Qty: <strong>{Number(inspectReq.payload.quantity || 1)}</strong></div>
                   </div>
@@ -730,10 +717,10 @@ export default function AdminOverviewPage() {
               )}
 
               <div>
-                <div className="text-[10px] font-bold uppercase text-slate-500 mb-1">
+                <div className="text-xs font-bold uppercase text-slate-500 mb-1">
                   Proposed Change Payload
                 </div>
-                <pre className="max-h-52 overflow-auto rounded-xl bg-[#0f172a] p-3 font-mono text-[11px] text-slate-200">
+                <pre className="max-h-52 overflow-auto rounded-xl bg-ink p-3 font-mono text-xs text-slate-200">
                   {JSON.stringify(inspectReq.payload, null, 2)}
                 </pre>
               </div>
@@ -771,7 +758,7 @@ export default function AdminOverviewPage() {
                   <button
                     type="button"
                     onClick={() => setInspectReq(null)}
-                    className="rounded-xl bg-[#1a1a1a] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white cursor-pointer"
                   >
                     Close
                   </button>

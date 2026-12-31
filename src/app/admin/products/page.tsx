@@ -263,7 +263,7 @@ function AdminProductsContent() {
       {/* Header + Primary Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-[#1a1a1a]">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Products, Categories &amp; Catalog Settings
           </h1>
           <p className="text-xs sm:text-sm text-[#616161]">
@@ -275,7 +275,7 @@ function AdminProductsContent() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition cursor-pointer self-start"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink hover:bg-brand px-4 py-2.5 text-xs font-bold text-white shadow-xs transition cursor-pointer self-start"
           >
             <Plus className="h-4 w-4" />
             <span>Add Product</span>
@@ -314,14 +314,14 @@ function AdminProductsContent() {
               onClick={() => setActiveTab(t.id)}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                 active
-                  ? "bg-[#1a1a1a] text-white shadow-xs"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-[#1a1a1a]"
+                  ? "bg-ink text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-ink"
               }`}
             >
               <Icon className={`h-3.5 w-3.5 ${active ? "text-[#ff7a82]" : "text-slate-500"}`} />
               <span>{t.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${
+                className={`rounded-full px-1.5 py-0.5 font-mono text-xs font-bold ${
                   active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600"
                 }`}
               >
@@ -354,7 +354,7 @@ function AdminProductsContent() {
                   onClick={() => setStatusFilter(t.k)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                     statusFilter === t.k
-                      ? "bg-[#1a1a1a] text-white"
+                      ? "bg-ink text-white"
                       : "text-[#4a4a4a] hover:bg-[#f1f2f4]"
                   }`}
                 >
@@ -383,7 +383,7 @@ function AdminProductsContent() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Item Code (01209), title, SKU..."
-                className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-[#1a1a1a] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-[#d4d4d4] bg-[#fafafa] py-1.5 pl-8 pr-3 text-xs focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -413,7 +413,7 @@ function AdminProductsContent() {
                   });
                   if (res.confirmed) await bulkUpdateProductPricing(true);
                 }}
-                className="rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-950 cursor-pointer"
+                className="rounded-lg border border-amber-300 bg-white hover:bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-950 cursor-pointer"
               >
                 All → Price on Request
               </button>
@@ -429,7 +429,7 @@ function AdminProductsContent() {
                   });
                   if (res.confirmed) await bulkUpdateProductPricing(false);
                 }}
-                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-800 cursor-pointer"
+                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800 cursor-pointer"
               >
                 All → Fixed Prices
               </button>
@@ -439,7 +439,7 @@ function AdminProductsContent() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-[11px] font-bold uppercase tracking-wider text-[#616161]">
+                <tr className="border-b border-[#ebebeb] bg-[#f7f7f7] text-xs font-bold text-[#616161]">
                   <th className="py-3 px-4">Item Code</th>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Status</th>
@@ -457,7 +457,7 @@ function AdminProductsContent() {
                   return (
                     <tr key={p.id} className="hover:bg-[#fafafa] transition">
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <span className="inline-block rounded-md bg-slate-900 px-2 py-1 font-mono text-[11px] font-extrabold text-white">
+                        <span className="inline-block rounded-md bg-slate-900 px-2 py-1 font-mono text-xs font-bold text-white">
                           {p.itemCode || "-"}
                         </span>
                       </td>
@@ -470,12 +470,12 @@ function AdminProductsContent() {
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-bold text-[#1a1a1a] line-clamp-1">
+                              <span className="font-bold text-ink line-clamp-1">
                                 {p.name}
                               </span>
                               {displayBadge && (
                                 <span
-                                  className={`shrink-0 rounded-md px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide ${resolveBadgeClass(
+                                  className={`shrink-0 rounded-md px-1.5 py-0.5 text-xs font-bold ${resolveBadgeClass(
                                     displayBadge,
                                     productSettings?.badges
                                   )}`}
@@ -487,14 +487,14 @@ function AdminProductsContent() {
                                 <Link
                                   href="/admin/offers"
                                   title="Managed in Special Offers Manager"
-                                  className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[9px] font-extrabold uppercase text-emerald-900 hover:bg-emerald-200 transition"
+                                  className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-xs font-bold uppercase text-emerald-900 hover:bg-emerald-200 transition"
                                 >
                                   <Sparkles className="h-2.5 w-2.5" />
                                   <span>Active Offer</span>
                                 </Link>
                               )}
                             </div>
-                            <div className="font-mono text-[11px] text-[#616161]">
+                            <div className="font-mono text-xs text-[#616161]">
                               {p.sku} • {p.brand}
                             </div>
                           </div>
@@ -508,7 +508,7 @@ function AdminProductsContent() {
                               status: p.status === "active" ? "draft" : "active",
                             })
                           }
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase cursor-pointer ${
                             p.status === "active"
                               ? "bg-emerald-100 text-emerald-800"
                               : "bg-slate-200 text-slate-700"
@@ -530,7 +530,7 @@ function AdminProductsContent() {
                           </button>
                           <span
                             className={`min-w-[28px] text-center font-mono font-bold ${
-                              p.stock <= lowThreshold ? "text-[#d4181f]" : "text-[#1a1a1a]"
+                              p.stock <= lowThreshold ? "text-brand" : "text-ink"
                             }`}
                           >
                             {p.stock}
@@ -553,7 +553,7 @@ function AdminProductsContent() {
                                 updateProduct(p.id, { priceOnRequest: false })
                               }
                               title="Click to switch to Fixed Price publicly"
-                              className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-900 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase text-amber-900 cursor-pointer"
                             >
                               <span>On Request</span>
                             </button>
@@ -564,18 +564,18 @@ function AdminProductsContent() {
                                 updateProduct(p.id, { priceOnRequest: true })
                               }
                               title="Click to hide price & switch to Price on Request"
-                              className="font-mono font-bold text-[#1a1a1a] hover:text-[#d4181f] cursor-pointer"
+                              className="font-mono font-bold text-ink hover:text-brand cursor-pointer"
                             >
                               {formatLKR(p.priceLKR)}
                             </button>
                           )}
                           {p.priceOnRequest && p.priceLKR > 0 && (
-                            <div className="font-mono text-[10px] text-slate-400">
+                            <div className="font-mono text-xs text-slate-400">
                               Ref: {formatLKR(p.priceLKR)}
                             </div>
                           )}
                           {!p.priceOnRequest && p.compareAtLKR && p.compareAtLKR > p.priceLKR && (
-                            <div className="font-mono text-[10px] text-slate-400 line-through">
+                            <div className="font-mono text-xs text-slate-400 line-through">
                               {formatLKR(p.compareAtLKR)}
                             </div>
                           )}
@@ -644,7 +644,7 @@ function AdminProductsContent() {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-[#dcdcdc] bg-white px-6 py-4">
               <div>
-                <h2 className="font-display text-lg font-extrabold text-[#1a1a1a]">
+                <h2 className="font-display text-lg font-bold text-ink">
                   {editingId ? "Edit Product & Storefront Card" : "Create New Product"}
                 </h2>
                 <p className="text-xs text-[#616161]">
@@ -667,20 +667,20 @@ function AdminProductsContent() {
               <div className="lg:col-span-7 space-y-4">
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3.5">
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">Product Title *</label>
+                    <label className="text-xs font-bold text-ink">Product Title *</label>
                     <input
                       required
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="e.g. AKRA 100W Solar Flood Light"
-                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-sm focus:border-[#1a1a1a] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#d4d4d4] px-3 py-2 text-sm focus:border-ink focus:outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#d4181f]">Item Code *</label>
+                      <label className="text-xs font-bold text-brand">Item Code *</label>
                       <input
                         required
                         type="text"
@@ -691,7 +691,7 @@ function AdminProductsContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">SKU *</label>
+                      <label className="text-xs font-bold text-ink">SKU *</label>
                       <input
                         required
                         type="text"
@@ -701,7 +701,7 @@ function AdminProductsContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Brand</label>
+                      <label className="text-xs font-bold text-ink">Brand</label>
                       <input
                         type="text"
                         list="hh-brand-presets"
@@ -720,7 +720,7 @@ function AdminProductsContent() {
                   {/* Hierarchical Category Picker */}
                   <div>
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         Category (Parent › Child › Sub-Child)
                       </label>
                       <button
@@ -729,7 +729,7 @@ function AdminProductsContent() {
                           setEditorOpen(false);
                           setActiveTab("categories");
                         }}
-                        className="text-[11px] font-bold text-[#005bd3] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
                       >
                         Manage Categories →
                       </button>
@@ -745,7 +745,7 @@ function AdminProductsContent() {
                         </option>
                       ))}
                     </select>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500">
                       Path:{" "}
                       <span className="font-semibold text-slate-700">
                         {getCategoryPathLabel(categories, form.categorySlug)}
@@ -754,7 +754,7 @@ function AdminProductsContent() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">Short Highlight</label>
+                    <label className="text-xs font-bold text-ink">Short Highlight</label>
                     <input
                       type="text"
                       value={form.shortDescription}
@@ -765,7 +765,7 @@ function AdminProductsContent() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">Full Description</label>
+                    <label className="text-xs font-bold text-ink">Full Description</label>
                     <textarea
                       rows={3}
                       value={form.description}
@@ -778,7 +778,7 @@ function AdminProductsContent() {
                 {/* Pricing & Inventory */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                    <span className="text-xs font-bold text-[#616161]">
                       Pricing, Inventory &amp; Merchandising
                     </span>
                     <button
@@ -787,7 +787,7 @@ function AdminProductsContent() {
                         setEditorOpen(false);
                         setActiveTab("settings");
                       }}
-                      className="text-[11px] font-bold text-[#005bd3] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
                     >
                       Customize Badges &amp; Presets →
                     </button>
@@ -796,10 +796,10 @@ function AdminProductsContent() {
                   {/* Price on Request Mode Toggle */}
                   <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 flex items-center justify-between gap-3">
                     <div>
-                      <div className="text-xs font-extrabold text-amber-950">
+                      <div className="text-xs font-bold text-amber-950">
                         Price on Request (Hide Fixed Price on Storefront)
                       </div>
-                      <p className="text-[11px] text-amber-900/85">
+                      <p className="text-xs text-amber-900/85">
                         Enable when the exact price isn&apos;t confirmed yet — customers request a
                         quote first, then proceed to bank slip upload after you quote them.
                       </p>
@@ -808,13 +808,13 @@ function AdminProductsContent() {
                       type="checkbox"
                       checked={form.priceOnRequest}
                       onChange={(e) => setForm({ ...form, priceOnRequest: e.target.checked })}
-                      className="h-5 w-5 accent-[#d4181f] shrink-0 cursor-pointer"
+                      className="h-5 w-5 accent-brand shrink-0 cursor-pointer"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         {form.priceOnRequest ? "Reference Price (LKR, Internal)" : "Price (LKR) *"}
                       </label>
                       <input
@@ -827,7 +827,7 @@ function AdminProductsContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">
+                      <label className="text-xs font-bold text-ink">
                         Compare-At Price (LKR)
                       </label>
                       <input
@@ -841,7 +841,7 @@ function AdminProductsContent() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Stock Quantity</label>
+                      <label className="text-xs font-bold text-ink">Stock Quantity</label>
                       <input
                         type="number"
                         min={0}
@@ -854,7 +854,7 @@ function AdminProductsContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Design Badge</label>
+                      <label className="text-xs font-bold text-ink">Design Badge</label>
                       <select
                         value={form.badge}
                         onChange={(e) => setForm({ ...form, badge: e.target.value })}
@@ -869,7 +869,7 @@ function AdminProductsContent() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Status</label>
+                      <label className="text-xs font-bold text-ink">Status</label>
                       <select
                         value={form.status}
                         onChange={(e) =>
@@ -882,7 +882,7 @@ function AdminProductsContent() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-[#303030]">Warranty Label</label>
+                      <label className="text-xs font-bold text-ink">Warranty Label</label>
                       <input
                         type="text"
                         list="hh-warranty-presets"
@@ -904,14 +904,14 @@ function AdminProductsContent() {
                         type="checkbox"
                         checked={form.featured}
                         onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                        className="h-4 w-4 accent-[#1a1a1a]"
+                        className="h-4 w-4 accent-ink"
                       />
                       <span>Feature on Home Page</span>
                     </label>
                     <Link
                       href="/admin/offers"
                       onClick={() => setEditorOpen(false)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:underline"
                     >
                       <Sparkles className="h-3 w-3" />
                       <span>Manage Special Offers in Offer Campaigns</span>
@@ -920,7 +920,7 @@ function AdminProductsContent() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-[#303030]">
+                    <label className="text-xs font-bold text-ink">
                       Technical Specs (one per line as &ldquo;Label: Value&rdquo;)
                     </label>
                     <textarea
@@ -937,7 +937,7 @@ function AdminProductsContent() {
               <div className="lg:col-span-5 space-y-4">
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                    <span className="text-xs font-bold text-[#616161]">
                       Product Media
                     </span>
                     <button
@@ -981,7 +981,7 @@ function AdminProductsContent() {
                             setShowGalleryPicker(false);
                           }}
                           className={`relative aspect-square overflow-hidden rounded-lg border-2 bg-white p-1 cursor-pointer ${
-                            form.imageUrl === img.url ? "border-[#d4181f]" : "border-slate-200"
+                            form.imageUrl === img.url ? "border-brand" : "border-slate-200"
                           }`}
                           title={img.label}
                         >
@@ -991,7 +991,7 @@ function AdminProductsContent() {
                             className="h-full w-full object-contain"
                           />
                           {form.imageUrl === img.url && (
-                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
+                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-white">
                               <Check className="h-2.5 w-2.5" />
                             </span>
                           )}
@@ -1003,7 +1003,7 @@ function AdminProductsContent() {
 
                 {/* Live Storefront Product Card Design Preview */}
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#616161]">
+                  <div className="text-xs font-bold text-[#616161]">
                     Live Storefront Card Preview
                   </div>
                   <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -1015,7 +1015,7 @@ function AdminProductsContent() {
                       />
                       {form.badge && (
                         <span
-                          className={`absolute left-2.5 top-2.5 rounded-lg px-2 py-0.5 text-[10px] font-bold uppercase shadow-xs ${resolveBadgeClass(
+                          className={`absolute left-2.5 top-2.5 rounded-lg px-2 py-0.5 text-xs font-bold uppercase shadow-xs ${resolveBadgeClass(
                             form.badge,
                             productSettings?.badges
                           )}`}
@@ -1024,35 +1024,35 @@ function AdminProductsContent() {
                         </span>
                       )}
                       {previewDiscount > 0 && (
-                        <span className="absolute right-2.5 top-2.5 rounded-lg bg-[#d4181f] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                        <span className="absolute right-2.5 top-2.5 rounded-lg bg-brand px-2 py-0.5 font-mono text-xs font-bold text-white">
                           -{previewDiscount}%
                         </span>
                       )}
                     </div>
                     <div className="p-3.5">
-                      <div className="flex items-center justify-between text-[10px]">
-                        <span className="font-bold uppercase text-[#d4181f]">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold uppercase text-brand">
                           {form.brand || "Hands Holding"}
                         </span>
                         <span className="inline-flex items-center gap-0.5 text-slate-600 font-semibold">
                           <Star className="h-3 w-3 fill-amber-400 text-amber-400" /> 4.9
                         </span>
                       </div>
-                      <div className="mt-1 font-display text-sm font-bold text-[#0d1117] line-clamp-2">
+                      <div className="mt-1 font-display text-sm font-bold text-ink line-clamp-2">
                         {form.name || "Your Product Title"}
                       </div>
                       <div className="mt-2 flex items-baseline gap-2">
                         {form.priceOnRequest ? (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-900">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-bold uppercase text-amber-900">
                             Price on Request
                           </span>
                         ) : (
                           <>
-                            <span className="font-mono text-base font-extrabold text-[#0d1117]">
+                            <span className="font-mono text-base font-bold text-ink">
                               {formatLKR(Number(form.priceLKR) || 0)}
                             </span>
                             {Number(form.compareAtLKR) > Number(form.priceLKR) && (
-                              <span className="font-mono text-[11px] text-slate-400 line-through">
+                              <span className="font-mono text-xs text-slate-400 line-through">
                                 {formatLKR(Number(form.compareAtLKR))}
                               </span>
                             )}
@@ -1074,7 +1074,7 @@ function AdminProductsContent() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
+                    className="rounded-xl bg-ink hover:bg-brand px-6 py-2.5 text-xs font-bold text-white shadow-sm transition cursor-pointer"
                   >
                     {editingId ? "Save Changes Live" : "Publish Product Live"}
                   </button>
