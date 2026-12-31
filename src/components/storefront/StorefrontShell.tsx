@@ -466,10 +466,11 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
-      {/* Modern Architectural Techno Footer (Negombo HQ — Online Electronics Focus) */}
-      <footer className="bg-techno-dark mt-10 sm:mt-14 text-slate-300 border-t-2 border-[#d4181f]/70">
-        {/* Sliding Customer & Google Maps Reviews Preview Showcase + Write Review Modal */}
-        <CustomerReviewsStrip />
+      {/* Crisp Light Google & Customer Reviews Showcase (White Cards + Black Outlines) */}
+      <CustomerReviewsStrip />
+
+      {/* Modern Architectural Techno Footer (Negombo — Online Electronics Focus) */}
+      <footer className="bg-techno-dark text-slate-300 border-t-2 border-[#d4181f]">
 
         {/* Compact Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
         {activeSocialCount > 0 && (

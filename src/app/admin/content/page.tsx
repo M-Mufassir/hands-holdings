@@ -1630,8 +1630,7 @@ function AdminContentStudioInner() {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="h-11 w-24 rounded-lg border border-slate-700/80 bg-[#0d1422] flex items-center justify-center px-2 shrink-0 overflow-hidden"
-                      style={{ boxShadow: `0 0 18px -6px ${br.accentColor || "#0d1117"}` }}
+                      className="h-11 w-24 rounded-lg border-[1.5px] border-[#0D0D0E] bg-white flex items-center justify-center px-2 shrink-0 overflow-hidden shadow-[2px_2px_0px_#D91A1A]"
                     >
                       <BrandLogoMark
                         iconKey={br.iconKey}
