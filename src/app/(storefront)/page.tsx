@@ -37,6 +37,11 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { HeroVideoCanvas } from "@/components/storefront/HeroVideoCanvas";
 import { BrandMarquee } from "@/components/storefront/BrandMarquee";
 import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
+import {
+  NeonRibbonBackdrop,
+  ScrollReveal,
+  WatermarkDisplay,
+} from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { getDescendantCategorySlugs } from "@/lib/category-tree";
 import { resolveDepartmentTheme } from "@/lib/department-themes";
@@ -388,42 +393,51 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* 1. FULL-WIDTH EDGE-TO-EDGE DARK HERO WITH SEAMLESS SIDED BLENDED LIVE VIDEO */}
+      {/* 1. FULL-WIDTH EDGE-TO-EDGE NEON CYBER HERO WITH SEAMLESS SIDED BLENDED LIVE VIDEO */}
       <section className="bg-techno-dark relative w-full text-white overflow-hidden">
+        {/* Flowing Neon Ribbons & Floating Bokeh Particles Behind Hero */}
+        <NeonRibbonBackdrop variant="cyber" particles={true} className="z-[1]" />
+        <WatermarkDisplay
+          text="HANDS HOLDING"
+          tone="dark"
+          className="absolute -bottom-5 left-4 z-[2] text-[clamp(3.6rem,11.5vw,9.2rem)]"
+        />
+
         {/* Right-Half Full-Bleed Live Video Canvas (Desktop & Tablet Landscape: bleeds cleanly to right screen edge!) */}
-        <div className="hidden desk:block absolute inset-y-0 right-0 w-[54%] overflow-hidden bg-[#080b10]">
+        <div className="hidden desk:block absolute inset-y-0 right-0 z-[2] w-[54%] overflow-hidden bg-[#070913]">
           <HeroVideoCanvas
             customVideoUrl={siteContent.heroVideo}
             posterUrl="/videos/hero-poster.webp"
             paused={videoPaused}
           />
-          {/* Smooth Left Feather Blend into Full-Width Dark Hero + Subtle Top/Bottom Hairlines */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#090d14] via-[#090d14]/65 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#090d14]/55 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090d14]/85 via-[#090d14]/25 to-transparent" />
+          {/* Smooth Left Feather Blend + Subtle Neon Violet/Cyan Rim Tint */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-[#070913] via-[#070913]/72 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#070913]/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070913]/88 via-[#070913]/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-24 w-16 bg-gradient-to-b from-violet-500/20 via-cyan-400/15 to-rose-500/20 blur-2xl" />
         </div>
 
         {/* Full-Width Content Container */}
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          <div className="grid grid-cols-1 desk:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] desk:min-h-[520px] py-7 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 desk:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[470px] desk:min-h-[540px] py-7 sm:py-10 lg:py-12">
             {/* LEFT COLUMN: Editorial Headline, Quick Intents, Live Search & CTAs */}
             <div className="desk:col-span-6 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 pl-2 pr-3.5 py-1.5 backdrop-blur-md">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#090d14] border border-[#ff7a82]/50 p-1 shadow-xs">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-violet-400/40 bg-white/8 pl-2 pr-3.5 py-1.5 backdrop-blur-xl shadow-[0_0_24px_-6px_rgba(168,85,247,0.55)]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#090d14] border border-cyan-400/60 p-1 shadow-xs">
                   <img
                     src="/images/brand/hands-holding-icon-dark.webp"
                     alt="Hands Holding"
                     className="h-full w-full object-contain"
                   />
                 </span>
-                <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-slate-200">
+                <span className="text-[11px] sm:text-xs font-bold tracking-wide text-slate-100">
                   {siteContent.heroBadge || "Negombo Flagship Electronics & Robotics Hub"}
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-white leading-[1.06]">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.05]">
                 {siteContent.heroTitle || "Precision Electronics,"}{" "}
-                <span className="block bg-gradient-to-r from-[#D91A1A] via-[#ff5c5c] to-[#FFFFFF] bg-clip-text text-transparent">
+                <span className="hh-neon-text block">
                   {siteContent.heroHighlight || "Robotics & Cooling Hub"}
                 </span>
               </h1>
@@ -432,16 +446,18 @@ export default function HomePage() {
                 {siteContent.heroSubtitle}
               </p>
 
-              {/* Quick Intent Filter Chips */}
+              {/* Vibrant Neon Quick Intent Filter Chips */}
               <div className="flex flex-wrap items-center gap-2">
-                {HERO_INTENT_PILLS.map((pill) => (
+                {HERO_INTENT_PILLS.map((pill, idx) => (
                   <Link
                     key={pill.label}
                     href={pill.href}
-                    className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                      pill.primary
-                        ? "bg-[#d4181f] hover:bg-[#b51218] text-white shadow-md shadow-red-950/50"
-                        : "border border-white/20 bg-white/8 hover:bg-white/16 text-slate-100"
+                    className={`rounded-full px-4 py-2 text-xs font-extrabold transition duration-300 hover:-translate-y-0.5 ${
+                      idx === 0
+                        ? "bg-gradient-to-r from-[#ff2e54] to-[#d91a1a] hover:brightness-110 text-white shadow-[0_0_22px_-4px_rgba(255,46,84,0.75)]"
+                        : idx === 1
+                          ? "border border-violet-400/50 bg-violet-500/18 hover:bg-violet-500/32 text-violet-100 shadow-[0_0_18px_-6px_rgba(168,85,247,0.6)]"
+                          : "border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-100 shadow-[0_0_18px_-6px_rgba(34,211,238,0.55)]"
                     }`}
                   >
                     {pill.label}
@@ -451,7 +467,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => setChristmasModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c56b]/45 bg-[#e8c56b]/15 hover:bg-[#e8c56b]/25 px-3.5 py-2 text-xs font-bold text-[#f8df9b] transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/55 bg-amber-400/18 hover:bg-amber-400/30 px-3.5 py-2 text-xs font-extrabold text-amber-200 shadow-[0_0_18px_-6px_rgba(251,191,36,0.6)] transition cursor-pointer"
                   >
                     <Gift className="h-3.5 w-3.5" />
                     <span>Special Offers Live</span>
@@ -459,13 +475,13 @@ export default function HomePage() {
                 )}
               </div>
 
-              {/* Live Instant Item-Code / Product Search Bar */}
+              {/* Live Instant Item-Code / Product Search Bar with Neon Aura */}
               <div className="relative max-w-lg pt-0.5">
                 <form
                   onSubmit={handleHeroSearch}
-                  className="flex items-center rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-white/15"
+                  className="flex items-center rounded-2xl bg-white p-1.5 shadow-[0_12px_36px_-8px_rgba(168,85,247,0.45)] ring-2 ring-violet-400/40 focus-within:ring-cyan-400/80 transition"
                 >
-                  <Search className="ml-3 h-4 w-4 text-slate-400 shrink-0" />
+                  <Search className="ml-3 h-4 w-4 text-violet-600 shrink-0" />
                   <input
                     type="text"
                     value={heroQuery}
@@ -477,7 +493,7 @@ export default function HomePage() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+                    className="shrink-0 rounded-xl bg-gradient-to-r from-[#ff2e54] via-[#d91a1a] to-[#a855f7] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md transition cursor-pointer"
                   >
                     Find
                   </button>
@@ -713,26 +729,9 @@ export default function HomePage() {
       {/* 2. SEAMLESS ENLARGED SCROLLING ELECTRONICS BRANDS MARQUEE */}
       <BrandMarquee brands={siteContent.brandMarquee} />
 
-      {/* 3. MODERN INTERACTIVE BENTO CAPABILITY STRIP (Strict Brand Crimson-Carbon Architecture) */}
-      <section className="relative overflow-hidden border-b border-[#262626] bg-[#0D0D0E] py-5 sm:py-7 text-white">
-        {/* Subtle micro-grid + ambient crimson/oxblood top aura */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 h-44 w-72 rounded-full bg-[#D91A1A]/20 blur-[95px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 h-44 w-72 rounded-full bg-[#6B1F20]/28 blur-[95px]"
-        />
+      {/* 3. VIBRANT MULTI-COLOUR NEON BENTO CAPABILITY STRIP */}
+      <section className="relative overflow-hidden border-b border-violet-500/20 bg-[#070913] py-6 sm:py-8 text-white">
+        <NeonRibbonBackdrop variant="cyber" particles={false} />
 
         <div className="relative z-10 w-full max-w-[1800px] mx-auto grid grid-cols-2 desk:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
           {[
@@ -745,13 +744,15 @@ export default function HomePage() {
               cta: "Explore Catalog",
               href: "/shop",
               external: false,
-              rail: "from-[#D91A1A] via-[#B41C1C] to-transparent",
-              dot: "bg-[#D91A1A] shadow-[0_0_8px_#D91A1A]",
+              rail: "from-[#ff2e54] via-[#ec4899] to-transparent",
+              dot: "bg-[#ff2e54] shadow-[0_0_10px_#ff2e54]",
               iconBox:
-                "bg-gradient-to-br from-[#6B1F20]/65 to-[#462022]/40 border-[#D91A1A]/45 text-[#ff8b8b]",
-              hoverBorder: "hover:border-[#D91A1A]/80 hover:shadow-[0_14px_34px_-14px_rgba(217,26,26,0.5)]",
-              glow: "rgba(217, 26, 26, 0.28)",
-              eyebrowColor: "text-[#ff9c9c]",
+                "bg-gradient-to-br from-rose-500/30 to-pink-600/20 border-rose-400/50 text-rose-300",
+              hoverBorder:
+                "hover:border-rose-400/80 hover:shadow-[0_18px_40px_-14px_rgba(255,46,84,0.55)]",
+              glow: "rgba(255, 46, 84, 0.35)",
+              eyebrowColor: "text-rose-300",
+              cardTint: "from-[#251120] via-[#131224] to-[#0a0c18]",
             },
             {
               index: "02",
@@ -762,13 +763,15 @@ export default function HomePage() {
               cta: "Request Quote",
               href: "/shop",
               external: false,
-              rail: "from-[#B41C1C] via-[#8F1D1E] to-transparent",
-              dot: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
+              rail: "from-[#a855f7] via-[#c084fc] to-transparent",
+              dot: "bg-violet-400 shadow-[0_0_10px_#c084fc]",
               iconBox:
-                "bg-gradient-to-br from-[#462022]/75 to-[#212224]/60 border-[#8F1D1E]/55 text-amber-300",
-              hoverBorder: "hover:border-[#B41C1C]/80 hover:shadow-[0_14px_34px_-14px_rgba(180,28,28,0.45)]",
-              glow: "rgba(180, 28, 28, 0.24)",
-              eyebrowColor: "text-[#BFBFBF]",
+                "bg-gradient-to-br from-violet-500/30 to-purple-600/20 border-violet-400/50 text-violet-300",
+              hoverBorder:
+                "hover:border-violet-400/80 hover:shadow-[0_18px_40px_-14px_rgba(168,85,247,0.55)]",
+              glow: "rgba(168, 85, 247, 0.35)",
+              eyebrowColor: "text-violet-300",
+              cardTint: "from-[#1d1330] via-[#131224] to-[#0a0c18]",
             },
             {
               index: "03",
@@ -782,13 +785,15 @@ export default function HomePage() {
                 "Hello Hands Holding! I'd like friendly guidance on electronics / spare parts."
               ),
               external: true,
-              rail: "from-[#8F1D1E] via-[#6B1F20] to-transparent",
-              dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
+              rail: "from-[#10b981] via-[#34d399] to-transparent",
+              dot: "bg-emerald-400 shadow-[0_0_10px_#34d399]",
               iconBox:
-                "bg-gradient-to-br from-[#462022]/75 to-[#212224]/60 border-[#6B1F20]/55 text-emerald-400",
-              hoverBorder: "hover:border-[#D91A1A]/75 hover:shadow-[0_14px_34px_-14px_rgba(143,29,30,0.5)]",
-              glow: "rgba(143, 29, 30, 0.24)",
-              eyebrowColor: "text-[#BFBFBF]",
+                "bg-gradient-to-br from-emerald-500/30 to-teal-600/20 border-emerald-400/50 text-emerald-300",
+              hoverBorder:
+                "hover:border-emerald-400/80 hover:shadow-[0_18px_40px_-14px_rgba(16,185,129,0.5)]",
+              glow: "rgba(16, 185, 129, 0.32)",
+              eyebrowColor: "text-emerald-300",
+              cardTint: "from-[#0e2422] via-[#101824] to-[#0a0c18]",
             },
             {
               index: "04",
@@ -799,32 +804,31 @@ export default function HomePage() {
               cta: "AC & Lift Services",
               href: "/services",
               external: false,
-              rail: "from-[#FFFFFF]/70 via-[#BFBFBF]/40 to-transparent",
-              dot: "bg-[#D91A1A] shadow-[0_0_8px_#D91A1A]",
+              rail: "from-[#06b6d4] via-[#22d3ee] to-transparent",
+              dot: "bg-cyan-400 shadow-[0_0_10px_#22d3ee]",
               iconBox:
-                "bg-gradient-to-br from-[#262626] to-[#212224] border-[#7F7F7F]/45 text-sky-300",
-              hoverBorder: "hover:border-[#D91A1A]/75 hover:shadow-[0_14px_34px_-14px_rgba(217,26,26,0.45)]",
-              glow: "rgba(107, 31, 32, 0.26)",
-              eyebrowColor: "text-[#BFBFBF]",
+                "bg-gradient-to-br from-cyan-500/30 to-sky-600/20 border-cyan-400/50 text-cyan-300",
+              hoverBorder:
+                "hover:border-cyan-400/80 hover:shadow-[0_18px_40px_-14px_rgba(6,182,212,0.52)]",
+              glow: "rgba(6, 182, 212, 0.35)",
+              eyebrowColor: "text-cyan-300",
+              cardTint: "from-[#0d2233] via-[#101729] to-[#0a0c18]",
             },
-          ].map((feat) => {
+          ].map((feat, idx) => {
             const cardInner = (
               <>
-                {/* Top Laser Accent Beam */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${feat.rail}`}
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r ${feat.rail}`}
                 />
-                {/* Hover Radial Corner Glow */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -bottom-10 h-28 w-28 rounded-full opacity-35 blur-2xl transition-opacity duration-300 group-hover:opacity-85"
+                  className="pointer-events-none absolute -right-10 -bottom-10 h-32 w-32 rounded-full opacity-45 blur-2xl transition-opacity duration-300 group-hover:opacity-95"
                   style={{ background: feat.glow }}
                 />
-                {/* Subtle Architectural Index Number */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-3 top-2.5 font-mono text-lg sm:text-2xl font-black tracking-tighter text-white/[0.06] group-hover:text-white/[0.13] transition-colors select-none"
+                  className="pointer-events-none absolute right-3 top-2.5 font-mono text-lg sm:text-2xl font-black tracking-tighter text-white/[0.07] group-hover:text-white/[0.16] transition-colors select-none"
                 >
                   {feat.index}
                 </span>
@@ -836,7 +840,7 @@ export default function HomePage() {
                     <feat.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider ${feat.eyebrowColor}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-2 py-0.5 font-mono text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider ${feat.eyebrowColor}`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full animate-pulse ${feat.dot}`} />
                     <span className="truncate max-w-[92px] sm:max-w-none">{feat.eyebrow}</span>
@@ -844,7 +848,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="relative z-10 mt-3 sm:mt-3.5">
-                  <h3 className="font-display text-[13px] sm:text-[15px] font-extrabold tracking-tight text-white group-hover:text-white">
+                  <h3 className="font-display text-[13px] sm:text-[15px] font-extrabold tracking-tight text-white">
                     {feat.title}
                   </h3>
                   <p className="mt-1 text-[11px] sm:text-xs text-slate-300/85 leading-relaxed line-clamp-2">
@@ -859,22 +863,25 @@ export default function HomePage() {
               </>
             );
 
-            const cls = `group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#19191B] to-[#0D0D0E] p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${feat.hoverBorder}`;
+            const cls = `group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br ${feat.cardTint} p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${feat.hoverBorder}`;
 
-            return feat.external ? (
-              <a
-                key={feat.title}
-                href={feat.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cls}
-              >
-                {cardInner}
-              </a>
-            ) : (
-              <Link key={feat.title} href={feat.href} className={cls}>
-                {cardInner}
-              </Link>
+            return (
+              <ScrollReveal key={feat.title} variant="zoom" delay={idx * 70} className="h-full">
+                {feat.external ? (
+                  <a
+                    href={feat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cls}
+                  >
+                    {cardInner}
+                  </a>
+                ) : (
+                  <Link href={feat.href} className={cls}>
+                    {cardInner}
+                  </Link>
+                )}
+              </ScrollReveal>
             );
           })}
         </div>
@@ -1092,7 +1099,7 @@ export default function HomePage() {
           </span>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0a0e16] hover:bg-[#d4181f] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0a0e16] via-[#4c1d95] to-[#d91a1a] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition"
           >
             <span>Browse Complete Shop ({activeProducts.length} Products)</span>
             <ArrowRight className="h-4 w-4" />
@@ -1100,9 +1107,133 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. ADMIN-CONTROLLED MULTI-COLOR BENTO DEPARTMENTS WITH MOBILE-ANIMATED & HOVER DRAWER */}
-      <section className="bg-techno-stripes-light border-y border-slate-300/80 py-9 sm:py-13">
-        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+      {/* 4B. NEON CYBER NUMBERED "01 — 05" BEST SELLERS SPOTLIGHT (Inspired by Future Tech UI) */}
+      {activeProducts.length >= 5 && (
+        <section className="relative overflow-hidden bg-techno-dark border-y border-violet-500/25 py-10 sm:py-13 text-white">
+          <NeonRibbonBackdrop variant="cyber" particles={true} />
+          <WatermarkDisplay
+            text="BEST SELLERS"
+            tone="dark"
+            className="absolute -top-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
+          />
+
+          <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+            <ScrollReveal variant="up">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/50 bg-violet-500/20 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-violet-200">
+                    <Sparkles className="h-3 w-3 text-cyan-300" />
+                    <span>Top 05 Most Requested</span>
+                  </span>
+                  <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
+                    Trending Hardware <span className="hh-neon-text">Spotlight</span>
+                  </h2>
+                </div>
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/45 bg-cyan-500/15 hover:bg-cyan-500/30 px-4 py-2 text-xs font-extrabold text-cyan-100 transition self-start sm:self-auto"
+                >
+                  <span>Explore All Stock</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+              {activeProducts.slice(0, 5).map((prod, idx) => {
+                const neonAccents = [
+                  {
+                    ring: "border-rose-500/45 hover:border-rose-400 hover:shadow-[0_18px_40px_-10px_rgba(255,46,84,0.65)]",
+                    num: "from-rose-400 to-pink-500",
+                    btn: "bg-gradient-to-r from-[#ff2e54] to-[#e11d48]",
+                  },
+                  {
+                    ring: "border-violet-500/45 hover:border-violet-400 hover:shadow-[0_18px_40px_-10px_rgba(168,85,247,0.65)]",
+                    num: "from-violet-400 to-fuchsia-400",
+                    btn: "bg-gradient-to-r from-[#8b5cf6] to-[#ec4899]",
+                  },
+                  {
+                    ring: "border-cyan-500/45 hover:border-cyan-400 hover:shadow-[0_18px_40px_-10px_rgba(6,182,212,0.65)]",
+                    num: "from-cyan-300 to-sky-400",
+                    btn: "bg-gradient-to-r from-[#06b6d4] to-[#2563eb]",
+                  },
+                  {
+                    ring: "border-amber-500/45 hover:border-amber-400 hover:shadow-[0_18px_40px_-10px_rgba(245,158,11,0.6)]",
+                    num: "from-amber-300 to-orange-400",
+                    btn: "bg-gradient-to-r from-[#f59e0b] to-[#ea580c]",
+                  },
+                  {
+                    ring: "border-emerald-500/45 hover:border-emerald-400 hover:shadow-[0_18px_40px_-10px_rgba(16,185,129,0.6)]",
+                    num: "from-emerald-300 to-teal-400",
+                    btn: "bg-gradient-to-r from-[#10b981] to-[#0d9488]",
+                  },
+                ];
+                const tone = neonAccents[idx % neonAccents.length];
+
+                return (
+                  <ScrollReveal
+                    key={prod.id}
+                    variant="zoom"
+                    delay={idx * 75}
+                    className={idx === 4 ? "col-span-2 sm:col-span-1" : ""}
+                  >
+                    <Link
+                      href={`/shop/${prod.slug}`}
+                      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-[#0e1222]/85 p-3.5 sm:p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${tone.ring}`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span
+                          className={`font-mono text-2xl sm:text-3xl font-black bg-gradient-to-r ${tone.num} bg-clip-text text-transparent leading-none`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        {prod.itemCode && (
+                          <span className="rounded-md border border-white/15 bg-white/8 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200">
+                            #{prod.itemCode}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white p-2.5 mb-3 shadow-inner">
+                        <img
+                          src={prod.images[0]}
+                          alt={prod.name}
+                          loading="lazy"
+                          className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-112"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">
+                          {prod.brand}
+                        </div>
+                        <h3 className="font-display text-xs sm:text-sm font-extrabold text-white line-clamp-2 group-hover:text-cyan-200 transition">
+                          {prod.name}
+                        </h3>
+                        <div className="pt-2 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-extrabold text-amber-300 truncate">
+                            {prod.priceOnRequest ? "Price on Request" : formatLKR(prod.priceLKR)}
+                          </span>
+                          <span
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white shadow-md transition-transform group-hover:scale-110 ${tone.btn}`}
+                          >
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. ADMIN-CONTROLLED MULTI-COLOR NEON BENTO DEPARTMENTS WITH MOBILE-ANIMATED & HOVER DRAWER */}
+      <section className="relative overflow-hidden bg-techno-stripes-light border-b border-indigo-200/70 py-10 sm:py-14">
+        <NeonRibbonBackdrop variant="light" particles={false} />
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-md bg-red-100/90 border border-red-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#c4141b]">
@@ -1429,128 +1560,155 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 7. INSIDE HANDS HOLDING SHOWROOM STORY (Restored Rich Layout + Clean Polish) */}
-      <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-11">
-        <div className="techno-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-2xl sm:rounded-3xl p-5 sm:p-9">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100/90 border border-red-200 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#c4141b]">
-              <Store className="h-3.5 w-3.5" />
-              <span>Inside Hands Holding Showroom</span>
-            </span>
-            <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#0a0e16] leading-tight">
-              {siteContent.shopIntroTitle}
-            </h2>
-            <p className="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
-              {siteContent.shopIntroBody}
-            </p>
+      {/* 7. INSIDE HANDS HOLDING SHOWROOM STORY (Editorial Watermark + Curved Zoom Frames) */}
+      <section className="relative w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-9 sm:py-12">
+        <ScrollReveal variant="zoom">
+          <div className="techno-card relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-3xl p-5 sm:p-9">
+            <WatermarkDisplay
+              text="PRECISION"
+              tone="light"
+              className="absolute -top-3 right-6 text-[clamp(3.2rem,9vw,7.5rem)]"
+            />
+            <div className="relative z-10 lg:col-span-6 space-y-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500/15 via-violet-500/15 to-cyan-500/15 border border-violet-300/60 px-3.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#6d28d9]">
+                <Store className="h-3.5 w-3.5 text-[#d91a1a]" />
+                <span>Inside Hands Holding Showroom</span>
+              </span>
+              <h2 className="font-display text-xl sm:text-3xl font-extrabold text-[#0a0e16] leading-tight">
+                {siteContent.shopIntroTitle}
+              </h2>
+              <p className="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
+                {siteContent.shopIntroBody}
+              </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
-              {[
-                {
-                  icon: Cpu,
-                  title: "Electronic Spare Parts",
-                  desc: "Components, ICs, circuit boards and electronic accessories.",
-                  href: "/shop?category=electronics-spares",
-                },
-                {
-                  icon: Zap,
-                  title: "Electrical Spare Parts",
-                  desc: "Electrical components, switches, cables and accessories.",
-                  href: "/shop?category=electrical-equipment",
-                },
-                {
-                  icon: Lightbulb,
-                  title: "Lighting Accessories",
-                  desc: "LED lights, lighting components and lighting solutions.",
-                  href: "/shop?category=lighting-accessories",
-                },
-                {
-                  icon: Wrench,
-                  title: "Robotics & Arduino",
-                  desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
-                  href: "/shop?category=arduino-robotic-parts",
-                },
-                {
-                  icon: Laptop,
-                  title: "Laptops & Computer Accessories",
-                  desc: "Laptops, computer parts, peripherals and accessories.",
-                  href: "/shop?category=laptops-accessories",
-                },
-              ].map((item, idx) => (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className={`group rounded-xl sm:rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white to-slate-50 hover:border-[#d4181f]/60 p-3 sm:p-3.5 shadow-2xs transition ${
-                    idx === 4 ? "sm:col-span-2" : ""
-                  }`}
-                >
-                  <div className="flex items-start gap-2.5">
-                    <item.icon className="h-4 w-4 sm:h-5 sm:w-5 text-[#d4181f] shrink-0 mt-0.5" />
-                    <div className="min-w-0">
-                      <h4 className="font-display text-xs sm:text-sm font-bold text-[#0a0e16] group-hover:text-[#d4181f] transition">
-                        {item.title}
-                      </h4>
-                      <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-                        {item.desc}
-                      </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+                {[
+                  {
+                    icon: Cpu,
+                    title: "Electronic Spare Parts",
+                    desc: "Components, ICs, circuit boards and electronic accessories.",
+                    href: "/shop?category=electronics-spares",
+                    iconCls: "bg-rose-100 text-rose-600 border-rose-200",
+                    hoverCls: "hover:border-rose-400 hover:shadow-rose-100",
+                  },
+                  {
+                    icon: Zap,
+                    title: "Electrical Spare Parts",
+                    desc: "Electrical components, switches, cables and accessories.",
+                    href: "/shop?category=electrical-equipment",
+                    iconCls: "bg-amber-100 text-amber-600 border-amber-200",
+                    hoverCls: "hover:border-amber-400 hover:shadow-amber-100",
+                  },
+                  {
+                    icon: Lightbulb,
+                    title: "Lighting Accessories",
+                    desc: "LED lights, lighting components and lighting solutions.",
+                    href: "/shop?category=lighting-accessories",
+                    iconCls: "bg-cyan-100 text-cyan-600 border-cyan-200",
+                    hoverCls: "hover:border-cyan-400 hover:shadow-cyan-100",
+                  },
+                  {
+                    icon: Wrench,
+                    title: "Robotics & Arduino",
+                    desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
+                    href: "/shop?category=arduino-robotic-parts",
+                    iconCls: "bg-emerald-100 text-emerald-600 border-emerald-200",
+                    hoverCls: "hover:border-emerald-400 hover:shadow-emerald-100",
+                  },
+                  {
+                    icon: Laptop,
+                    title: "Laptops & Computer Accessories",
+                    desc: "Laptops, computer parts, peripherals and accessories.",
+                    href: "/shop?category=laptops-accessories",
+                    iconCls: "bg-violet-100 text-violet-600 border-violet-200",
+                    hoverCls: "hover:border-violet-400 hover:shadow-violet-100",
+                  },
+                ].map((item, idx) => (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className={`group rounded-2xl border border-slate-200/90 bg-white/90 p-3 sm:p-3.5 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all ${item.hoverCls} ${
+                      idx === 4 ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110 ${item.iconCls}`}
+                      >
+                        <item.icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <h4 className="font-display text-xs sm:text-sm font-bold text-[#0a0e16] group-hover:text-violet-700 transition">
+                          {item.title}
+                        </h4>
+                        <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <div className="rounded-xl border border-red-200/80 bg-red-50/60 px-3.5 py-2.5 text-xs font-extrabold text-[#0a0e16]">
-              {siteContent.pageCopy?.homeClosingLine ||
-                "HANDS HOLDING — Everything You Need, All in One Place!"}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0a0e16]">
-                <MapPin className="h-4 w-4 text-[#d4181f] shrink-0" />
-                {siteContent.address}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
-                <Phone className="h-4 w-4 text-[#d4181f] shrink-0" />
-                Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
-                {siteContent.secondaryPhone}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-lg">
-              <img
-                src={CLOUDINARY_FLAGSHIP_BANNER}
-                alt="Hands Holding Electronics & Robotics Official Banner"
-                loading="lazy"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-                <img
-                  src={CLOUDINARY_NEW_ARRIVALS_BANNER}
-                  alt="Latest Electrical & Electronic Spare Parts"
-                  loading="lazy"
-                  className="h-36 sm:h-48 w-full object-cover hover:scale-105 transition duration-500"
-                />
+                  </Link>
+                ))}
               </div>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-                <img
-                  src={CLOUDINARY_AC_SERVICE}
-                  alt="Hands Holding Certified AC Service & Repair"
-                  loading="lazy"
-                  className="h-36 sm:h-48 w-full object-cover hover:scale-105 transition duration-500"
-                />
+
+              <div className="rounded-xl border border-violet-200 bg-gradient-to-r from-rose-50 via-violet-50 to-cyan-50 px-3.5 py-2.5 text-xs font-extrabold text-[#0a0e16]">
+                {siteContent.pageCopy?.homeClosingLine ||
+                  "HANDS HOLDING — Everything You Need, All in One Place!"}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0a0e16]">
+                  <MapPin className="h-4 w-4 text-[#d4181f] shrink-0" />
+                  {siteContent.address}
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0a0e16]">
+                  <Phone className="h-4 w-4 text-violet-600 shrink-0" />
+                  Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
+                  {siteContent.secondaryPhone}
+                </span>
               </div>
             </div>
+
+            <div className="relative z-10 lg:col-span-6 space-y-3 sm:space-y-4">
+              <div className="group overflow-hidden rounded-[26px] border-2 border-violet-300/60 bg-slate-950 shadow-xl hover:border-cyan-400 transition">
+                <img
+                  src={CLOUDINARY_FLAGSHIP_BANNER}
+                  alt="Hands Holding Electronics & Robotics Official Banner"
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="group overflow-hidden rounded-[22px] border-2 border-rose-200/80 bg-slate-100 shadow-md hover:border-rose-400 transition">
+                  <img
+                    src={CLOUDINARY_NEW_ARRIVALS_BANNER}
+                    alt="Latest Electrical & Electronic Spare Parts"
+                    loading="lazy"
+                    className="h-36 sm:h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                </div>
+                <div className="group overflow-hidden rounded-[22px] border-2 border-cyan-200/80 bg-slate-100 shadow-md hover:border-cyan-400 transition">
+                  <img
+                    src={CLOUDINARY_AC_SERVICE}
+                    alt="Hands Holding Certified AC Service & Repair"
+                    loading="lazy"
+                    className="h-36 sm:h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
-      {/* 8. FULL-WIDTH DARK NEGOMBO AC SERVICING & LIFT SUPPORT SPOTLIGHT */}
-      <section className="bg-techno-dark border-y-2 border-[#d4181f]/50 text-white py-11 sm:py-14">
-        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+      {/* 8. FULL-WIDTH NEON CYBER-BLUE AC SERVICING & LIFT SUPPORT SPOTLIGHT */}
+      <section className="relative overflow-hidden bg-techno-dark border-y border-cyan-400/35 text-white py-12 sm:py-16">
+        <NeonRibbonBackdrop variant="ocean" particles={true} />
+        <WatermarkDisplay
+          text="SERVICES"
+          tone="dark"
+          className="absolute -bottom-4 left-4 text-[clamp(3.6rem,11vw,9rem)]"
+        />
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/45 bg-sky-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
@@ -1800,10 +1958,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. FINAL DELIVERY & WHATSAPP CTA BAND */}
+      {/* 11. FINAL NEON AURORA DELIVERY & WHATSAPP CTA BAND */}
       <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pb-4">
-        <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#d4181f]/45 p-6 sm:p-11 text-white shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+        <ScrollReveal variant="zoom">
+          <div className="bg-techno-dark relative overflow-hidden rounded-3xl border-2 border-violet-400/50 p-6 sm:p-11 text-white shadow-[0_24px_64px_-16px_rgba(139,92,246,0.45)]">
+            <NeonRibbonBackdrop variant="crimson" particles={true} />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div className="lg:col-span-8 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-300">
                 <Award className="h-4 w-4" />
@@ -1845,7 +2005,8 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* Gallery Lightbox Modal */}

@@ -19,6 +19,11 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { ShowroomMap3D, SHOWROOM_COORDS } from "@/components/storefront/ShowroomMap3D";
+import {
+  NeonRibbonBackdrop,
+  ScrollReveal,
+  WatermarkDisplay,
+} from "@/components/ui/MotionPrimitives";
 
 export default function ContactPage() {
   const { siteContent, createInquiry } = useStore();
@@ -55,141 +60,166 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-12">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2">
-            <img
-              src="/images/brand/hands-holding-icon.webp"
-              alt="Hands Holding"
-              className="h-6 w-6 object-contain"
-            />
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#d4181f]">
-              {siteContent.pageCopy?.contactBadge || "Visit or Reach Us Anytime"}
-            </span>
-          </div>
-          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#0d1117]">
-            {siteContent.pageCopy?.contactTitle || `Contact ${siteContent.storeName} — Negombo Showroom`}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            {siteContent.pageCopy?.contactSubtitle ||
-              "Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D location map below, or send an inquiry directly to our management dashboard."}
-          </p>
-        </div>
+    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+      {/* VELTON-Style Dark Neon Cyber Contact Hero with Ribbons, Particles & Watermark */}
+      <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-violet-500/35 p-6 sm:p-10 text-white shadow-[0_24px_64px_-16px_rgba(139,92,246,0.42)]">
+        <NeonRibbonBackdrop variant="cyber" particles={true} />
+        <WatermarkDisplay
+          text="NEGOMBO"
+          tone="dark"
+          className="absolute -bottom-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
+        />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href={liveDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0d1117] hover:bg-[#1e293b] px-4 py-2.5 text-xs font-bold text-white shadow-md transition"
-          >
-            <Navigation className="h-3.5 w-3.5 text-[#ff7a82]" />
-            <span>Navigate to Showroom</span>
-          </a>
-          <a
-            href={buildWhatsAppUrl(
-              siteContent.whatsappNumber,
-              "Hello Hands Holding! I would like to place an order or get showroom directions."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs font-bold text-white shadow-md transition"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            <span>Order on WhatsApp</span>
-          </a>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/45 bg-violet-500/18 px-3.5 py-1 backdrop-blur-md">
+              <img
+                src="/images/brand/hands-holding-icon-dark.webp"
+                alt="Hands Holding"
+                className="h-5 w-5 object-contain"
+              />
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-cyan-200">
+                {siteContent.pageCopy?.contactBadge || "Visit or Reach Us Anytime"}
+              </span>
+            </div>
+            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold leading-tight">
+              {siteContent.pageCopy?.contactTitle || `Contact ${siteContent.storeName}`}
+              <span className="hh-neon-text block text-2xl sm:text-3xl mt-1">
+                Negombo Flagship Showroom &amp; 3D Explorer
+              </span>
+            </h1>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+              {siteContent.pageCopy?.contactSubtitle ||
+                "Walk into our Deen Junction showroom for instant pickup, explore our interactive 3D location map below, or send an inquiry directly to our management dashboard."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={liveDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff2e54] via-[#d91a1a] to-[#a855f7] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_28px_-6px_rgba(255,46,84,0.6)] transition"
+            >
+              <Navigation className="h-4 w-4" />
+              <span>Navigate to Showroom</span>
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                siteContent.whatsappNumber,
+                "Hello Hands Holding! I would like to place an order or get showroom directions."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg transition"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* 4 Contact Info Cards */}
+      {/* 4 Vibrant Neon-Accented Contact Info Cards with Scroll-Zoom */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <div className="techno-card rounded-2xl p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
-            <MapPin className="h-5 w-5" />
-          </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Showroom Address</h3>
-          <p className="text-xs text-slate-600 leading-relaxed">{siteContent.address}</p>
-          <a
-            href={livePinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#d4181f] hover:underline pt-0.5"
-          >
-            <Compass className="h-3 w-3" />
-            <span>{mapCoords.plusCode} ↗</span>
-          </a>
-        </div>
-
-        <div className="techno-card rounded-2xl p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 border border-red-200 text-[#d4181f]">
-            <Phone className="h-5 w-5" />
-          </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Hotline &amp; Contact</h3>
-          <div className="font-mono text-xs text-slate-700 space-y-1.5">
-            <div>
-              <a
-                href={buildWhatsAppUrl(
-                  siteContent.serviceWhatsappNumber || "94722042204",
-                  "Hello Hands Holding Hotline! I would like assistance."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[#b91c1c] hover:text-[#d4181f] transition"
-              >
-                Hotline: {siteContent.servicePhone || "072 204 2204"}
-              </a>
+        <ScrollReveal variant="zoom" delay={0}>
+          <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
+            <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#ff2e54] to-pink-500" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30">
+              <MapPin className="h-5 w-5" />
             </div>
-            <div>
-              <a
-                href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
-                className="font-bold text-slate-900 hover:text-[#d4181f] transition"
-              >
-                Contact: {siteContent.secondaryPhone}
-              </a>
-            </div>
+            <h3 className="font-display text-sm font-extrabold text-[#0d1117]">Showroom Address</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">{siteContent.address}</p>
+            <a
+              href={livePinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#d4181f] hover:underline pt-0.5"
+            >
+              <Compass className="h-3 w-3" />
+              <span>{mapCoords.plusCode} ↗</span>
+            </a>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="techno-card rounded-2xl p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 border border-slate-300 text-slate-900">
-            <Mail className="h-5 w-5" />
-          </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Email &amp; Delivery</h3>
-          <div className="text-xs text-slate-600 space-y-1">
-            <div className="font-semibold text-[#0d1117]">{primaryEmail}</div>
-            <div>{displayDomain}</div>
-            <div className="inline-flex items-center gap-1 text-emerald-700 font-semibold pt-1">
-              <Globe2 className="h-3.5 w-3.5" />
-              Negombo Showroom • Island-Wide SL Delivery
+        <ScrollReveal variant="zoom" delay={70}>
+          <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
+            <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-cyan-400 to-blue-600" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/30">
+              <Phone className="h-5 w-5" />
+            </div>
+            <h3 className="font-display text-sm font-extrabold text-[#0d1117]">Hotline &amp; Contact</h3>
+            <div className="font-mono text-xs text-slate-700 space-y-1.5">
+              <div>
+                <a
+                  href={buildWhatsAppUrl(
+                    siteContent.serviceWhatsappNumber || "94722042204",
+                    "Hello Hands Holding Hotline! I would like assistance."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-cyan-700 hover:text-cyan-900 transition"
+                >
+                  Hotline: {siteContent.servicePhone || "072 204 2204"}
+                </a>
+              </div>
+              <div>
+                <a
+                  href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                  className="font-bold text-slate-900 hover:text-[#d4181f] transition"
+                >
+                  Contact: {siteContent.secondaryPhone}
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="techno-card rounded-2xl p-5 space-y-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 border border-amber-200 text-amber-800">
-            <Clock className="h-5 w-5" />
+        <ScrollReveal variant="zoom" delay={140}>
+          <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
+            <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-violet-500 to-fuchsia-500" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-md shadow-violet-500/30">
+              <Mail className="h-5 w-5" />
+            </div>
+            <h3 className="font-display text-sm font-extrabold text-[#0d1117]">Email &amp; Delivery</h3>
+            <div className="text-xs text-slate-600 space-y-1">
+              <div className="font-semibold text-[#0d1117]">{primaryEmail}</div>
+              <div>{displayDomain}</div>
+              <div className="inline-flex items-center gap-1 text-emerald-700 font-semibold pt-1">
+                <Globe2 className="h-3.5 w-3.5" />
+                Negombo Showroom • Island-Wide SL Delivery
+              </div>
+            </div>
           </div>
-          <h3 className="font-display text-sm font-bold text-[#0d1117]">Opening Hours</h3>
-          <p className="text-xs text-slate-600 leading-relaxed">{siteContent.openingHours}</p>
-          <a
-            href={buildWhatsAppUrl(
-              siteContent.whatsappNumber,
-              "Hello Hands Holding! I'd like to get directions or check product availability."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline pt-1"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            <span>Chat on WhatsApp Now</span>
-          </a>
-        </div>
+        </ScrollReveal>
+
+        <ScrollReveal variant="zoom" delay={210}>
+          <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
+            <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-amber-400 to-orange-500" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/30">
+              <Clock className="h-5 w-5" />
+            </div>
+            <h3 className="font-display text-sm font-extrabold text-[#0d1117]">Opening Hours</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">{siteContent.openingHours}</p>
+            <a
+              href={buildWhatsAppUrl(
+                siteContent.whatsappNumber,
+                "Hello Hands Holding! I'd like to get directions or check product availability."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline pt-1"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>Chat on WhatsApp Now</span>
+            </a>
+          </div>
+        </ScrollReveal>
       </div>
 
       {/* === FULL-WIDTH MODERN 3D GOOGLE-MAPS-STYLE INTERACTIVE SHOWROOM MAP === */}
-      <section className="space-y-3.5">
+      <ScrollReveal variant="zoom">
+        <section className="space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#d4181f]">
@@ -219,7 +249,8 @@ export default function ContactPage() {
           openingHours={siteContent.openingHours}
           coords={mapCoords}
         />
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* === DIRECT MESSAGE FORM + SHOWROOM PICKUP & BANNER === */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">

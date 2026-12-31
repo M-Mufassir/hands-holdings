@@ -19,38 +19,52 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { BrandLogoMark } from "@/components/storefront/BrandMarquee";
+import {
+  NeonRibbonBackdrop,
+  ScrollReveal,
+  WatermarkDisplay,
+} from "@/components/ui/MotionPrimitives";
 
 export default function AboutPage() {
   const { siteContent } = useStore();
 
   return (
     <div>
-      {/* Seamlessly Blended Dark Architectural Hero — Image Fades Naturally Into Background */}
-      <section className="relative bg-[#0d1117] text-white overflow-hidden">
-        {/* Blended Right-Side Visual Layer with Soft Edge Feathers (Zero Hard White Box!) */}
-        <div className="pointer-events-none absolute inset-0">
+      {/* VELTON-Inspired Neon Dark Cyber Hero with Flowing Ribbons, Particles & Giant LEGACY Watermark */}
+      <section className="bg-techno-dark relative text-white overflow-hidden border-b border-violet-500/25">
+        <NeonRibbonBackdrop variant="cyber" particles={true} />
+        <WatermarkDisplay
+          text="OUR LEGACY"
+          tone="dark"
+          className="absolute -bottom-4 left-4 z-[2] text-[clamp(3.4rem,11vw,9rem)]"
+        />
+
+        {/* Blended Right-Side Visual Layer with Soft Edge Feathers */}
+        <div className="pointer-events-none absolute inset-0 z-[1]">
           <div className="absolute inset-y-0 right-0 w-full lg:w-[58%] overflow-hidden">
             <img
               src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
               alt="Hands Holding Engineering & Electronics Excellence"
-              className="h-full w-full object-cover object-center opacity-35 lg:opacity-50"
+              className="h-full w-full object-cover object-center opacity-30 lg:opacity-42"
             />
-            {/* Smooth multi-directional fade blending image edges seamlessly into #0d1117 */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0d1117] via-[#0d1117]/70 to-[#0d1117]/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-transparent to-[#0d1117]/65" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070913] via-[#070913]/75 to-[#070913]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070913] via-transparent to-[#070913]/65" />
           </div>
-          <div className="absolute -left-20 top-10 h-80 w-80 rounded-full bg-[#d4181f]/18 blur-[120px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <HandsHoldingLogo variant="dark" />
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#ff7a82]/35 bg-[#d4181f]/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#ffb4b8]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/45 bg-violet-500/18 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-cyan-200 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff2e54] animate-pulse" />
                 <span>{siteContent.pageCopy?.aboutBadge || "Your Safety, Our Priority"}</span>
               </div>
-              <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight">
-                {siteContent.pageCopy?.aboutTitle || "Your One-Stop Electronics & Technology Hub."}
+              <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.06] tracking-tight">
+                {siteContent.pageCopy?.aboutTitle || "Your One-Stop Electronics & Technology Hub."}{" "}
+                <span className="hh-neon-text block text-2xl sm:text-4xl mt-1">
+                  Built for Makers, Engineers &amp; Homes
+                </span>
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
                 {siteContent.pageCopy?.aboutIntro ||
@@ -59,38 +73,41 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-red-950/40 transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff2e54] via-[#d91a1a] to-[#a855f7] hover:brightness-110 px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_28px_-6px_rgba(255,46,84,0.65)] transition"
                 >
                   <span>Explore Retail Store</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-6 py-3 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/15 hover:bg-cyan-500/28 px-6 py-3 text-xs sm:text-sm font-bold text-cyan-100 backdrop-blur-md transition"
                 >
                   <span>AC &amp; Lift Services</span>
                 </Link>
               </div>
             </div>
 
-            {/* Blended Dark Glass Showcase Feature Card (No Clipped White Box!) */}
+            {/* Neon Rim-Lit Curved Glass Showcase Card with Zoom Transition */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-white/12 bg-[#0b0f16]/75 backdrop-blur-md shadow-2xl">
-                <div className="relative p-3 sm:p-4 pb-0">
+              <div className="group relative overflow-hidden rounded-3xl border border-violet-400/45 bg-[#0b0f1d]/80 backdrop-blur-xl shadow-[0_24px_60px_-14px_rgba(139,92,246,0.5)]">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#ff2e54] via-[#a855f7] to-[#22d3ee]"
+                />
+                <div className="relative p-3.5 sm:p-4 pb-0 overflow-hidden">
                   <img
                     src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
                     alt="Hands Holding Flagship Electronics & Robotics"
-                    className="w-full h-auto rounded-xl object-contain"
+                    className="w-full h-auto rounded-2xl object-contain transition-transform duration-700 ease-out group-hover:scale-106"
                   />
-                  {/* Soft bottom gradient blending the artwork smoothly into the dark footer strip */}
-                  <div className="pointer-events-none absolute inset-x-3 bottom-0 h-10 bg-gradient-to-t from-[#0b0f16] to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-3.5 bottom-0 h-10 bg-gradient-to-t from-[#0b0f1d] to-transparent" />
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 flex items-center justify-between text-xs border-t border-white/10">
-                  <span className="flex items-center gap-1.5 text-slate-200 font-medium">
-                    <MapPin className="h-4 w-4 text-[#d4181f] shrink-0" />
+                  <span className="flex items-center gap-1.5 text-slate-200 font-semibold">
+                    <MapPin className="h-4 w-4 text-[#ff2e54] shrink-0" />
                     Deen Junction, Negombo
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-emerald-400">
+                  <span className="font-mono text-[11px] font-bold text-cyan-300">
                     NEGOMBO • SRI LANKA
                   </span>
                 </div>
@@ -100,21 +117,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Metrics */}
-      <section className="bg-techno-stripes-light border-b border-slate-300/85 py-8">
+      {/* Metrics with Vibrant Scroll-Zoom Cascade */}
+      <section className="relative overflow-hidden bg-techno-stripes-light border-b border-indigo-200/75 py-8">
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
-            { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
-            { num: "Negombo", label: siteContent.address },
-            { num: "25 Districts", label: "Island-Wide Express Courier Coverage" },
-            { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines" },
-          ].map((m) => (
-            <div key={m.label} className="techno-card rounded-2xl p-4 sm:p-5 text-center lg:text-left">
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0a0e16]">
-                {m.num}
+            { num: "5,000+", label: "Active Electronic & Electrical SKUs", grad: "from-rose-600 to-pink-600" },
+            { num: "Negombo", label: siteContent.address, grad: "from-violet-600 to-indigo-600" },
+            { num: "25 Districts", label: "Island-Wide Express Courier Coverage", grad: "from-cyan-600 to-blue-600" },
+            { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines", grad: "from-emerald-600 to-teal-600" },
+          ].map((m, idx) => (
+            <ScrollReveal key={m.label} variant="zoom" delay={idx * 70}>
+              <div className="techno-card h-full rounded-2xl p-4 sm:p-5 text-center lg:text-left hover:-translate-y-1">
+                <div className={`font-display text-2xl sm:text-3xl font-extrabold bg-gradient-to-r ${m.grad} bg-clip-text text-transparent`}>
+                  {m.num}
+                </div>
+                <div className="mt-1 text-xs sm:text-sm font-medium text-slate-600">{m.label}</div>
               </div>
-              <div className="mt-1 text-xs sm:text-sm font-medium text-slate-600">{m.label}</div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -298,17 +317,10 @@ export default function AboutPage() {
           ))}
         </div>
 
-        {/* Modern Illuminated Dark-Techno Brands Ecosystem Showcase (Synced Live With Admin Brands) */}
-        <div className="bg-techno-dark relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-700/80 p-5 sm:p-8 lg:p-10 text-white shadow-2xl">
-          {/* Ambient Glow Accents */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-16 h-64 w-64 rounded-full bg-[#d4181f]/18 blur-[100px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-sky-500/12 blur-[100px]"
-          />
+        {/* Modern Illuminated Neon Brands Ecosystem Showcase (Synced Live With Admin Brands) */}
+        <ScrollReveal variant="zoom">
+          <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-violet-500/35 p-5 sm:p-8 lg:p-10 text-white shadow-[0_24px_60px_-14px_rgba(139,92,246,0.4)]">
+            <NeonRibbonBackdrop variant="cyber" particles={true} />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div className="space-y-1.5">
@@ -383,7 +395,8 @@ export default function AboutPage() {
                 </Link>
               ))}
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
     </div>
   );

@@ -50,38 +50,42 @@
 
 /* === HANDS HOLDING BRAND MONOCHROME & CRIMSON ARCHITECTURAL SURFACES === */
 
-/* Light crisp studio canvas (White -> Silver Gray with ultra-subtle crimson warmth) */
+/* Light vibrant studio canvas with subtle neon-spectrum ambient radiance */
 .bg-techno-canvas {
-  background-color: #f2f2f3;
+  background-color: #f4f5f9;
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(217, 26, 26, 0.04), transparent 34%),
-    radial-gradient(circle at 88% 18%, rgba(33, 34, 36, 0.04), transparent 36%),
-    linear-gradient(to right, rgba(127, 127, 127, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(127, 127, 127, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 8% 4%, rgba(255, 46, 84, 0.08), transparent 32%),
+    radial-gradient(circle at 92% 14%, rgba(139, 92, 246, 0.09), transparent 36%),
+    radial-gradient(circle at 50% 62%, rgba(6, 182, 212, 0.06), transparent 40%),
+    linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* Precision diagonal stripe band (pure monochrome silver-gray + subtle crimson sheen) */
+/* Precision diagonal stripe band with subtle colourful violet-cyan-rose ambient wash */
 .bg-techno-stripes-light {
-  background-color: #e8e8e9;
+  background-color: #eef0f7;
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(33, 34, 36, 0.035) 0px,
-      rgba(33, 34, 36, 0.035) 1px,
+      rgba(99, 102, 241, 0.04) 0px,
+      rgba(99, 102, 241, 0.04) 1px,
       transparent 1px,
       transparent 14px
     ),
-    radial-gradient(circle at 82% 0%, rgba(217, 26, 26, 0.065), transparent 44%),
-    linear-gradient(180deg, #ededee 0%, #e1e1e3 100%);
+    radial-gradient(circle at 12% 15%, rgba(168, 85, 247, 0.11), transparent 42%),
+    radial-gradient(circle at 88% 10%, rgba(6, 182, 212, 0.11), transparent 42%),
+    radial-gradient(circle at 52% 95%, rgba(255, 46, 84, 0.08), transparent 44%),
+    linear-gradient(180deg, #f3f4fa 0%, #e7eaf4 100%);
 }
 
-/* Deep carbon dark brand surface (Jet Black -> #212224 Carbon -> #462022 Garnet -> #6B1F20 glow) */
+/* Deep futuristic cyber-neon surface (Midnight Obsidian -> Neon Violet -> Cyan -> Crimson) */
 .bg-techno-dark {
-  background-color: #0d0d0e;
+  background-color: #070913;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(217, 26, 26, 0.16), transparent 42%),
-    radial-gradient(circle at 85% 80%, rgba(107, 31, 32, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 18%, rgba(255, 46, 84, 0.22), transparent 42%),
+    radial-gradient(circle at 84% 16%, rgba(139, 92, 246, 0.26), transparent 44%),
+    radial-gradient(circle at 55% 92%, rgba(6, 182, 212, 0.2), transparent 45%),
     repeating-linear-gradient(
       -45deg,
       rgba(255, 255, 255, 0.022) 0px,
@@ -89,50 +93,52 @@
       transparent 1px,
       transparent 16px
     ),
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, auto, 44px 44px, 44px 44px;
+    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, auto, 44px 44px, 44px 44px;
 }
 
-/* === BRAND PALETTE CARDS === */
+/* === MODERN NEON-ACCENTED GLASS CARDS === */
 
-/* Light mode card with crisp white surface & neutral silver outline */
+/* Light mode card with crisp white glass surface & subtle neon multi-colour hover halo */
 .techno-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-  border: 1px solid rgba(191, 191, 191, 0.58);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 255, 0.94) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.38);
   box-shadow:
-    0 3px 12px -4px rgba(0, 0, 0, 0.07),
-    0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    0 4px 16px -6px rgba(15, 23, 42, 0.09),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.3s ease;
 }
 
 .techno-card:hover {
-  border-color: rgba(217, 26, 26, 0.48);
+  border-color: rgba(168, 85, 247, 0.55);
   box-shadow:
-    0 16px 32px -12px rgba(0, 0, 0, 0.14),
-    0 4px 12px -4px rgba(217, 26, 26, 0.12);
+    0 18px 38px -12px rgba(15, 23, 42, 0.16),
+    0 6px 20px -6px rgba(168, 85, 247, 0.2),
+    0 0 0 1px rgba(6, 182, 212, 0.18);
 }
 
-/* Dark mode carbon-garnet card with crisp neutral hairline outline */
+/* Dark cyber-neon glass card with luminous violet/cyan/crimson hover glow */
 .techno-card-dark {
-  background: linear-gradient(165deg, rgba(33, 34, 36, 0.96) 0%, rgba(16, 16, 18, 0.98) 100%);
-  border: 1.5px solid rgba(191, 191, 191, 0.18);
+  background: linear-gradient(160deg, rgba(17, 21, 38, 0.92) 0%, rgba(9, 12, 24, 0.96) 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.18);
   box-shadow:
-    0 12px 30px -10px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    0 14px 34px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.3s ease;
 }
 
 .techno-card-dark:hover {
-  border-color: rgba(217, 26, 26, 0.72);
+  border-color: rgba(168, 85, 247, 0.72);
   box-shadow:
-    0 18px 36px -10px rgba(0, 0, 0, 0.75),
-    0 0 24px -6px rgba(217, 26, 26, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 20px 42px -10px rgba(0, 0, 0, 0.78),
+    0 0 28px -4px rgba(168, 85, 247, 0.38),
+    0 0 18px -6px rgba(6, 182, 212, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* Seamless pure-white studio stage inside product cards (eliminates crop box edges) */
@@ -901,4 +907,115 @@
     linear-gradient(155deg, rgba(13, 13, 14, 0.94) 0%, rgba(58, 16, 22, 0.91) 48%, rgba(26, 18, 10, 0.95) 100%);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* === 2027 NEON SCROLL-ZOOM MOTION & BACKGROUND RIBBON SYSTEM === */
+
+.hh-reveal-zoom {
+  opacity: 0;
+  transform: scale(0.93) translateY(28px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hh-reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.74s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hh-reveal-left {
+  opacity: 0;
+  transform: translateX(-28px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.76s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hh-reveal-right {
+  opacity: 0;
+  transform: translateX(28px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.76s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hh-reveal-fade {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.hh-reveal-zoom.is-visible,
+.hh-reveal-up.is-visible,
+.hh-reveal-left.is-visible,
+.hh-reveal-right.is-visible,
+.hh-reveal-fade.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hhNeonRibbonFloat {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1);
+  }
+  50% {
+    transform: translateY(-10px) scaleX(1.03);
+  }
+}
+
+.hh-neon-ribbon-flow {
+  animation: hhNeonRibbonFloat 11s ease-in-out infinite;
+}
+
+/* Vibrant Neon Spectrum Gradient Text */
+.hh-neon-text {
+  background-image: linear-gradient(
+    95deg,
+    #ff4d6d 0%,
+    #f97316 24%,
+    #c084fc 52%,
+    #22d3ee 80%,
+    #34d399 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hhGoldShimmer 7s linear infinite;
+}
+
+/* Neon Cyber Rim Glow Card */
+.hh-neon-glow-card {
+  position: relative;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.hh-neon-glow-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-reveal-zoom,
+  .hh-reveal-up,
+  .hh-reveal-left,
+  .hh-reveal-right,
+  .hh-reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hh-neon-ribbon-flow,
+  .hh-aurora-drift {
+    animation: none !important;
+  }
 }

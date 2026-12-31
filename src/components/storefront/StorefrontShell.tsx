@@ -31,6 +31,7 @@ import { ChristmasOfferPopup } from "./ChristmasOfferPopup";
 import { QuickViewModal } from "./QuickViewModal";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { CustomerReviewsStrip } from "./CustomerReviewsStrip";
+import { NeonScrollProgressBar, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -156,15 +157,18 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
+      {/* Live Neon Spectrum Top Scroll Progress Ribbon */}
+      <NeonScrollProgressBar />
+
       {/* Sticky Header Stack: Main Navbar + Scroll-Revealed Ultra-Compact Utility Bar */}
       <div className="sticky top-0 z-50">
         {/* === SCROLL-REVEAL COMPACT TOP UTILITY BAR (Hidden at Page Top, Appears Smoothly on Scroll Down) === */}
         {siteContent.announcementEnabled && (
           <div
             aria-hidden={!showTopUtilityBar}
-            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#000000] via-[#462022] to-[#8F1D1E] text-white ${showTopUtilityBar
-                ? "max-h-14 sm:max-h-12 opacity-100 border-b border-[#D91A1A]/45 shadow-sm"
-                : "max-h-0 opacity-0 border-b-0 pointer-events-none"
+            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#070913] via-[#3b0764] to-[#be123c] text-white ${showTopUtilityBar
+              ? "max-h-14 sm:max-h-12 opacity-100 border-b border-violet-400/45 shadow-md"
+              : "max-h-0 opacity-0 border-b-0 pointer-events-none"
               }`}
           >
             <div className="w-full max-w-[1800px] mx-auto px-2.5 sm:px-5 lg:px-8 py-1 sm:py-1.5">
@@ -258,9 +262,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`rounded-lg px-2 desk:px-2.5 xl:px-3 py-2 text-[12.5px] xl:text-sm font-semibold transition whitespace-nowrap ${active
-                          ? "bg-red-50 text-[#d4181f]"
-                          : "text-slate-700 hover:bg-slate-100 hover:text-[#0d1117]"
+                      className={`rounded-xl px-2.5 desk:px-3 xl:px-3.5 py-2 text-[12.5px] xl:text-sm font-bold transition whitespace-nowrap ${active
+                        ? "bg-gradient-to-r from-[#ff2e54]/12 via-violet-500/12 to-cyan-500/12 text-[#d91a1a] ring-1 ring-violet-300/60"
+                        : "text-slate-700 hover:bg-violet-50/80 hover:text-violet-900"
                         }`}
                     >
                       {item.label}
@@ -338,8 +342,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                   }}
                   className={`xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${searchOpen
-                      ? "border-[#0d1117] bg-[#0d1117] text-white"
-                      : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-[#0d1117] bg-[#0d1117] text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                     }`}
                   aria-label="Search catalog"
                 >
@@ -449,8 +453,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold ${active
-                          ? "bg-red-50 text-[#d4181f]"
-                          : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        ? "bg-red-50 text-[#d4181f]"
+                        : "bg-slate-50 text-slate-700 hover:bg-slate-100"
                         }`}
                     >
                       {item.label}
@@ -469,8 +473,21 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Crisp Light Google & Customer Reviews Showcase (White Cards + Black Outlines) */}
       <CustomerReviewsStrip />
 
-      {/* Modern Architectural Techno Footer (Negombo — Online Electronics Focus) */}
-      <footer className="bg-techno-dark text-slate-300 border-t-2 border-[#d4181f]">
+      {/* Modern Architectural Neon Cyber Footer with Oversized Brand Watermark */}
+      <footer className="bg-techno-dark relative overflow-hidden text-slate-300">
+        <div
+          aria-hidden="true"
+          className="h-[3px] w-full"
+          style={{
+            background:
+              "linear-gradient(90deg, #ff2e54 0%, #a855f7 38%, #06b6d4 72%, #f59e0b 100%)",
+          }}
+        />
+        <WatermarkDisplay
+          text={siteContent.storeName || "HANDS HOLDING"}
+          tone="dark"
+          className="pointer-events-none select-none w-full text-center pt-5 -mb-5 text-[clamp(2.8rem,10.5vw,9rem)]"
+        />
 
         {/* Compact Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
         {activeSocialCount > 0 && (
@@ -493,12 +510,12 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
               <div
                 className={`grid grid-cols-2 ${activeSocialCount === 1
-                    ? "sm:grid-cols-1 max-w-xs"
-                    : activeSocialCount === 2
-                      ? "sm:grid-cols-2 max-w-xl"
-                      : activeSocialCount === 3
-                        ? "sm:grid-cols-3"
-                        : "sm:grid-cols-4"
+                  ? "sm:grid-cols-1 max-w-xs"
+                  : activeSocialCount === 2
+                    ? "sm:grid-cols-2 max-w-xl"
+                    : activeSocialCount === 3
+                      ? "sm:grid-cols-3"
+                      : "sm:grid-cols-4"
                   } gap-2 sm:gap-2.5 lg:gap-3`}
               >
                 {/* Facebook */}
@@ -971,8 +988,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           aria-label="Scroll back to top"
           title="Back to top"
           className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.8)] ring-1 ring-white/20 hover:ring-[#ff7a82]/85 backdrop-blur-xl transition-all duration-300 cursor-pointer overflow-visible ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
-              ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-              : "opacity-0 translate-y-3 scale-90 pointer-events-none"
+            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+            : "opacity-0 translate-y-3 scale-90 pointer-events-none"
             }`}
         >
           {/* Floating Desktop Going-Up Pill on Hover */}
@@ -1117,8 +1134,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         aria-label="Scroll back to top"
         title="Back to top"
         className={`md:hidden group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
-            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-            : "opacity-0 translate-y-3 scale-90 pointer-events-none"
+          ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+          : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}
       >
         <span

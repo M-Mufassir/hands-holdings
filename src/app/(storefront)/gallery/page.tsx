@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
+import { NeonRibbonBackdrop, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const TABS = [
@@ -117,16 +118,13 @@ export default function GalleryPage() {
 
   return (
     <div className="min-h-screen">
-      {/* === 1. DARK ARCHITECTURAL HERO + LIVE INTERACTIVE SPOTLIGHT STAGE === */}
-      <section className="relative bg-techno-dark text-white overflow-hidden border-b border-white/10">
-        {/* Subtle ambient crimson/cyan lighting glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#D91A1A]/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#6B1F20]/25 blur-3xl"
+      {/* === 1. DARK NEON CYBER HERO + LIVE INTERACTIVE SPOTLIGHT STAGE === */}
+      <section className="relative bg-techno-dark text-white overflow-hidden border-b border-violet-500/25">
+        <NeonRibbonBackdrop variant="cyber" particles={true} />
+        <WatermarkDisplay
+          text="GALLERY"
+          tone="dark"
+          className="absolute -top-3 right-6 text-[clamp(3.4rem,10.5vw,8.5rem)]"
         />
 
         <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-9 sm:pt-12 sm:pb-14">

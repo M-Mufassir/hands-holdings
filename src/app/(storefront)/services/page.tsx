@@ -28,6 +28,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { RequestType, ServiceInquiry, ServiceType } from "@/lib/types";
 import { buildServiceWhatsAppMessage, buildWhatsAppUrl } from "@/lib/utils";
+import { NeonRibbonBackdrop, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 
 interface SolutionItem {
   key: ServiceType;
@@ -322,6 +323,16 @@ function ServicesContent() {
           serviceMode === "ac" ? "bg-[#061321]" : "bg-techno-dark"
         }`}
       >
+        <NeonRibbonBackdrop
+          variant={serviceMode === "ac" ? "ocean" : "crimson"}
+          particles={true}
+          className="z-[1]"
+        />
+        <WatermarkDisplay
+          text={serviceMode === "ac" ? "COOLING" : "ELEVATORS"}
+          tone="dark"
+          className="absolute -bottom-4 right-6 z-[2] text-[clamp(3.2rem,10vw,8.5rem)]"
+        />
         <div className="absolute inset-0">
           <img
             src={

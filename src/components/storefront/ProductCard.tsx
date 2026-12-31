@@ -275,15 +275,20 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   }
 
   return (
-    <div className="techno-card group relative flex flex-col overflow-hidden rounded-xl sm:hover:-translate-y-1">
-      {/* Product Stage — Seamless Pure-White Studio Backdrop */}
+    <div className="techno-card group relative flex flex-col overflow-hidden rounded-2xl sm:hover:-translate-y-1.5">
+      {/* Subtle Neon Top Accent Reveal on Hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#ff2e54] via-[#a855f7] to-[#22d3ee] transition-transform duration-300 group-hover:scale-x-100"
+      />
+      {/* Product Stage — Seamless Pure-White Studio Backdrop with Smooth Zoom */}
       <div className="product-stage-bg relative aspect-square sm:aspect-[4/3] overflow-hidden border-b border-slate-100">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-contain p-3 sm:p-4 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-contain p-3 sm:p-4 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
           />
         </Link>
 
