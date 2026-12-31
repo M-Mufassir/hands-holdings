@@ -119,7 +119,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#e9eef5] text-[#0d1117] antialiased selection:bg-[#d4181f]/15 selection:text-[#d4181f]">
+      <body className="min-h-screen bg-[#f2f2f3] text-[#212224] antialiased selection:bg-[#d91a1a]/15 selection:text-[#d91a1a]">
         <ConfirmDialogProvider>
           <StoreProvider>
             {children}

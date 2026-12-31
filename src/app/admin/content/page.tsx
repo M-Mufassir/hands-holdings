@@ -84,7 +84,7 @@ const STUDIO_PAGES: {
     label: "Home Page",
     liveHref: "/",
     icon: Home,
-    activeBg: "from-[#d4181f] to-[#b11218]",
+    activeBg: "from-[#D91A1A] to-[#B41C1C]",
     badgeText: "Hero · Depts · Brands · Banners",
   },
   {
@@ -92,7 +92,7 @@ const STUDIO_PAGES: {
     label: "Shop Page",
     liveHref: "/shop",
     icon: Store,
-    activeBg: "from-indigo-600 to-violet-600",
+    activeBg: "from-[#B41C1C] to-[#8F1D1E]",
     badgeText: "Catalog Header & Links",
   },
   {
@@ -100,7 +100,7 @@ const STUDIO_PAGES: {
     label: "Services Page",
     liveHref: "/services",
     icon: Wrench,
-    activeBg: "from-sky-600 to-cyan-600",
+    activeBg: "from-[#8F1D1E] to-[#6B1F20]",
     badgeText: "AC & Elevator Copy",
   },
   {
@@ -108,7 +108,7 @@ const STUDIO_PAGES: {
     label: "Gallery Page",
     liveHref: "/gallery",
     icon: Camera,
-    activeBg: "from-violet-600 to-fuchsia-600",
+    activeBg: "from-[#6B1F20] to-[#462022]",
     badgeText: "Heading & Photo Manager",
   },
   {
@@ -116,7 +116,7 @@ const STUDIO_PAGES: {
     label: "About Us",
     liveHref: "/about",
     icon: Building2,
-    activeBg: "from-emerald-600 to-teal-600",
+    activeBg: "from-[#462022] to-[#212224]",
     badgeText: "Company Story & Pillars",
   },
   {
@@ -124,7 +124,7 @@ const STUDIO_PAGES: {
     label: "Contact & Map",
     liveHref: "/contact",
     icon: Phone,
-    activeBg: "from-amber-600 to-orange-600",
+    activeBg: "from-[#212224] to-[#0D0D0E]",
     badgeText: "Address, Phones & 3D GPS",
   },
   {
@@ -132,7 +132,7 @@ const STUDIO_PAGES: {
     label: "Footer & Socials",
     liveHref: "/",
     icon: Globe,
-    activeBg: "from-rose-600 to-pink-600",
+    activeBg: "from-[#D91A1A] to-[#6B1F20]",
     badgeText: "Brand Bio & Social Links",
   },
 ];
@@ -512,16 +512,16 @@ function AdminContentStudioInner() {
 
   return (
     <div className="space-y-6">
-      {/* Executive Color-Rich Page-by-Page Studio Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0d1324] via-[#1c1a3d] to-[#4d1122] p-5 sm:p-6 text-white shadow-xl border border-white/10">
+      {/* Executive Brand Crimson-Carbon Page-by-Page Studio Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#6B1F20] p-5 sm:p-6 text-white shadow-xl border border-white/10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-indigo-500/25 blur-3xl"
+          className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[#D91A1A]/30 blur-3xl"
         />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-300/35 bg-indigo-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-indigo-200">
-              <Layers className="h-3 w-3" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white">
+              <Layers className="h-3 w-3 text-[#D91A1A]" />
               <span>Page-by-Page Content Studio</span>
             </div>
             <h1 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -615,7 +615,7 @@ function AdminContentStudioInner() {
 
       {/* HOME PAGE SUB-SECTION TABS */}
       {selectedPage === "home" && (
-        <div className="rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50/70 via-white to-indigo-50/50 p-2">
+        <div className="rounded-xl border border-[#BFBFBF]/75 bg-[#F5F5F6] p-2">
           <HorizontalScrollArea
             theme="light"
             ariaLabel="Home page sections"
@@ -652,7 +652,7 @@ function AdminContentStudioInner() {
       {/* === PAGE: SHOP PAGE EDITOR === */}
       {selectedPage === "shop" && (
         <form onSubmit={handleSavePageCopyOnly} className="grid grid-cols-1 desk:grid-cols-12 gap-5">
-          <div className="desk:col-span-7 rounded-2xl border border-indigo-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+          <div className="desk:col-span-7 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="font-display text-base font-extrabold text-[#0f172a]">
@@ -703,7 +703,7 @@ function AdminContentStudioInner() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>{isSuperAdmin ? "Save Shop Page Copy" : "Submit for Approval"}</span>
@@ -712,7 +712,7 @@ function AdminContentStudioInner() {
           </div>
 
           <div className="desk:col-span-5 space-y-3">
-            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-slate-50 p-5 shadow-md space-y-3">
+            <div className="rounded-2xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-5 shadow-md space-y-3">
               <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
                 Related Shop Management Controls
               </h3>
@@ -754,7 +754,7 @@ function AdminContentStudioInner() {
       {/* === PAGE: SERVICES PAGE EDITOR === */}
       {selectedPage === "services" && (
         <form onSubmit={handleSavePageCopyOnly} className="grid grid-cols-1 desk:grid-cols-12 gap-5">
-          <div className="desk:col-span-8 rounded-2xl border border-sky-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+          <div className="desk:col-span-8 rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="font-display text-base font-extrabold text-[#0f172a]">
@@ -830,7 +830,7 @@ function AdminContentStudioInner() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>{isSuperAdmin ? "Save Services Page Copy" : "Submit for Approval"}</span>
@@ -838,7 +838,7 @@ function AdminContentStudioInner() {
             </div>
           </div>
 
-          <div className="desk:col-span-4 rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-slate-50 p-5 shadow-md space-y-3 self-start">
+          <div className="desk:col-span-4 rounded-2xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-5 shadow-md space-y-3 self-start">
             <h3 className="font-display text-sm font-extrabold text-[#0f172a]">
               Service Hotline &amp; Requests
             </h3>
@@ -859,7 +859,7 @@ function AdminContentStudioInner() {
 
       {/* === PAGE: ABOUT US PAGE EDITOR === */}
       {selectedPage === "about" && (
-        <form onSubmit={handleSavePageCopyOnly} className="max-w-4xl rounded-2xl border border-emerald-200/80 bg-white/95 p-5 sm:p-6 space-y-4 shadow-md">
+        <form onSubmit={handleSavePageCopyOnly} className="max-w-4xl rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-4 shadow-md">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h2 className="font-display text-base font-extrabold text-[#0f172a]">
@@ -954,7 +954,7 @@ function AdminContentStudioInner() {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{isSuperAdmin ? "Save About Us Page Copy" : "Submit for Approval"}</span>
@@ -965,7 +965,7 @@ function AdminContentStudioInner() {
 
       {/* === PAGE: CONTACT & 3D MAP PAGE EDITOR === */}
       {selectedPage === "contact" && (
-        <form onSubmit={handleSaveContactPage} className="max-w-4xl rounded-2xl border border-amber-200/80 bg-white/95 p-5 sm:p-6 space-y-5 shadow-md">
+        <form onSubmit={handleSaveContactPage} className="max-w-4xl rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 sm:p-6 space-y-5 shadow-md">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h2 className="font-display text-base font-extrabold text-[#0f172a]">
@@ -1064,8 +1064,8 @@ function AdminContentStudioInner() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
+          <div className="rounded-xl border border-[#BFBFBF]/80 bg-[#F7F7F8] p-4 space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#212224]">
               <MapPin className="h-4 w-4 text-[#d4181f]" />
               <span>3D Interactive Map Pin Coordinates</span>
             </div>
@@ -1120,7 +1120,7 @@ function AdminContentStudioInner() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 py-2.5 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
             >
               <Save className="h-4 w-4" />
               <span>{isSuperAdmin ? "Save Contact & Map Page" : "Submit for Approval"}</span>
@@ -1289,20 +1289,20 @@ function AdminContentStudioInner() {
       {selectedPage === "gallery" && (
         <form
           onSubmit={handleSavePageCopyOnly}
-          className="rounded-2xl border border-violet-200/80 bg-white/95 p-5 space-y-4 shadow-md"
+          className="rounded-2xl border border-[#BFBFBF]/80 bg-white p-5 space-y-4 shadow-md"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h2 className="font-display text-sm font-extrabold text-[#0f172a]">
+              <h2 className="font-display text-sm font-extrabold text-[#212224]">
                 Gallery Page Header Copy (/gallery)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#7F7F7F]">
                 Customize the top headline above your Gallery photos below.
               </p>
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{isSuperAdmin ? "Save Gallery Copy" : "Submit Copy for Approval"}</span>

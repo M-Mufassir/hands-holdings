@@ -80,8 +80,8 @@ export function HorizontalScrollArea({
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-12 rounded-l-lg ${
               isDark
-                ? "bg-gradient-to-r from-[#0c1220] via-[#0c1220]/85 to-transparent"
-                : "bg-gradient-to-r from-[#f3f5f9] via-[#f3f5f9]/85 to-transparent"
+                ? "bg-gradient-to-r from-[#212224] via-[#212224]/88 to-transparent"
+                : "bg-gradient-to-r from-[#f2f2f3] via-[#f2f2f3]/88 to-transparent"
             }`}
           />
           <button
@@ -90,8 +90,8 @@ export function HorizontalScrollArea({
             aria-label={`Scroll ${ariaLabel} left`}
             className={`absolute left-1 top-1/2 -translate-y-1/2 z-20 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border shadow-md backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
               isDark
-                ? "border-white/25 bg-[#121a2d]/95 hover:bg-[#d4181f] hover:border-[#ff7a82] text-white"
-                : "border-slate-300 bg-white/95 hover:bg-[#0d1117] hover:border-[#0d1117] text-slate-800 hover:text-white"
+                ? "border-white/25 bg-[#212224]/95 hover:bg-[#D91A1A] hover:border-[#D91A1A] text-white"
+                : "border-[#BFBFBF] bg-white/95 hover:bg-[#212224] hover:border-[#212224] text-[#212224] hover:text-white"
             }`}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -114,8 +114,8 @@ export function HorizontalScrollArea({
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-14 rounded-r-lg ${
               isDark
-                ? "bg-gradient-to-l from-[#0b101c] via-[#0b101c]/88 to-transparent"
-                : "bg-gradient-to-l from-[#f3f5f9] via-[#f3f5f9]/88 to-transparent"
+                ? "bg-gradient-to-l from-[#212224] via-[#212224]/88 to-transparent"
+                : "bg-gradient-to-l from-[#f2f2f3] via-[#f2f2f3]/88 to-transparent"
             }`}
           />
           <button
@@ -124,8 +124,8 @@ export function HorizontalScrollArea({
             aria-label={`Scroll ${ariaLabel} right`}
             className={`absolute right-1 top-1/2 -translate-y-1/2 z-20 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border shadow-md backdrop-blur-md transition-all active:scale-95 cursor-pointer ${
               isDark
-                ? "border-[#ff7a82]/50 bg-[#121a2d]/95 hover:bg-[#d4181f] hover:border-[#ff7a82] text-white"
-                : "border-slate-300 bg-white/95 hover:bg-[#d4181f] hover:border-[#d4181f] text-slate-800 hover:text-white"
+                ? "border-[#D91A1A]/60 bg-[#212224]/95 hover:bg-[#D91A1A] hover:border-[#D91A1A] text-white"
+                : "border-[#BFBFBF] bg-white/95 hover:bg-[#D91A1A] hover:border-[#D91A1A] text-[#212224] hover:text-white"
             }`}
           >
             <ChevronRight className="h-4 w-4" />
@@ -222,7 +222,7 @@ export function VerticalScrollCue({
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center pt-1.5 pb-4 rounded-t-lg ${
             isDark
-              ? "bg-gradient-to-b from-[#0d1321] via-[#0d1321]/85 to-transparent"
+              ? "bg-gradient-to-b from-[#111112] via-[#111112]/88 to-transparent"
               : "bg-gradient-to-b from-white via-white/90 to-transparent"
           }`}
         >
@@ -232,8 +232,8 @@ export function VerticalScrollCue({
             aria-label="Scroll up"
             className={`pointer-events-auto inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-sm transition active:scale-95 cursor-pointer ${
               isDark
-                ? "border-white/20 bg-[#1a243b]/95 hover:bg-[#d4181f] text-slate-100"
-                : "border-slate-300 bg-white/95 hover:bg-[#0d1117] hover:text-white text-slate-700"
+                ? "border-white/20 bg-[#212224]/95 hover:bg-[#D91A1A] text-white"
+                : "border-[#BFBFBF] bg-white/95 hover:bg-[#212224] hover:text-white text-[#212224]"
             }`}
           >
             <ChevronUp className="h-3 w-3" />
@@ -255,7 +255,7 @@ export function VerticalScrollCue({
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center pt-5 pb-1.5 rounded-b-lg ${
             isDark
-              ? "bg-gradient-to-t from-[#0d1321] via-[#0d1321]/90 to-transparent"
+              ? "bg-gradient-to-t from-[#111112] via-[#111112]/90 to-transparent"
               : "bg-gradient-to-t from-white via-white/92 to-transparent"
           }`}
         >
@@ -265,8 +265,8 @@ export function VerticalScrollCue({
             aria-label="Scroll down for more"
             className={`pointer-events-auto inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold shadow-md transition active:scale-95 cursor-pointer ${
               isDark
-                ? "border-[#ff7a82]/45 bg-[#182238]/95 hover:bg-[#d4181f] hover:border-[#ff7a82] text-white"
-                : "border-slate-300 bg-white/95 hover:bg-[#d4181f] hover:border-[#d4181f] hover:text-white text-slate-800"
+                ? "border-[#D91A1A]/55 bg-[#212224]/95 hover:bg-[#D91A1A] hover:border-[#D91A1A] text-white"
+                : "border-[#BFBFBF] bg-white/95 hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white text-[#212224]"
             }`}
           >
             {!compact && <span>{downLabel}</span>}

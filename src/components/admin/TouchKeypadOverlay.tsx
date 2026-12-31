@@ -520,9 +520,9 @@ export function TouchKeypadOverlay() {
           onPointerDown={preventFocusLoss}
           onClick={() => setOpen(true)}
           title="Open Tablet Touch Numpad (Disables System Keyboard)"
-          className="group flex items-center gap-2 rounded-2xl border border-slate-700/90 bg-[#0d1117]/95 hover:bg-[#1a2230] px-3.5 py-2.5 text-white shadow-2xl shadow-black/40 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+          className="group flex items-center gap-2 rounded-2xl border border-[#7F7F7F]/45 bg-gradient-to-r from-[#212224] to-[#0D0D0E] hover:from-[#462022] hover:to-[#212224] px-3.5 py-2.5 text-white shadow-2xl shadow-black/45 backdrop-blur-md transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#d4181f] text-white shadow-sm group-hover:-translate-x-0.5 transition-transform">
+          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#D91A1A] text-white shadow-sm group-hover:-translate-x-0.5 transition-transform">
             <ChevronLeft className="h-4 w-4" />
           </span>
           <div className="text-left pr-1">
@@ -631,11 +631,11 @@ export function TouchKeypadOverlay() {
           )}
 
           {/* MAIN DISPLAY-VIEWABLE POS NUMPAD */}
-          <div className="w-[308px] sm:w-[318px] overflow-hidden rounded-2xl border border-slate-700/90 bg-[#0d1117]/96 text-white shadow-2xl shadow-black/55 backdrop-blur-xl">
+          <div className="w-[308px] sm:w-[318px] overflow-hidden rounded-2xl border border-[#7F7F7F]/45 bg-[#141416]/96 text-white shadow-2xl shadow-black/60 backdrop-blur-xl">
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-[#151c28] px-3 py-2">
+            <div className="flex items-center justify-between gap-1.5 border-b border-white/10 bg-gradient-to-r from-[#212224] to-[#462022] px-3 py-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#d4181f] text-white">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#D91A1A] text-white">
                   <Calculator className="h-3.5 w-3.5" />
                 </span>
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-200 truncate">

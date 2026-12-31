@@ -290,10 +290,10 @@ export default function AdminOrdersPage() {
         </div>
       </div>
 
-      {/* Main Color-Accented Table Card */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 shadow-md overflow-hidden">
+      {/* Main Brand Palette Table Card */}
+      <div className="rounded-2xl border border-[#BFBFBF]/80 bg-white shadow-md overflow-hidden">
         {/* Tabs + Search (With Smart Left/Right Scroll Arrows) */}
-        <div className="border-b border-slate-200 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 p-3 flex flex-col desk:flex-row desk:items-center justify-between gap-3">
+        <div className="border-b border-[#E5E5E6] bg-[#F7F7F8] p-3 flex flex-col desk:flex-row desk:items-center justify-between gap-3">
           <HorizontalScrollArea
             theme="light"
             ariaLabel="Order status tabs"
@@ -307,8 +307,8 @@ export default function AdminOrdersPage() {
                 onClick={() => setTab(t.key)}
                 className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   tab === t.key
-                    ? "bg-gradient-to-r from-[#0d1324] to-[#232f4f] text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+                    ? "bg-gradient-to-r from-[#212224] to-[#462022] text-white shadow-sm"
+                    : "text-[#7F7F7F] hover:bg-[#E5E5E6] hover:text-[#212224]"
                 }`}
               >
                 <span>{t.label}</span>

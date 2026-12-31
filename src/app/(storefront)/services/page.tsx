@@ -363,8 +363,8 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("ac")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                   serviceMode === "ac"
-                    ? "bg-sky-500 text-[#051829] shadow-lg"
-                    : "text-slate-300 hover:text-white"
+                    ? "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] text-white shadow-lg"
+                    : "text-[#BFBFBF] hover:text-white"
                 }`}
               >
                 <Wind className="h-4 w-4 shrink-0" />
@@ -377,8 +377,8 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("elevators")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                   serviceMode === "elevators"
-                    ? "bg-[#d4181f] text-white shadow-lg"
-                    : "text-slate-300 hover:text-white"
+                    ? "bg-gradient-to-r from-[#D91A1A] to-[#8F1D1E] text-white shadow-lg"
+                    : "text-[#BFBFBF] hover:text-white"
                 }`}
               >
                 <Building2 className="h-4 w-4 shrink-0" />
@@ -419,11 +419,7 @@ function ServicesContent() {
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <a
                   href="#quote"
-                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition ${
-                    serviceMode === "ac"
-                      ? "bg-sky-600 hover:bg-sky-500"
-                      : "bg-[#d4181f] hover:bg-[#b51218]"
-                  }`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition"
                 >
                   <span>
                     {serviceMode === "ac" ? "Book AC Technician Visit" : "Request Lift Quotation"}

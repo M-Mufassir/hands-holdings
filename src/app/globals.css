@@ -15,12 +15,19 @@
   --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-brand-crimson: #d4181f;
-  --color-brand-crimson-dark: #b11218;
-  --color-brand-obsidian: #0a0e16;
-  --color-brand-slate: #131b29;
-  --color-surface-canvas: #e9eef5;
-  --color-admin-canvas: #f1f2f4;
+  /* Official Hands Holding Brand Crimson-to-Carbon Gradient Scale */
+  --color-brand-crimson: #d91a1a;
+  --color-brand-crimson-dark: #b41c1c;
+  --color-brand-maroon: #8f1d1e;
+  --color-brand-oxblood: #6b1f20;
+  --color-brand-garnet: #462022;
+  --color-brand-carbon: #212224;
+  --color-brand-obsidian: #0d0d0e;
+  --color-brand-slate: #262626;
+  --color-brand-graphite: #7f7f7f;
+  --color-brand-silver: #bfbfbf;
+  --color-surface-canvas: #f2f2f3;
+  --color-admin-canvas: #ececed;
 }
 
 @layer base {
@@ -31,8 +38,8 @@
   }
 
   body {
-    background-color: #e9eef5;
-    color: #0d1117;
+    background-color: #f2f2f3;
+    color: #212224;
     font-family: var(--font-sans);
   }
 
@@ -41,40 +48,40 @@
   }
 }
 
-/* === TECHNO CANVAS & STRIPE BACKGROUND EFFECTS === */
+/* === HANDS HOLDING BRAND MONOCHROME & CRIMSON ARCHITECTURAL SURFACES === */
 
-/* Light clean studio canvas with ultra-subtle architectural micro-grid */
+/* Light crisp studio canvas (White -> Silver Gray with ultra-subtle crimson warmth) */
 .bg-techno-canvas {
-  background-color: #f3f4f6;
+  background-color: #f2f2f3;
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(212, 24, 31, 0.035), transparent 34%),
-    radial-gradient(circle at 88% 18%, rgba(15, 23, 42, 0.04), transparent 36%),
-    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+    radial-gradient(circle at 12% 6%, rgba(217, 26, 26, 0.04), transparent 34%),
+    radial-gradient(circle at 88% 18%, rgba(33, 34, 36, 0.04), transparent 36%),
+    linear-gradient(to right, rgba(127, 127, 127, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 127, 127, 0.065) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* Precision diagonal stripe band (light cool steel) */
+/* Precision diagonal stripe band (pure monochrome silver-gray + subtle crimson sheen) */
 .bg-techno-stripes-light {
-  background-color: #e2e8f2;
+  background-color: #e8e8e9;
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(15, 23, 42, 0.032) 0px,
-      rgba(15, 23, 42, 0.032) 1px,
+      rgba(33, 34, 36, 0.035) 0px,
+      rgba(33, 34, 36, 0.035) 1px,
       transparent 1px,
       transparent 14px
     ),
-    radial-gradient(circle at 80% 0%, rgba(212, 24, 31, 0.07), transparent 45%),
-    linear-gradient(180deg, #e7edf6 0%, #dde5f0 100%);
+    radial-gradient(circle at 82% 0%, rgba(217, 26, 26, 0.065), transparent 44%),
+    linear-gradient(180deg, #ededee 0%, #e1e1e3 100%);
 }
 
-/* Deep carbon dark techno surface with subtle circuit grid + diagonal stripes */
+/* Deep carbon dark brand surface (Jet Black -> #212224 Carbon -> #462022 Garnet -> #6B1F20 glow) */
 .bg-techno-dark {
-  background-color: #090d14;
+  background-color: #0d0d0e;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(212, 24, 31, 0.16), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.10), transparent 42%),
+    radial-gradient(circle at 15% 20%, rgba(217, 26, 26, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(107, 31, 32, 0.22), transparent 46%),
     repeating-linear-gradient(
       -45deg,
       rgba(255, 255, 255, 0.022) 0px,
@@ -82,50 +89,50 @@
       transparent 1px,
       transparent 16px
     ),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, auto, 44px 44px, 44px 44px;
 }
 
-/* === COLOR-SHADED OUTLINED TECHNO CARDS === */
+/* === BRAND PALETTE CARDS === */
 
-/* Light mode card with crisp studio surface & clean border */
+/* Light mode card with crisp white surface & neutral silver outline */
 .techno-card {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid rgba(191, 191, 191, 0.58);
   box-shadow:
-    0 2px 10px -3px rgba(15, 23, 42, 0.05),
-    0 1px 2px rgba(15, 23, 42, 0.03);
+    0 3px 12px -4px rgba(0, 0, 0, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.04);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
 .techno-card:hover {
-  border-color: rgba(212, 24, 31, 0.38);
+  border-color: rgba(217, 26, 26, 0.48);
   box-shadow:
-    0 16px 32px -12px rgba(15, 23, 42, 0.14),
-    0 4px 12px -4px rgba(212, 24, 31, 0.1);
+    0 16px 32px -12px rgba(0, 0, 0, 0.14),
+    0 4px 12px -4px rgba(217, 26, 26, 0.12);
 }
 
-/* Dark mode glass/carbon card with bright hairline outline */
+/* Dark mode carbon-garnet card with crisp neutral hairline outline */
 .techno-card-dark {
-  background: linear-gradient(165deg, rgba(22, 30, 46, 0.92) 0%, rgba(12, 17, 27, 0.96) 100%);
-  border: 1.5px solid rgba(148, 163, 184, 0.26);
+  background: linear-gradient(165deg, rgba(33, 34, 36, 0.96) 0%, rgba(16, 16, 18, 0.98) 100%);
+  border: 1.5px solid rgba(191, 191, 191, 0.18);
   box-shadow:
-    0 12px 30px -10px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 12px 30px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
 .techno-card-dark:hover {
-  border-color: rgba(212, 24, 31, 0.65);
+  border-color: rgba(217, 26, 26, 0.72);
   box-shadow:
-    0 18px 36px -10px rgba(0, 0, 0, 0.7),
-    0 0 24px -6px rgba(212, 24, 31, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 18px 36px -10px rgba(0, 0, 0, 0.75),
+    0 0 24px -6px rgba(217, 26, 26, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Seamless pure-white studio stage inside product cards (eliminates crop box edges) */
@@ -256,18 +263,18 @@
   scrollbar-width: none;
 }
 
-/* === FOOTER THEME-MATCHED CRIMSON-ROSE & WHITE HOVER SYSTEM === */
+/* === FOOTER THEME-MATCHED CRIMSON & MONOCHROME HOVER SYSTEM === */
 
 /* Smooth crimson-red + white blended hover sweep for footer links & rows */
 .footer-hover-blend {
-  color: #cbd5e1;
+  color: #bfbfbf;
   background-image: linear-gradient(
     90deg,
-    #ef4444 0%,
-    #ff7a82 28%,
-    #fff1f2 48%,
-    #cbd5e1 54%,
-    #94a3b8 100%
+    #d91a1a 0%,
+    #b41c1c 26%,
+    #ffffff 48%,
+    #bfbfbf 56%,
+    #7f7f7f 100%
   );
   background-size: 230% 100%;
   background-position: 100% 0;
@@ -505,35 +512,35 @@
   outline: none !important;
 }
 
-/* === EXECUTIVE COLOR-RICH ADMIN STUDIO CANVAS & SURFACE SYSTEM === */
+/* === EXECUTIVE HANDS HOLDING BRAND PALETTE ADMIN CANVAS & SURFACE SYSTEM === */
 .bg-admin-studio {
-  background-color: #e4eaf3;
+  background-color: #ebebec;
   background-image:
-    radial-gradient(circle at 8% 4%, rgba(212, 24, 31, 0.085), transparent 34%),
-    radial-gradient(circle at 92% 10%, rgba(79, 70, 229, 0.11), transparent 38%),
-    radial-gradient(circle at 60% 92%, rgba(14, 165, 233, 0.08), transparent 40%),
-    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.065) 1px, transparent 0);
+    radial-gradient(circle at 8% 4%, rgba(217, 26, 26, 0.075), transparent 34%),
+    radial-gradient(circle at 92% 10%, rgba(107, 31, 32, 0.085), transparent 38%),
+    radial-gradient(circle at 55% 94%, rgba(33, 34, 36, 0.065), transparent 40%),
+    radial-gradient(circle at 1px 1px, rgba(127, 127, 127, 0.14) 1px, transparent 0);
   background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Enhance default monochrome borders inside Admin Studio into sleek tinted elevation */
+/* Crisp elevated cards inside Admin Studio using pure monochrome + crimson brand tokens */
 .admin-studio-main .bg-white.border-\[\#e3e3e3\],
 .admin-studio-main .border-\[\#e3e3e3\].bg-white {
-  background-color: rgba(255, 255, 255, 0.94);
-  border-color: rgba(148, 163, 184, 0.42);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(191, 191, 191, 0.72);
   box-shadow:
-    0 6px 22px -12px rgba(15, 23, 42, 0.18),
-    0 1px 3px rgba(15, 23, 42, 0.06);
+    0 8px 24px -14px rgba(0, 0, 0, 0.16),
+    0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .admin-studio-main table thead {
-  background: linear-gradient(90deg, #eff4fc 0%, #f1f5fb 100%);
+  background: linear-gradient(90deg, #f3f3f4 0%, #eaeaea 100%);
 }
 
 /* Active target input highlight when typing with the Tablet POS Touch Keypad (OS Keyboard Blocked) */
 [data-pos-active="true"] {
-  outline: 2px solid #d4181f !important;
+  outline: 2px solid #d91a1a !important;
   outline-offset: 1px !important;
-  box-shadow: 0 0 0 4px rgba(212, 24, 31, 0.18) !important;
+  box-shadow: 0 0 0 4px rgba(217, 26, 26, 0.18) !important;
   background-color: #fffbfb !important;
 }

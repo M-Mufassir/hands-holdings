@@ -14,6 +14,7 @@ import {
   Sparkles,
   Gift,
   ChevronRight,
+  ChevronUp,
   Clock,
   Mail,
   Home,
@@ -22,6 +23,7 @@ import {
   ArrowUpRight,
   Globe,
 } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { CartDrawer } from "./CartDrawer";
@@ -160,8 +162,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         {siteContent.announcementEnabled && (
           <div
             aria-hidden={!showTopUtilityBar}
-            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#0a0f1a] via-[#1c0c13] to-[#7c0d14] text-white ${showTopUtilityBar
-                ? "max-h-14 sm:max-h-12 opacity-100 border-b border-red-500/35 shadow-sm"
+            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#000000] via-[#462022] to-[#8F1D1E] text-white ${showTopUtilityBar
+                ? "max-h-14 sm:max-h-12 opacity-100 border-b border-[#D91A1A]/45 shadow-sm"
                 : "max-h-0 opacity-0 border-b-0 pointer-events-none"
               }`}
           >
@@ -240,8 +242,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Main Navbar — Sleek Metallic Frosted Techno Bar */}
-        <header className="border-b border-slate-300/85 bg-[#f7f9fc]/94 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]">
+        {/* Main Navbar — Crisp White Brand Surface */}
+        <header className="border-b border-[#BFBFBF]/65 bg-[#FFFFFF]/95 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)]">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
               <Link href="/" className="shrink-0">
@@ -504,24 +506,22 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.facebook.url || "https://www.facebook.com/handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-[#1877F2]/30 bg-gradient-to-br from-[#1877F2]/16 via-[#0f172a]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#3b82f6]/80 hover:shadow-[0_10px_24px_-8px_rgba(24,119,242,0.5)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
-                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1877F2] to-[#0b5ed7] text-white shadow-md shadow-[#1877F2]/35 transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
-                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
-                      </svg>
+                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
+                      <FaFacebookF className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-white">
                           {socialConfig.facebook.label || "Facebook"}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-blue-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#BFBFBF] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-blue-300/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-[#BFBFBF] truncate group-hover:text-white/90">
                         {socialConfig.facebook.handle}
                       </div>
-                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-[#7F7F7F] truncate group-hover:text-[#ff9c9c] transition-colors">
                         {socialConfig.facebook.subtitle}
                       </div>
                     </div>
@@ -534,27 +534,25 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.instagram.url || "https://www.instagram.com/handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-pink-500/30 bg-gradient-to-br from-[#dd2a7b]/16 via-[#1a1124]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-pink-400/80 hover:shadow-[0_10px_24px_-8px_rgba(221,42,123,0.5)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-md shadow-pink-600/35 transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
                       style={{ animationDelay: "0.45s" }}
                     >
-                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.12 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.12a5.88 5.88 0 0 0 2.12 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.38 5.88 5.88 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.12A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84ZM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm7.85-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z" />
-                      </svg>
+                      <FaInstagram className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-white">
                           {socialConfig.instagram.label || "Instagram"}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-pink-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#BFBFBF] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-pink-300/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-[#BFBFBF] truncate group-hover:text-white/90">
                         {socialConfig.instagram.handle}
                       </div>
-                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-[#7F7F7F] truncate group-hover:text-[#ff9c9c] transition-colors">
                         {socialConfig.instagram.subtitle}
                       </div>
                     </div>
@@ -570,29 +568,27 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/16 via-[#0c1d18]/90 to-[#090d14]/95 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#25D366]/80 hover:shadow-[0_10px_24px_-8px_rgba(37,211,102,0.45)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-md shadow-emerald-600/35 transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6"
                       style={{ animationDelay: "0.9s" }}
                     >
-                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c-.01 5.45-4.45 9.87-9.91 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-                      </svg>
+                      <FaWhatsapp className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-white">
                           {socialConfig.whatsapp.label || "WhatsApp"}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#BFBFBF] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-emerald-300/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-[#BFBFBF] truncate group-hover:text-white/90">
                         {socialConfig.whatsapp.handle === "Direct Orders Desk"
                           ? "Hotline WhatsApp"
                           : socialConfig.whatsapp.handle || "Hotline WhatsApp"}
                       </div>
-                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-[#7F7F7F] truncate group-hover:text-[#ff9c9c] transition-colors">
                         {socialConfig.whatsapp.subtitle === "Tap to Order Instantly"
                           ? `${servicePhoneDisplay} • Quick Support`
                           : socialConfig.whatsapp.subtitle}
@@ -607,40 +603,25 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     href={socialConfig.tiktok.url || "https://www.tiktok.com/@handsholding.lk"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-cyan-400/25 bg-gradient-to-br from-[#00f2ea]/12 via-[#180d1a]/90 to-[#ff0050]/12 px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff0050]/70 hover:shadow-[0_10px_24px_-8px_rgba(255,0,80,0.45)]"
+                    className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#0b0f17] border border-white/15 shadow-[0_0_14px_-4px_rgba(0,242,234,0.45),0_0_14px_-4px_rgba(255,0,80,0.45)] transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#000000] border border-white/20 text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
                       style={{ animationDelay: "1.35s" }}
                     >
-                      <svg className="h-4.5 w-4.5 sm:h-5 sm:w-5" viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                          fill="#00f2ea"
-                          transform="translate(-0.75 -0.45)"
-                        />
-                        <path
-                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                          fill="#ff0050"
-                          transform="translate(0.75 0.45)"
-                        />
-                        <path
-                          d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"
-                          fill="#ffffff"
-                        />
-                      </svg>
+                      <FaTiktok className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-[#ffd6d8]">
+                        <span className="font-display text-xs sm:text-[13px] font-extrabold text-white truncate transition-colors group-hover:text-white">
                           {socialConfig.tiktok.label || "TikTok"}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-cyan-300 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#BFBFBF] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                       </div>
-                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-cyan-200/90 truncate">
+                      <div className="text-[10.5px] sm:text-[11px] font-semibold text-[#BFBFBF] truncate group-hover:text-white/90">
                         {socialConfig.tiktok.handle}
                       </div>
-                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-slate-400 truncate group-hover:text-[#ff9ca0] transition-colors">
+                      <div className="hidden md:block text-[9.5px] font-medium uppercase tracking-wider text-[#7F7F7F] truncate group-hover:text-[#ff9c9c] transition-colors">
                         {socialConfig.tiktok.subtitle}
                       </div>
                     </div>
@@ -994,10 +975,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             }`}
         >
           {/* Floating Desktop Going-Up Pill on Hover */}
-          <span className="pointer-events-none absolute right-14 whitespace-nowrap inline-flex items-center gap-1 rounded-full border border-[#ff7a82]/35 bg-[#0a0f1a]/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
-            <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-[#ff6b72]" fill="none" aria-hidden="true">
-              <path d="M2.5 7.5L6 4l3.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+          <span className="pointer-events-none absolute right-14 whitespace-nowrap inline-flex items-center gap-1 rounded-full border border-[#D91A1A]/50 bg-[#212224]/95 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white shadow-lg backdrop-blur-md opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
+            <ChevronUp className="h-3 w-3 text-[#D91A1A]" />
             <span>Top</span>
           </span>
 
@@ -1043,20 +1022,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </svg>
 
           {/* Subtle Rising Mini Chevron Hint Above Logo (Appears Only on Hover) */}
-          <svg
-            viewBox="0 0 16 10"
+          <ChevronUp
             aria-hidden="true"
-            className="pointer-events-none absolute top-1.5 z-10 h-2 w-3 text-[#ff7a82] opacity-0 translate-y-1.5 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
-            fill="none"
-          >
-            <path
-              d="M3 7.5L8 2.5L13 7.5"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+            className="pointer-events-none absolute top-1 z-10 h-3 w-3 text-[#D91A1A] opacity-0 translate-y-1.5 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+          />
 
           {/* Faded Hands Holding Logo — Cleanly Visible at Rest, Full Vibrancy & Glides Upward on Hover */}
           <img
@@ -1067,15 +1036,15 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </button>
 
         {waWidgetOpen && (
-          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-            <div className="bg-[#0c3b2e] px-4 py-3.5 text-white flex items-center justify-between">
+          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-[#BFBFBF]/60 bg-white shadow-2xl">
+            <div className="bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#462022] px-4 py-3.5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">
-                  <MessageCircle className="h-4 w-4" />
+                  <FaWhatsapp className="h-4.5 w-4.5" />
                 </div>
                 <div>
                   <div className="text-sm font-bold leading-tight">Hands Holding Direct</div>
-                  <div className="text-[11px] text-emerald-200">Choose Orders or Hotline</div>
+                  <div className="text-[11px] text-[#BFBFBF]">Choose Orders or Hotline</div>
                 </div>
               </div>
               <button
@@ -1085,7 +1054,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="p-3 space-y-2 bg-slate-50">
+            <div className="p-3 space-y-2 bg-[#F2F2F3]">
               <a
                 href={buildWhatsAppUrl(
                   orderWaNum,
@@ -1093,17 +1062,17 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 hover:border-emerald-400 transition"
+                className="flex items-center justify-between rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-[#D91A1A] px-3.5 py-2.5 transition"
               >
                 <div>
-                  <div className="text-xs font-extrabold text-emerald-950">
+                  <div className="text-xs font-extrabold text-[#212224]">
                     Shop Orders &amp; Delivery
                   </div>
                   <div className="text-[11px] font-semibold text-emerald-700">
                     Instant WhatsApp Order Redirect
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-emerald-700 shrink-0" />
+                <ArrowUpRight className="h-4 w-4 text-[#D91A1A] shrink-0" />
               </a>
 
               <a
@@ -1113,17 +1082,17 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 hover:border-sky-400 transition"
+                className="flex items-center justify-between rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-[#D91A1A] px-3.5 py-2.5 transition"
               >
                 <div>
-                  <div className="text-xs font-extrabold text-sky-950">
+                  <div className="text-xs font-extrabold text-[#212224]">
                     Hotline &amp; AC / Lift Support
                   </div>
-                  <div className="font-mono text-[11px] font-bold text-sky-700">
+                  <div className="font-mono text-[11px] font-bold text-[#8F1D1E]">
                     Hotline WhatsApp: {servicePhoneDisplay}
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-sky-700 shrink-0" />
+                <ArrowUpRight className="h-4 w-4 text-[#D91A1A] shrink-0" />
               </a>
             </div>
           </div>
@@ -1187,20 +1156,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             strokeDashoffset={scrollRingOffset}
           />
         </svg>
-        <svg
-          viewBox="0 0 16 10"
+        <ChevronUp
           aria-hidden="true"
-          className="pointer-events-none absolute top-1 z-10 h-1.5 w-2.5 text-[#ff7a82]/85"
-          fill="none"
-        >
-          <path
-            d="M3 7.5L8 2.5L13 7.5"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+          className="pointer-events-none absolute top-0.5 z-10 h-2.5 w-2.5 text-[#D91A1A]"
+        />
         <img
           src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
           alt="Back to top"

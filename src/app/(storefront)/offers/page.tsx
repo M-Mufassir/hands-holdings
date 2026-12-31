@@ -85,8 +85,8 @@ export default function OffersPage() {
               alt={christmasPopup.title || "Special Offers Banner"}
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090d12] via-[#091612]/72 to-[#091612]/30" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#090d12]/85 via-[#090d12]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0E] via-[#462022]/75 to-[#212224]/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0E]/90 via-[#212224]/45 to-transparent" />
 
             <div className="relative z-10 w-full p-5 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
               <div className="max-w-2xl space-y-2.5 sm:space-y-3">

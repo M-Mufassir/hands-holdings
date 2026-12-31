@@ -423,7 +423,7 @@ export default function HomePage() {
 
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-white leading-[1.06]">
                 {siteContent.heroTitle || "Precision Electronics,"}{" "}
-                <span className="block bg-gradient-to-r from-[#ff4d54] via-[#fb7185] to-[#fbbf24] bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-[#D91A1A] via-[#ff5c5c] to-[#FFFFFF] bg-clip-text text-transparent">
                   {siteContent.heroHighlight || "Robotics & Cooling Hub"}
                 </span>
               </h1>
@@ -713,9 +713,9 @@ export default function HomePage() {
       {/* 2. SEAMLESS ENLARGED SCROLLING ELECTRONICS BRANDS MARQUEE */}
       <BrandMarquee brands={siteContent.brandMarquee} />
 
-      {/* 3. MODERN INTERACTIVE BENTO CAPABILITY STRIP (Hardware Glass-Techno Architecture) */}
-      <section className="relative overflow-hidden border-b border-slate-800/80 bg-[#0b101b] py-5 sm:py-7 text-white">
-        {/* Subtle micro-grid + ambient red/cyan top aura */}
+      {/* 3. MODERN INTERACTIVE BENTO CAPABILITY STRIP (Strict Brand Crimson-Carbon Architecture) */}
+      <section className="relative overflow-hidden border-b border-[#262626] bg-[#0D0D0E] py-5 sm:py-7 text-white">
+        {/* Subtle micro-grid + ambient crimson/oxblood top aura */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.14]"
@@ -727,11 +727,11 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 h-44 w-72 rounded-full bg-[#d4181f]/18 blur-[95px]"
+          className="pointer-events-none absolute -top-24 left-1/4 h-44 w-72 rounded-full bg-[#D91A1A]/20 blur-[95px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 h-44 w-72 rounded-full bg-cyan-500/14 blur-[95px]"
+          className="pointer-events-none absolute -bottom-24 right-1/4 h-44 w-72 rounded-full bg-[#6B1F20]/28 blur-[95px]"
         />
 
         <div className="relative z-10 w-full max-w-[1800px] mx-auto grid grid-cols-2 desk:grid-cols-4 gap-2.5 sm:gap-4 px-3 sm:px-5 lg:px-8">
@@ -745,13 +745,13 @@ export default function HomePage() {
               cta: "Explore Catalog",
               href: "/shop",
               external: false,
-              rail: "from-[#ff6b72] via-[#d4181f] to-transparent",
-              dot: "bg-[#ff4d57] shadow-[0_0_8px_#ff4d57]",
+              rail: "from-[#D91A1A] via-[#B41C1C] to-transparent",
+              dot: "bg-[#D91A1A] shadow-[0_0_8px_#D91A1A]",
               iconBox:
-                "bg-gradient-to-br from-[#d4181f]/30 to-[#ff4d57]/10 border-[#ff6b72]/40 text-[#ff8b92]",
-              hoverBorder: "hover:border-[#ff6b72]/65 hover:shadow-[0_14px_34px_-14px_rgba(212,24,31,0.55)]",
-              glow: "rgba(212, 24, 31, 0.28)",
-              eyebrowColor: "text-[#ff9ca0]",
+                "bg-gradient-to-br from-[#6B1F20]/65 to-[#462022]/40 border-[#D91A1A]/45 text-[#ff8b8b]",
+              hoverBorder: "hover:border-[#D91A1A]/80 hover:shadow-[0_14px_34px_-14px_rgba(217,26,26,0.5)]",
+              glow: "rgba(217, 26, 26, 0.28)",
+              eyebrowColor: "text-[#ff9c9c]",
             },
             {
               index: "02",
@@ -762,13 +762,13 @@ export default function HomePage() {
               cta: "Request Quote",
               href: "/shop",
               external: false,
-              rail: "from-amber-300 via-orange-500 to-transparent",
+              rail: "from-[#B41C1C] via-[#8F1D1E] to-transparent",
               dot: "bg-amber-400 shadow-[0_0_8px_#fbbf24]",
               iconBox:
-                "bg-gradient-to-br from-amber-500/30 to-orange-500/10 border-amber-400/40 text-amber-300",
-              hoverBorder: "hover:border-amber-400/65 hover:shadow-[0_14px_34px_-14px_rgba(245,158,11,0.45)]",
-              glow: "rgba(245, 158, 11, 0.24)",
-              eyebrowColor: "text-amber-300",
+                "bg-gradient-to-br from-[#462022]/75 to-[#212224]/60 border-[#8F1D1E]/55 text-amber-300",
+              hoverBorder: "hover:border-[#B41C1C]/80 hover:shadow-[0_14px_34px_-14px_rgba(180,28,28,0.45)]",
+              glow: "rgba(180, 28, 28, 0.24)",
+              eyebrowColor: "text-[#BFBFBF]",
             },
             {
               index: "03",
@@ -782,13 +782,13 @@ export default function HomePage() {
                 "Hello Hands Holding! I'd like friendly guidance on electronics / spare parts."
               ),
               external: true,
-              rail: "from-emerald-300 via-emerald-500 to-transparent",
+              rail: "from-[#8F1D1E] via-[#6B1F20] to-transparent",
               dot: "bg-emerald-400 shadow-[0_0_8px_#34d399]",
               iconBox:
-                "bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border-emerald-400/40 text-emerald-300",
-              hoverBorder: "hover:border-emerald-400/65 hover:shadow-[0_14px_34px_-14px_rgba(16,185,129,0.5)]",
-              glow: "rgba(16, 185, 129, 0.26)",
-              eyebrowColor: "text-emerald-300",
+                "bg-gradient-to-br from-[#462022]/75 to-[#212224]/60 border-[#6B1F20]/55 text-emerald-400",
+              hoverBorder: "hover:border-[#D91A1A]/75 hover:shadow-[0_14px_34px_-14px_rgba(143,29,30,0.5)]",
+              glow: "rgba(143, 29, 30, 0.24)",
+              eyebrowColor: "text-[#BFBFBF]",
             },
             {
               index: "04",
@@ -799,13 +799,13 @@ export default function HomePage() {
               cta: "AC & Lift Services",
               href: "/services",
               external: false,
-              rail: "from-cyan-300 via-sky-500 to-transparent",
-              dot: "bg-cyan-400 shadow-[0_0_8px_#22d3ee]",
+              rail: "from-[#FFFFFF]/70 via-[#BFBFBF]/40 to-transparent",
+              dot: "bg-[#D91A1A] shadow-[0_0_8px_#D91A1A]",
               iconBox:
-                "bg-gradient-to-br from-cyan-500/30 to-sky-500/10 border-cyan-400/40 text-cyan-300",
-              hoverBorder: "hover:border-cyan-400/65 hover:shadow-[0_14px_34px_-14px_rgba(6,182,212,0.5)]",
-              glow: "rgba(6, 182, 212, 0.26)",
-              eyebrowColor: "text-cyan-300",
+                "bg-gradient-to-br from-[#262626] to-[#212224] border-[#7F7F7F]/45 text-sky-300",
+              hoverBorder: "hover:border-[#D91A1A]/75 hover:shadow-[0_14px_34px_-14px_rgba(217,26,26,0.45)]",
+              glow: "rgba(107, 31, 32, 0.26)",
+              eyebrowColor: "text-[#BFBFBF]",
             },
           ].map((feat) => {
             const cardInner = (
@@ -859,7 +859,7 @@ export default function HomePage() {
               </>
             );
 
-            const cls = `group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-white/[0.07] via-[#111829]/90 to-[#0a0f1a]/95 p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${feat.hoverBorder}`;
+            const cls = `group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#19191B] to-[#0D0D0E] p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${feat.hoverBorder}`;
 
             return feat.external ? (
               <a
@@ -1337,16 +1337,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. SPECIAL OFFERS SPOTLIGHT (Hidden Globally When Offers Are Paused / On Hold) */}
+      {/* 6. SPECIAL OFFERS SPOTLIGHT (Brand Crimson-Garnet-Carbon Palette) */}
       {offersLive && (
         <section className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-8 sm:py-11">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#e8c56b]/45 bg-[#0a1d17] text-white shadow-2xl">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#D91A1A]/55 bg-[#212224] text-white shadow-2xl">
             <img
               src={christmasPopup.bannerImage || CLOUDINARY_OFFER_FALLBACK}
               alt={christmasPopup.title || "Special Seasonal Offers"}
-              className="absolute inset-0 h-full w-full object-cover opacity-55"
+              className="absolute inset-0 h-full w-full object-cover opacity-45"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071510]/94 via-[#0a211a]/82 to-[#090d12]/72" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0E]/95 via-[#462022]/85 to-[#212224]/78" />
 
             <div className="relative z-10 p-5 sm:p-9 lg:p-11">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
@@ -1553,8 +1553,8 @@ export default function HomePage() {
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
-                <Wind className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#462022]/75 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]">
+                <Wind className="h-3.5 w-3.5 text-sky-400" />
                 <span>Negombo Certified Technical Services</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
@@ -1603,9 +1603,9 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#212224] hover:bg-[#462022] px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 text-emerald-400" />
                   <span>Hotline WA: 072 204 2204</span>
                 </a>
               </div>

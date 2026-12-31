@@ -122,11 +122,11 @@ export default function GalleryPage() {
         {/* Subtle ambient crimson/cyan lighting glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#d4181f]/18 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#D91A1A]/20 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-sky-500/12 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#6B1F20]/25 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-9 sm:pt-12 sm:pb-14">
@@ -366,8 +366,8 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* === 2. STICKY GLASS FILTER DOCK (SINGLE-ROW SWIPEABLE ON MOBILE) === */}
-      <div className="sticky top-[64px] sm:top-[72px] z-30 border-b border-slate-300/80 bg-[#e9eef5]/90 backdrop-blur-xl">
+      {/* === 2. STICKY GLASS FILTER DOCK (Monochrome Brand Surface) === */}
+      <div className="sticky top-[64px] sm:top-[72px] z-30 border-b border-[#BFBFBF]/70 bg-[#F2F2F3]/92 backdrop-blur-xl">
         <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Horizontal swipeable pills with smart Left/Right scroll arrows */}
           <HorizontalScrollArea

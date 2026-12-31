@@ -507,9 +507,9 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* COMPACT MAIN CATEGORIES BAR (With Smart Left/Right Scroll Arrows & Fade Cues) */}
+      {/* COMPACT MAIN CATEGORIES BAR (Strict Brand Charcoal -> Garnet -> Crimson Gradient) */}
       <div className="mb-4 sm:mb-4">
-        <div className="rounded-xl border border-slate-300/90 bg-gradient-to-r from-[#0c1220] via-[#11192b] to-[#0b101c] p-2 sm:p-2.5 shadow-md text-white">
+        <div className="rounded-xl border border-[#7F7F7F]/45 bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#462022] p-2 sm:p-2.5 shadow-md text-white">
           <HorizontalScrollArea
             theme="dark"
             showSwipeHint
@@ -522,8 +522,8 @@ function ShopCatalogContent() {
               onClick={() => setSelectedCategory("all")}
               className={`group shrink-0 inline-flex items-center gap-2 rounded-lg border px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-all duration-200 active:scale-[0.97] cursor-pointer ${
                 selectedCategory === "all"
-                  ? "border-[#ff6b72]/85 bg-gradient-to-r from-[#d4181f] to-[#b11218] text-white shadow-sm shadow-red-950/60"
-                  : "border-white/12 bg-white/[0.05] hover:bg-white/[0.11] hover:border-white/25 text-slate-200"
+                  ? "border-[#D91A1A] bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] text-white shadow-sm shadow-black/50"
+                  : "border-white/12 bg-white/[0.05] hover:bg-white/[0.11] hover:border-white/25 text-[#E5E5E6]"
               }`}
             >
               <span
@@ -566,8 +566,8 @@ function ShopCatalogContent() {
                   }}
                   className={`group shrink-0 inline-flex items-center gap-2 rounded-lg border px-2.5 sm:px-3 py-1.5 sm:py-2 text-left transition-all duration-200 active:scale-[0.97] cursor-pointer ${
                     active
-                      ? "border-[#ff6b72]/85 bg-gradient-to-r from-[#d4181f] to-[#b11218] text-white shadow-sm shadow-red-950/60"
-                      : "border-white/12 bg-white/[0.05] hover:bg-white/[0.11] hover:border-[#ff7a82]/45 text-slate-200"
+                      ? "border-[#D91A1A] bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] text-white shadow-sm shadow-black/50"
+                      : "border-white/12 bg-white/[0.05] hover:bg-white/[0.11] hover:border-[#D91A1A]/55 text-[#E5E5E6]"
                   }`}
                 >
                   <span
