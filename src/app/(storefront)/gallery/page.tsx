@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
-import { NeonRibbonBackdrop, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
+import { WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 const TABS = [
@@ -120,7 +120,6 @@ export default function GalleryPage() {
     <div className="min-h-screen">
       {/* === 1. DARK OBSIDIAN × CRIMSON HERO + LIVE INTERACTIVE SPOTLIGHT STAGE === */}
       <section className="relative bg-techno-dark text-white overflow-hidden border-b border-white/10">
-        <NeonRibbonBackdrop variant="crimson" particles={true} className="opacity-55" />
         <WatermarkDisplay
           text="GALLERY"
           tone="dark"
@@ -194,16 +193,9 @@ export default function GalleryPage() {
               }
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left Ambient-Backed Uncropped Visual Canvas */}
-                <div className="lg:col-span-7 relative h-[230px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-[#06090f] flex items-center justify-center group">
-                  {/* Ambient blurred fill from the same image so any aspect ratio blends cleanly */}
-                  <img
-                    src={spotlightItem.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-35 saturate-150 transition-all duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090d14]/80 via-transparent to-[#090d14]/35" />
+                {/* Left Studio Stage (Clean & Fast — Zero Heavy Blur) */}
+                <div className="lg:col-span-7 relative h-[230px] sm:h-[340px] lg:h-[400px] overflow-hidden bg-[#0a0c11] flex items-center justify-center group">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(217,26,26,0.12)_0%,transparent_65%)]" />
 
                   {/* Crisp Full Uncropped Foreground Image */}
                   <img
@@ -364,11 +356,11 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* === 2. STICKY DARK FROSTED FILTER DOCK === */}
-      <div className="sticky top-[60px] sm:top-[70px] z-30 border-b border-white/10 bg-[#08090c]/92 backdrop-blur-xl">
+      {/* === 2. STICKY CRISP ARCHITECTURAL LIGHT-GRAY FILTER DOCK === */}
+      <div className="sticky top-[60px] sm:top-[70px] z-30 border-b border-slate-300/80 bg-[#f2f3f6]/92 backdrop-blur-md">
         <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <HorizontalScrollArea
-            theme="dark"
+            theme="light"
             ariaLabel="Gallery filter categories"
             className="min-w-0 flex-1"
             trackClassName="flex items-center gap-1.5 sm:gap-2 py-0.5"
@@ -387,14 +379,14 @@ export default function GalleryPage() {
                   }}
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                     active
-                      ? "bg-[#D91A1A] text-white shadow-[0_6px_18px_-4px_rgba(217,26,26,0.7)]"
-                      : "bg-white/[0.05] border border-white/12 text-zinc-300 hover:border-[#D91A1A]/55 hover:text-white"
+                      ? "bg-[#D91A1A] text-white shadow-sm"
+                      : "bg-white border border-slate-200 text-slate-700 hover:border-[#D91A1A] hover:text-[#0b0d12]"
                   }`}
                 >
                   <span>{tab}</span>
                   <span
                     className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                      active ? "bg-white/20 text-white" : "bg-white/10 text-zinc-300"
+                      active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {count}
@@ -407,7 +399,7 @@ export default function GalleryPage() {
           {/* Search + View Mode Switcher */}
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative flex-1 md:w-52">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
@@ -416,18 +408,18 @@ export default function GalleryPage() {
                   setSpotlightIndex(0);
                 }}
                 placeholder="Filter gallery..."
-                className="w-full rounded-xl border border-white/14 bg-black/50 pl-8 pr-3 py-2 text-xs font-medium text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white pl-8 pr-3 py-2 text-xs font-medium text-[#0b0d12] placeholder:text-slate-400 focus:border-[#D91A1A] focus:outline-none"
               />
             </div>
 
-            <div className="inline-flex items-center rounded-xl border border-white/14 bg-black/50 p-1">
+            <div className="inline-flex items-center rounded-xl border border-slate-300 bg-white p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("masonry")}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                   viewMode === "masonry"
-                    ? "bg-white text-[#08090c]"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-[#0b0d12] text-white"
+                    : "text-slate-500 hover:text-[#0b0d12]"
                 }`}
                 title="Natural Masonry Flow (zero cropping)"
               >
@@ -439,8 +431,8 @@ export default function GalleryPage() {
                 onClick={() => setViewMode("bento")}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                   viewMode === "bento"
-                    ? "bg-white text-[#08090c]"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-[#0b0d12] text-white"
+                    : "text-slate-500 hover:text-[#0b0d12]"
                 }`}
                 title="Ambient Studio Grid"
               >
@@ -456,11 +448,11 @@ export default function GalleryPage() {
       <section className="mx-auto max-w-[1800px] lg:px-8 px-3.5 sm:px-6 py-7 sm:py-11">
         {items.length === 0 ? (
           <div className="techno-card rounded-3xl p-10 text-center">
-            <Camera className="mx-auto h-10 w-10 text-zinc-500" />
-            <h3 className="mt-3 font-display text-lg font-bold text-white">
+            <Camera className="mx-auto h-10 w-10 text-slate-400" />
+            <h3 className="mt-3 font-display text-lg font-bold text-[#0b0d12]">
               No matching visuals found
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+            <p className="mt-1 text-xs sm:text-sm text-slate-600">
               Try clearing your filter or switching to another gallery division.
             </p>
             <button
@@ -469,7 +461,7 @@ export default function GalleryPage() {
                 setActiveTab("All");
                 setSearchQuery("");
               }}
-              className="mt-4 rounded-xl bg-[#D91A1A] hover:bg-[#ff2636] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
+              className="mt-4 rounded-xl bg-[#D91A1A] hover:bg-[#B41C1C] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
             >
               Show All Gallery Items
             </button>
@@ -484,26 +476,27 @@ export default function GalleryPage() {
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="relative w-full overflow-hidden bg-[#07080b] text-left cursor-pointer focus:outline-none"
+                  className="relative w-full overflow-hidden bg-[#f7f8fa] text-left cursor-pointer focus:outline-none"
                 >
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
+                    decoding="async"
                     className="block w-full h-auto transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300" />
-                  <span className="absolute top-2 left-2 sm:top-3 sm:left-3 rounded-md sm:rounded-lg bg-black/75 border border-white/15 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-white backdrop-blur-md">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300" />
+                  <span className="absolute top-2 left-2 sm:top-3 sm:left-3 rounded-md sm:rounded-lg bg-[#0b0d12]/80 border border-white/15 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-white backdrop-blur-xs">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <span className="absolute top-2 right-2 sm:top-3 sm:right-3 flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-lg sm:rounded-xl bg-black/70 border border-white/15 text-white backdrop-blur-md sm:opacity-0 sm:group-hover:opacity-100 group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] transition">
+                  <span className="absolute top-2 right-2 sm:top-3 sm:right-3 flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-lg sm:rounded-xl bg-[#0b0d12]/75 border border-white/15 text-white sm:opacity-0 sm:group-hover:opacity-100 group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] transition">
                     <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </button>
 
                 <div className="p-3 sm:p-4 lg:p-5 flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block truncate rounded-md bg-[#D91A1A]/18 border border-[#D91A1A]/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#ff7a82]">
+                    <span className="inline-block truncate rounded-md bg-red-50 border border-red-200 px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#B41C1C]">
                       {item.category}
                     </span>
                     <button
@@ -512,7 +505,7 @@ export default function GalleryPage() {
                         setSpotlightIndex(idx);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="hidden sm:inline-flex items-center gap-0.5 text-[10px] font-bold text-zinc-400 hover:text-white transition cursor-pointer shrink-0"
+                      className="hidden sm:inline-flex items-center gap-0.5 text-[10px] font-bold text-slate-500 hover:text-[#D91A1A] transition cursor-pointer shrink-0"
                     >
                       <span>Feature</span>
                       <ArrowUpRight className="h-3 w-3" />
@@ -524,12 +517,12 @@ export default function GalleryPage() {
                     onClick={() => setLightboxIndex(idx)}
                     className="text-left cursor-pointer"
                   >
-                    <h3 className="font-display text-xs sm:text-[15px] font-extrabold text-white group-hover:text-[#ff7a82] transition leading-snug">
+                    <h3 className="font-display text-xs sm:text-[15px] font-extrabold text-[#0b0d12] group-hover:text-[#D91A1A] transition leading-snug">
                       {item.title}
                     </h3>
                   </button>
 
-                  <p className="hidden sm:block text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                  <p className="hidden sm:block text-xs text-slate-600 leading-relaxed line-clamp-2">
                     {item.caption}
                   </p>
                 </div>
@@ -550,48 +543,42 @@ export default function GalleryPage() {
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
-                    className={`relative w-full overflow-hidden bg-[#07080b] flex items-center justify-center cursor-pointer ${
+                    className={`relative w-full overflow-hidden bg-[#0e1016] flex items-center justify-center cursor-pointer ${
                       isWideBento ? "h-56 sm:h-72" : "h-52 sm:h-64"
                     }`}
                   >
                     <img
                       src={item.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-35 saturate-140"
-                    />
-                    <div className="absolute inset-0 bg-black/35" />
-                    <img
-                      src={item.image}
                       alt={item.title}
                       loading="lazy"
-                      className="relative z-10 max-h-full max-w-full object-contain p-3 sm:p-4 drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] transition duration-500 group-hover:scale-[1.03]"
+                      decoding="async"
+                      className="relative z-10 max-h-full max-w-full object-contain p-3 sm:p-4 drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] transition duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 z-20 rounded-lg bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                    <span className="absolute top-3 left-3 z-20 rounded-lg bg-black/75 border border-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                       {item.category}
                     </span>
-                    <span className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-xl bg-black/70 border border-white/15 text-white backdrop-blur-md group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] transition">
+                    <span className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-xl bg-black/70 border border-white/15 text-white group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] transition">
                       <Maximize2 className="h-4 w-4" />
                     </span>
                   </button>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-display text-sm sm:text-base font-extrabold text-white group-hover:text-[#ff7a82] transition">
+                      <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0b0d12] group-hover:text-[#D91A1A] transition">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed line-clamp-2">
                         {item.caption}
                       </p>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold text-zinc-500">
+                    <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between">
+                      <span className="font-mono text-[10px] font-bold text-slate-400">
                         FRAME #{String(idx + 1).padStart(2, "0")}
                       </span>
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#ff6b72] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#0b0d12] hover:text-[#D91A1A] cursor-pointer"
                       >
                         <span>View Full</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />

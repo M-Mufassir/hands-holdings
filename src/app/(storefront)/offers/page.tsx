@@ -27,16 +27,16 @@ export default function OffersPage() {
     return (
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20">
         <div className="techno-card rounded-3xl p-8 sm:p-14 text-center space-y-4">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.06] border border-white/12 text-zinc-400">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 border border-slate-200 text-slate-500">
             <Gift className="h-8 w-8" />
           </div>
-          <span className="inline-block rounded-full bg-white/[0.06] border border-white/12 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-300">
+          <span className="inline-block rounded-full bg-slate-100 border border-slate-200 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-600">
             Storefront Promotions
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12]">
             No Active Special Offers Right Now
           </h1>
-          <p className="text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
             Our seasonal offer campaign is currently paused. Browse our full item-coded catalog for
             competitive everyday showroom prices on Arduino, ESP32, LED lighting, tools &amp; SHARP
             air conditioners.
@@ -44,7 +44,7 @@ export default function OffersPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-6 py-3 text-xs sm:text-sm font-extrabold text-[#08090c] hover:text-white shadow-md transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow-md transition"
             >
               <span>Browse Complete Shop</span>
               <ArrowRight className="h-4 w-4" />
@@ -138,17 +138,17 @@ export default function OffersPage() {
       <section id="offer-products">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#ff7a82]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#D91A1A]">
               <Gift className="h-3.5 w-3.5" />
               <span>Handpicked Storefront Deals</span>
             </span>
-            <h2 className="mt-1 font-display text-xl sm:text-3xl font-extrabold text-white">
+            <h2 className="mt-1 font-display text-xl sm:text-3xl font-extrabold text-[#0b0d12]">
               Special Offer Products ({offerProducts.length})
             </h2>
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-zinc-200 hover:text-[#ff7a82] transition"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#D91A1A] transition"
           >
             <span>Explore Full Shop</span>
             <ArrowRight className="h-4 w-4" />
@@ -157,17 +157,17 @@ export default function OffersPage() {
 
         {offerProducts.length === 0 ? (
           <div className="techno-card rounded-3xl p-12 text-center space-y-3">
-            <Gift className="mx-auto h-10 w-10 text-zinc-500" />
-            <h3 className="font-display text-lg font-bold text-white">
+            <Gift className="mx-auto h-10 w-10 text-slate-400" />
+            <h3 className="font-display text-lg font-bold text-[#0b0d12]">
               New special offers coming soon
             </h3>
-            <p className="text-sm text-zinc-400 max-w-md mx-auto">
+            <p className="text-sm text-slate-600 max-w-md mx-auto">
               Browse our full catalog for genuine LED lighting, SHARP air conditioners, welding
               equipment, and Arduino robotics kits.
             </p>
             <Link
               href="/shop"
-              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-6 py-3 text-xs font-extrabold text-[#08090c] hover:text-white transition"
+              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-6 py-3 text-xs font-extrabold text-white transition"
             >
               <span>Browse All Products</span>
             </Link>

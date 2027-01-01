@@ -31,7 +31,7 @@
   --color-admin-canvas: #ececed;
 }
 
-@layer base {
+@layer base {Top Electronics, Robotics, Lighting & Tools
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -39,8 +39,8 @@
   }
 
   body {
-    background-color: #08090c;
-    color: #f4f5f7;
+    background-color: #f2f3f6;
+    color: #111318;
     font-family: var(--font-sans);
   }
 
@@ -53,88 +53,75 @@
   }
 }
 
-/* === HANDS HOLDING DARK OBSIDIAN × CRIMSON × PRECISION WHITE SURFACES === */
+/* === HANDS HOLDING MULTI-TONE ARCHITECTURAL SURFACES (BLACK × COOL GRAY × WHITE × CRIMSON) === */
 
-/* Primary dark obsidian studio canvas with restrained crimson aura & micro architectural grid */
+/* Tone 1: Crisp Studio Light-Gray Canvas (Clean, Fast, Effortless Readability) */
 .bg-techno-canvas {
-  background-color: #08090c;
-  color: #f4f5f7;
+  background-color: #f2f3f6;
+  color: #111318;
   background-image:
-    radial-gradient(circle at 10% 0%, rgba(217, 26, 26, 0.13), transparent 36%),
-    radial-gradient(circle at 90% 18%, rgba(180, 28, 28, 0.08), transparent 38%),
-    radial-gradient(circle at 50% 72%, rgba(255, 255, 255, 0.025), transparent 44%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Brushed dark carbon diagonal stripe band for alternating visual rhythm */
+/* Tone 2: Architectural Cool Slate-Gray Band (Distinct Mid-Tone Contrast for Dark Bento Cards) */
 .bg-techno-stripes-light {
-  background-color: #0c0e13;
-  color: #f4f5f7;
-  background-image:
-    repeating-linear-gradient(-45deg,
-      rgba(255, 255, 255, 0.022) 0px,
-      rgba(255, 255, 255, 0.022) 1px,
-      transparent 1px,
-      transparent 16px),
-    radial-gradient(circle at 12% 18%, rgba(217, 26, 26, 0.12), transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(143, 29, 30, 0.11), transparent 44%),
-    linear-gradient(180deg, #0d0f15 0%, #090a0e 100%);
+  background-color: #e6e8ee;
+  color: #111318;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 42, 0.024) 0px,
+    rgba(15, 23, 42, 0.024) 1px,
+    transparent 1px,
+    transparent 18px
+  );
 }
 
-/* Deep pitch obsidian stage with signature Hands Crimson neon ambient radiance */
+/* Tone 3: Clean Pitch Obsidian Stage (Hero, Spotlights, Technical Stages & Footer — Zero Heavy Noise) */
 .bg-techno-dark {
-  background-color: #050608;
+  background-color: #090a0d;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 14% 16%, rgba(217, 26, 26, 0.24), transparent 42%),
-    radial-gradient(circle at 86% 20%, rgba(143, 29, 30, 0.18), transparent 45%),
-    radial-gradient(circle at 50% 100%, rgba(255, 46, 56, 0.1), transparent 46%),
-    repeating-linear-gradient(-45deg,
-      rgba(255, 255, 255, 0.02) 0px,
-      rgba(255, 255, 255, 0.02) 1px,
-      transparent 1px,
-      transparent 18px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, auto, 48px 48px, 48px 48px;
+    radial-gradient(circle at 14% 18%, rgba(217, 26, 26, 0.16), transparent 44%),
+    linear-gradient(180deg, #0b0c10 0%, #07080b 100%);
 }
 
-/* === MODERN DARK OBSIDIAN GLASS CARDS WITH NEON CRIMSON RIM === */
+/* GPU-friendly below-the-fold rendering optimization */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
 
-/* Primary elevated dark carbon glass card */
+/* === CLEAN HIGH-CONTRAST ARCHITECTURAL CARDS === */
+
+/* Crisp Studio-White Card on Light/Gray Sections with Precision Crimson Hover Edge */
 .techno-card {
-  background: linear-gradient(160deg, rgba(21, 24, 32, 0.94) 0%, rgba(13, 15, 20, 0.97) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #f4f5f7;
-  box-shadow:
-    0 12px 32px -12px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s ease,
-    box-shadow 0.3s ease;
+  background-color: #ffffff;
+  border: 1px solid #d9dde5;
+  color: #111318;
+  box-shadow: 0 4px 16px -8px rgba(9, 10, 13, 0.1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.25s ease;
 }
 
 .techno-card:hover {
-  border-color: rgba(217, 26, 26, 0.58);
+  border-color: rgba(217, 26, 26, 0.55);
   box-shadow:
-    0 22px 46px -14px rgba(0, 0, 0, 0.85),
-    0 0 28px -8px rgba(217, 26, 26, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 16px 34px -14px rgba(9, 10, 13, 0.18),
+    0 4px 16px -8px rgba(217, 26, 26, 0.22);
 }
 
-/* Deep obsidian spotlight glass card */
+/* Sleek Dark Smoked-Carbon Card on Obsidian Dark Sections */
 .techno-card-dark {
-  background: linear-gradient(160deg, rgba(18, 20, 27, 0.94) 0%, rgba(9, 10, 14, 0.98) 100%);
+  background-color: #12141b;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  box-shadow:
-    0 16px 38px -12px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s ease,
-    box-shadow 0.3s ease;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.25s ease;
 }
 
 .techno-card-dark:hover {
@@ -1011,20 +998,12 @@
   animation: hhNeonRibbonFloat 11s ease-in-out infinite;
 }
 
-/* Signature Hands Crimson + Precision Metallic White Neon Text */
+/* Clean Hands Crimson Highlight Gradient Text (Zero Continuous Repaint Animation) */
 .hh-neon-text {
-  background-image: linear-gradient(95deg,
-      #ff2636 0%,
-      #ff6b72 28%,
-      #ffffff 52%,
-      #ff4552 76%,
-      #d91a1a 100%);
-  background-size: 210% auto;
+  background-image: linear-gradient(95deg, #ff3b47 0%, #D91A1A 52%, #ff7a82 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: hhGoldShimmer 6.5s linear infinite;
-  filter: drop-shadow(0 0 22px rgba(217, 26, 26, 0.38));
 }
 
 /* Neon Cyber Rim Glow Card */

@@ -36,18 +36,18 @@ export default function QuoteLookupPage() {
 
         <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
           <div>
-            <label className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">
+            <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">
               Order / Request Reference Number *
             </label>
             <div className="relative mt-2">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 required
                 type="text"
                 value={refInput}
                 onChange={(e) => setRefInput(e.target.value)}
                 placeholder="e.g. HH-2027-1045-82"
-                className="w-full rounded-xl border border-white/15 bg-black/50 py-3.5 pl-10 pr-4 font-mono text-sm font-bold text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 py-3.5 pl-10 pr-4 font-mono text-sm font-bold text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
               />
             </div>
           </div>
@@ -60,13 +60,13 @@ export default function QuoteLookupPage() {
             <ArrowRight className="h-4 w-4" />
           </button>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10 text-xs text-zinc-300">
-            <div className="flex items-start gap-2 rounded-xl bg-white/[0.04] border border-white/10 p-3">
-              <PhoneCall className="h-4 w-4 text-[#ff6b72] shrink-0 mt-0.5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 text-xs text-slate-700">
+            <div className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <PhoneCall className="h-4 w-4 text-[#D91A1A] shrink-0 mt-0.5" />
               <span>Our Negombo team contacts you directly by WhatsApp or phone to confirm pricing &amp; delivery.</span>
             </div>
-            <div className="flex items-start gap-2 rounded-xl bg-white/[0.04] border border-white/10 p-3">
-              <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>Download your official Hands Holding PDF invoice directly once finalized.</span>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function QuoteLookupPage() {
           <div className="text-center pt-1">
             <Link
               href="/shop"
-              className="text-xs font-bold text-zinc-400 hover:text-white transition"
+              className="text-xs font-bold text-slate-500 hover:text-[#0b0d12] transition"
             >
               ← Return to Shop Catalog
             </Link>

@@ -196,32 +196,32 @@ export default function ProductDetailPage() {
   return (
     <div className="mx-auto max-w-[1800px] lg:px-8 px-3 sm:px-6 py-5 sm:py-10">
       {/* Breadcrumbs */}
-      <nav className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-400 mb-6">
-        <Link href="/" className="hover:text-white transition">
+      <nav className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500 mb-6">
+        <Link href="/" className="hover:text-[#0b0d12] transition">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <Link href="/shop" className="hover:text-white transition">
+        <Link href="/shop" className="hover:text-[#0b0d12] transition">
           Shop
         </Link>
         {getCategoryBreadcrumb(categories, product.categorySlug).map((crumb) => (
           <React.Fragment key={crumb.id}>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href={`/shop?category=${crumb.slug}`} className="hover:text-white transition">
+            <Link href={`/shop?category=${crumb.slug}`} className="hover:text-[#0b0d12] transition">
               {crumb.name}
             </Link>
           </React.Fragment>
         ))}
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="text-white font-semibold truncate max-w-xs">{product.name}</span>
+        <span className="text-[#0b0d12] font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
 
       {/* Product Top Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-        {/* Pure-White High-Res Studio Gallery Framed in Dark Glass */}
+        {/* High-Res Studio Gallery on Crisp White Card */}
         <div className="lg:col-span-6 space-y-4">
           <div className="techno-card rounded-3xl p-3 sm:p-4">
-            <div className="product-stage-bg relative aspect-square overflow-hidden rounded-2xl p-6">
+            <div className="bg-[#f7f8fa] border border-slate-200/80 relative aspect-square overflow-hidden rounded-2xl p-6">
               <img
                 src={product.images[activeImage] || product.images[0]}
                 alt={product.name}
@@ -254,8 +254,8 @@ export default function ProductDetailPage() {
                   onClick={() => setActiveImage(i)}
                   className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-white p-1.5 transition cursor-pointer ${
                     activeImage === i
-                      ? "border-[#D91A1A] shadow-[0_0_16px_-4px_rgba(217,26,26,0.7)]"
-                      : "border-white/20 hover:border-white/50"
+                      ? "border-[#D91A1A] shadow-md"
+                      : "border-slate-200 hover:border-slate-400"
                   }`}
                 >
                   <img src={img} alt="" className="h-full w-full object-contain" />
@@ -269,49 +269,49 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-              <span className="rounded-md bg-[#D91A1A]/20 border border-[#D91A1A]/45 px-2.5 py-1 uppercase tracking-wider text-[#ff7a82] font-bold">
+              <span className="rounded-md bg-red-50 border border-red-200 px-2.5 py-1 uppercase tracking-wider text-[#B41C1C] font-bold">
                 {product.brand}
               </span>
               {product.itemCode && (
-                <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-xs font-bold text-white">
+                <span className="rounded-md bg-[#0b0d12] px-2.5 py-1 font-mono text-xs font-bold text-white">
                   ITEM CODE: {product.itemCode}
                 </span>
               )}
-              <span className="font-mono text-zinc-400">SKU: {product.sku}</span>
-              <span className="inline-flex items-center gap-1 text-amber-400">
-                <Star className="h-3.5 w-3.5 fill-amber-400" />
-                <strong className="text-white">{product.rating.toFixed(1)}</strong>
-                <span className="text-zinc-400">({product.reviewCount} verified)</span>
+              <span className="font-mono text-slate-500">SKU: {product.sku}</span>
+              <span className="inline-flex items-center gap-1 text-amber-500">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                <strong className="text-[#0b0d12]">{product.rating.toFixed(1)}</strong>
+                <span className="text-slate-500">({product.reviewCount} verified)</span>
               </span>
             </div>
 
-            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12] leading-tight">
               {product.name}
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {isPriceOnRequest ? (
-                <div className="rounded-2xl border border-amber-400/35 bg-amber-400/12 px-4 py-3 space-y-0.5">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">
-                    <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 space-y-0.5">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
                     <span>Price on Request</span>
                   </div>
-                  <p className="text-[11px] font-medium text-amber-100/85">
+                  <p className="text-[11px] font-medium text-amber-900/80">
                     Add to Cart or submit a quick Request to Buy — our Negombo team will contact you
                     shortly via WhatsApp or phone call with confirmed pricing &amp; delivery.
                   </p>
                 </div>
               ) : (
                 <>
-                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-white">
+                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#0b0d12]">
                     {formatLKR(product.priceLKR)}
                   </span>
                   {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
                     <>
-                      <span className="font-mono text-lg text-zinc-500 line-through">
+                      <span className="font-mono text-lg text-slate-400 line-through">
                         {formatLKR(product.compareAtLKR)}
                       </span>
-                      <span className="rounded-lg bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                      <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700">
                         You save {formatLKR(product.compareAtLKR - product.priceLKR)}
                       </span>
                     </>
@@ -320,20 +320,20 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            <p className="mt-4 text-sm sm:text-[15px] text-zinc-300 leading-relaxed">
+            <p className="mt-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
               {product.description}
             </p>
 
             {/* Stock & Warranty */}
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 px-3 py-1.5 text-xs font-bold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-bold text-emerald-700">
                 <Check className="h-4 w-4" />
                 {product.stock > 0
                   ? `In Stock (${product.stock} units available)`
                   : "Pre-Order Available"}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/14 px-3 py-1.5 text-xs font-bold text-zinc-200">
-                <ShieldCheck className="h-4 w-4 text-[#ff5a63]" />
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700">
+                <ShieldCheck className="h-4 w-4 text-[#D91A1A]" />
                 {product.warranty}
               </span>
             </div>
@@ -342,24 +342,24 @@ export default function ProductDetailPage() {
           {/* Delivery & Quantity Arrangement Box */}
           <div className="techno-card rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
                 Arrange Quantity &amp; Delivery
               </span>
-              <div className="inline-flex items-center rounded-xl border border-white/14 bg-black/50">
+              <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
                 <button
                   type="button"
                   onClick={() => setQty(Math.max(1, qty - 1))}
-                  className="p-2 text-zinc-300 hover:text-white cursor-pointer"
+                  className="p-2 text-slate-600 hover:text-[#0b0d12] cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="min-w-[38px] text-center font-mono text-sm font-bold text-white">
+                <span className="min-w-[38px] text-center font-mono text-sm font-bold text-[#0b0d12]">
                   {qty}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQty(qty + 1)}
-                  className="p-2 text-zinc-300 hover:text-white cursor-pointer"
+                  className="p-2 text-slate-600 hover:text-[#0b0d12] cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -373,7 +373,7 @@ export default function ProductDetailPage() {
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "delivery"
                     ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                    : "border-white/14 bg-white/[0.05] text-zinc-300 hover:text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:text-[#0b0d12]"
                 }`}
               >
                 <Truck className="h-4 w-4" />
@@ -385,7 +385,7 @@ export default function ProductDetailPage() {
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "pickup"
                     ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                    : "border-white/14 bg-white/[0.05] text-zinc-300 hover:text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:text-[#0b0d12]"
                 }`}
               >
                 <Store className="h-4 w-4" />
@@ -398,7 +398,7 @@ export default function ProductDetailPage() {
                 <select
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
-                  className="rounded-xl border border-white/14 bg-[#0b0d12] px-3 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-[#0b0d12]"
                 >
                   {SRI_LANKA_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -406,11 +406,11 @@ export default function ProductDetailPage() {
                     </option>
                   ))}
                 </select>
-                <div className="flex items-center justify-between rounded-xl bg-black/45 border border-white/12 px-3.5 py-2.5 text-xs">
-                  <span className="text-zinc-400">Est. Shipping:</span>
-                  <span className="font-mono font-bold text-white">
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs">
+                  <span className="text-slate-500">Est. Shipping:</span>
+                  <span className="font-mono font-bold text-[#0b0d12]">
                     {deliveryFee === 0 ? (
-                      <span className="text-emerald-400">FREE</span>
+                      <span className="text-emerald-600">FREE</span>
                     ) : (
                       formatLKR(deliveryFee)
                     )}
@@ -419,17 +419,17 @@ export default function ProductDetailPage() {
               </div>
             )}
 
-            <p className="text-xs text-zinc-400 flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5 text-[#ff5a63] shrink-0" />
+            <p className="text-xs text-slate-500 flex items-center gap-1.5">
+              <Truck className="h-3.5 w-3.5 text-[#D91A1A] shrink-0" />
               <span>{estimateDeliveryETA(district, deliveryMethod)}</span>
             </p>
 
             {/* Request Confirmation Feedback */}
             {submittedOrder && (
-              <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/12 p-4 flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-100 space-y-1.5">
-                  <div className="font-bold text-sm text-white">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="text-xs text-emerald-900 space-y-1.5">
+                  <div className="font-bold text-sm text-emerald-950">
                     Request Received — Ref:{" "}
                     <span className="font-mono">{submittedOrder.orderNumber}</span>
                   </div>
@@ -446,12 +446,12 @@ export default function ProductDetailPage() {
             {showExpressForm && (
               <form
                 onSubmit={handleExpressOrderSubmit}
-                className="rounded-2xl border border-[#D91A1A]/45 bg-[#D91A1A]/10 p-4 space-y-3"
+                className="rounded-2xl border border-red-200 bg-red-50/70 p-4 space-y-3"
               >
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#ff8b92]">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#B41C1C]">
                   Quick Request to Buy — We Will Contact You Soon
                 </div>
-                <p className="text-[11px] text-zinc-300 bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5">
+                <p className="text-[11px] text-slate-700 bg-white border border-red-100 rounded-lg px-2.5 py-1.5">
                   No upfront payment required. Leave your details and our Negombo team will call or
                   WhatsApp you to confirm pricing &amp; arrange delivery.
                 </p>
@@ -462,7 +462,7 @@ export default function ProductDetailPage() {
                     placeholder="Full Name *"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-[#0b0d12] placeholder:text-slate-400 focus:border-[#D91A1A] focus:outline-none"
                   />
                   <input
                     required
@@ -470,7 +470,7 @@ export default function ProductDetailPage() {
                     placeholder="Phone / WhatsApp Number *"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-[#0b0d12] placeholder:text-slate-400 focus:border-[#D91A1A] focus:outline-none"
                   />
                 </div>
                 {deliveryMethod === "delivery" && (
@@ -481,13 +481,13 @@ export default function ProductDetailPage() {
                       placeholder="Delivery Address *"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-[#0b0d12] placeholder:text-slate-400 focus:border-[#D91A1A] focus:outline-none"
                     />
                     <input
                       type="date"
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white focus:border-[#D91A1A] focus:outline-none"
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-[#0b0d12] focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
                 )}
@@ -506,7 +506,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => addToCart(product.id, qty, true)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-5 py-3.5 text-sm font-extrabold text-[#08090c] hover:text-white transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-5 py-3.5 text-sm font-extrabold text-white transition cursor-pointer"
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>
@@ -518,9 +518,9 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowExpressForm((v) => !v)}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#D91A1A]/75 bg-[#D91A1A]/15 hover:bg-[#D91A1A] text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[#D91A1A] bg-red-50 hover:bg-[#D91A1A] text-[#B41C1C] hover:text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
               >
-                <Zap className="h-4 w-4 text-[#ff6b72]" />
+                <Zap className="h-4 w-4" />
                 <span>Request to Buy Now</span>
               </button>
             </div>
@@ -538,17 +538,17 @@ export default function ProductDetailPage() {
           {/* Technical Specifications */}
           {product.specs.length > 0 && (
             <div className="techno-card rounded-2xl overflow-hidden">
-              <div className="border-b border-white/10 bg-white/[0.05] px-5 py-3.5 font-display text-sm font-bold text-white">
+              <div className="border-b border-slate-200 bg-slate-50 px-5 py-3.5 font-display text-sm font-bold text-[#0b0d12]">
                 Technical Specifications
               </div>
-              <div className="divide-y divide-white/8">
+              <div className="divide-y divide-slate-200">
                 {product.specs.map((spec) => (
                   <div
                     key={spec.label}
                     className="grid grid-cols-5 gap-3 px-5 py-3 text-xs sm:text-sm"
                   >
-                    <span className="col-span-2 font-semibold text-zinc-400">{spec.label}</span>
-                    <span className="col-span-3 font-medium text-white">{spec.value}</span>
+                    <span className="col-span-2 font-semibold text-slate-500">{spec.label}</span>
+                    <span className="col-span-3 font-medium text-[#0b0d12]">{spec.value}</span>
                   </div>
                 ))}
               </div>
@@ -558,8 +558,8 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Related Products */}
-      <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-white/10">
-        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white mb-5 sm:mb-6">
+      <section className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-200">
+        <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0b0d12] mb-5 sm:mb-6">
           Customers Also Requested
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">

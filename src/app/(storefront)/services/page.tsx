@@ -28,7 +28,7 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { RequestType, ServiceInquiry, ServiceType } from "@/lib/types";
 import { buildServiceWhatsAppMessage, buildWhatsAppUrl } from "@/lib/utils";
-import { NeonRibbonBackdrop, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
+import { WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 
 interface SolutionItem {
   key: ServiceType;
@@ -323,11 +323,6 @@ function ServicesContent() {
           serviceMode === "ac" ? "bg-[#061321]" : "bg-techno-dark"
         }`}
       >
-        <NeonRibbonBackdrop
-          variant={serviceMode === "ac" ? "ocean" : "crimson"}
-          particles={true}
-          className="z-[1]"
-        />
         <WatermarkDisplay
           text={serviceMode === "ac" ? "COOLING" : "ELEVATORS"}
           tone="dark"
@@ -351,22 +346,16 @@ function ServicesContent() {
             className={`absolute inset-0 transition-all duration-500 ${
               serviceMode === "ac"
                 ? "bg-gradient-to-r from-[#051322] via-[#091e34]/90 to-[#0a1624]/65"
-                : "bg-gradient-to-r from-[#0D0D0E] via-[#212224]/88 to-[#462022]/65"
+                : "bg-gradient-to-r from-[#090a0d] via-[#171920]/88 to-[#3a1216]/60"
             }`}
           />
           <div
             className={`absolute inset-0 ${
               serviceMode === "ac"
                 ? "bg-gradient-to-t from-[#061321] via-transparent to-sky-500/10"
-                : "bg-gradient-to-t from-[#0D0D0E] via-transparent to-transparent"
+                : "bg-gradient-to-t from-[#090a0d] via-transparent to-transparent"
             }`}
           />
-          {serviceMode === "ac" && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-sky-500/20 blur-[110px]"
-            />
-          )}
         </div>
 
         <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
@@ -539,14 +528,14 @@ function ServicesContent() {
               </div>
 
               <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-700">
                   <ThermometerSnowflake className="h-3.5 w-3.5" />
                   <span>Negombo HVAC &amp; Cooling Specialists</span>
                 </span>
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12] leading-tight">
                   Select an AC Service Package to Book Instantly
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Our Negombo service technicians carry genuine refrigerants, high-pressure coil
                   wash machines, copper piping, capacitors, and factory inverter spare parts —
                   serving homes, shops, offices, and hotels across Negombo and surrounding areas.
@@ -558,18 +547,18 @@ function ServicesContent() {
                       key={item.code}
                       type="button"
                       onClick={() => jumpToQuote(item.svc, item.req)}
-                      className="text-left rounded-2xl border border-white/12 bg-white/[0.04] hover:border-sky-400/75 hover:bg-sky-500/10 p-4 transition cursor-pointer group"
+                      className="text-left rounded-2xl border border-slate-200 bg-slate-50/90 hover:border-sky-500 hover:bg-sky-50/60 p-4 transition cursor-pointer group"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="rounded-md bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 font-mono text-[10px] font-extrabold text-sky-300">
+                        <span className="rounded-md bg-sky-100 border border-sky-200 px-2 py-0.5 font-mono text-[10px] font-extrabold text-sky-800">
                           {item.code} • {item.badge}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-sky-300 shrink-0" />
+                        <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-sky-600 shrink-0" />
                       </div>
-                      <h3 className="font-display text-sm font-extrabold text-white group-hover:text-sky-200 transition">
+                      <h3 className="font-display text-sm font-extrabold text-[#0b0d12] group-hover:text-sky-700 transition">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -578,21 +567,21 @@ function ServicesContent() {
                   <button
                     type="button"
                     onClick={() => jumpToQuote("RESIDENTIAL_AC", "MAINTENANCE")}
-                    className="inline-flex items-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 px-5 py-3 text-xs sm:text-sm font-extrabold text-[#04121f] transition cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-3 text-xs sm:text-sm font-extrabold text-white transition cursor-pointer"
                   >
                     <Zap className="h-4 w-4" />
                     <span>Book Technician Now</span>
                   </button>
                   <Link
                     href="/shop/sharp-12000-btu-split-air-conditioner"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/16 bg-white/[0.06] hover:bg-white hover:text-[#08090c] px-5 py-3 text-xs sm:text-sm font-bold text-white transition"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-[#0b0d12] hover:text-white hover:border-[#0b0d12] px-5 py-3 text-xs sm:text-sm font-bold text-[#0b0d12] transition"
                   >
                     <span>Buy SHARP 12,000 BTU AC</span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => handleToggleMode("elevators")}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D91A1A]/50 bg-[#D91A1A]/15 hover:bg-[#D91A1A] px-4 py-3 text-xs font-bold text-[#ff8b92] hover:text-white transition cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 hover:bg-[#D91A1A] px-4 py-3 text-xs font-bold text-[#B41C1C] hover:text-white transition cursor-pointer"
                   >
                     <Building2 className="h-4 w-4" />
                     <span>Switch to Elevator Services →</span>
@@ -612,14 +601,14 @@ function ServicesContent() {
           <section id="solutions" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-9">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#ff7a82]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#D91A1A]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Vertical Transport &amp; Automation — Negombo</span>
                 </span>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-white">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12]">
                   Elevator, Escalator &amp; Lifting Divisions
                 </h2>
-                <p className="mt-1.5 text-xs sm:text-sm text-zinc-400">
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
                   Tap any division below to inspect technical capabilities and pre-fill your custom
                   quotation request.
                 </p>
@@ -634,7 +623,7 @@ function ServicesContent() {
                     className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       divisionFilter === grp
                         ? "bg-[#D91A1A] text-white shadow-sm"
-                        : "bg-white/[0.05] border border-white/14 text-zinc-300 hover:border-[#D91A1A]/60 hover:text-white"
+                        : "bg-white border border-slate-300 text-slate-700 hover:border-[#D91A1A] hover:text-[#0b0d12]"
                     }`}
                   >
                     {grp}
@@ -770,35 +759,35 @@ function ServicesContent() {
                           className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl transition ${
                             isSelected
                               ? "bg-[#D91A1A] text-white"
-                              : "bg-white/10 border border-white/15 text-white"
+                              : "bg-[#0b0d12] text-white"
                           }`}
                         >
                           <sol.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
-                        <span className="rounded-md bg-white/[0.06] border border-white/12 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-zinc-300">
+                        <span className="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-600">
                           {sol.code}
                         </span>
                       </div>
 
-                      <h3 className="mt-3 sm:mt-4 font-display text-xs sm:text-base font-extrabold text-white leading-snug">
+                      <h3 className="mt-3 sm:mt-4 font-display text-xs sm:text-base font-extrabold text-[#0b0d12] leading-snug">
                         {sol.title}
                       </h3>
-                      <p className="mt-1 hidden sm:block text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                      <p className="mt-1 hidden sm:block text-xs text-slate-600 leading-relaxed line-clamp-2">
                         {sol.description}
                       </p>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-md bg-[#D91A1A]/18 border border-[#D91A1A]/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#ff8b92]">
+                        <span className="rounded-md bg-red-50 border border-red-200 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#B41C1C]">
                           {sol.badge}
                         </span>
-                        <span className="hidden sm:inline-block rounded-md bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                        <span className="hidden sm:inline-block rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
                           {sol.standardStat}
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                      <span className="text-[10px] sm:text-xs font-bold text-zinc-400">
+                    <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                      <span className="text-[10px] sm:text-xs font-bold text-slate-500">
                         {isSelected ? "Viewing Specs" : "Inspect Specs"}
                       </span>
                       <button
@@ -808,7 +797,7 @@ function ServicesContent() {
                           setSelectedSolutionKey(sol.key);
                           jumpToQuote(sol.key, "NEW_INSTALL");
                         }}
-                        className="rounded-lg bg-white hover:bg-[#D91A1A] px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold text-[#08090c] hover:text-white transition cursor-pointer"
+                        className="rounded-lg bg-[#0b0d12] hover:bg-[#D91A1A] px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold text-white transition cursor-pointer"
                       >
                         Quote
                       </button>
@@ -861,60 +850,60 @@ function ServicesContent() {
         </>
       )}
 
-      {/* === SHARED SERVICE BOOKING & QUOTATION DESK (DARK OBSIDIAN EDITION) === */}
+      {/* === SHARED SERVICE BOOKING & QUOTATION DESK (CRISP MULTI-TONE EDITION) === */}
       <section id="quote" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#ff7a82]">
+              <span className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#D91A1A]">
                 Negombo Service &amp; Maintenance Desk
               </span>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-white">
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12]">
                 {serviceMode === "ac"
                   ? "Book an AC Technician or Repair Visit"
                   : "Request an Elevator & Lift Quotation"}
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Submit your details below. Your request creates a tracked ticket (
-                <span className="font-mono font-bold text-white">SRV-2027-XXX</span>) in our Admin
+                <span className="font-mono font-bold text-[#0b0d12]">SRV-2027-XXX</span>) in our Admin
                 Dashboard and lets you fast-track straight to our dedicated{" "}
-                <strong className="text-white">Service WhatsApp (072 204 2204)</strong>.
+                <strong className="text-[#0b0d12]">Service WhatsApp (072 204 2204)</strong>.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
               <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 border border-sky-200 text-sky-700 shrink-0">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">Hotline WhatsApp</div>
-                  <div className="font-mono text-sm font-extrabold text-sky-300 mt-0.5">
+                  <div className="text-sm font-bold text-[#0b0d12]">Hotline WhatsApp</div>
+                  <div className="font-mono text-sm font-extrabold text-sky-700 mt-0.5">
                     072 204 2204
                   </div>
-                  <div className="text-[11px] text-zinc-400 mt-0.5">
+                  <div className="text-[11px] text-slate-500 mt-0.5">
                     Contact: {siteContent.secondaryPhone}
                   </div>
                 </div>
               </div>
 
               <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D91A1A]/18 border border-[#D91A1A]/45 text-[#ff6b72] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 border border-red-200 text-[#D91A1A] shrink-0">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">Negombo Showroom Dispatch</div>
-                  <div className="text-xs text-zinc-400 mt-0.5">{siteContent.address}</div>
+                  <div className="text-sm font-bold text-[#0b0d12]">Negombo Showroom Dispatch</div>
+                  <div className="text-xs text-slate-600 mt-0.5">{siteContent.address}</div>
                 </div>
               </div>
 
               <div className="techno-card rounded-2xl p-4 flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 shrink-0">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-white">Rapid Response Crew</div>
-                  <div className="text-xs text-zinc-400 mt-0.5">
+                  <div className="text-sm font-bold text-[#0b0d12]">Rapid Response Crew</div>
+                  <div className="text-xs text-slate-600 mt-0.5">
                     Same-day Negombo inspections &amp; island-wide technical site visits.
                   </div>
                 </div>
@@ -926,19 +915,19 @@ function ServicesContent() {
             <div className="techno-card rounded-3xl p-5 sm:p-8">
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/18 border border-emerald-400/40 text-emerald-400">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600">
                     <CheckCircle2 className="h-9 w-9" />
                   </div>
-                  <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-400/35 px-3.5 py-1 font-mono text-xs font-bold text-emerald-300">
+                  <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 font-mono text-xs font-bold text-emerald-700">
                     TICKET {submitted.ticketNumber}
                   </span>
-                  <h3 className="font-display text-2xl font-extrabold text-white">
+                  <h3 className="font-display text-2xl font-extrabold text-[#0b0d12]">
                     Service Request Logged!
                   </h3>
-                  <p className="text-sm text-zinc-300 max-w-md mx-auto">
-                    Thank you, <strong className="text-white">{submitted.contactPerson}</strong>. Our
+                  <p className="text-sm text-slate-600 max-w-md mx-auto">
+                    Thank you, <strong className="text-[#0b0d12]">{submitted.contactPerson}</strong>. Our
                     Negombo service team has received your{" "}
-                    <strong className="text-white">{submitted.serviceType.replace(/_/g, " ")}</strong>{" "}
+                    <strong className="text-[#0b0d12]">{submitted.serviceType.replace(/_/g, " ")}</strong>{" "}
                     request and will contact you shortly.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center pt-3">
@@ -960,7 +949,7 @@ function ServicesContent() {
                         setSubmitted(null);
                         setDetails("");
                       }}
-                      className="rounded-xl bg-white hover:bg-[#D91A1A] px-5 py-3 text-sm font-extrabold text-[#08090c] hover:text-white transition cursor-pointer"
+                      className="rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-5 py-3 text-sm font-extrabold text-white transition cursor-pointer"
                     >
                       New Request
                     </button>
@@ -969,7 +958,7 @@ function ServicesContent() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="text-xs font-mono font-extrabold uppercase tracking-wider text-zinc-300">
+                    <label className="text-xs font-mono font-extrabold uppercase tracking-wider text-slate-700">
                       1. Requirement Type *
                     </label>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -981,7 +970,7 @@ function ServicesContent() {
                           className={`rounded-xl px-3.5 py-2 text-xs font-bold border transition cursor-pointer ${
                             requestType === m.value
                               ? "bg-[#D91A1A] text-white border-[#D91A1A] shadow-sm"
-                              : "bg-white/[0.05] text-zinc-300 border-white/14 hover:border-[#D91A1A]/60 hover:text-white"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#D91A1A] hover:text-[#0b0d12]"
                           }`}
                         >
                           {m.label}
@@ -992,11 +981,11 @@ function ServicesContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">Service Category *</label>
+                      <label className="text-xs font-bold text-slate-700">Service Category *</label>
                       <select
                         value={serviceType}
                         onChange={(e) => setServiceType(e.target.value as ServiceType)}
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-[#0b0d12] px-3.5 py-2.5 text-base sm:text-sm font-medium text-white focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#0b0d12] focus:border-[#D91A1A] focus:outline-none"
                       >
                         <option value="RESIDENTIAL_AC">Home AC Service / Gas / Repair</option>
                         <option value="COMMERCIAL_AC">Commercial AC / New SHARP Install</option>
@@ -1009,7 +998,7 @@ function ServicesContent() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">
+                      <label className="text-xs font-bold text-slate-700">
                         Units / Capacity / Floors
                       </label>
                       <input
@@ -1021,14 +1010,14 @@ function ServicesContent() {
                             ? "e.g. 2 Split AC Units (12,000 BTU)"
                             : "e.g. 5 Floors, 8-Person Elevator"
                         }
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">
+                      <label className="text-xs font-bold text-slate-700">
                         Name / Business Name *
                       </label>
                       <input
@@ -1037,25 +1026,25 @@ function ServicesContent() {
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="e.g. Mr. Silva / Lagoon Hotel"
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">Contact Person *</label>
+                      <label className="text-xs font-bold text-slate-700">Contact Person *</label>
                       <input
                         required
                         type="text"
                         value={contactPerson}
                         onChange={(e) => setContactPerson(e.target.value)}
                         placeholder="Full Name"
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">
+                      <label className="text-xs font-bold text-slate-700">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -1064,23 +1053,23 @@ function ServicesContent() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="077 123 4567"
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-300">Email (Optional)</label>
+                      <label className="text-xs font-bold text-slate-700">Email (Optional)</label>
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-zinc-300">
+                    <label className="text-xs font-bold text-slate-700">
                       Site Address / Town (Sri Lanka) *
                     </label>
                     <input
@@ -1089,12 +1078,12 @@ function ServicesContent() {
                       value={projectLocation}
                       onChange={(e) => setProjectLocation(e.target.value)}
                       placeholder="e.g. Negombo / Kochchikade / Ja-Ela / Colombo"
-                      className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-zinc-300">
+                    <label className="text-xs font-bold text-slate-700">
                       Issue / Service Details *
                     </label>
                     <textarea
@@ -1103,7 +1092,7 @@ function ServicesContent() {
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Describe AC issue, preferred date, or lift project requirements..."
-                      className="mt-1.5 w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-[#0b0d12] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
 
@@ -1111,7 +1100,7 @@ function ServicesContent() {
                     type="submit"
                     className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-4 text-sm font-extrabold shadow-lg transition cursor-pointer ${
                       serviceMode === "ac"
-                        ? "bg-gradient-to-r from-sky-500 to-cyan-500 hover:brightness-110 text-[#04121f]"
+                        ? "bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 text-white"
                         : "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 text-white"
                     }`}
                   >

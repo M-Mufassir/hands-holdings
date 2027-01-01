@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -76,21 +76,43 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
   const [devModalOpen, setDevModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showTopUtilityBar, setShowTopUtilityBar] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const desktopRingRef = useRef<SVGCircleElement | null>(null);
+  const mobileRingRef = useRef<SVGCircleElement | null>(null);
 
+  const scrollRingRadius = 18;
+  const scrollRingCircumference = 2 * Math.PI * scrollRingRadius;
+
+  // Zero-re-render scroll handler: updates SVG progress rings directly via DOM refs and
+  // only flips React booleans when crossing 70px / 340px thresholds.
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
       const y = window.scrollY || 0;
+      const nextUtil = y > 70;
+      const nextTop = y > 340;
+      setShowTopUtilityBar((prev) => (prev === nextUtil ? prev : nextUtil));
+      setShowScrollTop((prev) => (prev === nextTop ? prev : nextTop));
+
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setShowTopUtilityBar(y > 70);
-      setShowScrollTop(y > 340);
-      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      const offset = String(scrollRingCircumference * (1 - ratio));
+      if (desktopRingRef.current) desktopRingRef.current.style.strokeDashoffset = offset;
+      if (mobileRingRef.current) mobileRingRef.current.style.strokeDashoffset = offset;
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(sync);
+    };
+
+    sync();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [scrollRingCircumference]);
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -98,9 +120,6 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
   const anyBlockingOverlayOpen =
     cartOpen || christmasModalOpen || Boolean(quickViewProduct) || devModalOpen;
-  const scrollRingRadius = 18;
-  const scrollRingCircumference = 2 * Math.PI * scrollRingRadius;
-  const scrollRingOffset = scrollRingCircumference * (1 - scrollProgress);
 
   const socialConfig = siteContent.socialLinks;
   const activeSocialCount = [
@@ -1026,6 +1045,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               strokeWidth="2.4"
             />
             <circle
+              ref={desktopRingRef}
               cx="22"
               cy="22"
               r={scrollRingRadius}
@@ -1034,8 +1054,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               strokeWidth="2.6"
               strokeLinecap="round"
               strokeDasharray={scrollRingCircumference}
-              strokeDashoffset={scrollRingOffset}
-              className="transition-[stroke-dashoffset] duration-150"
+              strokeDashoffset={scrollRingCircumference}
             />
           </svg>
 
@@ -1163,6 +1182,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             strokeWidth="2.4"
           />
           <circle
+            ref={mobileRingRef}
             cx="22"
             cy="22"
             r={scrollRingRadius}
@@ -1171,7 +1191,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeDasharray={scrollRingCircumference}
-            strokeDashoffset={scrollRingOffset}
+            strokeDashoffset={scrollRingCircumference}
           />
         </svg>
         <ChevronUp

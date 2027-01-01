@@ -20,7 +20,6 @@ import { useStore } from "@/context/StoreContext";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 import { BrandLogoMark } from "@/components/storefront/BrandMarquee";
 import {
-  NeonRibbonBackdrop,
   ScrollReveal,
   WatermarkDisplay,
 } from "@/components/ui/MotionPrimitives";
@@ -32,7 +31,6 @@ export default function AboutPage() {
     <div>
       {/* Dark Obsidian × Hands Crimson Architectural Hero */}
       <section className="bg-techno-dark relative text-white overflow-hidden border-b border-white/10">
-        <NeonRibbonBackdrop variant="crimson" particles={true} className="opacity-55" />
         <WatermarkDisplay
           text="OUR LEGACY"
           tone="dark"
@@ -115,8 +113,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Dark Carbon Metrics Band */}
-      <section className="relative overflow-hidden bg-techno-stripes-light border-b border-white/10 py-8">
+      {/* Architectural Cool-Gray Metrics Band */}
+      <section className="relative overflow-hidden bg-techno-stripes-light border-b border-slate-300/75 py-8">
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
@@ -126,11 +124,11 @@ export default function AboutPage() {
           ].map((m, idx) => (
             <ScrollReveal key={m.label} variant="zoom" delay={idx * 70}>
               <div className="techno-card relative h-full overflow-hidden rounded-2xl p-4 sm:p-5 text-center lg:text-left hover:-translate-y-1">
-                <span className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#D91A1A] via-white/40 to-transparent" />
-                <div className="font-display text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-white via-[#ffb4b8] to-[#D91A1A] bg-clip-text text-transparent">
+                <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#D91A1A] via-[#0b0d12]/40 to-transparent" />
+                <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12]">
                   {m.num}
                 </div>
-                <div className="mt-1 text-xs sm:text-sm font-medium text-zinc-400">{m.label}</div>
+                <div className="mt-1 text-xs sm:text-sm font-medium text-slate-600">{m.label}</div>
               </div>
             </ScrollReveal>
           ))}
@@ -142,17 +140,17 @@ export default function AboutPage() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/14 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#ff7a82]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#B41C1C]">
                 Our Product Categories
               </span>
-              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
+              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0b0d12]">
                 {siteContent.pageCopy?.aboutCategoriesBanner ||
                   "HANDS HOLDING — Everything You Need, All in One Place!"}
               </h2>
             </div>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#ff6b72] hover:text-white self-start sm:self-auto transition"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#D91A1A] hover:text-[#0b0d12] self-start sm:self-auto transition"
             >
               <span>Browse Full Store</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -204,19 +202,19 @@ export default function AboutPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D91A1A]/45 bg-[#D91A1A]/15 text-[#ff6b72] group-hover:bg-[#D91A1A] group-hover:text-white transition">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-[#D91A1A] group-hover:bg-[#D91A1A] group-hover:text-white transition">
                       <cat.icon className="h-5 w-5" />
                     </span>
-                    <span className="font-mono text-xs font-extrabold text-zinc-600 group-hover:text-[#ff6b72] transition">
+                    <span className="font-mono text-xs font-extrabold text-slate-300 group-hover:text-[#D91A1A] transition">
                       {cat.num}
                     </span>
                   </div>
-                  <h3 className="font-display text-sm sm:text-base font-extrabold text-white group-hover:text-[#ff7a82] transition">
+                  <h3 className="font-display text-sm sm:text-base font-extrabold text-[#0b0d12] group-hover:text-[#D91A1A] transition">
                     {cat.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">{cat.desc}</p>
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{cat.desc}</p>
                 </div>
-                <div className="mt-3 pt-2.5 border-t border-white/10 inline-flex items-center gap-1 text-[11px] font-bold text-zinc-300 group-hover:text-[#ff6b72]">
+                <div className="mt-3 pt-2.5 border-t border-slate-200 inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 group-hover:text-[#D91A1A]">
                   <span>Shop Category</span>
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -228,17 +226,17 @@ export default function AboutPage() {
         {/* Dual Business Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D91A1A]/45 bg-[#D91A1A]/18 text-[#ff6b72]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-[#D91A1A]">
               <Cpu className="h-6 w-6" />
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0b0d12]">
               Why Choose Hands Holding?
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {siteContent.pageCopy?.aboutWhyChooseIntro ||
                 "Whether you are a professional technician, contractor, student, or DIY hobbyist, our Negombo showroom and online catalog bring every genuine spare part, modern lighting solution, robotics component, and laptop accessory together under one roof."}
             </p>
-            <ul className="space-y-2 pt-2 text-xs sm:text-sm text-zinc-200">
+            <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[
                 "Wide range of products — electronic, electrical, lighting, robotics & laptops",
                 "Quality products at competitive prices with genuine warranties",
@@ -246,7 +244,7 @@ export default function AboutPage() {
                 "Reliable solutions for professionals and hobbyists across Sri Lanka",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#ff4d58] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#D91A1A] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -254,24 +252,24 @@ export default function AboutPage() {
           </div>
 
           <div className="techno-card rounded-2xl sm:rounded-3xl p-6 sm:p-9 space-y-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/18 bg-white/10 text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b0d12] text-white">
               <Building2 className="h-6 w-6" />
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0b0d12]">
               Pillar 2: Certified AC &amp; Lift Technical Services
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {siteContent.pageCopy?.aboutTechPillarIntro ||
                 "Alongside our online retail store, our Negombo technical division delivers certified residential & commercial air conditioning servicing, gas refilling, inverter PCB repairs, and turnkey elevator, dumbwaiter, and car parking lift maintenance across Sri Lanka."}
             </p>
-            <ul className="space-y-2 pt-2 text-xs sm:text-sm text-zinc-200">
+            <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
               {[
                 "Rapid Negombo AC chemical wash, R32/R410A gas charging & SHARP installs",
                 "Elevator, escalator & dumbwaiter servicing available via our Service Desk",
                 "Dedicated Hotline (072 204 2204), Contact (031 22 85288) & instant WhatsApp ordering",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -301,9 +299,9 @@ export default function AboutPage() {
             },
           ].map((v) => (
             <div key={v.title} className="techno-card rounded-2xl p-5 sm:p-6">
-              <v.icon className="h-6 w-6 text-[#ff4d58] mb-3" />
-              <h3 className="font-display text-base font-bold text-white">{v.title}</h3>
-              <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">{v.desc}</p>
+              <v.icon className="h-6 w-6 text-[#D91A1A] mb-3" />
+              <h3 className="font-display text-base font-bold text-[#0b0d12]">{v.title}</h3>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{v.desc}</p>
             </div>
           ))}
         </div>
@@ -311,7 +309,6 @@ export default function AboutPage() {
         {/* Dark Illuminated Brands Ecosystem Showcase */}
         <ScrollReveal variant="zoom">
           <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-white/14 p-5 sm:p-8 lg:p-10 text-white shadow-2xl">
-            <NeonRibbonBackdrop variant="crimson" particles={true} className="opacity-55" />
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
               <div className="space-y-1.5">

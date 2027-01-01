@@ -1257,7 +1257,7 @@ export const INITIAL_BANNERS: PromoBanner[] = [
   },
   {
     id: "hero-ban-4",
-    tag: "GREEN ENERGY • 2-YEAR WARRANTY",
+    tag: "GREEN ENERGY • SOLAR LIGHTING",
     title: "AKRA 50W Solar Ceiling Light with Wireless Remote",
     subtitle:
       "Zero AC cables, dusk-to-dawn intelligent sensor, long-lasting battery & solar panel included — Rs. 11,850.",
@@ -1361,7 +1361,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     id: "gal-6",
     title: "AKRA 50W Solar Ceiling Lighting",
     category: "Lighting & Cooling",
-    caption: "Green-energy off-grid LED lighting with wireless remote control and 2-year warranty.",
+    caption: "Green-energy off-grid LED lighting with wireless remote control and dusk-to-dawn sensor.",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530856/hands-holding/seed/products/lighting/akra-50w-solar-ceiling-light.webp",
   },
   {
