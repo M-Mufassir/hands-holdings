@@ -1,23 +1,31 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Calendar,
   CheckCircle2,
+  Clock,
   Copy,
   Crown,
   ExternalLink,
   Eye,
+  EyeOff,
   Globe,
+  Heart,
+  Lightbulb,
   Lock,
+  MessageCircle,
+  PartyPopper,
   Play,
   RefreshCw,
   Save,
   Scissors,
+  Search,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Trash2,
   UserCheck,
   Volume2,
   VolumeX,
@@ -25,8 +33,66 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { INITIAL_LAUNCH_CONFIG } from "@/lib/seed-data";
-import { LaunchConfig, LaunchRibbonTheme, LaunchStatus } from "@/lib/types";
+import { LaunchConfig, LaunchRibbonTheme, LaunchStatus, PageCommentKind } from "@/lib/types";
 import { playGrandLaunchCeremonyAudio } from "@/lib/ceremony-audio";
+
+interface AdminEngagementSummary {
+  totalLikes: number;
+  totalComments: number;
+  visibleCount: number;
+  hiddenCount: number;
+  kindCounts: Record<PageCommentKind, number>;
+  activePagesCount: number;
+}
+
+interface AdminPageBreakdown {
+  pageKey: string;
+  label: string;
+  likes: number;
+  comments: number;
+  visibleComments: number;
+}
+
+interface AdminEngagementComment {
+  id: string;
+  pageKey: string;
+  pageLabel: string;
+  authorName: string;
+  kind: PageCommentKind;
+  message: string;
+  status: "visible" | "hidden";
+  createdAt: string;
+}
+
+const EMPTY_ENGAGEMENT_SUMMARY: AdminEngagementSummary = {
+  totalLikes: 0,
+  totalComments: 0,
+  visibleCount: 0,
+  hiddenCount: 0,
+  kindCounts: { comment: 0, suggestion: 0, wish: 0 },
+  activePagesCount: 0,
+};
+
+const COMMENT_KIND_META: Record<
+  PageCommentKind,
+  { label: string; badgeClass: string; Icon: React.ComponentType<{ className?: string }> }
+> = {
+  wish: {
+    label: "Launch Wish",
+    badgeClass: "border-amber-300 bg-amber-50 text-amber-800",
+    Icon: PartyPopper,
+  },
+  suggestion: {
+    label: "Suggestion",
+    badgeClass: "border-sky-300 bg-sky-50 text-sky-800",
+    Icon: Lightbulb,
+  },
+  comment: {
+    label: "Comment",
+    badgeClass: "border-rose-300 bg-rose-50 text-[#B41C1C]",
+    Icon: MessageCircle,
+  },
+};
 
 function isoToLocalInput(iso: string): string {
   const d = new Date(iso);
@@ -82,11 +148,48 @@ export default function AdminLaunchPage() {
   const [stageUpdating, setStageUpdating] = useState(false);
   const [origin, setOrigin] = useState("https://handsholding.lk");
 
+  // Live Visitor Likes & Comments state
+  const [engagementLoading, setEngagementLoading] = useState(true);
+  const [engagementSummary, setEngagementSummary] =
+    useState<AdminEngagementSummary>(EMPTY_ENGAGEMENT_SUMMARY);
+  const [pageBreakdown, setPageBreakdown] = useState<AdminPageBreakdown[]>([]);
+  const [engagementComments, setEngagementComments] = useState<AdminEngagementComment[]>([]);
+  const [selectedPageFilter, setSelectedPageFilter] = useState<string>("all");
+  const [selectedKindFilter, setSelectedKindFilter] = useState<"all" | PageCommentKind>("all");
+  const [selectedStatusFilter, setSelectedStatusFilter] = useState<"all" | "visible" | "hidden">(
+    "all"
+  );
+  const [commentSearch, setCommentSearch] = useState("");
+  const [busyCommentId, setBusyCommentId] = useState<string | null>(null);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       setOrigin(window.location.origin);
     }
   }, []);
+
+  const loadEngagement = useCallback(async () => {
+    setEngagementLoading(true);
+    try {
+      const res = await fetch("/api/admin/engagement", { cache: "no-store" });
+      if (!res.ok) {
+        setEngagementLoading(false);
+        return;
+      }
+      const data = (await res.json()) as {
+        summary?: AdminEngagementSummary;
+        pageBreakdown?: AdminPageBreakdown[];
+        comments?: AdminEngagementComment[];
+      };
+      if (data.summary) setEngagementSummary(data.summary);
+      if (Array.isArray(data.pageBreakdown)) setPageBreakdown(data.pageBreakdown);
+      if (Array.isArray(data.comments)) setEngagementComments(data.comments);
+    } catch {
+      showToast("Could not load visitor likes and comments", "error");
+    } finally {
+      setEngagementLoading(false);
+    }
+  }, [showToast]);
 
   const loadConfig = useCallback(async () => {
     setLoading(true);
@@ -111,10 +214,95 @@ export default function AdminLaunchPage() {
   useEffect(() => {
     if (isSuperAdmin) {
       loadConfig();
+      loadEngagement();
     } else {
       setLoading(false);
+      setEngagementLoading(false);
     }
-  }, [isSuperAdmin, loadConfig]);
+  }, [isSuperAdmin, loadConfig, loadEngagement]);
+
+  const filteredComments = useMemo(() => {
+    const q = commentSearch.trim().toLowerCase();
+    return engagementComments.filter((c) => {
+      if (selectedPageFilter !== "all" && c.pageKey !== selectedPageFilter) return false;
+      if (selectedKindFilter !== "all" && c.kind !== selectedKindFilter) return false;
+      if (selectedStatusFilter !== "all" && c.status !== selectedStatusFilter) return false;
+      if (
+        q &&
+        !(
+          c.authorName.toLowerCase().includes(q) ||
+          c.message.toLowerCase().includes(q) ||
+          c.pageKey.toLowerCase().includes(q) ||
+          c.pageLabel.toLowerCase().includes(q)
+        )
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [
+    engagementComments,
+    selectedPageFilter,
+    selectedKindFilter,
+    selectedStatusFilter,
+    commentSearch,
+  ]);
+
+  const handleToggleCommentVisibility = async (comment: AdminEngagementComment) => {
+    const nextStatus: "visible" | "hidden" =
+      comment.status === "visible" ? "hidden" : "visible";
+    setBusyCommentId(comment.id);
+    try {
+      const res = await fetch(`/api/admin/engagement/${comment.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      if (!res.ok) {
+        showToast("Could not update comment visibility", "error");
+        return;
+      }
+      showToast(
+        nextStatus === "hidden"
+          ? `Hidden comment from ${comment.authorName}`
+          : `Restored comment from ${comment.authorName} to public view`
+      );
+      await loadEngagement();
+    } catch {
+      showToast("Network error while updating comment", "error");
+    } finally {
+      setBusyCommentId(null);
+    }
+  };
+
+  const handleDeleteComment = async (comment: AdminEngagementComment) => {
+    const ok = await confirm({
+      title: "Delete Visitor Comment Permanently?",
+      description: `Remove "${comment.message.slice(0, 90)}${
+        comment.message.length > 90 ? "..." : ""
+      }" by ${comment.authorName} from ${comment.pageLabel}? This cannot be undone.`,
+      confirmLabel: "Delete Comment",
+      variant: "danger",
+    });
+    if (!ok.confirmed) return;
+
+    setBusyCommentId(comment.id);
+    try {
+      const res = await fetch(`/api/admin/engagement/${comment.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        showToast("Could not delete comment", "error");
+        return;
+      }
+      showToast("Visitor comment deleted");
+      await loadEngagement();
+    } catch {
+      showToast("Network error while deleting comment", "error");
+    } finally {
+      setBusyCommentId(null);
+    }
+  };
 
   const persistUpdate = async (patch: Partial<LaunchConfig>, successMsg: string) => {
     try {
@@ -298,8 +486,24 @@ export default function AdminLaunchPage() {
             </p>
           </div>
 
-          {/* Quick Rehearsal & Preview Action Buttons */}
+          {/* Quick Rehearsal, Engagement Jump & Preview Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                document
+                  .getElementById("launch-engagement-section")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/50 bg-rose-500/20 hover:bg-rose-500/35 px-3.5 py-2.5 text-xs font-extrabold text-rose-100 shadow-sm transition cursor-pointer"
+            >
+              <Heart className="h-3.5 w-3.5 fill-rose-400 text-rose-400" />
+              <span>{engagementSummary.totalLikes}</span>
+              <span className="opacity-50">·</span>
+              <MessageCircle className="h-3.5 w-3.5 text-sky-300" />
+              <span>{engagementSummary.totalComments} Comments</span>
+            </button>
+
             <a
               href="/?rehearse=1"
               target="_blank"
@@ -335,12 +539,17 @@ export default function AdminLaunchPage() {
 
             <button
               type="button"
-              onClick={loadConfig}
-              disabled={loading}
+              onClick={() => {
+                loadConfig();
+                loadEngagement();
+              }}
+              disabled={loading || engagementLoading}
               className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 p-2.5 text-slate-200 transition cursor-pointer"
-              title="Refresh launch status"
+              title="Refresh launch status & comments"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw
+                className={`h-4 w-4 ${loading || engagementLoading ? "animate-spin" : ""}`}
+              />
             </button>
           </div>
         </div>
@@ -819,6 +1028,371 @@ export default function AdminLaunchPage() {
           </div>
         </div>
       </form>
+
+      {/* ===================================================================== */}
+      {/* 6. LIVE VISITOR LIKES, LAUNCH WISHES & PAGE COMMENTS MONITOR          */}
+      {/* ===================================================================== */}
+      <section
+        id="launch-engagement-section"
+        className="scroll-mt-24 rounded-2xl border border-[#e3e3e3] bg-white p-5 sm:p-6 shadow-xs space-y-5"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#B41C1C]">
+              <Heart className="h-3.5 w-3.5 fill-[#E11D2E] text-[#E11D2E]" />
+              <span>Live Storefront Reactions &amp; Feedback</span>
+            </div>
+            <h2 className="mt-0.5 font-display text-base sm:text-lg font-extrabold text-[#141416]">
+              6. Page Likes, Launch Wishes &amp; Visitor Comments
+            </h2>
+            <p className="text-xs text-[#52545a]">
+              View every like count per page and moderate all visitor comments, suggestions, and
+              launch wishes submitted from the floating reaction rail.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={loadEngagement}
+            disabled={engagementLoading}
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl border border-slate-300 bg-slate-50 hover:bg-[#141416] hover:text-white hover:border-[#141416] px-3.5 py-2 text-xs font-extrabold text-[#141416] transition cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${engagementLoading ? "animate-spin" : ""}`} />
+            <span>{engagementLoading ? "Syncing..." : "Refresh Likes & Comments"}</span>
+          </button>
+        </div>
+
+        {/* 4 Summary KPI Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                Total Page Likes
+              </span>
+              <Heart className="h-4 w-4 fill-[#E11D2E] text-[#E11D2E]" />
+            </div>
+            <div className="mt-2 font-mono text-2xl sm:text-3xl font-black text-[#141416]">
+              {engagementSummary.totalLikes}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-600">
+              Across {engagementSummary.activePagesCount}{" "}
+              {engagementSummary.activePagesCount === 1 ? "active page" : "active pages"}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                Total Comments
+              </span>
+              <MessageCircle className="h-4 w-4 text-sky-600" />
+            </div>
+            <div className="mt-2 font-mono text-2xl sm:text-3xl font-black text-[#141416]">
+              {engagementSummary.totalComments}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-600">
+              {engagementSummary.visibleCount} public · {engagementSummary.hiddenCount} hidden
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                Wishes &amp; Suggestions
+              </span>
+              <PartyPopper className="h-4 w-4 text-amber-600" />
+            </div>
+            <div className="mt-2 font-mono text-2xl sm:text-3xl font-black text-[#141416]">
+              {engagementSummary.kindCounts.wish + engagementSummary.kindCounts.suggestion}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-600">
+              {engagementSummary.kindCounts.wish} wishes ·{" "}
+              {engagementSummary.kindCounts.suggestion} suggestions
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                Ribbon Cuts
+              </span>
+              <Scissors className="h-4 w-4 text-emerald-600" />
+            </div>
+            <div className="mt-2 font-mono text-2xl sm:text-3xl font-black text-[#141416]">
+              {config.ceremonyCutCount || 0}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-600">
+              First-time visitors entered
+            </div>
+          </div>
+        </div>
+
+        {/* Per-Page Like & Comment Breakdown Selector */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-extrabold text-[#141416]">
+              Likes &amp; Comments by Page (click a page to filter)
+            </span>
+            {selectedPageFilter !== "all" && (
+              <button
+                type="button"
+                onClick={() => setSelectedPageFilter("all")}
+                className="text-[11px] font-bold text-[#D91A1A] hover:underline cursor-pointer"
+              >
+                Show All Pages
+              </button>
+            )}
+          </div>
+
+          {pageBreakdown.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-500">
+              No page likes or comments recorded yet. Once visitors tap the heart or post a comment
+              on any storefront page, each page&apos;s counts will appear right here.
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedPageFilter("all")}
+                className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                  selectedPageFilter === "all"
+                    ? "border-[#141416] bg-[#141416] text-white shadow-xs"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400"
+                }`}
+              >
+                <span>All Pages</span>
+                <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/20 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-rose-400">
+                  ♥ {engagementSummary.totalLikes}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-sky-400">
+                  💬 {engagementSummary.totalComments}
+                </span>
+              </button>
+
+              {pageBreakdown.map((pg) => {
+                const active = selectedPageFilter === pg.pageKey;
+                return (
+                  <button
+                    key={pg.pageKey}
+                    type="button"
+                    onClick={() => setSelectedPageFilter(active ? "all" : pg.pageKey)}
+                    className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                      active
+                        ? "border-[#D91A1A] bg-[#D91A1A] text-white shadow-xs"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-[#D91A1A]/60"
+                    }`}
+                  >
+                    <span className="truncate max-w-[180px]">{pg.label}</span>
+                    <span
+                      className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${
+                        active ? "bg-white/20 text-white" : "bg-rose-50 text-[#B41C1C]"
+                      }`}
+                    >
+                      ♥ {pg.likes}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-extrabold ${
+                        active ? "bg-white/20 text-white" : "bg-sky-50 text-sky-700"
+                      }`}
+                    >
+                      💬 {pg.comments}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Search & Filter Toolbar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2">
+          <div className="relative flex-1 max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <input
+              type="text"
+              value={commentSearch}
+              onChange={(e) => setCommentSearch(e.target.value)}
+              placeholder="Search by visitor name, message, or page..."
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs font-medium text-[#141416] placeholder:text-slate-400 focus:bg-white focus:border-[#D91A1A] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(["all", "wish", "suggestion", "comment"] as const).map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                onClick={() => setSelectedKindFilter(kind)}
+                className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  selectedKindFilter === kind
+                    ? "border-[#141416] bg-[#141416] text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                }`}
+              >
+                {kind === "all"
+                  ? "All Types"
+                  : kind === "wish"
+                    ? `Wishes (${engagementSummary.kindCounts.wish})`
+                    : kind === "suggestion"
+                      ? `Suggestions (${engagementSummary.kindCounts.suggestion})`
+                      : `Comments (${engagementSummary.kindCounts.comment})`}
+              </button>
+            ))}
+
+            <select
+              value={selectedStatusFilter}
+              onChange={(e) =>
+                setSelectedStatusFilter(e.target.value as "all" | "visible" | "hidden")
+              }
+              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 focus:border-[#D91A1A] focus:outline-none"
+            >
+              <option value="all">All Visibility</option>
+              <option value="visible">Public Only</option>
+              <option value="hidden">Hidden Only</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Comments List */}
+        {engagementLoading && engagementComments.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-xs text-slate-500">
+            Loading visitor comments &amp; likes from database...
+          </div>
+        ) : filteredComments.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center space-y-1.5">
+            <MessageCircle className="mx-auto h-8 w-8 text-slate-400" />
+            <div className="font-display text-sm font-extrabold text-[#141416]">
+              {engagementComments.length === 0
+                ? "No visitor comments yet"
+                : "No comments match your current filter"}
+            </div>
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
+              {engagementComments.length === 0
+                ? "When visitors tap the floating Comment button on any storefront page and post a comment, suggestion, or launch wish, it will appear here immediately."
+                : "Try clearing the search box or switching page/type filters above."}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            {filteredComments.map((item) => {
+              const kindMeta = COMMENT_KIND_META[item.kind] || COMMENT_KIND_META.comment;
+              const KindIcon = kindMeta.Icon;
+              const isHidden = item.status === "hidden";
+              const isBusy = busyCommentId === item.id;
+              const initials = item.authorName
+                .split(" ")
+                .map((w) => w[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase();
+
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                    isHidden
+                      ? "border-slate-200 bg-slate-50/80 opacity-75"
+                      : "border-slate-200 bg-white hover:border-[#d4af37] shadow-2xs"
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#141416] to-[#B41C1C] font-display text-xs font-extrabold text-white">
+                          {initials || "V"}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-display text-sm font-extrabold text-[#141416] truncate">
+                              {item.authorName}
+                            </span>
+                            {isHidden && (
+                              <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase text-slate-600">
+                                Hidden
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[10.5px] text-slate-500">
+                            <Clock className="h-3 w-3 shrink-0" />
+                            <span>
+                              {new Date(item.createdAt).toLocaleString("en-GB", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${kindMeta.badgeClass}`}
+                      >
+                        <KindIcon className="h-3 w-3" />
+                        <span>{kindMeta.label}</span>
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-[#1e2025] leading-relaxed whitespace-pre-wrap break-words bg-[#fafafa] border border-slate-100 rounded-xl px-3.5 py-2.5">
+                      {item.message}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <a
+                      href={item.pageKey}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1 font-mono text-[10.5px] font-bold text-slate-700 transition max-w-[210px] truncate"
+                      title={`Open ${item.pageKey}`}
+                    >
+                      <span className="truncate">{item.pageLabel}</span>
+                      <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-70" />
+                    </a>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleToggleCommentVisibility(item)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                          isHidden
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-600 hover:text-white"
+                            : "border-slate-300 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-800"
+                        }`}
+                      >
+                        {isHidden ? (
+                          <>
+                            <Eye className="h-3 w-3" />
+                            <span>Show Publicly</span>
+                          </>
+                        ) : (
+                          <>
+                            <EyeOff className="h-3 w-3" />
+                            <span>Hide</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleDeleteComment(item)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 hover:bg-[#D91A1A] text-[#B41C1C] hover:text-white px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
