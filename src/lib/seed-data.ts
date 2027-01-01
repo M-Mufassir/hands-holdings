@@ -67,6 +67,22 @@ const IMG_FAN = "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530855/ha
 const IMG_ELEVATOR = "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp";
 const IMG_ELECTRICAL = "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp";
 
+// Multi-Product Group Collage Studio Visuals for the 7 Main Shop Categories
+const CAT_COLLAGE_ELECTRONICS =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795633/hands-holding/images/categories/cat-electronics-spares-collage.webp";
+const CAT_COLLAGE_LIGHTING =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795637/hands-holding/images/categories/cat-lighting-accessories-collage.webp";
+const CAT_COLLAGE_ELECTRICAL =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795641/hands-holding/images/categories/cat-electrical-equipment-collage.webp";
+const CAT_COLLAGE_AC =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795643/hands-holding/images/categories/cat-air-conditioner-units-collage.webp";
+const CAT_COLLAGE_LAPTOPS =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795647/hands-holding/images/categories/cat-laptops-accessories-collage.webp";
+const CAT_COLLAGE_VEHICLE =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795651/hands-holding/images/categories/cat-vehicle-decoration-parts-collage.webp";
+const CAT_COLLAGE_ELEVATOR =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795654/hands-holding/images/categories/cat-elevator-escalator-collage.webp";
+
 export const INITIAL_CATEGORIES: Category[] = [
   // =========================================================================
   // 1. MAIN CATEGORY: ELECTRONICS SPARES (Excel Col C Green #1)
@@ -81,7 +97,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Complete electronics & appliance spare parts — Arduino & robotics, AC parts, washing machine parts, rice cooker, blender, fan spares, condensers, capacitors, relays & meters.",
     shortTag: "Main Spares",
-    image: IMG_ARDUINO,
+    image: CAT_COLLAGE_ELECTRONICS,
     featured: true,
   },
 
@@ -545,7 +561,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Tube lights, AKRA & BIXTON house bulbs, solar ceiling lights, chandeliers, LED strips & decorative lighting.",
     shortTag: "Lighting",
-    image: IMG_LIGHTING,
+    image: CAT_COLLAGE_LIGHTING,
     featured: true,
   },
   {
@@ -622,7 +638,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Power/RCA/Data cables, switches, MCB breakers, conduit pipes, casing & enclosure boxes, exhaust fans & welding tools.",
     shortTag: "Electrical",
-    image: IMG_ELECTRICAL,
+    image: CAT_COLLAGE_ELECTRICAL,
     featured: true,
   },
   {
@@ -772,7 +788,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Complete Split Type Air Conditioner units (12,000 / 18,000 / 24,000 BTU) from SHARP, TCL & Hisense with installation support.",
     shortTag: "AC Units",
-    image: IMG_AC,
+    image: CAT_COLLAGE_AC,
     featured: true,
   },
   {
@@ -837,7 +853,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Laptop chargers, cooling pads, USB-C hubs, SSDs, keyboards, mice & laptop repair accessories.",
     shortTag: "Laptops",
-    image: IMG_ARDUINO,
+    image: CAT_COLLAGE_LAPTOPS,
     featured: true,
   },
 
@@ -854,7 +870,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Automotive LED headlights, ambient strip lighting, dashboard gadgets, horns & vehicle electrical accessories.",
     shortTag: "Vehicle",
-    image: IMG_LIGHTING,
+    image: CAT_COLLAGE_VEHICLE,
     featured: true,
   },
 
@@ -871,7 +887,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     description:
       "Passenger & freight elevator spare parts, safety sensors, call buttons, door operators & vertical transport solutions.",
     shortTag: "Elevators",
-    image: IMG_ELEVATOR,
+    image: CAT_COLLAGE_ELEVATOR,
     featured: true,
   },
 ];

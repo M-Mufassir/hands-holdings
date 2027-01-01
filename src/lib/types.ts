@@ -552,10 +552,23 @@ export interface LaunchConfig {
   soundEnabled: boolean;
   stageOnlyMode: boolean;
   stageKey: string;
+  ceremonyEpoch?: string;
+  ceremonyCutCount?: number;
   launchedAt?: string;
   launchedBy?: string;
 }
 
 export interface PublicLaunchConfig extends Omit<LaunchConfig, "stageKey"> {
   canCutRibbon: boolean;
+}
+
+export type PageCommentKind = "comment" | "suggestion" | "wish";
+
+export interface PageCommentItem {
+  id: string;
+  pageKey: string;
+  authorName: string;
+  kind: PageCommentKind;
+  message: string;
+  createdAt: string;
 }

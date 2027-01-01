@@ -55,10 +55,17 @@ export async function PATCH(request: NextRequest) {
       ...body,
     };
 
-    // If explicitly switching from live back to locked / ceremony_ready, clear prior launchedAt timestamp
-    if (body.status === "locked" || body.status === "ceremony_ready") {
+    // If switching from live/locked into a fresh ceremony, bump ceremonyEpoch so all visitors
+    // get the first-time ceremonial ribbon cut cleanly once more.
+    if (body.status === "locked") {
       mergedRaw.launchedAt = undefined;
       mergedRaw.launchedBy = undefined;
+      mergedRaw.ceremonyEpoch = `epoch-${Date.now()}`;
+    } else if (body.status === "ceremony_ready" && current.status !== "ceremony_ready") {
+      mergedRaw.launchedAt = undefined;
+      mergedRaw.launchedBy = undefined;
+      mergedRaw.ceremonyEpoch = `epoch-${Date.now()}`;
+      mergedRaw.ceremonyCutCount = 0;
     } else if (body.status === "live" && !current.launchedAt) {
       mergedRaw.launchedAt = new Date().toISOString();
       mergedRaw.launchedBy =

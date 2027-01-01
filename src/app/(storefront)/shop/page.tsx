@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useMemo, useState, useEffect } from "react";
+import React, { Suspense, useMemo, useRef, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -14,10 +14,12 @@ import {
   ChevronDown,
   LayoutGrid,
   MessageCircle,
+  ArrowDownRight,
+  ArrowUp,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "@/components/storefront/ProductCard";
-import { HorizontalScrollArea, VerticalScrollCue } from "@/components/ui/ScrollAffordances";
+import { VerticalScrollCue } from "@/components/ui/ScrollAffordances";
 import {
   ScrollReveal,
   WatermarkDisplay,
@@ -32,6 +34,81 @@ import {
   getCategoryBreadcrumb,
   getDescendantCategorySlugs,
 } from "@/lib/category-tree";
+
+const CATEGORY_COLLAGE_FALLBACKS: Record<string, string> = {
+  "electronics-spares":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795633/hands-holding/images/categories/cat-electronics-spares-collage.webp",
+  "lighting-accessories":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795637/hands-holding/images/categories/cat-lighting-accessories-collage.webp",
+  "electrical-equipment":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795641/hands-holding/images/categories/cat-electrical-equipment-collage.webp",
+  "air-conditioner-units":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795643/hands-holding/images/categories/cat-air-conditioner-units-collage.webp",
+  "laptops-accessories":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795647/hands-holding/images/categories/cat-laptops-accessories-collage.webp",
+  "vehicle-decoration-parts":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795651/hands-holding/images/categories/cat-vehicle-decoration-parts-collage.webp",
+  "elevator-escalator":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795654/hands-holding/images/categories/cat-elevator-escalator-collage.webp",
+};
+
+const CATEGORY_MOSAIC_ACCENTS: Record<
+  string,
+  { bar: string; badge: string; tint: string; ring: string }
+> = {
+  "electronics-spares": {
+    bar: "from-[#FF2636] via-[#D91A1A] to-rose-300",
+    badge: "bg-[#D91A1A] text-white",
+    tint: "from-[#1a070b]/92 via-[#12090c]/45 to-black/10",
+    ring: "ring-[#D91A1A]",
+  },
+  "lighting-accessories": {
+    bar: "from-amber-400 via-orange-400 to-yellow-200",
+    badge: "bg-amber-500 text-[#120b02]",
+    tint: "from-[#1c1306]/92 via-[#181006]/40 to-black/10",
+    ring: "ring-amber-500",
+  },
+  "electrical-equipment": {
+    bar: "from-[#2563eb] via-sky-400 to-[#D91A1A]",
+    badge: "bg-[#1d4ed8] text-white",
+    tint: "from-[#071326]/92 via-[#09182e]/42 to-black/10",
+    ring: "ring-blue-600",
+  },
+  "air-conditioner-units": {
+    bar: "from-[#0284c7] via-[#38bdf8] to-cyan-200",
+    badge: "bg-[#0284c7] text-white",
+    tint: "from-[#041a2b]/90 via-[#07263d]/35 to-black/5",
+    ring: "ring-sky-500",
+  },
+  "laptops-accessories": {
+    bar: "from-[#00a8ff] via-indigo-400 to-[#D91A1A]",
+    badge: "bg-gradient-to-r from-[#0284c7] to-[#D91A1A] text-white",
+    tint: "from-[#050d21]/92 via-[#0a1530]/42 to-black/10",
+    ring: "ring-cyan-500",
+  },
+  "vehicle-decoration-parts": {
+    bar: "from-[#ef4444] via-[#f97316] to-sky-400",
+    badge: "bg-[#dc2626] text-white",
+    tint: "from-[#17080a]/92 via-[#140a10]/40 to-black/10",
+    ring: "ring-red-500",
+  },
+  "elevator-escalator": {
+    bar: "from-emerald-400 via-slate-200 to-[#D91A1A]",
+    badge: "bg-[#0f172a] border border-white/25 text-white",
+    tint: "from-[#090d14]/92 via-[#0f151f]/42 to-black/10",
+    ring: "ring-emerald-500",
+  },
+};
+
+const EDITORIAL_MOSAIC_SLOTS = [
+  "col-span-2 lg:col-span-5 lg:row-span-2 min-h-[215px] sm:min-h-[250px] lg:min-h-[390px]",
+  "col-span-1 lg:col-span-4 min-h-[165px] sm:min-h-[190px]",
+  "col-span-1 lg:col-span-3 min-h-[165px] sm:min-h-[190px]",
+  "col-span-1 lg:col-span-3 min-h-[165px] sm:min-h-[190px]",
+  "col-span-1 lg:col-span-4 min-h-[165px] sm:min-h-[190px]",
+  "col-span-1 lg:col-span-6 min-h-[175px] sm:min-h-[210px]",
+  "col-span-1 lg:col-span-6 min-h-[175px] sm:min-h-[210px]",
+];
 
 function ShopCatalogContent() {
   const searchParams = useSearchParams();
@@ -53,6 +130,19 @@ function ShopCatalogContent() {
   );
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const mosaicTopRef = useRef<HTMLDivElement | null>(null);
+  const catalogSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToCatalog = () => {
+    window.requestAnimationFrame(() => {
+      catalogSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  const scrollToMosaic = () => {
+    mosaicTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   // Build hierarchical Parent -> Child -> Sub-Child category tree
   const categoryTree = useMemo(() => buildCategoryTree(categories), [categories]);
@@ -81,6 +171,13 @@ function ShopCatalogContent() {
     if (searchParams.get("deal") === "christmas") {
       setOnlyChristmas(true);
     }
+    if (nextCat !== "all") {
+      const t = window.setTimeout(() => {
+        catalogSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 180);
+      return () => window.clearTimeout(t);
+    }
+    return undefined;
   }, [searchParams]);
 
   // Auto-expand ancestor chain whenever selectedCategory or categories update
@@ -105,10 +202,18 @@ function ShopCatalogContent() {
     });
   };
 
-  const handleSelectCategory = (slug: string, catId?: string, hasChildren?: boolean) => {
+  const handleSelectCategory = (
+    slug: string,
+    catId?: string,
+    hasChildren?: boolean,
+    autoScroll = false
+  ) => {
     setSelectedCategory(slug);
     if (catId && hasChildren) {
       setExpandedCatIds((prev) => new Set([...prev, catId]));
+    }
+    if (autoScroll) {
+      scrollToCatalog();
     }
   };
 
@@ -141,8 +246,21 @@ function ShopCatalogContent() {
     return activeRootNode.children.find((c) => c.id === activeBreadcrumb[1]?.id) || null;
   }, [activeRootNode, activeBreadcrumb]);
 
-  // Helper to guarantee every Main Category visual card has a crisp photo
+  // Helper to guarantee every Main Category mosaic tile displays its multi-product studio collage
   const getCategoryVisualImage = (node: CategoryTreeNode): string => {
+    if (CATEGORY_COLLAGE_FALLBACKS[node.slug]) {
+      // Prefer custom admin-uploaded category artwork if it's NOT one of the legacy single-item seed photos
+      const img = (node.image || "").trim();
+      if (
+        img.length > 4 &&
+        !img.includes("/seed/products/") &&
+        !img.includes("/seed/banners/") &&
+        !img.includes("/seed/services/")
+      ) {
+        return img;
+      }
+      return CATEGORY_COLLAGE_FALLBACKS[node.slug];
+    }
     if (node.image && node.image.trim().length > 4) return node.image;
     const slugs = getDescendantCategorySlugs(categories, node.slug);
     const match = activeProducts.find((p) => slugs.has(p.categorySlug) && p.images[0]);
@@ -530,163 +648,171 @@ function ShopCatalogContent() {
         )}
       </div>
 
-      {/* PHOTO-BACKED SELECTABLE MAIN CATEGORIES (CRISP MULTI-TONE STAGE) */}
-      <ScrollReveal variant="zoom" className="mb-6">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* INNOVATIVE EDITORIAL LOOKBOOK MOSAIC CATEGORIES (AUTO-SCROLLS TO PRODUCTS & CHILD CATEGORIES) */}
+      <ScrollReveal variant="zoom" className="mb-8">
+        <div ref={mosaicTopRef} className="scroll-mt-24 space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#D91A1A]">
                 <Sparkles className="h-3 w-3 text-[#D91A1A]" />
-                <span>Select Visual Category</span>
+                <span>Shop by Department · Editorial Visual Index</span>
               </span>
-              <h2 className="font-display text-base sm:text-xl font-extrabold text-[#0b0d12]">
-                Popular Departments &amp; Categories
+              <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#0b0d12]">
+                Choose a Category to Jump Straight to Products
               </h2>
             </div>
 
-            {selectedCategory !== "all" && (
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setSelectedCategory("all")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3 py-1 text-xs font-extrabold text-[#0b0d12] hover:text-white transition cursor-pointer"
+                onClick={() => {
+                  setSelectedCategory("all");
+                  scrollToCatalog();
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                  selectedCategory === "all"
+                    ? "border-[#0b0d12] bg-[#0b0d12] text-white shadow-xs"
+                    : "border-slate-300 bg-white hover:border-[#D91A1A] text-[#0b0d12] hover:text-[#D91A1A]"
+                }`}
               >
-                <RotateCcw className="h-3 w-3" />
-                <span>Show All ({activeProducts.length})</span>
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span>All Catalog ({activeProducts.length})</span>
               </button>
-            )}
+            </div>
           </div>
 
-          <HorizontalScrollArea
-            theme="light"
-            showSwipeHint
-            ariaLabel="Visual category selector"
-            trackClassName="flex items-stretch gap-2.5 sm:gap-3.5 py-1.5 px-0.5"
-          >
-            {/* Card 0: All Catalog Visual Card */}
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("all")}
-              className={`group relative shrink-0 w-[134px] sm:w-[160px] lg:w-[178px] h-[112px] sm:h-[132px] lg:h-[144px] overflow-hidden rounded-2xl text-left transition-all duration-300 cursor-pointer ${
-                selectedCategory === "all"
-                  ? "ring-2 ring-[#D91A1A] ring-offset-2 ring-offset-[#f2f3f6] shadow-[0_14px_28px_-10px_rgba(217,26,26,0.45)] -translate-y-0.5"
-                  : "border border-slate-300/80 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md"
-              }`}
-            >
-              <img
-                src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
-                alt="All Catalog"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-[#160b0e]/50 to-black/15" />
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#ff2636] via-[#D91A1A] to-white/70"
-              />
-              <div className="relative z-10 flex h-full flex-col justify-between p-3">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/55 backdrop-blur-md border border-white/25 text-white">
-                    <LayoutGrid className="h-3.5 w-3.5" />
-                  </span>
-                  {selectedCategory === "all" && (
-                    <span className="rounded-full bg-[#D91A1A] px-2 py-0.5 text-[9px] font-extrabold uppercase text-white shadow">
-                      Active
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <div className="font-display text-xs sm:text-sm font-extrabold text-white leading-tight">
-                    All Catalog
-                  </div>
-                  <div className="mt-0.5 font-mono text-[10px] font-bold text-[#ff8b92]">
-                    {activeProducts.length} Products
-                  </div>
-                </div>
-              </div>
-            </button>
-
-            {/* Photo-Backed Selectable Main Category Cards */}
-            {categoryTree.map((rootNode) => {
+          {/* Asymmetric 12-Column Editorial Magazine Mosaic Grid (Zero Old Scrolling Strip!) */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            {categoryTree.map((rootNode, idx) => {
               const active = activeRootId === rootNode.id;
               const rootCount = getAggregatedProductCount(categories, activeProducts, rootNode.slug);
               const imgSrc = getCategoryVisualImage(rootNode);
+              const accent =
+                CATEGORY_MOSAIC_ACCENTS[rootNode.slug] || CATEGORY_MOSAIC_ACCENTS["electronics-spares"];
+              const slotCls =
+                EDITORIAL_MOSAIC_SLOTS[idx % EDITORIAL_MOSAIC_SLOTS.length] ||
+                "col-span-1 lg:col-span-4 min-h-[180px]";
+              const isLeadTile = idx === 0;
 
               return (
                 <button
                   key={rootNode.id}
                   type="button"
-                  onClick={() => {
-                    if (active && selectedCategory === rootNode.slug) {
-                      setSelectedCategory("all");
-                    } else {
-                      handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0);
-                    }
-                  }}
-                  className={`group relative shrink-0 w-[138px] sm:w-[164px] lg:w-[184px] h-[112px] sm:h-[132px] lg:h-[144px] overflow-hidden rounded-2xl bg-[#0e1016] text-left transition-all duration-300 cursor-pointer ${
+                  onClick={() =>
+                    handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0, true)
+                  }
+                  className={`group relative overflow-hidden rounded-3xl bg-[#0e1016] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
                     active
-                      ? "ring-2 ring-[#D91A1A] ring-offset-2 ring-offset-[#f2f3f6] shadow-[0_14px_28px_-10px_rgba(217,26,26,0.45)] -translate-y-0.5"
-                      : "border border-slate-300/80 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md"
+                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#f2f3f6] shadow-2xl -translate-y-0.5`
+                      : "border border-slate-300/75 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md hover:shadow-xl"
                   }`}
                 >
+                  {/* Full-Bleed Multi-Product Group Studio Collage */}
                   <img
                     src={imgSrc}
                     alt={rootNode.name}
-                    loading="lazy"
+                    loading={idx < 3 ? "eager" : "lazy"}
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-[#0c0d12]/50 to-black/15" />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-[2.5px] transition-opacity ${
-                      active
-                        ? "bg-gradient-to-r from-[#ff2636] via-[#D91A1A] to-white opacity-100"
-                        : "bg-gradient-to-r from-[#D91A1A]/70 to-transparent opacity-60 group-hover:opacity-100"
-                    }`}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                   />
 
-                  <div className="relative z-10 flex h-full flex-col justify-between p-3">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/60 backdrop-blur-md border border-white/25 text-white transition-transform duration-300 group-hover:scale-110">
-                        <CategoryIcon iconKey={rootNode.iconKey} className="h-3.5 w-3.5" />
-                      </span>
+                  {/* Clean Directional Editorial Gradient Overlay for Crisp Typography */}
+                  <div className={`absolute inset-0 bg-gradient-to-t ${accent.tint}`} />
+
+                  {/* Signature Color Accent Rim */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r ${accent.bar}`}
+                  />
+
+                  {/* Top Row: Category Icon + SKU / Sub-Category Pills */}
+                  <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">
+                    <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-black/55 backdrop-blur-md border border-white/25 text-white transition-transform duration-300 group-hover:scale-110">
+                      <CategoryIcon iconKey={rootNode.iconKey} className="h-4 w-4" />
+                    </span>
+
+                    <div className="flex items-center gap-1.5">
                       {active ? (
-                        <span className="rounded-full bg-[#D91A1A] px-2 py-0.5 text-[9px] font-extrabold uppercase text-white shadow">
-                          Selected
+                        <span className="rounded-full bg-[#D91A1A] px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-white shadow">
+                          Selected ✓
                         </span>
                       ) : rootNode.children.length > 0 ? (
-                        <span className="rounded-full bg-black/60 border border-white/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-zinc-200 backdrop-blur-sm">
+                        <span className="rounded-full bg-black/60 border border-white/20 px-2 py-0.5 font-mono text-[9.5px] font-bold text-white backdrop-blur-sm">
                           {rootNode.children.length} sub
                         </span>
                       ) : null}
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] font-extrabold shadow-xs ${accent.badge}`}
+                      >
+                        {rootCount} SKUs
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bottom Editorial Title & Jump-to-Shop Cue */}
+                  <div className="relative z-10 p-3.5 sm:p-5 pt-6 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3
+                        className={`font-display font-extrabold text-white leading-tight drop-shadow-sm ${
+                          isLeadTile
+                            ? "text-lg sm:text-2xl lg:text-[28px]"
+                            : "text-sm sm:text-lg"
+                        }`}
+                      >
+                        {rootNode.name}
+                      </h3>
+                      {isLeadTile && rootNode.description && (
+                        <p className="mt-1.5 hidden sm:line-clamp-2 text-xs text-white/85 max-w-md leading-relaxed">
+                          {rootNode.description}
+                        </p>
+                      )}
                     </div>
 
-                    <div>
-                      <div className="font-display text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2 drop-shadow-sm">
-                        {rootNode.name}
-                      </div>
-                      <div className="mt-0.5 font-mono text-[10px] font-bold text-[#ff8b92]">
-                        {rootCount} SKUs
-                      </div>
-                    </div>
+                    <span className="shrink-0 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/95 text-[#0b0d12] shadow-md transition-all duration-300 group-hover:bg-[#D91A1A] group-hover:text-white group-hover:translate-y-0.5">
+                      <ArrowDownRight className="h-4 w-4" />
+                    </span>
                   </div>
                 </button>
               );
             })}
-          </HorizontalScrollArea>
+          </div>
+        </div>
+      </ScrollReveal>
 
-          {/* DYNAMIC SUB-CATEGORIES LISTED DIRECTLY UNDER SELECTED VISUAL CATEGORY */}
-          {activeRootNode && activeRootNode.children.length > 0 && (
-            <div className="animate-fade-scale techno-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0b0d12]">
-                  <span className="h-2 w-2 rounded-full bg-[#D91A1A]" />
-                  <span>{activeRootNode.name} — Sub-Categories</span>
-                </div>
-                <span className="text-[11px] font-medium text-slate-500">
-                  Tap any sub-category to narrow products below
+      {/* AUTO-SCROLL ANCHOR: SELECTED CHILD CATEGORIES + PRODUCTS SHOP */}
+      <div ref={catalogSectionRef} id="shop-products-anchor" className="scroll-mt-24 space-y-4">
+        {/* DYNAMIC CHILD & SUB-CHILD CATEGORIES DIRECTLY ABOVE PRODUCTS */}
+        {activeRootNode && (
+          <div className="animate-fade-scale techno-card rounded-2xl p-4 sm:p-5 space-y-3 border-l-4 border-l-[#D91A1A]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D91A1A] text-white">
+                  <CategoryIcon iconKey={activeRootNode.iconKey} className="h-4 w-4" />
                 </span>
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold text-[#0b0d12]">
+                    {activeRootNode.name}
+                    {activeRootNode.children.length > 0 ? " — Sub-Categories" : ""}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {activeRootNode.children.length > 0
+                      ? "Tap any child category below to narrow down products"
+                      : "Showing all available products in this department"}
+                  </div>
+                </div>
               </div>
 
+              <button
+                type="button"
+                onClick={scrollToMosaic}
+                className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-50 hover:bg-[#0b0d12] hover:text-white px-3 py-1 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+              >
+                <ArrowUp className="h-3 w-3" />
+                <span>Switch Department</span>
+              </button>
+            </div>
+
+            {activeRootNode.children.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
@@ -737,41 +863,40 @@ function ShopCatalogContent() {
                   );
                 })}
               </div>
+            )}
 
-              {activeChildNode && activeChildNode.children.length > 0 && (
-                <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#D91A1A] mr-1">
-                    {activeChildNode.name}:
-                  </span>
-                  {activeChildNode.children.map((subChild) => {
-                    const isSubSel = selectedCategory === subChild.slug;
-                    const subCount = getAggregatedProductCount(
-                      categories,
-                      activeProducts,
-                      subChild.slug
-                    );
-                    return (
-                      <button
-                        key={subChild.id}
-                        type="button"
-                        onClick={() => setSelectedCategory(subChild.slug)}
-                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                          isSubSel
-                            ? "border-[#D91A1A] bg-[#D91A1A] text-white shadow-2xs"
-                            : "border-slate-200 bg-slate-50 hover:border-[#D91A1A]/60 text-slate-700 hover:text-[#0b0d12]"
-                        }`}
-                      >
-                        <span>{subChild.name}</span>
-                        <span className="font-mono text-[10px] opacity-80">({subCount})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </ScrollReveal>
+            {activeChildNode && activeChildNode.children.length > 0 && (
+              <div className="pt-2.5 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#D91A1A] mr-1">
+                  {activeChildNode.name}:
+                </span>
+                {activeChildNode.children.map((subChild) => {
+                  const isSubSel = selectedCategory === subChild.slug;
+                  const subCount = getAggregatedProductCount(
+                    categories,
+                    activeProducts,
+                    subChild.slug
+                  );
+                  return (
+                    <button
+                      key={subChild.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(subChild.slug)}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                        isSubSel
+                          ? "border-[#D91A1A] bg-[#D91A1A] text-white shadow-2xs"
+                          : "border-slate-200 bg-slate-50 hover:border-[#D91A1A]/60 text-slate-700 hover:text-[#0b0d12]"
+                      }`}
+                    >
+                      <span>{subChild.name}</span>
+                      <span className="font-mono text-[10px] opacity-80">({subCount})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
       <div className="grid grid-cols-1 desk:grid-cols-12 gap-5 lg:gap-6">
         {/* Desktop & Tablet Landscape Crisp White Filter Sidebar */}
@@ -931,6 +1056,7 @@ function ShopCatalogContent() {
             </div>
           )}
         </div>
+      </div>
       </div>
 
       {/* Mobile / Tablet Portrait Crisp White Filter Drawer */}

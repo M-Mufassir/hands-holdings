@@ -36,6 +36,7 @@ import { ChristmasOfferPopup } from "./ChristmasOfferPopup";
 import { QuickViewModal } from "./QuickViewModal";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { CustomerReviewsStrip } from "./CustomerReviewsStrip";
+import { EngagementRail } from "./EngagementRail";
 import { NeonScrollProgressBar, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 
@@ -1331,6 +1332,13 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           <span>Order WA</span>
         </a>
       </div>
+
+      {/* Instagram / TikTok-Style Floating Likes, Comments & WhatsApp Share Rail */}
+      <EngagementRail
+        storeName={siteContent.storeName}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen}
+        mobileElevated={showScrollTop}
+      />
 
       {/* Global Storefront Modals, Drawers & Cookie Consent */}
       <CartDrawer />

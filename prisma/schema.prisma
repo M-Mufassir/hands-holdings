@@ -319,3 +319,26 @@ model CustomerReview {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
+
+model PageLike {
+  id           String   @id @default(cuid())
+  pageKey      String   @default("/")
+  visitorToken String
+  createdAt    DateTime @default(now())
+
+  @@unique([pageKey, visitorToken])
+  @@index([pageKey])
+}
+
+model PageComment {
+  id           String   @id @default(cuid())
+  pageKey      String   @default("/")
+  visitorToken String   @default("")
+  authorName   String
+  kind         String   @default("comment") // "comment" | "suggestion" | "wish"
+  message      String
+  status       String   @default("visible") // "visible" | "hidden"
+  createdAt    DateTime @default(now())
+
+  @@index([pageKey, createdAt])
+}

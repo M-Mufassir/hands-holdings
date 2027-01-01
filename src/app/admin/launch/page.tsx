@@ -155,7 +155,7 @@ export default function AdminLaunchPage() {
         title: "Enable Live Ribbon Cutting Ceremony?",
         desc: config.stageOnlyMode
           ? "Stage-Screen-Only Mode is ON: Only the authorized Stage Screen link (or Super Admin) will show the clickable golden scissors button. Once cut, the whole site unlocks for everyone."
-          : "The golden ceremonial scissors and 'Start Grand Launch' button will appear live on open launch screens immediately (no page refresh needed).",
+          : "Every first-time visitor will see the ceremonial ribbon and cut it once to enter the website (cached per browser so they don't repeat it), then explore, like, comment & share!",
         label: "Enable Ribbon Cutting",
         variant: "warning",
       },
@@ -272,7 +272,12 @@ export default function AdminLaunchPage() {
               {config.status === "ceremony_ready" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d4af37]/25 border border-[#f5df98] px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#fff3c4] animate-pulse">
                   <Scissors className="h-3 w-3" />
-                  <span>Ribbon Cutting Active</span>
+                  <span>
+                    Ribbon Cutting Active
+                    {typeof config.ceremonyCutCount === "number" && config.ceremonyCutCount > 0
+                      ? ` · ${config.ceremonyCutCount} Entered`
+                      : ""}
+                  </span>
                 </span>
               )}
               {config.status === "live" && (
@@ -353,6 +358,15 @@ export default function AdminLaunchPage() {
               manual page refresh required.
             </p>
           </div>
+          {config.status === "ceremony_ready" && typeof config.ceremonyCutCount === "number" && (
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] font-extrabold text-amber-900">
+              <Sparkles className="h-3.5 w-3.5 text-[#D91A1A]" />
+              <span>
+                {config.ceremonyCutCount} {config.ceremonyCutCount === 1 ? "Guest" : "Guests"} Cut
+                the Ribbon &amp; Entered
+              </span>
+            </div>
+          )}
           {config.launchedAt && config.status === "live" && (
             <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" />

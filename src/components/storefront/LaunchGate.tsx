@@ -30,7 +30,9 @@ export function LaunchGate({
 
   const backdropRef = useRef<HTMLDivElement | null>(null);
 
-  // Read URL query params synchronously on client mount (avoids SSR Suspense flash!)
+  const cutCacheKey = `hh_launch_cut_v1:${launch.ceremonyEpoch || "launch-2027-v1"}`;
+
+  // Read URL query params & per-visitor ribbon-cut cache synchronously on client mount
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -42,8 +44,24 @@ export function LaunchGate({
     setStageParam(s);
     if (isSuperAdmin && r) {
       setOverlayDismissed(false);
+      return;
     }
-  }, [isSuperAdmin]);
+    if (launch.status === "ceremony_ready") {
+      try {
+        if (window.localStorage.getItem(cutCacheKey) === "1") {
+          setOverlayDismissed(true);
+        } else {
+          setOverlayDismissed(false);
+        }
+      } catch {
+        // Storage blocked — let visitor experience ribbon normally
+      }
+    } else if (launch.status === "locked") {
+      setOverlayDismissed(false);
+    } else if (launch.status === "live") {
+      setOverlayDismissed(true);
+    }
+  }, [isSuperAdmin, launch.status, cutCacheKey]);
 
   const isAdminPreview = isSuperAdmin && previewParam && !rehearseParam;
   const isRehearsal = isSuperAdmin && rehearseParam;
@@ -94,9 +112,16 @@ export function LaunchGate({
   const handleUnlocked = useCallback(() => {
     setOverlayDismissed(true);
     if (!isRehearsal) {
-      setLaunch((prev) => ({ ...prev, status: "live", canCutRibbon: false }));
+      try {
+        window.localStorage.setItem(cutCacheKey, "1");
+      } catch {
+        // Ignore private browsing storage error
+      }
+      if (launch.stageOnlyMode) {
+        setLaunch((prev) => ({ ...prev, status: "live", canCutRibbon: false }));
+      }
     }
-  }, [isRehearsal]);
+  }, [isRehearsal, cutCacheKey, launch.stageOnlyMode]);
 
   const handleSyncConfig = useCallback((next: PublicLaunchConfig) => {
     setLaunch(next);

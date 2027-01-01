@@ -44,12 +44,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const updated: LaunchConfig = {
-      ...config,
-      status: "live",
-      launchedAt: new Date().toISOString(),
-      launchedBy: config.chiefGuestName.trim() || "Grand Launch Ceremony",
-    };
+    // When Stage-Only Mode is ON, cutting on the stage screen unlocks globally to "live".
+    // When Stage-Only Mode is OFF (default public launch mode), keep status as "ceremony_ready"
+    // so EVERY first-time visitor enjoys their own ceremonial ribbon-cut entrance (cached per browser),
+    // while incrementing the live ceremony celebration counter!
+    const nextCutCount = (config.ceremonyCutCount || 0) + 1;
+    const updated: LaunchConfig = config.stageOnlyMode
+      ? {
+          ...config,
+          status: "live",
+          ceremonyCutCount: nextCutCount,
+          launchedAt: config.launchedAt || new Date().toISOString(),
+          launchedBy: config.chiefGuestName.trim() || "Grand Launch Ceremony",
+        }
+      : {
+          ...config,
+          status: "ceremony_ready",
+          ceremonyCutCount: nextCutCount,
+          launchedAt: config.launchedAt || new Date().toISOString(),
+          launchedBy: config.chiefGuestName.trim() || "Grand Launch Ceremony",
+        };
 
     await prisma.siteSettings.update({
       where: { id: "default" },
@@ -59,7 +73,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json(
-      { ok: true, launch: toPublicLaunchConfig(updated, true) },
+      { ok: true, visitorUnlocked: true, launch: toPublicLaunchConfig(updated, true) },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {

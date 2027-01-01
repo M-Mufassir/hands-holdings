@@ -81,6 +81,14 @@ export function parseLaunchConfig(rawJson?: string | null): LaunchConfig {
         typeof parsed.stageKey === "string" && parsed.stageKey.trim()
           ? parsed.stageKey.trim()
           : INITIAL_LAUNCH_CONFIG.stageKey,
+      ceremonyEpoch:
+        typeof parsed.ceremonyEpoch === "string" && parsed.ceremonyEpoch.trim()
+          ? parsed.ceremonyEpoch.trim()
+          : "launch-2027-v1",
+      ceremonyCutCount:
+        typeof parsed.ceremonyCutCount === "number" && Number.isFinite(parsed.ceremonyCutCount)
+          ? Math.max(0, Math.floor(parsed.ceremonyCutCount))
+          : 0,
       launchedAt:
         typeof parsed.launchedAt === "string" && parsed.launchedAt.trim()
           ? parsed.launchedAt
