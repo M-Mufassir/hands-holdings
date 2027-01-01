@@ -22,6 +22,11 @@ import {
   Wrench,
   ArrowUpRight,
   Globe,
+  Camera,
+  Building2,
+  PhoneCall,
+  Laptop,
+  Wind,
 } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import { useStore } from "@/context/StoreContext";
@@ -35,13 +40,13 @@ import { NeonScrollProgressBar, WatermarkDisplay } from "@/components/ui/MotionP
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "Services", href: "/services" },
-  { label: "Offers", href: "/offers" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", subtitle: "Welcome Page", href: "/", icon: Home, accent: "text-[#ff5a63]" },
+  { label: "Shop All", subtitle: "All Products", href: "/shop", icon: Store, accent: "text-sky-400" },
+  { label: "Services", subtitle: "Our Services", href: "/services", icon: Wrench, accent: "text-cyan-400" },
+  { label: "Offers", subtitle: "Special Deals", href: "/offers", icon: Gift, accent: "text-amber-400" },
+  { label: "Projects", subtitle: "Gallery & Work", href: "/gallery", icon: Camera, accent: "text-emerald-400" },
+  { label: "About Us", subtitle: "Our Company", href: "/about", icon: Building2, accent: "text-indigo-400" },
+  { label: "Contact Us", subtitle: "Get in Touch", href: "/contact", icon: PhoneCall, accent: "text-rose-400" },
 ];
 
 function formatLocalPhone(waIntl: string, fallback: string): string {
@@ -273,7 +278,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <HandsHoldingLogo variant="dark" />
               </Link>
 
-              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1 rounded-2xl border border-white/8 bg-white/[0.03] p-1">
+              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1 rounded-2xl border border-white/10 bg-white/[0.035] p-1">
                 {visibleNavLinks.map((item) => {
                   const active =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -281,12 +286,23 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`relative rounded-xl px-3 xl:px-3.5 py-1.5 text-[12.5px] xl:text-[13.5px] font-bold transition whitespace-nowrap ${active
+                      title={`${item.label} — ${item.subtitle}`}
+                      className={`group relative flex flex-col items-center justify-center rounded-xl px-2.5 xl:px-3.5 py-1.5 transition whitespace-nowrap ${active
                         ? "bg-gradient-to-r from-[#D91A1A] to-[#9F1216] text-white shadow-[0_0_20px_-4px_rgba(217,26,26,0.75)] ring-1 ring-white/20"
-                        : "text-zinc-300 hover:bg-white/[0.07] hover:text-white"
+                        : "text-zinc-200 hover:bg-white/[0.07] hover:text-white"
                         }`}
                     >
-                      {item.label}
+                      <span className="text-[12px] xl:text-[13px] font-extrabold leading-none">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`hidden 2xl:block mt-0.5 text-[9px] font-medium tracking-wide leading-none ${active
+                          ? "text-white/85"
+                          : "text-zinc-400 group-hover:text-zinc-200"
+                          }`}
+                      >
+                        {item.subtitle}
+                      </span>
                     </Link>
                   );
                 })}
@@ -459,27 +475,83 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {/* Mobile / Tablet Portrait Slide-down Dark Nav */}
+          {/* Mobile / Tablet Portrait Modern Dual-Label Navigation Drawer */}
           {mobileMenuOpen && (
-            <div className="desk:hidden border-t border-white/10 bg-[#0b0d12] px-4 py-4 shadow-2xl">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="desk:hidden border-t border-white/10 bg-[#0b0d12] px-3.5 sm:px-5 py-4 shadow-2xl space-y-3.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-zinc-400">
+                  Explore Hands Holding
+                </span>
+                <span className="font-mono text-[10px] font-bold text-[#ff7a82]">
+                  Negombo Flagship
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {visibleNavLinks.map((item) => {
                   const active =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  const Icon = item.icon;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`rounded-xl px-3.5 py-2.5 text-sm font-bold border transition ${active
-                        ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                        : "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/10"
+                      className={`group flex items-center gap-2.5 rounded-2xl px-3 py-2.5 border transition ${active
+                        ? "border-[#D91A1A] bg-gradient-to-br from-[#D91A1A] to-[#9e1219] text-white shadow-md shadow-red-950/50"
+                        : "border-white/10 bg-white/[0.04] text-zinc-200 hover:border-white/25 hover:bg-white/[0.08]"
                         }`}
                     >
-                      {item.label}
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${active
+                          ? "border-white/25 bg-white/15 text-white"
+                          : `border-white/10 bg-black/40 ${item.accent}`
+                          }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-extrabold leading-tight truncate">
+                          {item.label}
+                        </div>
+                        <div
+                          className={`text-[10px] font-medium truncate mt-0.5 ${active ? "text-white/85" : "text-zinc-400"
+                            }`}
+                        >
+                          {item.subtitle}
+                        </div>
+                      </div>
                     </Link>
                   );
                 })}
+              </div>
+
+              {/* Direct Service Division Shortcuts */}
+              <div className="pt-2.5 border-t border-white/10 grid grid-cols-3 gap-1.5">
+                <Link
+                  href="/services?mode=ac"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 py-2 px-2 text-[10.5px] font-bold text-sky-300"
+                >
+                  <Wind className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">AC Service</span>
+                </Link>
+                <Link
+                  href="/services?mode=elevators"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D91A1A]/35 bg-[#D91A1A]/12 py-2 px-2 text-[10.5px] font-bold text-[#ff8b92]"
+                >
+                  <Building2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Elevators</span>
+                </Link>
+                <Link
+                  href="/services?mode=computers"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-cyan-400/35 bg-gradient-to-r from-sky-500/15 to-[#D91A1A]/15 py-2 px-2 text-[10.5px] font-bold text-cyan-200"
+                >
+                  <Laptop className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Zee PC</span>
+                </Link>
               </div>
             </div>
           )}
@@ -731,7 +803,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 { label: "Lighting & Accessories", href: "/shop?category=lighting-accessories" },
                 { label: "Electrical Equipment & Tools", href: "/shop?category=electrical-equipment" },
                 { label: "Air Conditioner Units", href: "/shop?category=air-conditioner-units" },
-                { label: "Laptops, Vehicle & Elevator Parts", href: "/shop?category=laptops-accessories" },
+                { label: "Laptops & Computer Accessories", href: "/shop?category=laptops-accessories" },
+                { label: "Vehicle Decoration Lights", href: "/shop?category=vehicle-decoration-parts" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -768,9 +841,10 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 { label: "Track Order Status", href: "/quote" },
-                { label: "AC Service, Gas Refill & Repair", href: "/services" },
+                { label: "AC Service, Gas Refill & Repair", href: "/services?mode=ac" },
                 { label: "Elevator & Lift Services", href: "/services?mode=elevators" },
-                { label: "Showroom & Product Gallery", href: "/gallery" },
+                { label: "Zee Computer Solutions", href: "/services?mode=computers" },
+                { label: "Projects & Visual Gallery", href: "/gallery" },
                 { label: "About Hands Holding", href: "/about" },
                 { label: "Visit Negombo Showroom", href: "/contact" },
               ].map((link) => (
@@ -1224,7 +1298,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             }`}
         >
           <Store className="h-4 w-4 mb-0.5" />
-          <span>Shop</span>
+          <span>Shop All</span>
         </Link>
         {offersLive && (
           <Link

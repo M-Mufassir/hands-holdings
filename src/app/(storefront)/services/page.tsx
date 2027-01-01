@@ -24,6 +24,12 @@ import {
   HeartHandshake,
   ThermometerSnowflake,
   Zap,
+  Laptop,
+  Monitor,
+  Cpu,
+  Keyboard,
+  HardDrive,
+  ArrowUpRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { RequestType, ServiceInquiry, ServiceType } from "@/lib/types";
@@ -224,6 +230,89 @@ const PROCESS_STEPS = [
   },
 ];
 
+const ZEE_LOGO_URL =
+  "https://res.cloudinary.com/nvdnbtud/image/upload/v1798793992/hands-holding/images/zee-computers/zee-computer-solutions-logo.webp";
+
+const ZEE_CATEGORIES = [
+  {
+    code: "ZEE-01",
+    badge: "Brand New & Certified",
+    title: "Business, Student & Gaming Laptops",
+    icon: Laptop,
+    image:
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798793996/hands-holding/images/zee-computers/zee-laptops-showcase.webp",
+    accentBar: "from-[#00a8ff] via-[#38bdf8] to-[#D91A1A]",
+    pillClass: "bg-sky-50 border-sky-200 text-sky-800",
+    desc: "Carefully tested business ultrabooks, university laptops, Apple MacBooks, and dedicated-GPU gaming laptops with genuine chargers and local warranty support.",
+    highlights: [
+      "HP EliteBook / ProBook, Dell Latitude, Lenovo ThinkPad & ASUS",
+      "Apple MacBook Air / Pro & Gaming RTX Series",
+      "Genuine laptop chargers, batteries, keyboards & IPS displays",
+    ],
+    waNeed: "Buy a Laptop",
+  },
+  {
+    code: "ZEE-02",
+    badge: "Custom Built in Negombo",
+    title: "Desktop PCs, Workstations & Monitors",
+    icon: Monitor,
+    image:
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798793999/hands-holding/images/zee-computers/zee-desktops-monitors.webp",
+    accentBar: "from-[#D91A1A] via-[#0ea5e9] to-[#38bdf8]",
+    pillClass: "bg-red-50 border-red-200 text-[#B41C1C]",
+    desc: "Custom-assembled office PCs, architecture/video-editing workstations, RGB gaming rigs, All-in-One desktops, and frameless FHD/QHD/144Hz monitors.",
+    highlights: [
+      "Tailored Intel Core & AMD Ryzen desktop builds to your budget",
+      "Clean cable management, airflow cooling & stress testing",
+      "22\"–34\" IPS, Curved & High-Refresh Gaming Monitors",
+    ],
+    waNeed: "Custom Desktop / Gaming PC",
+  },
+  {
+    code: "ZEE-03",
+    badge: "Genuine Upgrades",
+    title: "Computer Parts & Speed Upgrades",
+    icon: Cpu,
+    image:
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798794003/hands-holding/images/zee-computers/zee-computer-parts.webp",
+    accentBar: "from-[#0284c7] via-[#D91A1A] to-[#ff4d58]",
+    pillClass: "bg-indigo-50 border-indigo-200 text-indigo-800",
+    desc: "Make slow laptops & desktops feel brand new with genuine M.2 NVMe SSDs, DDR4/DDR5 RAM kits, motherboards, graphics cards, and certified power supplies.",
+    highlights: [
+      "NVMe & SATA SSD upgrades with free OS & data migration option",
+      "DDR4 / DDR5 laptop & desktop memory modules (8GB–64GB)",
+      "Graphics cards, motherboards, PSUs & thermal repasting",
+    ],
+    waNeed: "SSD / RAM / Parts Upgrade",
+  },
+  {
+    code: "ZEE-04",
+    badge: "Same-Day Diagnostics",
+    title: "Peripherals, Networking & Repair Lab",
+    icon: Keyboard,
+    image:
+      "https://res.cloudinary.com/nvdnbtud/image/upload/v1798794008/hands-holding/images/zee-computers/zee-peripherals-repair.webp",
+    accentBar: "from-[#0ea5e9] via-[#06b6d4] to-[#D91A1A]",
+    pillClass: "bg-cyan-50 border-cyan-200 text-cyan-900",
+    desc: "Mechanical keyboards, ergonomic mice, Wi-Fi routers, printers, UPS units, plus expert laptop motherboard repair, screen replacement, and software setup.",
+    highlights: [
+      "Mechanical keyboards, gaming headsets, webcams & USB-C hubs",
+      "Chip-level laptop motherboard, hinge, keyboard & LCD repair",
+      "OS installation, virus removal, office networking & printers",
+    ],
+    waNeed: "Laptop / PC Repair or Accessories",
+  },
+];
+
+const ZEE_NEED_OPTIONS = [
+  "Buy a Laptop",
+  "Custom Desktop / Gaming PC",
+  "SSD / RAM / Parts Upgrade",
+  "Laptop / PC Repair or Accessories",
+  "Monitors & Peripherals",
+  "Bulk Office / School IT Supply",
+];
+
 const REQUEST_MODES: { value: RequestType; label: string }[] = [
   { value: "MAINTENANCE", label: "Service / AMC" },
   { value: "URGENT_REPAIR", label: "Urgent Repair" },
@@ -236,8 +325,20 @@ function ServicesContent() {
   const searchParams = useSearchParams();
   const { createInquiry, siteContent } = useStore();
 
-  const initialMode = searchParams.get("mode") === "elevators" ? "elevators" : "ac";
-  const [serviceMode, setServiceMode] = useState<"ac" | "elevators">(initialMode);
+  const resolveMode = (raw: string | null): "ac" | "elevators" | "computers" => {
+    if (raw === "elevators") return "elevators";
+    if (raw === "computers" || raw === "zee") return "computers";
+    return "ac";
+  };
+
+  const initialMode = resolveMode(searchParams.get("mode"));
+  const [serviceMode, setServiceMode] = useState<"ac" | "elevators" | "computers">(initialMode);
+
+  // Zee Computer Solutions direct WhatsApp inquiry state (standalone, no admin DB coupling)
+  const [zeeNeed, setZeeNeed] = useState<string>("Buy a Laptop");
+  const [zeeCustomerName, setZeeCustomerName] = useState<string>("");
+  const [zeeBudgetOrModel, setZeeBudgetOrModel] = useState<string>("");
+  const [zeeNotes, setZeeNotes] = useState<string>("");
 
   const [divisionFilter, setDivisionFilter] = useState<
     "All" | "Vertical Transport" | "Parking & Hydraulics"
@@ -262,23 +363,47 @@ function ServicesContent() {
   const serviceWaNum = siteContent.serviceWhatsappNumber || "94722042204";
 
   useEffect(() => {
-    if (searchParams.get("mode") === "elevators") {
-      setServiceMode("elevators");
+    const mode = resolveMode(searchParams.get("mode"));
+    setServiceMode(mode);
+    if (mode === "elevators") {
       setServiceType("ELEVATOR");
       setRequestType("NEW_INSTALL");
+    } else if (mode === "ac") {
+      setServiceType("RESIDENTIAL_AC");
+      setRequestType("MAINTENANCE");
     }
   }, [searchParams]);
 
-  const handleToggleMode = (mode: "ac" | "elevators") => {
+  const handleToggleMode = (mode: "ac" | "elevators" | "computers") => {
     setServiceMode(mode);
     setSubmitted(null);
     if (mode === "ac") {
       setServiceType("RESIDENTIAL_AC");
       setRequestType("MAINTENANCE");
-    } else {
+    } else if (mode === "elevators") {
       setServiceType("ELEVATOR");
       setRequestType("NEW_INSTALL");
     }
+  };
+
+  const jumpToZeeContact = (needLabel: string) => {
+    setZeeNeed(needLabel);
+    const el = document.getElementById("zee-contact");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleZeeWhatsAppSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lines = [
+      "Hello *Zee Computer Solutions (Powered by Hands Holding)*! 💻",
+      `• *Requirement:* ${zeeNeed}`,
+      zeeCustomerName.trim() ? `• *Name:* ${zeeCustomerName.trim()}` : "",
+      zeeBudgetOrModel.trim() ? `• *Model / Specs / Budget:* ${zeeBudgetOrModel.trim()}` : "",
+      zeeNotes.trim() ? `• *Details:* ${zeeNotes.trim()}` : "",
+      "",
+      "Please share current stock, pricing & availability. Thank you!",
+    ].filter(Boolean);
+    window.open(buildWhatsAppUrl(serviceWaNum, lines.join("\n")), "_blank", "noopener,noreferrer");
   };
 
   const visibleSolutions = useMemo(() => {
@@ -317,50 +442,65 @@ function ServicesContent() {
 
   return (
     <div>
-      {/* === 1. MODERN DARK SERVICE HERO WITH INTERACTIVE COOL-BLUE AC <-> CRIMSON ELEVATOR TOGGLE === */}
+      {/* === 1. MODERN TRI-DIVISION HERO (ARCTIC BLUE AC · OBSIDIAN-CRIMSON ELEVATOR · NEON-BLUE × RED ZEE COMPUTERS) === */}
       <section
         className={`relative text-white overflow-hidden border-b border-white/10 transition-colors duration-500 ${
-          serviceMode === "ac" ? "bg-[#061321]" : "bg-techno-dark"
+          serviceMode === "ac"
+            ? "bg-[#061321]"
+            : serviceMode === "computers"
+              ? "bg-gradient-to-br from-[#030b1a] via-[#071832] to-[#1d0810]"
+              : "bg-techno-dark"
         }`}
       >
         <WatermarkDisplay
-          text={serviceMode === "ac" ? "COOLING" : "ELEVATORS"}
+          text={
+            serviceMode === "ac"
+              ? "COOLING"
+              : serviceMode === "computers"
+                ? "ZEE COMPUTERS"
+                : "ELEVATORS"
+          }
           tone="dark"
-          className="absolute -bottom-4 right-6 z-[2] text-[clamp(3.2rem,10vw,8.5rem)]"
+          className="absolute -bottom-4 right-6 z-[2] text-[clamp(3rem,9.5vw,8rem)]"
         />
         <div className="absolute inset-0">
           <img
             src={
               serviceMode === "ac"
                 ? "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
-                : "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
+                : serviceMode === "computers"
+                  ? ZEE_CATEGORIES[0].image
+                  : "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
             }
             alt={
               serviceMode === "ac"
                 ? "Hands Holding Negombo AC Servicing & Repair"
-                : "Hands Holding Elevator & Lift Engineering"
+                : serviceMode === "computers"
+                  ? "Zee Computer Solutions — Laptops, Custom PCs & Parts"
+                  : "Hands Holding Elevator & Lift Engineering"
             }
-            className="h-full w-full object-cover opacity-30 transition-all duration-500"
+            className="h-full w-full object-cover opacity-28 transition-all duration-500"
           />
           <div
             className={`absolute inset-0 transition-all duration-500 ${
               serviceMode === "ac"
                 ? "bg-gradient-to-r from-[#051322] via-[#091e34]/90 to-[#0a1624]/65"
-                : "bg-gradient-to-r from-[#090a0d] via-[#171920]/88 to-[#3a1216]/60"
+                : serviceMode === "computers"
+                  ? "bg-gradient-to-r from-[#030c1d]/96 via-[#071c3c]/88 to-[#2c0912]/72"
+                  : "bg-gradient-to-r from-[#090a0d] via-[#171920]/88 to-[#3a1216]/60"
             }`}
           />
-          <div
-            className={`absolute inset-0 ${
-              serviceMode === "ac"
-                ? "bg-gradient-to-t from-[#061321] via-transparent to-sky-500/10"
-                : "bg-gradient-to-t from-[#090a0d] via-transparent to-transparent"
-            }`}
-          />
+          {serviceMode === "computers" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#00a8ff] via-[#38bdf8] to-[#D91A1A]"
+            />
+          )}
         </div>
 
-        <div className="relative mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
-          {/* Prominent Interactive Division Switcher Toggle */}
-          <div className="mb-7 sm:mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative z-10 mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pt-8 pb-10 sm:pt-14 sm:pb-16">
+          {/* Prominent 3-Division Interactive Switcher */}
+          <div className="mb-7 sm:mb-9 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 pl-2 pr-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
               <img
                 src="/images/brand/hands-holding-icon-dark.webp"
@@ -372,44 +512,57 @@ function ServicesContent() {
               </span>
             </div>
 
-            {/* Primary Toggle Switch: AC Services (Default) <-> Elevator Services */}
             <div
               role="tablist"
               aria-label="Service Division Toggle"
-              className="inline-grid grid-cols-2 rounded-2xl border border-white/20 bg-black/55 p-1.5 backdrop-blur-md shadow-xl w-full sm:w-auto"
+              className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-white/20 bg-black/60 p-1.5 gap-1.5 backdrop-blur-md shadow-xl w-full xl:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={serviceMode === "ac"}
                 onClick={() => handleToggleMode("ac")}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "ac"
                     ? "bg-gradient-to-r from-sky-500 to-cyan-400 text-[#041524] shadow-lg shadow-sky-950/50"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-300 hover:bg-white/8 hover:text-white"
                 }`}
               >
                 <Wind className="h-4 w-4 shrink-0" />
-                <span>AC &amp; Electrical Services</span>
+                <span>AC &amp; Electrical</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={serviceMode === "elevators"}
                 onClick={() => handleToggleMode("elevators")}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "elevators"
                     ? "bg-gradient-to-r from-[#D91A1A] to-[#8F1D1E] text-white shadow-lg"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-300 hover:bg-white/8 hover:text-white"
                 }`}
               >
                 <Building2 className="h-4 w-4 shrink-0" />
-                <span>Elevator &amp; Lift Services</span>
+                <span>Elevator &amp; Lift</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={serviceMode === "computers"}
+                onClick={() => handleToggleMode("computers")}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
+                  serviceMode === "computers"
+                    ? "bg-gradient-to-r from-[#00a8ff] via-[#0284c7] to-[#D91A1A] text-white shadow-lg shadow-sky-950/60 ring-1 ring-cyan-300/60"
+                    : "text-cyan-200/90 hover:bg-white/8 hover:text-white"
+                }`}
+              >
+                <Laptop className="h-4 w-4 shrink-0" />
+                <span>Zee Computer Solutions</span>
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
             <div className="lg:col-span-8 space-y-4">
               {serviceMode === "ac" ? (
                 <>
@@ -423,6 +576,26 @@ function ServicesContent() {
                     {siteContent.pageCopy?.servicesAcIntro ||
                       siteContent.pageCopy?.servicesSubtitle ||
                       "Fast, reliable home and commercial air conditioning servicing dispatched from our Negombo Deen Junction workshop — deep chemical wash, R32/R410A gas refilling, inverter PCB repairs, and new SHARP Split AC installations."}
+                  </p>
+                </>
+              ) : serviceMode === "computers" ? (
+                <>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/45 bg-cyan-500/15 px-3.5 py-1 text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-cyan-200">
+                    <span className="h-2 w-2 rounded-full bg-[#00a8ff]" />
+                    <span>Zee Computer Solutions • Powered by Hands Holding</span>
+                  </div>
+                  <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+                    <span className="bg-gradient-to-r from-[#38bdf8] via-white to-[#ff5a63] bg-clip-text text-transparent">
+                      Zee Computer Solutions
+                    </span>
+                    <span className="block text-xl sm:text-3xl text-white mt-1.5">
+                      Laptops, Custom Desktops, Parts &amp; Expert Repairs
+                    </span>
+                  </h1>
+                  <p className="max-w-2xl text-sm sm:text-base text-sky-100/85 leading-relaxed">
+                    Your dedicated Negombo computing &amp; IT hub powered by Hands Holding — brand-new
+                    &amp; certified business laptops, custom office &amp; gaming desktop builds, NVMe
+                    SSD &amp; RAM upgrades, monitors, accessories, and chip-level laptop repair.
                   </p>
                 </>
               ) : (
@@ -442,15 +615,21 @@ function ServicesContent() {
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <a
-                  href="#quote"
-                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg transition ${
+                  href={serviceMode === "computers" ? "#zee-contact" : "#quote"}
+                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg transition ${
                     serviceMode === "ac"
                       ? "bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 shadow-sky-950/50"
-                      : "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110"
+                      : serviceMode === "computers"
+                        ? "bg-gradient-to-r from-[#00a8ff] via-[#0284c7] to-[#D91A1A] hover:brightness-110 shadow-sky-950/60"
+                        : "bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110"
                   }`}
                 >
                   <span>
-                    {serviceMode === "ac" ? "Book AC Technician Visit" : "Request Lift Quotation"}
+                    {serviceMode === "ac"
+                      ? "Book AC Technician Visit"
+                      : serviceMode === "computers"
+                        ? "Tell Us What You Need"
+                        : "Request Lift Quotation"}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
@@ -459,53 +638,87 @@ function ServicesContent() {
                     serviceWaNum,
                     serviceMode === "ac"
                       ? "Hello Hands Holding Service Desk! I would like to book an AC servicing / gas refill / repair technician."
-                      : "Hello Hands Holding Service Desk! I would like to request details / quotation for Elevator & Lift Services."
+                      : serviceMode === "computers"
+                        ? "Hello Zee Computer Solutions (Hands Holding)! I would like to inquire about laptops / desktops / computer parts / repairs."
+                        : "Hello Hands Holding Service Desk! I would like to request details / quotation for Elevator & Lift Services."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Service WhatsApp: 072 204 2204</span>
+                  <span>
+                    {serviceMode === "computers"
+                      ? "Direct WhatsApp: 072 204 2204"
+                      : "Service WhatsApp: 072 204 2204"}
+                  </span>
                 </a>
               </div>
             </div>
 
-            {/* Right 2x2 Proof Cards */}
-            <div className="lg:col-span-4 grid grid-cols-2 gap-2.5 sm:gap-3">
-              {(serviceMode === "ac"
-                ? [
-                    { val: "Same-Day", lbl: "Negombo Dispatch" },
-                    { val: "R32 / R410A", lbl: "Genuine Gas Refill" },
-                    { val: "Inverter PCB", lbl: "Expert Diagnostics" },
-                    { val: "072 204 2204", lbl: "Hotline WhatsApp" },
-                  ]
-                : [
-                    { val: "EN-81", lbl: "Safety Standard" },
-                    { val: "Negombo", lbl: "Island-Wide Sri Lanka" },
-                    { val: "24/7", lbl: "Breakdown Rescue" },
-                    { val: "Free BOQ", lbl: "On-Site Shaft Survey" },
-                  ]
-              ).map((stat) => (
-                <div
-                  key={stat.lbl}
-                  className={`rounded-2xl p-3.5 sm:p-4 backdrop-blur-md border transition ${
-                    serviceMode === "ac"
-                      ? "bg-[#0a1d32]/85 border-sky-400/25 hover:border-sky-300/60"
-                      : "techno-card-dark"
-                  }`}
-                >
+            {/* Right Column: Official Zee Logo Showcase (when computers active) OR 2x2 Proof Cards */}
+            {serviceMode === "computers" ? (
+              <div className="lg:col-span-4">
+                <div className="relative overflow-hidden rounded-3xl border border-cyan-400/40 bg-white p-5 sm:p-6 shadow-[0_20px_50px_-12px_rgba(0,168,255,0.4)]">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3.5px] bg-gradient-to-r from-[#00a8ff] via-[#38bdf8] to-[#D91A1A]"
+                  />
+                  <img
+                    src={ZEE_LOGO_URL}
+                    alt="Zee Computer Solutions — Powered by Hands Holding"
+                    className="mx-auto w-full max-w-[280px] h-auto object-contain"
+                  />
+                  <div className="mt-4 pt-3.5 border-t border-slate-200 grid grid-cols-2 gap-2 text-center">
+                    <div className="rounded-xl bg-sky-50 border border-sky-200 px-2.5 py-2">
+                      <div className="font-mono text-xs font-extrabold text-sky-900">072 204 2204</div>
+                      <div className="text-[10px] font-bold text-sky-700">Direct Hotline WA</div>
+                    </div>
+                    <div className="rounded-xl bg-red-50 border border-red-200 px-2.5 py-2">
+                      <div className="font-mono text-xs font-extrabold text-[#B41C1C]">
+                        {siteContent.secondaryPhone}
+                      </div>
+                      <div className="text-[10px] font-bold text-[#9e1219]">Showroom Contact</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="lg:col-span-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                {(serviceMode === "ac"
+                  ? [
+                      { val: "Same-Day", lbl: "Negombo Dispatch" },
+                      { val: "R32 / R410A", lbl: "Genuine Gas Refill" },
+                      { val: "Inverter PCB", lbl: "Expert Diagnostics" },
+                      { val: "072 204 2204", lbl: "Hotline WhatsApp" },
+                    ]
+                  : [
+                      { val: "EN-81", lbl: "Safety Standard" },
+                      { val: "Negombo", lbl: "Island-Wide Sri Lanka" },
+                      { val: "24/7", lbl: "Breakdown Rescue" },
+                      { val: "Free BOQ", lbl: "On-Site Shaft Survey" },
+                    ]
+                ).map((stat) => (
                   <div
-                    className={`font-display text-base sm:text-lg font-extrabold ${
-                      serviceMode === "ac" ? "text-sky-200" : "text-white"
+                    key={stat.lbl}
+                    className={`rounded-2xl p-3.5 sm:p-4 backdrop-blur-md border transition ${
+                      serviceMode === "ac"
+                        ? "bg-[#0a1d32]/85 border-sky-400/25 hover:border-sky-300/60"
+                        : "techno-card-dark"
                     }`}
                   >
-                    {stat.val}
+                    <div
+                      className={`font-display text-base sm:text-lg font-extrabold ${
+                        serviceMode === "ac" ? "text-sky-200" : "text-white"
+                      }`}
+                    >
+                      {stat.val}
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-medium text-slate-300">{stat.lbl}</div>
                   </div>
-                  <div className="mt-0.5 text-[11px] font-medium text-slate-300">{stat.lbl}</div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -850,7 +1063,308 @@ function ServicesContent() {
         </>
       )}
 
-      {/* === SHARED SERVICE BOOKING & QUOTATION DESK (CRISP MULTI-TONE EDITION) === */}
+      {/* ===================================================================== */}
+      {/* VIEW C: ZEE COMPUTER SOLUTIONS (ELECTRIC NEON BLUE × CRIMSON THEME)    */}
+      {/* Standalone cloud-hosted division — Direct Hotline & WhatsApp Contact   */}
+      {/* ===================================================================== */}
+      {serviceMode === "computers" && (
+        <div className="bg-gradient-to-b from-[#eef5fc] via-[#f4f7fb] to-[#eef2f8]">
+          {/* 4 Studio Category Showcases */}
+          <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-white px-3 py-1 font-mono text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0284c7] shadow-2xs">
+                  <HardDrive className="h-3.5 w-3.5 text-[#D91A1A]" />
+                  <span>Zee Computer Solutions • Hardware &amp; IT Categories</span>
+                </span>
+                <h2 className="mt-2.5 font-display text-2xl sm:text-4xl font-extrabold text-[#061529] leading-tight">
+                  Laptops, Custom PCs, Upgrades &amp;{" "}
+                  <span className="text-[#D91A1A]">Technical Support</span>
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Explore our four core computer divisions below and message our Hotline WhatsApp
+                  directly for today&apos;s stock list, custom build quotes, or urgent repairs.
+                </p>
+              </div>
+
+              <a
+                href={buildWhatsAppUrl(
+                  serviceWaNum,
+                  "Hello Zee Computer Solutions (Hands Holding)! Please send me your latest laptops, custom PCs & computer parts price list."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-md transition self-start md:self-auto"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp Zee Desk Now</span>
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {ZEE_CATEGORIES.map((cat) => {
+                const CatIcon = cat.icon;
+                return (
+                  <article
+                    key={cat.code}
+                    className="group relative overflow-hidden rounded-3xl border border-sky-200/90 hover:border-[#00a8ff] bg-white shadow-sm hover:shadow-[0_22px_45px_-14px_rgba(2,132,199,0.28)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r ${cat.accentBar}`}
+                    />
+
+                    {/* Crisp Cloud-Hosted Studio Photo Banner */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#061224]">
+                      <img
+                        src={cat.image}
+                        alt={cat.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040d1c]/85 via-transparent to-black/20" />
+                      <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                        <span className="rounded-lg bg-[#041224]/85 border border-cyan-400/40 px-2.5 py-1 font-mono text-[10px] font-extrabold text-cyan-200 backdrop-blur-xs">
+                          {cat.code}
+                        </span>
+                        <span className="rounded-lg bg-[#D91A1A] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
+                          {cat.badge}
+                        </span>
+                      </div>
+                      <span className="absolute bottom-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#0284c7] shadow-md">
+                        <CatIcon className="h-5 w-5" />
+                      </span>
+                    </div>
+
+                    {/* Details + Direct Actions */}
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div>
+                        <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#061529] group-hover:text-[#0284c7] transition">
+                          {cat.title}
+                        </h3>
+                        <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {cat.desc}
+                        </p>
+
+                        <ul className="mt-4 space-y-1.5">
+                          {cat.highlights.map((h) => (
+                            <li
+                              key={h}
+                              className="flex items-start gap-2 text-xs text-slate-700 font-medium"
+                            >
+                              <CheckCircle2 className="h-4 w-4 text-[#0284c7] shrink-0 mt-0.5" />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={buildWhatsAppUrl(
+                            serviceWaNum,
+                            `Hello Zee Computer Solutions (Hands Holding)! I am interested in *${cat.title}* (${cat.waNeed}). Please share availability & pricing.`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>WhatsApp for Pricing</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => jumpToZeeContact(cat.waNeed)}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-[#0284c7] px-4 py-2.5 text-xs font-extrabold text-sky-900 hover:text-white transition cursor-pointer"
+                        >
+                          <span>Specify Requirement</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Dedicated Zee Computer Solutions Direct Hotline & WhatsApp Contact Section */}
+          <section
+            id="zee-contact"
+            className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 pb-14 sm:pb-16"
+          >
+            <div className="relative overflow-hidden rounded-3xl border border-sky-400/40 bg-gradient-to-br from-[#040e21] via-[#071a38] to-[#1f0810] text-white p-6 sm:p-9 lg:p-11 shadow-2xl">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3.5px] bg-gradient-to-r from-[#00a8ff] via-[#38bdf8] to-[#D91A1A]"
+              />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Left Brand & Direct Hotlines */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="inline-block rounded-2xl bg-white p-3.5 shadow-lg max-w-[220px]">
+                    <img
+                      src={ZEE_LOGO_URL}
+                      alt="Zee Computer Solutions"
+                      className="w-full h-auto object-contain"
+                    />
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-cyan-300">
+                      Direct Hotline &amp; WhatsApp Desk
+                    </span>
+                    <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                      Tell Zee Computer Solutions What You Need
+                    </h2>
+                    <p className="mt-2 text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                      Pick what you are looking for on the right and connect directly with our
+                      Negombo IT &amp; computer specialists on WhatsApp or Hotline — fast stock
+                      checks, honest advice, and competitive pricing.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <a
+                      href={buildWhatsAppUrl(
+                        serviceWaNum,
+                        "Hello Zee Computer Solutions (Hands Holding)! I would like assistance with computers / laptops."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-cyan-400/35 bg-white/[0.06] hover:bg-cyan-500/15 p-4 transition"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366] text-white shrink-0">
+                          <MessageCircle className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-cyan-200">
+                            Hotline WhatsApp
+                          </div>
+                          <div className="font-mono text-base font-extrabold text-white">
+                            072 204 2204
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-cyan-300 shrink-0" />
+                    </a>
+
+                    <a
+                      href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#D91A1A]/45 bg-white/[0.06] hover:bg-[#D91A1A]/20 p-4 transition"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D91A1A] text-white shrink-0">
+                          <Phone className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-rose-200">
+                            Showroom Contact
+                          </div>
+                          <div className="font-mono text-base font-extrabold text-white">
+                            {siteContent.secondaryPhone}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-rose-300 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Direct WhatsApp Requirement Composer */}
+                <div className="lg:col-span-7">
+                  <form
+                    onSubmit={handleZeeWhatsAppSend}
+                    className="rounded-3xl bg-white p-5 sm:p-7 text-[#061529] shadow-2xl space-y-5"
+                  >
+                    <div>
+                      <label className="text-xs font-mono font-extrabold uppercase tracking-wider text-[#0284c7]">
+                        1. What Do You Need? *
+                      </label>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {ZEE_NEED_OPTIONS.map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => setZeeNeed(opt)}
+                            className={`rounded-xl px-3.5 py-2 text-xs font-bold border transition cursor-pointer ${
+                              zeeNeed === opt
+                                ? "bg-gradient-to-r from-[#0284c7] to-[#D91A1A] text-white border-transparent shadow-sm"
+                                : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0284c7] hover:text-[#061529]"
+                            }`}
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-xs font-bold text-slate-700">Your Name</label>
+                        <input
+                          type="text"
+                          value={zeeCustomerName}
+                          onChange={(e) => setZeeCustomerName(e.target.value)}
+                          placeholder="e.g. Nimal Perera"
+                          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#061529] placeholder:text-slate-400 focus:bg-white focus:border-[#0284c7] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold text-slate-700">
+                          Preferred Brand / Model / Budget
+                        </label>
+                        <input
+                          type="text"
+                          value={zeeBudgetOrModel}
+                          onChange={(e) => setZeeBudgetOrModel(e.target.value)}
+                          placeholder="e.g. Core i5 16GB RAM / Rs. 150,000"
+                          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#061529] placeholder:text-slate-400 focus:bg-white focus:border-[#0284c7] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-slate-700">
+                        Tell Us More About What You Need
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={zeeNotes}
+                        onChange={(e) => setZeeNotes(e.target.value)}
+                        placeholder="Specify usage (campus, design, gaming, office), part needed, or laptop issue..."
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#061529] placeholder:text-slate-400 focus:bg-white focus:border-[#0284c7] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                      <button
+                        type="submit"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:brightness-110 px-6 py-4 text-sm font-extrabold text-white shadow-lg transition cursor-pointer"
+                      >
+                        <MessageCircle className="h-4.5 w-4.5" />
+                        <span>Send Direct to Hotline WhatsApp (072 204 2204)</span>
+                      </button>
+                      <a
+                        href="tel:0722042204"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-[#061529] hover:text-white px-5 py-4 text-sm font-extrabold text-[#061529] transition"
+                      >
+                        <Phone className="h-4 w-4 text-[#D91A1A]" />
+                        <span>Call Hotline</span>
+                      </a>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* === SHARED SERVICE BOOKING & QUOTATION DESK (AC & ELEVATORS ONLY) === */}
+      {serviceMode !== "computers" && (
       <section id="quote" className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
@@ -1113,6 +1627,7 @@ function ServicesContent() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

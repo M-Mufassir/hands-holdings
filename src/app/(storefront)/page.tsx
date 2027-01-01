@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -23,8 +23,6 @@ import {
   Wind,
   Building2,
   Search,
-  ChevronLeft,
-  ChevronRight,
   ChevronDown,
   Info,
   ArrowUpRight,
@@ -140,13 +138,10 @@ export default function HomePage() {
   // "featured" | "offers" | `badge:<badgeLabel>`
   const [productFilter, setProductFilter] = useState<string>("featured");
   const [mobileDrawerDeptId, setMobileDrawerDeptId] = useState<string | null>(null);
-  const [autoScrollEnabled, setAutoScrollEnabled] = useState(true);
-  const [carouselHovered, setCarouselHovered] = useState(false);
-  const pickedTrackRef = useRef<HTMLDivElement | null>(null);
+  const [activeSpotlightPreview, setActiveSpotlightPreview] = useState<number>(0);
 
-  // Home Editorial Cinema Gallery State
+  // Home Aligned Editorial Bento Gallery State
   const [galleryTab, setGalleryTab] = useState<string>("All");
-  const [activeGalleryIdx, setActiveGalleryIdx] = useState<number>(0);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
   const [hasScrolledHero, setHasScrolledHero] = useState(false);
 
@@ -294,52 +289,35 @@ export default function HomePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeProducts, offerProducts, effectiveProductFilter]);
 
-  useEffect(() => {
-    if (pickedTrackRef.current) {
-      pickedTrackRef.current.scrollLeft = 0;
-    }
-  }, [effectiveProductFilter]);
+  // Compact 2-row product grid slice (8 items on desktop = 2 crisp rows of 4!)
+  const compactGridProducts = useMemo(
+    () => displayedProducts.slice(0, 8),
+    [displayedProducts]
+  );
 
-  // Zero-jank stepped auto-scroll every 4s (replaces laggy 60fps scrollLeft layout thrashing!)
-  useEffect(() => {
-    if (!autoScrollEnabled || carouselHovered || displayedProducts.length <= 3) return;
-    const timer = window.setInterval(() => {
-      const el = pickedTrackRef.current;
-      if (!el) return;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      if (maxScroll <= 10) return;
-      if (el.scrollLeft >= maxScroll - 24) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: 300, behavior: "smooth" });
-      }
-    }, 3800);
-    return () => window.clearInterval(timer);
-  }, [autoScrollEnabled, carouselHovered, displayedProducts.length]);
-
-  const stepPickedCarousel = (dir: -1 | 1) => {
-    const el = pickedTrackRef.current;
-    if (!el) return;
-    if (dir === -1 && el.scrollLeft < 24) {
-      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
-    } else if (dir === 1 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 24) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-    } else {
-      el.scrollBy({ left: dir * 305, behavior: "smooth" });
-    }
-  };
-
-  // Admin-Controlled Architectural Bento Departments
+  // Admin-Controlled Asymmetric Multi-Color Bento Departments (Uneven Editorial Heights!)
   const bentoDepartments = useMemo(() => {
     const sourceCards =
       siteContent.homepageDepartments && siteContent.homepageDepartments.length > 0
         ? siteContent.homepageDepartments
         : INITIAL_HOMEPAGE_DEPARTMENTS;
 
+    // Asymmetric 12-column editorial bento layout (tall flagship hero + varied widths & heights!)
+    const asymmetricBentoLayout = [
+      { spanClass: "col-span-2 lg:col-span-5 lg:row-span-2", heightClass: "min-h-[270px] sm:min-h-[300px] lg:min-h-[450px]", miniLimit: 3, isHero: true },
+      { spanClass: "col-span-2 lg:col-span-4 lg:row-span-1", heightClass: "min-h-[210px] sm:min-h-[225px]", miniLimit: 3, isHero: false },
+      { spanClass: "col-span-1 lg:col-span-3 lg:row-span-1", heightClass: "min-h-[210px] sm:min-h-[225px]", miniLimit: 2, isHero: false },
+      { spanClass: "col-span-1 lg:col-span-3 lg:row-span-1", heightClass: "min-h-[210px] sm:min-h-[225px]", miniLimit: 2, isHero: false },
+      { spanClass: "col-span-2 lg:col-span-4 lg:row-span-1", heightClass: "min-h-[210px] sm:min-h-[225px]", miniLimit: 3, isHero: false },
+      { spanClass: "col-span-2 lg:col-span-5", heightClass: "min-h-[220px] sm:min-h-[245px]", miniLimit: 3, isHero: false },
+      { spanClass: "col-span-1 lg:col-span-3", heightClass: "min-h-[220px] sm:min-h-[245px]", miniLimit: 2, isHero: false },
+      { spanClass: "col-span-1 lg:col-span-4", heightClass: "min-h-[220px] sm:min-h-[245px]", miniLimit: 3, isHero: false },
+    ];
+
     return [...sourceCards]
       .filter((d) => d.active !== false)
       .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-      .map((dept) => {
+      .map((dept, idx) => {
         const theme = resolveDepartmentTheme(dept.colorTheme);
         const linkedCat = categories.find((c) => c.slug === dept.categorySlug);
         const slugSet = dept.categorySlug
@@ -351,8 +329,8 @@ export default function HomePage() {
         const childCats = linkedCat
           ? categories.filter((c) => c.parentId === linkedCat.id).slice(0, 3)
           : [];
-        const isWide = dept.size === "wide";
-        const miniLimit = isWide ? 3 : 2;
+        const slot = asymmetricBentoLayout[idx % asymmetricBentoLayout.length];
+        const isWide = slot.miniLimit === 3;
         const targetHref =
           (dept.redirectUrl || "").trim() ||
           (dept.categorySlug ? `/shop?category=${encodeURIComponent(dept.categorySlug)}` : "/shop");
@@ -361,9 +339,11 @@ export default function HomePage() {
           ...dept,
           theme,
           isWide,
-          spanClass: isWide ? "col-span-2 lg:col-span-4" : "col-span-1 lg:col-span-2",
+          isHero: slot.isHero,
+          spanClass: slot.spanClass,
+          heightClass: slot.heightClass,
           count: catProducts.length,
-          previewProducts: catProducts.slice(0, miniLimit),
+          previewProducts: catProducts.slice(0, slot.miniLimit),
           childCats,
           targetHref,
         };
@@ -376,9 +356,14 @@ export default function HomePage() {
     return list.slice(0, 7);
   }, [gallery, galleryTab]);
 
-  const safeGalleryIdx =
-    filteredGallery.length > 0 ? activeGalleryIdx % filteredGallery.length : 0;
-  const activeGalleryItem = filteredGallery[safeGalleryIdx] ?? null;
+  // Curated 5-item Hardware Visual Spotlight (distinct visual previewing stage above Top Electronics)
+  const hardwarePreviewItems = useMemo(() => {
+    return activeProducts.slice(0, 5);
+  }, [activeProducts]);
+
+  const safePreviewIdx =
+    hardwarePreviewItems.length > 0 ? activeSpotlightPreview % hardwarePreviewItems.length : 0;
+  const activePreviewHardware = hardwarePreviewItems[safePreviewIdx] ?? null;
 
   const activeMidBanners = useMemo(
     () => banners.filter((b) => b.active && b.position === "mid_page"),
@@ -616,13 +601,39 @@ export default function HomePage() {
                   <MessageCircle className="h-4 w-4" />
                   <span>Order on WhatsApp</span>
                 </a>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/18 bg-white/[0.06] hover:bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
-                >
-                  <Wind className="h-4 w-4 text-sky-400" />
-                  <span>AC &amp; Lift Services</span>
-                </Link>
+              </div>
+
+              {/* Dedicated Individual Service Redirects (AC · Elevators · Zee Computer Solutions) */}
+              <div className="pt-1 space-y-1.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  Specialized Service Divisions
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href="/services?mode=ac"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/12 hover:bg-sky-500 hover:border-sky-400 px-3.5 py-2 text-xs font-extrabold text-sky-200 hover:text-[#041424] transition"
+                  >
+                    <Wind className="h-3.5 w-3.5 shrink-0" />
+                    <span>AC Services</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-80" />
+                  </Link>
+                  <Link
+                    href="/services?mode=elevators"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D91A1A]/50 bg-[#D91A1A]/15 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-[#ff9ca2] hover:text-white transition"
+                  >
+                    <Building2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>Elevator &amp; Lift</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-80" />
+                  </Link>
+                  <Link
+                    href="/services?mode=computers"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-[#0ea5e9]/20 via-[#0b1f3a]/70 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
+                  >
+                    <Laptop className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                    <span>Zee Computer Solutions</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-80" />
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -944,7 +955,166 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 4. TONE: COOL LIGHT-GRAY (#EEF0F4) — "PICKED FOR YOU" SHOWCASE           */}
+      {/* 4. TONE: DEEP OBSIDIAN — VISUAL HARDWARE IMAGE PREVIEW STAGE             */}
+      {/*    Pure editorial hardware photography preview ABOVE Top Electronics!    */}
+      {/* ======================================================================== */}
+      {hardwarePreviewItems.length >= 4 && activePreviewHardware && (
+        <section className="cv-auto relative overflow-hidden bg-techno-dark border-b border-white/10 py-11 sm:py-14 text-white">
+          <WatermarkDisplay
+            text="SPOTLIGHT"
+            tone="dark"
+            className="absolute -top-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
+          />
+
+          <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/50 bg-[#D91A1A]/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff8b92]">
+                  <Sparkles className="h-3 w-3 text-[#ff3b47]" />
+                  <span>Hardware Visual Preview</span>
+                </span>
+                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
+                  Trending Hardware <span className="text-[#ff4d58]">Spotlight</span>
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                  Interactive studio image previews of our most-requested showroom stock — click any frame to inspect.
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] hover:bg-[#D91A1A] hover:border-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white transition self-start sm:self-auto"
+              >
+                <span>Explore Full Catalog</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* Aligned Asymmetric Studio Visual Preview Grid (NOT repetitive product cards!) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+              {/* LEFT 6 COLS: Featured High-Res Visual Preview Canvas */}
+              <div className="lg:col-span-6 relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#ffffff] via-[#f4f6fa] to-[#e6ebf2] text-[#0b0d12] flex flex-col justify-between min-h-[300px] sm:min-h-[380px] group shadow-2xl">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D91A1A] via-[#0ea5e9] to-transparent"
+                />
+                <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-5 pt-4">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-lg bg-[#0b0d12] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white">
+                      PREVIEW {String(safePreviewIdx + 1).padStart(2, "0")} /{" "}
+                      {String(hardwarePreviewItems.length).padStart(2, "0")}
+                    </span>
+                    <span className="rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#B41C1C]">
+                      {activePreviewHardware.brand}
+                    </span>
+                  </div>
+                  {activePreviewHardware.itemCode && (
+                    <span className="rounded-lg bg-white/90 border border-slate-300 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-700">
+                      #{activePreviewHardware.itemCode}
+                    </span>
+                  )}
+                </div>
+
+                {/* Large Studio Image Stage */}
+                <Link
+                  href={`/shop/${activePreviewHardware.slug}`}
+                  className="relative z-10 flex-1 flex items-center justify-center p-5 sm:p-8"
+                >
+                  <img
+                    key={activePreviewHardware.id}
+                    src={activePreviewHardware.images[0]}
+                    alt={activePreviewHardware.name}
+                    decoding="async"
+                    className="max-h-[210px] sm:max-h-[250px] w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-106"
+                  />
+                </Link>
+
+                {/* Sleek Translucent Bottom Caption Bar */}
+                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-slate-200/90 bg-white/85 backdrop-blur-md px-4 sm:px-5 py-3.5">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm sm:text-lg font-extrabold text-[#0b0d12] truncate">
+                      {activePreviewHardware.name}
+                    </h3>
+                    <p className="text-[11px] text-slate-600 line-clamp-1">
+                      {activePreviewHardware.shortDescription}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/shop/${activePreviewHardware.slug}`}
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white transition"
+                  >
+                    <span>Inspect</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* RIGHT 6 COLS: 4 Aligned Visual Preview Tiles (Pure Photography + Hover Reveal) */}
+              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-3.5">
+                {hardwarePreviewItems.slice(0, 4).map((prod, idx) => {
+                  const isSelected = idx === safePreviewIdx;
+                  const tileAccents = [
+                    "from-[#D91A1A] to-rose-400",
+                    "from-[#0284c7] to-cyan-400",
+                    "from-[#059669] to-emerald-400",
+                    "from-[#d97706] to-amber-400",
+                  ];
+                  return (
+                    <button
+                      key={prod.id}
+                      type="button"
+                      onClick={() => setActiveSpotlightPreview(idx)}
+                      onDoubleClick={() => router.push(`/shop/${prod.slug}`)}
+                      className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[155px] sm:min-h-[184px] ${
+                        isSelected
+                          ? "border-[#D91A1A] bg-white ring-2 ring-[#D91A1A]/50 shadow-[0_14px_30px_-10px_rgba(217,26,26,0.5)] -translate-y-0.5"
+                          : "border-white/14 bg-[#f7f8fb] hover:border-white/40 hover:-translate-y-0.5"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${tileAccents[idx % tileAccents.length]}`}
+                      />
+                      <div className="relative flex-1 w-full flex items-center justify-center p-3 sm:p-4">
+                        <img
+                          src={prod.images[0]}
+                          alt={prod.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-24 sm:h-28 w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
+                        />
+                        <span
+                          className={`absolute left-2.5 top-2.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-black ${
+                            isSelected
+                              ? "bg-[#D91A1A] text-white"
+                              : "bg-[#0b0d12]/85 text-white"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        {prod.itemCode && (
+                          <span className="absolute right-2.5 top-2.5 rounded-md bg-slate-900/10 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-700">
+                            #{prod.itemCode}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="border-t border-slate-200/90 bg-white/95 px-3 py-2 flex items-center justify-between gap-2">
+                        <span className="font-display text-[11px] sm:text-xs font-extrabold text-[#0b0d12] truncate">
+                          {prod.name}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#D91A1A] transition" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ======================================================================== */}
+      {/* 5. TONE: COOL LIGHT-GRAY (#EEF0F4) — COMPACT 2-ROW FEATURED PRODUCTS     */}
       {/* ======================================================================== */}
       <section
         id="home-picked-section"
@@ -963,37 +1133,13 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() => setAutoScrollEnabled((v) => !v)}
-                  title={autoScrollEnabled ? "Pause auto-scroll" : "Resume auto-scroll"}
-                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
-                    autoScrollEnabled
-                      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                      : "border-slate-300 bg-white text-slate-600"
-                  }`}
-                >
-                  {autoScrollEnabled ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                  <span>{autoScrollEnabled ? "Auto" : "Paused"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepPickedCarousel(-1)}
-                  aria-label="Scroll products left"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-[#0b0d12] hover:text-white text-slate-700 transition cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepPickedCarousel(1)}
-                  aria-label="Scroll products right"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white text-slate-700 transition cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
+              <Link
+                href="/shop"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition self-start sm:self-auto"
+              >
+                <span>View All {activeProducts.length} Products</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             <HorizontalScrollArea
@@ -1071,7 +1217,7 @@ export default function HomePage() {
             </HorizontalScrollArea>
           </div>
 
-          {displayedProducts.length === 0 ? (
+          {compactGridProducts.length === 0 ? (
             <div className="techno-card rounded-2xl border-dashed px-6 py-10 text-center space-y-2.5">
               <p className="font-display text-sm sm:text-base font-extrabold text-[#0b0d12]">
                 No products currently tagged &ldquo;{effectiveProductFilter.replace(/^badge:/, "")}&rdquo;
@@ -1093,49 +1239,17 @@ export default function HomePage() {
               </div>
             </div>
           ) : (
-            <div
-              className="relative group/picked -mx-3 sm:mx-0"
-              onMouseEnter={() => setCarouselHovered(true)}
-              onMouseLeave={() => setCarouselHovered(false)}
-              onTouchStart={() => setCarouselHovered(true)}
-              onTouchEnd={() => setTimeout(() => setCarouselHovered(false), 3500)}
-            >
-              <button
-                type="button"
-                onClick={() => stepPickedCarousel(-1)}
-                aria-label="Previous featured products"
-                className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white hover:bg-[#0b0d12] hover:text-white text-slate-800 shadow-lg transition cursor-pointer"
-              >
-                <ChevronLeft className="h-4.5 w-4.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepPickedCarousel(1)}
-                aria-label="Next featured products"
-                className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 z-20 h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white text-slate-800 shadow-lg transition cursor-pointer"
-              >
-                <ChevronRight className="h-4.5 w-4.5" />
-              </button>
-
-              <div
-                ref={pickedTrackRef}
-                className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory px-3 sm:px-2 py-2"
-              >
-                {displayedProducts.map((product) => (
-                  <div
-                    key={product.id}
-                    className="snap-start w-[235px] sm:w-[285px] shrink-0 flex flex-col"
-                  >
-                    <ProductCard product={product} layout="grid" />
-                  </div>
-                ))}
-              </div>
+            /* Crisp Compact 2-Row Grid (8 items = 2 rows on desktop, compact & scannable!) */
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {compactGridProducts.map((product) => (
+                <ProductCard key={product.id} product={product} layout="grid" />
+              ))}
             </div>
           )}
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-slate-500">
-              Swipe or use arrows to browse • Filters sync live with Admin Product Badges
+              Showing {compactGridProducts.length} top featured items • Filters sync live with Admin Product Badges
             </span>
             <Link
               href="/shop"
@@ -1149,101 +1263,14 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 5. TONE: DEEP OBSIDIAN BLACK — NUMBERED "01 — 05" BEST SELLERS SPOTLIGHT */}
+      {/* 6. TONE: CRISP ASH / STUDIO LIGHT (#F5F6FA) — COLORFUL ASYMMETRIC BENTO  */}
+      {/*    Uneven architectural Bento heights, vibrant modern themes, zero black */}
       {/* ======================================================================== */}
-      {activeProducts.length >= 5 && (
-        <section className="cv-auto relative overflow-hidden bg-techno-dark border-b border-white/10 py-11 sm:py-14 text-white">
-          <WatermarkDisplay
-            text="BEST SELLERS"
-            tone="dark"
-            className="absolute -top-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
-          />
-
-          <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/50 bg-[#D91A1A]/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff8b92]">
-                  <Sparkles className="h-3 w-3 text-[#ff3b47]" />
-                  <span>Top 05 Most Requested</span>
-                </span>
-                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
-                  Trending Hardware <span className="text-[#ff4d58]">Spotlight</span>
-                </h2>
-              </div>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] hover:bg-[#D91A1A] hover:border-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white transition self-start sm:self-auto"
-              >
-                <span>Explore All Stock</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {activeProducts.slice(0, 5).map((prod, idx) => (
-                <Link
-                  key={prod.id}
-                  href={`/shop/${prod.slug}`}
-                  className={`techno-card-dark group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-3.5 sm:p-4 hover:-translate-y-1 ${
-                    idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-[#D91A1A] transition-transform duration-250 group-hover:scale-x-100"
-                  />
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="font-mono text-2xl sm:text-3xl font-black bg-gradient-to-r from-white via-[#ff9ca2] to-[#D91A1A] bg-clip-text text-transparent leading-none">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    {prod.itemCode && (
-                      <span className="rounded-md border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] font-bold text-zinc-200">
-                        #{prod.itemCode}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white p-2.5 mb-3">
-                    <img
-                      src={prod.images[0]}
-                      alt={prod.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-106"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 truncate">
-                      {prod.brand}
-                    </div>
-                    <h3 className="font-display text-xs sm:text-sm font-extrabold text-white line-clamp-2 group-hover:text-[#ff7a82] transition">
-                      {prod.name}
-                    </h3>
-                    <div className="pt-2 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-extrabold text-amber-300 truncate">
-                        {prod.priceOnRequest ? "Price on Request" : formatLKR(prod.priceLKR)}
-                      </span>
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white group-hover:bg-[#D91A1A] text-[#08090c] group-hover:text-white transition">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ======================================================================== */}
-      {/* 6. TONE: ARCHITECTURAL SLATE-GRAY — DARK BENTO DEPARTMENTS POPPING OFF!  */}
-      {/* ======================================================================== */}
-      <section className="cv-auto bg-techno-stripes-light border-b border-slate-300/80 py-11 sm:py-14">
+      <section className="cv-auto bg-[#f5f6fa] border-b border-slate-200 py-12 sm:py-16">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-300 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#D91A1A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#D91A1A] shadow-2xs">
                 Shop by Department
               </span>
               <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0b0d12]">
@@ -1263,12 +1290,14 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
             {bentoDepartments.map((dept) => {
               const {
                 theme,
                 isWide,
+                isHero,
                 spanClass,
+                heightClass,
                 count,
                 previewProducts,
                 childCats,
@@ -1288,60 +1317,82 @@ export default function HomePage() {
                       router.push(targetHref);
                     }
                   }}
-                  className={`${spanClass} ${theme.cardBg} ${theme.borderClass} group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 sm:p-5 text-white transition-all duration-250 hover:-translate-y-1 cursor-pointer min-h-[220px] sm:min-h-[255px]`}
+                  className={`${spanClass} ${heightClass} ${theme.cardBg} ${theme.borderClass} group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 cursor-pointer`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r ${theme.topAccentBar}`}
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${theme.topAccentBar}`}
                   />
 
-                  <div className="relative z-10 flex items-center justify-between gap-1.5">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${theme.badgeClass}`}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85 shrink-0" />
-                      <span className="truncate">{dept.shortTag}</span>
-                    </span>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="relative z-10 space-y-2.5">
+                    <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] sm:text-[10.5px] font-bold ${theme.skuBadgeClass}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider truncate ${theme.badgeClass}`}
                       >
-                        {count} SKUs
+                        <span className="h-1.5 w-1.5 rounded-full bg-current opacity-85 shrink-0" />
+                        <span className="truncate">{dept.shortTag}</span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setMobileDrawerDeptId((cur) => (cur === dept.id ? null : dept.id));
-                        }}
-                        aria-label={
-                          isMobileDrawerOpen
-                            ? "Close department details"
-                            : `View ${dept.title} details`
-                        }
-                        className="lg:hidden flex h-6 w-6 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white hover:bg-white/20 transition cursor-pointer"
-                      >
-                        {isMobileDrawerOpen ? <X className="h-3 w-3" /> : <Info className="h-3 w-3" />}
-                      </button>
-                    </div>
-                  </div>
 
-                  <div className="relative z-10 mt-2.5">
-                    <h3 className="font-display text-sm sm:text-lg font-extrabold leading-snug text-white tracking-tight flex items-center justify-between gap-2">
-                      <span className="line-clamp-2 sm:line-clamp-1">{dept.title}</span>
-                      <ArrowUpRight className="hidden sm:block h-4 w-4 shrink-0 text-white/55 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                    </h3>
-                    {isWide && (
-                      <p className="mt-1 hidden sm:line-clamp-1 text-xs text-zinc-300/80">
-                        {dept.description}
-                      </p>
-                    )}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] sm:text-[10.5px] font-bold ${theme.skuBadgeClass}`}
+                        >
+                          {count} SKUs
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMobileDrawerDeptId((cur) => (cur === dept.id ? null : dept.id));
+                          }}
+                          aria-label={
+                            isMobileDrawerOpen
+                              ? "Close department details"
+                              : `View ${dept.title} details`
+                          }
+                          className={`lg:hidden flex h-6 w-6 items-center justify-center rounded-full border transition cursor-pointer ${
+                            theme.isDarkCard
+                              ? "border-white/30 bg-black/35 text-white"
+                              : "border-slate-300 bg-white/85 text-slate-700"
+                          }`}
+                        >
+                          {isMobileDrawerOpen ? (
+                            <X className="h-3 w-3" />
+                          ) : (
+                            <Info className="h-3 w-3" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3
+                        className={`font-display font-extrabold leading-snug tracking-tight flex items-start justify-between gap-2 ${
+                          isHero ? "text-lg sm:text-2xl lg:text-[26px]" : "text-sm sm:text-lg"
+                        } ${theme.titleClass}`}
+                      >
+                        <span className={isHero ? "line-clamp-2" : "line-clamp-2 sm:line-clamp-1"}>
+                          {dept.title}
+                        </span>
+                        <ArrowUpRight
+                          className={`hidden sm:block h-4.5 w-4.5 shrink-0 mt-0.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${theme.arrowClass}`}
+                        />
+                      </h3>
+                      {(isWide || isHero) && (
+                        <p
+                          className={`mt-1.5 text-xs leading-relaxed ${
+                            isHero ? "line-clamp-3 sm:text-sm" : "hidden sm:line-clamp-1"
+                          } ${theme.descClass}`}
+                        >
+                          {dept.description}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   {previewProducts.length > 0 && (
                     <div
-                      className={`relative z-10 mt-3 sm:mt-3.5 grid gap-1.5 sm:gap-2 ${
+                      className={`relative z-10 mt-3.5 grid gap-2 ${
                         isWide ? "grid-cols-3" : "grid-cols-2"
                       }`}
                     >
@@ -1351,22 +1402,28 @@ export default function HomePage() {
                           href={`/shop/${mini.slug}`}
                           onClick={(e) => e.stopPropagation()}
                           title={mini.name}
-                          className={`group/mini flex flex-col items-center rounded-xl bg-white p-1.5 sm:p-2 border border-white/80 shadow-xs transition-transform duration-200 hover:-translate-y-0.5 ${theme.miniHoverBorder}`}
+                          className={`group/mini flex flex-col items-center rounded-2xl p-2 border shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${theme.miniCardClass} ${theme.miniHoverBorder}`}
                         >
-                          <div className="h-11 w-full sm:h-14 flex items-center justify-center overflow-hidden">
+                          <div
+                            className={`w-full flex items-center justify-center overflow-hidden ${
+                              isHero ? "h-16 sm:h-24 lg:h-28" : "h-12 sm:h-15"
+                            }`}
+                          >
                             <img
                               src={mini.images[0]}
                               alt={mini.name}
                               loading="lazy"
                               decoding="async"
-                              className="h-full w-full object-contain mix-blend-multiply"
+                              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover/mini:scale-108"
                             />
                           </div>
-                          <div className="mt-1 w-full text-center">
-                            <div className="text-[9px] sm:text-[10px] font-bold text-[#0b0d12] truncate">
+                          <div className="mt-1.5 w-full text-center">
+                            <div className="text-[9.5px] sm:text-[10.5px] font-bold truncate">
                               {mini.name.split(" ").slice(0, 2).join(" ")}
                             </div>
-                            <div className="font-mono text-[9px] sm:text-[10px] font-extrabold text-[#D91A1A]">
+                            <div
+                              className={`font-mono text-[9px] sm:text-[10px] font-extrabold ${theme.miniPriceClass}`}
+                            >
                               {mini.priceOnRequest ? "Quote" : formatLKR(mini.priceLKR)}
                             </div>
                           </div>
@@ -1375,10 +1432,10 @@ export default function HomePage() {
                     </div>
                   )}
 
-                  {/* In-Card Dark Slide-Up Drawer */}
+                  {/* Smooth Slide-Up Detail Drawer on Hover / Tap */}
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between bg-[#090b10]/96 border-t border-[#D91A1A]/50 px-3.5 sm:px-4 py-3.5 sm:py-4 text-white shadow-2xl transition-all duration-250 ease-out ${
+                    className={`absolute inset-x-0 bottom-0 z-20 flex flex-col justify-between bg-[#090b10]/95 backdrop-blur-md border-t border-white/15 px-4 py-4 text-white shadow-2xl transition-all duration-300 ease-out ${
                       isMobileDrawerOpen
                         ? "translate-y-0 opacity-100 pointer-events-auto"
                         : "translate-y-full opacity-0 pointer-events-none lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-hover:pointer-events-auto"
@@ -1717,6 +1774,13 @@ export default function HomePage() {
                   <Building2 className="h-4 w-4 text-[#ff7a82]" />
                   <span>Elevator Services</span>
                 </Link>
+                <Link
+                  href="/services?mode=computers"
+                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-gradient-to-r from-[#0ea5e9]/20 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
+                >
+                  <Laptop className="h-4 w-4 text-cyan-300" />
+                  <span>Zee Computer Solutions</span>
+                </Link>
                 <a
                   href={buildWhatsAppUrl(
                     serviceWaNum,
@@ -1828,29 +1892,30 @@ export default function HomePage() {
       )}
 
       {/* ======================================================================== */}
-      {/* 10. TONE: DEEP OBSIDIAN CHARCOAL — INTERACTIVE CINEMA GALLERY STAGE      */}
+      {/* 10. TONE: ARCHITECTURAL ASH — MODERN ALIGNED MULTI-COLOR BENTO GALLERY   */}
+      {/*     Strict 12-column geometric alignment (zero ragged gaps or dark box!) */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-[#101217] text-white py-12 sm:py-16 border-b border-white/10">
+      <section className="cv-auto relative overflow-hidden bg-[#eef0f5] text-[#0b0d12] py-12 sm:py-16 border-b border-slate-300/75">
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff7a82]">
-                <Layers className="h-3 w-3 text-[#ff3b47]" />
-                <span>Visual Showcase</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#D91A1A] shadow-2xs">
+                <Layers className="h-3 w-3 text-[#D91A1A]" />
+                <span>Projects · Visual Showcase</span>
               </span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b0d12] tracking-tight">
                 Products, Arrivals &amp;{" "}
-                <span className="text-[#ff4d58]">Engineering Gallery</span>
+                <span className="text-[#D91A1A]">Engineering Gallery</span>
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                Select any frame to preview in Cinema Stage or expand to inspect high-res details.
+              <p className="mt-1 text-xs sm:text-sm text-slate-600">
+                Aligned architectural bento showcase — click any frame to inspect high-resolution details.
               </p>
             </div>
 
             <HorizontalScrollArea
-              theme="dark"
+              theme="light"
               ariaLabel="Gallery categories"
-              className="max-w-full lg:max-w-[580px]"
+              className="max-w-full lg:max-w-[590px]"
               trackClassName="flex items-center gap-1.5 pb-1"
             >
               {[
@@ -1863,14 +1928,11 @@ export default function HomePage() {
                 <button
                   key={tab}
                   type="button"
-                  onClick={() => {
-                    setGalleryTab(tab);
-                    setActiveGalleryIdx(0);
-                  }}
+                  onClick={() => setGalleryTab(tab)}
                   className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                     galleryTab === tab
-                      ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                      : "border-white/14 bg-white/[0.05] text-zinc-300 hover:border-white/35 hover:text-white"
+                      ? "border-[#0b0d12] bg-[#0b0d12] text-white shadow-xs"
+                      : "border-slate-300 bg-white text-slate-700 hover:border-[#D91A1A] hover:text-[#D91A1A]"
                   }`}
                 >
                   {tab}
@@ -1879,217 +1941,118 @@ export default function HomePage() {
             </HorizontalScrollArea>
           </div>
 
-          {activeGalleryItem && (
+          {filteredGallery.length > 0 && (
             <ScrollReveal variant="up">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-                {/* LEFT 7 COLS: Live Interactive Cinema Spotlight Stage (Zero Heavy Blur Lag!) */}
-                <div className="lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/14 bg-[#090a0d] shadow-2xl group/stage min-h-[340px] sm:min-h-[460px]">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] bg-gradient-to-r from-[#D91A1A] via-[#ff4d58] to-white/50"
-                  />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+                {filteredGallery.slice(0, 5).map((item, idx) => {
+                  const isLead = idx === 0;
+                  const catAccent =
+                    item.category === "Lighting & Cooling"
+                      ? { bar: "from-[#0284c7] to-cyan-400", pill: "bg-sky-50 border-sky-200 text-sky-800", bg: "from-[#f0f9ff] to-[#e0f2fe]" }
+                      : item.category === "Tools & Robotics"
+                        ? { bar: "from-[#d97706] to-amber-400", pill: "bg-amber-50 border-amber-200 text-amber-800", bg: "from-[#fffbeb] to-[#fef3c7]" }
+                        : item.category === "Engineering & AC"
+                          ? { bar: "from-[#059669] to-emerald-400", pill: "bg-emerald-50 border-emerald-200 text-emerald-800", bg: "from-[#ecfdf5] to-[#d1fae5]" }
+                          : { bar: "from-[#D91A1A] to-rose-400", pill: "bg-red-50 border-red-200 text-[#B41C1C]", bg: "from-[#fff5f5] to-[#fee2e2]" };
 
-                  <div className="relative z-20 flex items-center justify-between gap-2 p-4 sm:p-5">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#D91A1A] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                        {activeGalleryItem.category}
-                      </span>
-                      <span className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] font-bold text-zinc-200">
-                        {String(safeGalleryIdx + 1).padStart(2, "0")} /{" "}
-                        {String(filteredGallery.length).padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {filteredGallery.length > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActiveGalleryIdx(
-                                (safeGalleryIdx - 1 + filteredGallery.length) %
-                                  filteredGallery.length
-                              )
-                            }
-                            aria-label="Previous showcase frame"
-                            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] hover:bg-white hover:text-[#08090c] text-white transition cursor-pointer"
-                          >
-                            <ChevronLeft className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActiveGalleryIdx((safeGalleryIdx + 1) % filteredGallery.length)
-                            }
-                            aria-label="Next showcase frame"
-                            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] hover:bg-[#D91A1A] hover:border-[#D91A1A] text-white transition cursor-pointer"
-                          >
-                            <ChevronRight className="h-4 w-4" />
-                          </button>
-                        </>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setLightboxItem(activeGalleryItem)}
-                        aria-label="Expand fullscreen lightbox"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] hover:bg-[#D91A1A] hover:border-[#D91A1A] text-white transition cursor-pointer"
-                      >
-                        <Maximize2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Crisp Centered Uncropped Studio Frame */}
-                  <div
-                    onClick={() => setLightboxItem(activeGalleryItem)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setLightboxItem(activeGalleryItem);
-                      }
-                    }}
-                    className="relative z-10 flex-1 flex items-center justify-center px-5 sm:px-8 py-2 cursor-pointer"
-                  >
-                    <div className="overflow-hidden rounded-2xl bg-white p-3 sm:p-4 shadow-2xl max-h-[260px] sm:max-h-[320px] flex items-center justify-center">
-                      <img
-                        key={activeGalleryItem.id}
-                        src={activeGalleryItem.image}
-                        alt={activeGalleryItem.title}
-                        decoding="async"
-                        className="max-h-[235px] sm:max-h-[290px] w-auto max-w-full object-contain transition-transform duration-300 group-hover/stage:scale-[1.02]"
+                  return (
+                    <article
+                      key={item.id}
+                      onClick={() => setLightboxItem(item)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setLightboxItem(item);
+                        }
+                      }}
+                      className={`group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white hover:border-[#D91A1A]/70 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${
+                        isLead
+                          ? "sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[320px] lg:min-h-[470px]"
+                          : "lg:col-span-3 min-h-[225px]"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r ${catAccent.bar}`}
                       />
-                    </div>
-                  </div>
 
-                  <div className="relative z-20 p-4 sm:p-6 pt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-t border-white/10 bg-[#0c0e13]">
-                    <div className="min-w-0">
-                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
-                        {activeGalleryItem.title}
-                      </h3>
-                      {activeGalleryItem.caption && (
-                        <p className="mt-1 text-xs text-zinc-400 line-clamp-2 max-w-xl">
-                          {activeGalleryItem.caption}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setLightboxItem(activeGalleryItem)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-[#08090c] hover:text-white transition cursor-pointer"
+                      {/* Clean Studio Framed Photography (Zero Awkward Empty Black Box!) */}
+                      <div
+                        className={`relative flex-1 w-full overflow-hidden bg-gradient-to-br ${catAccent.bg} flex items-center justify-center ${
+                          isLead ? "p-5 sm:p-8" : "p-3.5 sm:p-4"
+                        }`}
                       >
-                        <Maximize2 className="h-3.5 w-3.5" />
-                        <span>Inspect</span>
-                      </button>
-                      <a
-                        href={buildWhatsAppUrl(
-                          orderWaNum,
-                          `Hello Hands Holding! I saw "${activeGalleryItem.title}" in your homepage showcase and would like details / pricing.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-3.5 py-2 text-xs font-bold text-white transition"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        <span>Ask WA</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* RIGHT 5 COLS: Interactive 2-Column Frame Selector */}
-                <div className="lg:col-span-5 flex flex-col justify-between gap-3 sm:gap-3.5">
-                  <div className="grid grid-cols-2 gap-3 sm:gap-3.5 flex-1">
-                    {filteredGallery.slice(0, 6).map((item, idx) => {
-                      const isActive = idx === safeGalleryIdx;
-                      return (
-                        <div
-                          key={item.id}
-                          onClick={() => setActiveGalleryIdx(idx)}
-                          onDoubleClick={() => setLightboxItem(item)}
-                          role="button"
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              setActiveGalleryIdx(idx);
-                            }
-                          }}
-                          className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-2 transition-all duration-200 cursor-pointer ${
-                            isActive
-                              ? "border-[#D91A1A] bg-[#1a1014] shadow-lg -translate-y-0.5"
-                              : "border-white/10 bg-[#151820] hover:border-white/30"
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-full object-contain rounded-xl drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-105 ${
+                            isLead ? "max-h-[260px] sm:max-h-[330px]" : "h-36 sm:h-40"
                           }`}
-                        >
-                          {isActive && (
-                            <span
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-[#D91A1A]"
-                            />
+                        />
+
+                        <span className="absolute left-3 top-3 rounded-lg bg-[#0b0d12]/85 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/95 border border-slate-200 text-[#0b0d12] shadow-xs group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] group-hover:text-white transition">
+                          <Maximize2 className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+
+                      {/* Crisp Architectural Info Strip */}
+                      <div className="p-3.5 sm:p-4 border-t border-slate-100 bg-white flex items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <span
+                            className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${catAccent.pill}`}
+                          >
+                            {item.category}
+                          </span>
+                          <h3
+                            className={`mt-1.5 font-display font-extrabold text-[#0b0d12] group-hover:text-[#D91A1A] transition leading-snug ${
+                              isLead ? "text-base sm:text-xl" : "text-xs sm:text-sm line-clamp-1"
+                            }`}
+                          >
+                            {item.title}
+                          </h3>
+                          {isLead && item.caption && (
+                            <p className="mt-1 text-xs text-slate-600 line-clamp-2 max-w-lg">
+                              {item.caption}
+                            </p>
                           )}
-
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-contain p-1.5"
-                            />
-                            <span
-                              className={`absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 font-mono text-[9px] font-extrabold ${
-                                isActive
-                                  ? "bg-[#D91A1A] text-white"
-                                  : "bg-[#090a0d]/85 text-white"
-                              }`}
-                            >
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLightboxItem(item);
-                              }}
-                              aria-label={`Inspect ${item.title}`}
-                              className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-black/70 text-white opacity-0 group-hover:opacity-100 hover:bg-[#D91A1A] transition cursor-pointer"
-                            >
-                              <Maximize2 className="h-3 w-3" />
-                            </button>
-                          </div>
-
-                          <div className="px-1 pt-2 pb-0.5">
-                            <div className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#ff7a82] truncate">
-                              {item.category}
-                            </div>
-                            <h4 className="mt-0.5 font-display text-xs font-bold text-white line-clamp-1">
-                              {item.title}
-                            </h4>
-                          </div>
                         </div>
-                      );
-                    })}
-                  </div>
 
-                  <Link
-                    href="/gallery"
-                    className="group flex items-center justify-between rounded-2xl border border-white/14 bg-[#171a22] hover:border-[#D91A1A] px-4 py-3 text-white transition"
-                  >
-                    <div>
-                      <div className="font-display text-xs sm:text-sm font-extrabold">
-                        Open Complete Visual Gallery
+                        {isLead && (
+                          <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#0b0d12] group-hover:bg-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white transition">
+                            <span>Inspect</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </span>
+                        )}
                       </div>
-                      <div className="text-[11px] text-zinc-400">
-                        {gallery.length} uncropped showroom &amp; engineering frames
-                      </div>
-                    </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white group-hover:bg-[#D91A1A] text-[#08090c] group-hover:text-white transition">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </Link>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Clean Full-Width Gallery Explorer Action Bar */}
+              <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#0b0d12] px-5 py-4 text-white shadow-lg">
+                <div>
+                  <div className="font-display text-sm sm:text-base font-extrabold">
+                    Explore All {gallery.length} Showroom, Product &amp; Engineering Frames
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    Aligned portfolio bento view with category filters &amp; fullscreen inspector
+                  </div>
                 </div>
+                <Link
+                  href="/gallery"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#D91A1A] hover:bg-[#ff2636] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white transition"
+                >
+                  <span>Open Projects Gallery</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
               </div>
             </ScrollReveal>
           )}
