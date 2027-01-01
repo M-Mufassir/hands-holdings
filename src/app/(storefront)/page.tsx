@@ -69,6 +69,26 @@ const SPOTLIGHT_CUTOUT_MAP: Record<string, string> = {
     "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830280/hands-holding/images/spotlight-cutouts/spotlight-rfid-rc522-cutout.webp",
 };
 
+// Large studio collection visuals blended smoothly into each Department Bento Card
+const DEPT_COLLECTION_BACKDROPS: Record<string, string> = {
+  "arduino-boards":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795633/hands-holding/images/categories/cat-electronics-spares-collage.webp",
+  "sensors-modules":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530848/hands-holding/seed/products/catalog/01257-rfid-rc522.webp",
+  "displays-audio":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795647/hands-holding/images/categories/cat-laptops-accessories-collage.webp",
+  "soldering-welding-tools":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795641/hands-holding/images/categories/cat-electrical-equipment-collage.webp",
+  "motors-wheels":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530838/hands-holding/seed/products/catalog/01208-l298n-motor-driver.webp",
+  "solar-pumps":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795637/hands-holding/images/categories/cat-lighting-accessories-collage.webp",
+  "led-solar-lighting":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795637/hands-holding/images/categories/cat-lighting-accessories-collage.webp",
+  "air-conditioning-fans":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795643/hands-holding/images/categories/cat-air-conditioner-units-collage.webp",
+};
+
 // High-contrast vibrant metallic-gradient styles for Admin Product Design Badge filter toggles
 const BADGE_TOGGLE_STYLES: Record<
   BadgeColorTone,
@@ -1585,6 +1605,10 @@ export default function HomePage() {
                 targetHref,
               } = dept;
               const isMobileDrawerOpen = mobileDrawerDeptId === dept.id;
+              const collectionBackdrop =
+                DEPT_COLLECTION_BACKDROPS[dept.categorySlug] ||
+                previewProducts[0]?.images[0] ||
+                "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795633/hands-holding/images/categories/cat-electronics-spares-collage.webp";
 
               return (
                 <div
@@ -1600,9 +1624,38 @@ export default function HomePage() {
                   }}
                   className={`${spanClass} ${heightClass} ${theme.cardBg} ${theme.borderClass} group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-4 sm:p-5 transition-all duration-300 ease-out hover:-translate-y-1.5 cursor-pointer`}
                 >
+                  {/* Large Blended Department Collection Visual (Melts Smoothly Into Card Theme) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-all duration-700 ${
+                      isHero ? "opacity-45 group-hover:opacity-60" : "opacity-28 group-hover:opacity-42"
+                    }`}
+                    style={{
+                      WebkitMaskImage: isHero
+                        ? "radial-gradient(ellipse 92% 85% at 70% 52%, #000 18%, rgba(0,0,0,0.48) 56%, transparent 92%)"
+                        : "radial-gradient(ellipse 88% 85% at 76% 42%, #000 10%, rgba(0,0,0,0.35) 52%, transparent 88%)",
+                      maskImage: isHero
+                        ? "radial-gradient(ellipse 92% 85% at 70% 52%, #000 18%, rgba(0,0,0,0.48) 56%, transparent 92%)"
+                        : "radial-gradient(ellipse 88% 85% at 76% 42%, #000 10%, rgba(0,0,0,0.35) 52%, transparent 88%)",
+                    }}
+                  >
+                    <img
+                      src={collectionBackdrop}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center scale-105 transition-transform duration-700 ease-out group-hover:scale-112"
+                    />
+                  </div>
+                  {/* Directional Readability Scrim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/45 via-black/15 to-transparent"
+                  />
+
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${theme.topAccentBar}`}
+                    className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r ${theme.topAccentBar}`}
                   />
 
                   <div className="relative z-10 space-y-2.5">
@@ -1683,47 +1736,49 @@ export default function HomePage() {
                     >
                       {previewProducts.map((mini) => {
                         const isSingleSpotlight = previewProducts.length === 1;
+                        const miniImgSrc =
+                          (mini.itemCode && SPOTLIGHT_CUTOUT_MAP[mini.itemCode]) ||
+                          mini.images[0];
                         return (
                           <Link
                             key={mini.id}
                             href={`/shop/${mini.slug}`}
                             onClick={(e) => e.stopPropagation()}
                             title={mini.name}
-                            className={`hh-faded-pod group/mini relative overflow-hidden rounded-2xl border shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_18px_34px_-10px_rgba(0,0,0,0.75)] ${theme.miniCardClass} ${theme.miniHoverBorder} ${
+                            className={`hh-faded-pod group/mini relative overflow-hidden rounded-2xl border shadow-[0_12px_28px_-10px_rgba(0,0,0,0.62)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_20px_36px_-10px_rgba(0,0,0,0.8)] ${theme.miniCardClass} ${theme.miniHoverBorder} ${
                               isSingleSpotlight
                                 ? "flex flex-row items-center gap-4 p-3 sm:p-4"
                                 : "flex flex-col items-center p-2 sm:p-2.5"
                             }`}
                           >
-                            {/* Soft Radially-Feathered Studio Glow Behind Hardware (Animated on Hover) */}
+                            {/* Bigger Hardware Preview Blended Into Smoked Glass Pod (Zero Harsh White Box!) */}
                             <div
                               className={`relative flex items-center justify-center overflow-hidden rounded-xl shrink-0 ${
                                 isSingleSpotlight
-                                  ? "h-24 w-28 sm:h-32 sm:w-36"
+                                  ? "h-26 w-32 sm:h-34 sm:w-40"
                                   : isHero
-                                    ? "w-full h-18 sm:h-24 lg:h-28"
-                                    : "w-full h-14 sm:h-17"
+                                    ? "w-full h-22 sm:h-28 lg:h-32"
+                                    : "w-full h-17 sm:h-21"
                               }`}
                             >
                               <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 rounded-full transition-all duration-500 opacity-80 group-hover/mini:opacity-100 group-hover/mini:scale-110"
+                                className="pointer-events-none absolute inset-0 rounded-full transition-all duration-500 opacity-75 group-hover/mini:opacity-100 group-hover/mini:scale-115"
                                 style={{
-                                  background:
-                                    "radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(241,245,251,0.56) 46%, transparent 78%)",
+                                  background: `radial-gradient(ellipse at center, ${theme.orbColor} 0%, rgba(255,255,255,0.22) 38%, transparent 74%)`,
                                 }}
                               />
                               <img
-                                src={mini.images[0]}
+                                src={miniImgSrc}
                                 alt={mini.name}
                                 loading="lazy"
                                 decoding="async"
-                                className="relative z-10 h-full w-full object-contain p-1 transition-all duration-500 ease-out group-hover/mini:scale-112 group-hover/mini:-translate-y-0.5 group-hover/mini:-rotate-2"
+                                className="relative z-10 h-full w-full object-contain p-0.5 transition-all duration-500 ease-out group-hover/mini:scale-116 group-hover/mini:-translate-y-0.5 group-hover/mini:-rotate-2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.55)]"
                                 style={{
                                   WebkitMaskImage:
-                                    "radial-gradient(ellipse 88% 88% at center, #000 58%, transparent 100%)",
+                                    "radial-gradient(ellipse 84% 84% at center, #000 52%, transparent 98%)",
                                   maskImage:
-                                    "radial-gradient(ellipse 88% 88% at center, #000 58%, transparent 100%)",
+                                    "radial-gradient(ellipse 84% 84% at center, #000 52%, transparent 98%)",
                                 }}
                               />
                             </div>
