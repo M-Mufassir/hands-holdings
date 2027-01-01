@@ -56,6 +56,19 @@ const CLOUDINARY_AC_SERVICE =
 const CLOUDINARY_ELEVATOR_SERVICE =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp";
 
+const SPOTLIGHT_CUTOUT_MAP: Record<string, string> = {
+  "01209":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830160/hands-holding/images/spotlight-cutouts/spotlight-arduino-uno-cutout.webp",
+  "01404":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830188/hands-holding/images/spotlight-cutouts/spotlight-esp32-s3-cutout.webp",
+  "WL-8000":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830211/hands-holding/images/spotlight-cutouts/spotlight-spot-welder-cutout.webp",
+  "01208":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830250/hands-holding/images/spotlight-cutouts/spotlight-l298n-driver-cutout.webp",
+  "01257":
+    "https://res.cloudinary.com/nvdnbtud/image/upload/v1798830280/hands-holding/images/spotlight-cutouts/spotlight-rfid-rc522-cutout.webp",
+};
+
 // High-contrast vibrant metallic-gradient styles for Admin Product Design Badge filter toggles
 const BADGE_TOGGLE_STYLES: Record<
   BadgeColorTone,
@@ -375,9 +388,14 @@ export default function HomePage() {
     return list.slice(0, 7);
   }, [gallery, galleryTab]);
 
-  // Curated 5-item Hardware Visual Spotlight (distinct auto-animated showcase above Top Electronics)
+  // Curated 5-item Hardware Visual Spotlight (uses transparent WebP cutouts for flagship MCUs, Welder, Motor Driver & RFID)
   const hardwarePreviewItems = useMemo(() => {
-    return activeProducts.slice(0, 5);
+    const preferredCodes = ["01209", "01404", "WL-8000", "01208", "01257"];
+    const picked = preferredCodes
+      .map((code) => activeProducts.find((p) => p.itemCode === code))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+    const remaining = activeProducts.filter((p) => !picked.some((x) => x.id === p.id));
+    return [...picked, ...remaining].slice(0, 5);
   }, [activeProducts]);
 
   // Auto-cycle Trending Hardware Spotlight every 4.8s (pauses seamlessly on hover or manual pause)
@@ -1239,55 +1257,50 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* RIGHT 6 COLS: Faded Radial Halo Studio Stage (NO Harsh White Box!) */}
-                  <div className="lg:col-span-6 relative flex items-center justify-center min-h-[240px] sm:min-h-[310px] order-1 lg:order-2">
+                  {/* RIGHT 6 COLS: Large Transparent Cutout Hardware Floating Over Colored Neon Glow */}
+                  <div className="lg:col-span-6 relative flex items-center justify-center min-h-[280px] sm:min-h-[350px] lg:min-h-[380px] order-1 lg:order-2">
                     {/* Concentric Subtle Orbital Rings */}
                     <div
                       aria-hidden="true"
-                      className={`pointer-events-none absolute h-[250px] w-[250px] sm:h-[320px] sm:w-[320px] rounded-full border ${activePalette.ring} transition-colors duration-700`}
+                      className={`pointer-events-none absolute h-[280px] w-[280px] sm:h-[360px] sm:w-[360px] rounded-full border ${activePalette.ring} transition-colors duration-700`}
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute h-[195px] w-[195px] sm:h-[245px] sm:w-[245px] rounded-full border border-dashed border-white/12"
+                      className="pointer-events-none absolute h-[215px] w-[215px] sm:h-[275px] sm:w-[275px] rounded-full border border-dashed border-white/14"
                     />
-                    {/* Colored Backlight Glow + Soft Radially-Feathered Studio Mist */}
+                    {/* Rich Colored Backlight Glow (Zero White Box!) */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] rounded-full blur-2xl transition-all duration-700"
+                      className="pointer-events-none absolute h-[290px] w-[290px] sm:h-[380px] sm:w-[380px] rounded-full blur-2xl transition-all duration-700"
                       style={{
-                        background: `radial-gradient(circle at center, ${activePalette.glow} 0%, transparent 70%)`,
+                        background: `radial-gradient(circle at center, ${activePalette.glow} 0%, ${activePalette.secondaryGlow} 48%, transparent 74%)`,
                       }}
                     />
+                    {/* Subtle Floor Contact Shadow */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute h-[220px] w-[240px] sm:h-[270px] sm:w-[310px] rounded-full"
-                      style={{
-                        background:
-                          "radial-gradient(ellipse at center, rgba(255,255,255,0.94) 0%, rgba(241,245,251,0.78) 46%, rgba(203,213,225,0.18) 68%, transparent 82%)",
-                      }}
+                      className="pointer-events-none absolute bottom-4 sm:bottom-6 h-7 w-48 sm:w-64 rounded-full bg-black/75 blur-xl"
                     />
 
                     <Link
                       key={`img-${activePreviewHardware.id}`}
                       href={`/shop/${activePreviewHardware.slug}`}
-                      className="relative z-10 group/stage flex items-center justify-center p-4 hh-spotlight-img-enter"
+                      className="relative z-10 group/stage flex items-center justify-center p-2 hh-spotlight-img-enter"
                     >
                       <img
-                        src={activePreviewHardware.images[0]}
+                        src={
+                          (activePreviewHardware.itemCode &&
+                            SPOTLIGHT_CUTOUT_MAP[activePreviewHardware.itemCode]) ||
+                          activePreviewHardware.images[0]
+                        }
                         alt={activePreviewHardware.name}
                         decoding="async"
-                        className="max-h-[205px] sm:max-h-[260px] max-w-[270px] sm:max-w-[340px] w-auto object-contain animate-float-slow transition-transform duration-500 group-hover/stage:scale-108 drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
-                        style={{
-                          WebkitMaskImage:
-                            "radial-gradient(ellipse 84% 84% at center, #000 60%, transparent 100%)",
-                          maskImage:
-                            "radial-gradient(ellipse 84% 84% at center, #000 60%, transparent 100%)",
-                        }}
+                        className="max-h-[250px] sm:max-h-[320px] lg:max-h-[360px] max-w-[320px] sm:max-w-[420px] w-auto object-contain animate-float-slow transition-transform duration-500 group-hover/stage:scale-108 drop-shadow-[0_24px_34px_rgba(0,0,0,0.72)]"
                       />
                     </Link>
 
                     {/* Floating Frosted Spec Pill */}
-                    <div className="pointer-events-none absolute bottom-1 right-1 sm:bottom-2 sm:right-2 z-20 rounded-xl border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+                    <div className="pointer-events-none absolute bottom-1 right-1 sm:bottom-2 sm:right-2 z-20 rounded-xl border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md">
                       <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
                         Verified Showroom Unit
                       </div>
@@ -1306,6 +1319,8 @@ export default function HomePage() {
                 {hardwarePreviewItems.map((prod, idx) => {
                   const isSelected = idx === safePreviewIdx;
                   const slotPalette = spotlightPalettes[idx % spotlightPalettes.length];
+                  const thumbSrc =
+                    (prod.itemCode && SPOTLIGHT_CUTOUT_MAP[prod.itemCode]) || prod.images[0];
                   return (
                     <button
                       key={prod.id}
@@ -1318,28 +1333,21 @@ export default function HomePage() {
                           : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.08]"
                       }`}
                     >
-                      {/* Soft Faded Circular Thumbnail Halo (Zero Rectangular White Sticker!) */}
-                      <div className="relative h-12 w-12 sm:h-13 sm:w-13 shrink-0 flex items-center justify-center rounded-xl overflow-hidden">
+                      {/* Cutout Thumbnail Over Soft Colored Glow (Zero White Square!) */}
+                      <div className="relative h-13 w-13 sm:h-14 sm:w-14 shrink-0 flex items-center justify-center rounded-xl overflow-hidden">
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-xl"
+                          className="absolute inset-0 rounded-xl opacity-85"
                           style={{
-                            background:
-                              "radial-gradient(circle at center, rgba(255,255,255,0.92) 0%, rgba(226,232,240,0.5) 56%, transparent 86%)",
+                            background: `radial-gradient(circle at center, ${slotPalette.glow} 0%, transparent 74%)`,
                           }}
                         />
                         <img
-                          src={prod.images[0]}
+                          src={thumbSrc}
                           alt={prod.name}
                           loading="lazy"
                           decoding="async"
-                          className="relative z-10 h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-300 group-hover/slot:scale-112"
-                          style={{
-                            WebkitMaskImage:
-                              "radial-gradient(circle at center, #000 56%, transparent 100%)",
-                            maskImage:
-                              "radial-gradient(circle at center, #000 56%, transparent 100%)",
-                          }}
+                          className="relative z-10 h-11 w-11 sm:h-12 sm:w-12 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover/slot:scale-115"
                         />
                       </div>
 
@@ -2459,36 +2467,46 @@ export default function HomePage() {
                 const slice = filteredGallery.slice(0, 5);
                 const leadItem = slice[0];
                 const sideItems = slice.slice(1);
+                const unevenSlotClasses = [
+                  "lg:col-span-4 min-h-[245px] sm:min-h-[265px]",
+                  "lg:col-span-3 min-h-[245px] sm:min-h-[265px]",
+                  "lg:col-span-3 min-h-[245px] sm:min-h-[265px]",
+                  "lg:col-span-4 min-h-[245px] sm:min-h-[265px]",
+                ];
                 const getGalleryNeon = (cat: string) =>
                   cat === "Lighting & Cooling"
                     ? {
                         bar: "from-[#0ea5e9] via-[#38bdf8] to-cyan-300",
-                        pill: "bg-sky-500/18 border-sky-400/45 text-sky-200",
-                        ring: "hover:border-sky-400/80 hover:shadow-[0_20px_42px_-14px_rgba(14,165,233,0.45)]",
+                        pill: "bg-sky-500/20 border-sky-400/50 text-sky-200",
+                        ring: "hover:border-sky-400 hover:ring-2 hover:ring-sky-400/35 hover:shadow-[0_22px_46px_-12px_rgba(14,165,233,0.5)]",
+                        glow: "rgba(14, 165, 233, 0.24)",
                       }
                     : cat === "Tools & Robotics"
                       ? {
                           bar: "from-[#f59e0b] via-[#fbbf24] to-orange-300",
-                          pill: "bg-amber-500/18 border-amber-400/45 text-amber-200",
-                          ring: "hover:border-amber-400/80 hover:shadow-[0_20px_42px_-14px_rgba(245,158,11,0.45)]",
+                          pill: "bg-amber-500/20 border-amber-400/50 text-amber-200",
+                          ring: "hover:border-amber-400 hover:ring-2 hover:ring-amber-400/35 hover:shadow-[0_22px_46px_-12px_rgba(245,158,11,0.5)]",
+                          glow: "rgba(245, 158, 11, 0.24)",
                         }
                       : cat === "Engineering & AC"
                         ? {
                             bar: "from-[#10b981] via-[#34d399] to-teal-300",
-                            pill: "bg-emerald-500/18 border-emerald-400/45 text-emerald-200",
-                            ring: "hover:border-emerald-400/80 hover:shadow-[0_20px_42px_-14px_rgba(16,185,129,0.45)]",
+                            pill: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+                            ring: "hover:border-emerald-400 hover:ring-2 hover:ring-emerald-400/35 hover:shadow-[0_22px_46px_-12px_rgba(16,185,129,0.5)]",
+                            glow: "rgba(16, 185, 129, 0.24)",
                           }
                         : {
                             bar: "from-[#FF2636] via-[#fb7185] to-rose-300",
-                            pill: "bg-rose-500/18 border-rose-400/45 text-rose-200",
-                            ring: "hover:border-[#ff4757]/80 hover:shadow-[0_20px_42px_-14px_rgba(225,29,46,0.45)]",
+                            pill: "bg-rose-500/20 border-rose-400/50 text-rose-200",
+                            ring: "hover:border-[#ff4757] hover:ring-2 hover:ring-[#E11D2E]/40 hover:shadow-[0_22px_46px_-12px_rgba(225,29,46,0.52)]",
+                            glow: "rgba(225, 29, 46, 0.24)",
                           };
 
                 const leadNeon = getGalleryNeon(leadItem.category);
 
                 return (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                    {/* LEFT 5 COLS: Nearly-Square Flagship Lead Frame (Fills 92%+ cleanly!) */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-2 gap-3.5 sm:gap-4">
+                    {/* LEFT 5 COLS × 2 ROWS: Full-Height Uneven Flagship Lead Frame */}
                     <article
                       onClick={() => setLightboxItem(leadItem)}
                       role="button"
@@ -2499,33 +2517,32 @@ export default function HomePage() {
                           setLightboxItem(leadItem);
                         }
                       }}
-                      className={`lg:col-span-5 group relative overflow-hidden rounded-3xl border border-slate-500/40 bg-gradient-to-b from-[#1c263a] via-[#131a29] to-[#0d1320] shadow-[0_20px_46px_-14px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${leadNeon.ring}`}
+                      className={`lg:col-span-5 lg:row-span-2 group relative overflow-hidden rounded-3xl border border-slate-500/45 bg-[#0d1320] shadow-[0_22px_50px_-14px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 cursor-pointer min-h-[340px] lg:min-h-[546px] flex flex-col justify-end ${leadNeon.ring}`}
                     >
                       <span
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r ${leadNeon.bar}`}
                       />
 
-                      {/* Full-Scale Backlit Studio Frame — Zero Tiny-Box Void! */}
-                      <div className="relative m-2.5 sm:m-3 mb-0 flex-1 aspect-[4/3] lg:aspect-auto lg:min-h-[370px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] flex items-center justify-center p-2 sm:p-2.5">
-                        <img
-                          src={leadItem.image}
-                          alt={leadItem.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-contain rounded-xl transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        />
+                      {/* Full-Bleed Edge-to-Edge Lead Visual */}
+                      <img
+                        src={leadItem.image}
+                        alt={leadItem.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b14]/95 via-[#070b14]/25 to-black/25" />
 
-                        <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0d1320]/90 border border-white/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
-                          01
-                        </span>
-                        <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-md transition-transform group-hover:scale-110">
-                          <Maximize2 className="h-3.5 w-3.5" />
-                        </span>
-                      </div>
+                      <span className="absolute left-3.5 top-3.5 z-10 rounded-lg bg-[#0d1320]/90 border border-white/20 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
+                        01 · FEATURED
+                      </span>
+                      <span className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-md transition-transform group-hover:scale-110">
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </span>
 
-                      {/* Sleek Dark-Titanium Info Bar */}
-                      <div className="p-4 sm:p-5 flex items-end justify-between gap-3">
+                      {/* Frosted Glass Bottom Bar */}
+                      <div className="relative z-10 m-3 sm:m-4 rounded-2xl border border-white/15 bg-[#090e1a]/82 p-4 sm:p-5 backdrop-blur-md flex items-end justify-between gap-3">
                         <div className="min-w-0">
                           <span
                             className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${leadNeon.pill}`}
@@ -2549,66 +2566,87 @@ export default function HomePage() {
                       </div>
                     </article>
 
-                    {/* RIGHT 7 COLS: Tight 2×2 Dark-Titanium Bento Grid (Bold Full-Width Visuals!) */}
-                    {sideItems.length > 0 && (
-                      <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                        {sideItems.map((item, sIdx) => {
-                          const neon = getGalleryNeon(item.category);
-                          return (
-                            <article
-                              key={item.id}
-                              onClick={() => setLightboxItem(item)}
-                              role="button"
-                              tabIndex={0}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") {
-                                  e.preventDefault();
-                                  setLightboxItem(item);
-                                }
+                    {/* RIGHT 4 UNEVEN SLOTS (4+3 / 3+4 Asymmetric Bento Rhythm + Faded Studio Stages!) */}
+                    {sideItems.map((item, sIdx) => {
+                      const neon = getGalleryNeon(item.category);
+                      const slotSpan =
+                        unevenSlotClasses[sIdx] || "lg:col-span-3 min-h-[245px]";
+                      return (
+                        <article
+                          key={item.id}
+                          onClick={() => setLightboxItem(item)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setLightboxItem(item);
+                            }
+                          }}
+                          className={`${slotSpan} group relative overflow-hidden rounded-3xl border border-slate-500/45 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0c111c] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${neon.ring}`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r ${neon.bar}`}
+                          />
+
+                          {/* Proportion-Matched Faded Studio Stage (Eliminates Ugly White Letterbox Gaps!) */}
+                          <div className="relative flex-1 flex items-center justify-center p-4 sm:p-5 overflow-hidden">
+                            {/* Ambient Colored Backlight + Soft Feathered Studio Mist */}
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 transition-opacity duration-500 opacity-75 group-hover:opacity-100"
+                              style={{
+                                background: `radial-gradient(circle at 50% 52%, ${neon.glow} 0%, transparent 72%)`,
                               }}
-                              className={`group relative overflow-hidden rounded-3xl border border-slate-500/40 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] shadow-[0_16px_36px_-12px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${neon.ring}`}
-                            >
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute h-[150px] w-[210px] sm:h-[175px] sm:w-[260px] rounded-full transition-transform duration-500 group-hover:scale-110"
+                              style={{
+                                background:
+                                  "radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(226,232,240,0.52) 48%, transparent 78%)",
+                              }}
+                            />
+
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              loading="lazy"
+                              decoding="async"
+                              className="relative z-10 max-h-[145px] sm:max-h-[168px] max-w-[88%] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-108 drop-shadow-[0_12px_20px_rgba(0,0,0,0.35)]"
+                              style={{
+                                WebkitMaskImage:
+                                  "radial-gradient(ellipse 88% 88% at center, #000 62%, transparent 100%)",
+                                maskImage:
+                                  "radial-gradient(ellipse 88% 88% at center, #000 62%, transparent 100%)",
+                              }}
+                            />
+
+                            <span className="absolute left-3 top-3 z-20 rounded-lg bg-[#0d1320]/90 border border-white/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
+                              {String(sIdx + 2).padStart(2, "0")}
+                            </span>
+                            <span className="absolute right-3 top-3 z-20 flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d1320]/85 border border-white/15 text-white group-hover:bg-[#E11D2E] group-hover:border-[#E11D2E] transition">
+                              <Maximize2 className="h-3.5 w-3.5" />
+                            </span>
+                          </div>
+
+                          <div className="relative z-10 border-t border-white/10 bg-[#0b101b]/90 px-4 py-3 flex items-end justify-between gap-2">
+                            <div className="min-w-0">
                               <span
-                                aria-hidden="true"
-                                className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r ${neon.bar}`}
-                              />
-
-                              {/* Tight Aspect-[16/10] Studio Stage — Image Scales Boldly Edge-to-Edge */}
-                              <div className="relative m-2 sm:m-2.5 mb-0 aspect-[16/10] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] flex items-center justify-center p-1.5 sm:p-2">
-                                <img
-                                  src={item.image}
-                                  alt={item.title}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="h-full w-full object-contain rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
-                                />
-
-                                <span className="absolute left-2 top-2 rounded-lg bg-[#0d1320]/90 border border-white/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
-                                  {String(sIdx + 2).padStart(2, "0")}
-                                </span>
-                                <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d1320]/85 border border-white/15 text-white group-hover:bg-[#E11D2E] group-hover:border-[#E11D2E] transition">
-                                  <Maximize2 className="h-3.5 w-3.5" />
-                                </span>
-                              </div>
-
-                              <div className="p-3.5 sm:p-4 flex items-end justify-between gap-2">
-                                <div className="min-w-0">
-                                  <span
-                                    className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${neon.pill}`}
-                                  >
-                                    {item.category}
-                                  </span>
-                                  <h3 className="mt-1.5 font-display text-xs sm:text-[15px] font-extrabold text-white group-hover:text-sky-200 transition leading-snug line-clamp-1">
-                                    {item.title}
-                                  </h3>
-                                </div>
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#ff5a67] transition" />
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    )}
+                                className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${neon.pill}`}
+                              >
+                                {item.category}
+                              </span>
+                              <h3 className="mt-1 font-display text-xs sm:text-[15px] font-extrabold text-white group-hover:text-sky-200 transition leading-snug line-clamp-1">
+                                {item.title}
+                              </h3>
+                            </div>
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#ff5a67] transition" />
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 );
               })()}
