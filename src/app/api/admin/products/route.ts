@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import { serializeProduct } from "@/lib/serializers";
+import { syncProductImagesToGallery } from "@/lib/media-library";
 import { slugify } from "@/lib/utils";
 
 export async function POST(req: NextRequest) {
@@ -56,7 +57,22 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json({ product: serializeProduct(created) }, { status: 201 });
+    const serialized = serializeProduct(created);
+
+    // Single Source of Truth: Auto-register product image(s) into Gallery (deduplicated by URL)
+    const syncedGalleryItems = await syncProductImagesToGallery({
+      name: serialized.name,
+      itemCode: serialized.itemCode,
+      brand: serialized.brand,
+      categorySlug: serialized.categorySlug,
+      shortDescription: serialized.shortDescription,
+      images: serialized.images,
+    });
+
+    return NextResponse.json(
+      { product: serialized, syncedGalleryItems },
+      { status: 201 }
+    );
   } catch (err) {
     console.error("POST /api/admin/products error:", err);
     return NextResponse.json(

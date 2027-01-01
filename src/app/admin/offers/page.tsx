@@ -28,8 +28,8 @@ import {
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ChristmasOfferCard } from "@/components/storefront/ChristmasOfferPopup";
+import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 import { OfferCampaign, OfferCampaignStatus, OfferPopupConfig } from "@/lib/types";
-import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { formatLKR, formatShortDate, getDiscountPercent } from "@/lib/utils";
 
 interface CampaignDraft {
@@ -169,7 +169,11 @@ export default function AdminOffersPage() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingBanner(true);
-    const res = await uploadMedia(file, "banners");
+    const res = await uploadMedia(file, "banners", {
+      addToGallery: true,
+      galleryTitle: draft.title.trim() || draft.name.trim() || undefined,
+      galleryCategory: "Showroom & Arrivals",
+    });
     if (res?.url) {
       setDraft((prev) => ({ ...prev, bannerImage: res.url }));
     }
@@ -744,19 +748,20 @@ export default function AdminOffersPage() {
                   </div>
                 </div>
 
-                {/* Banner Upload + Library */}
+                {/* Banner Upload + Single-Source Gallery Library */}
                 <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-[#1a1a1a] flex items-center gap-1.5">
                       <ImageIcon className="h-4 w-4 text-[#d4181f]" />
                       <span>Campaign Offer Banner</span>
                     </span>
                     <button
                       type="button"
-                      onClick={() => setShowLibrary((v) => !v)}
-                      className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
+                      onClick={() => setShowLibrary(true)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1 text-[11px] font-bold text-sky-800 transition cursor-pointer"
                     >
-                      {showLibrary ? "Hide Library" : "Pick from Store Library"}
+                      <ImageIcon className="h-3.5 w-3.5" />
+                      <span>Pick from Gallery / Media</span>
                     </button>
                   </div>
 
@@ -765,7 +770,7 @@ export default function AdminOffersPage() {
                     <span>
                       {uploadingBanner
                         ? "Compressing to WebP & Uploading..."
-                        : "Upload Banner Image (Auto-Optimized WebP)"}
+                        : "Upload Banner Image (Auto-Saves to Gallery)"}
                     </span>
                     <input
                       type="file"
@@ -783,36 +788,6 @@ export default function AdminOffersPage() {
                     placeholder="Or paste banner image URL..."
                     className="w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 font-mono text-[11px]"
                   />
-
-                  {showLibrary && (
-                    <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2">
-                      {ADMIN_IMAGE_LIBRARY.map((img) => (
-                        <button
-                          key={img.url}
-                          type="button"
-                          onClick={() => {
-                            setDraft({ ...draft, bannerImage: img.url });
-                            setShowLibrary(false);
-                          }}
-                          className={`relative aspect-video overflow-hidden rounded-md border-2 bg-slate-900 cursor-pointer ${
-                            draft.bannerImage === img.url ? "border-[#d4181f]" : "border-slate-200"
-                          }`}
-                          title={img.label}
-                        >
-                          <img
-                            src={img.url}
-                            alt={img.label}
-                            className="h-full w-full object-cover"
-                          />
-                          {draft.bannerImage === img.url && (
-                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
-                              <Check className="h-2.5 w-2.5" />
-                            </span>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
                 {/* Overlay Toggle */}
@@ -1160,6 +1135,17 @@ export default function AdminOffersPage() {
           </form>
         </div>
       )}
+
+      <MediaLibraryModal
+        open={showLibrary}
+        onClose={() => setShowLibrary(false)}
+        onSelect={(url) => setDraft((prev) => ({ ...prev, bannerImage: url }))}
+        currentUrl={draft.bannerImage}
+        uploadFolder="banners"
+        defaultFilter="Gallery"
+        title="Pick Offer Banner from Gallery & Cloud Media Library"
+        registerUploadInGallery={true}
+      />
     </div>
   );
 }

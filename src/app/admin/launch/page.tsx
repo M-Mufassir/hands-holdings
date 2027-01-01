@@ -395,8 +395,13 @@ export default function AdminLaunchPage() {
         soundEnabled: config.soundEnabled,
         stageOnlyMode: config.stageOnlyMode,
         stageKey: config.stageKey,
+        engagementRailEnabled: config.engagementRailEnabled,
+        launchWeekBannerEnabled: config.launchWeekBannerEnabled,
+        launchWeekBadge: config.launchWeekBadge,
+        launchWeekTitle: config.launchWeekTitle,
+        launchWeekMessage: config.launchWeekMessage,
       },
-      "Grand Launch Ceremony details saved & synced live!"
+      "Grand Launch & Launch Week settings saved & synced live!"
     );
     setSaving(false);
   };
@@ -677,6 +682,156 @@ export default function AdminLaunchPage() {
               contact freely.
             </p>
           </button>
+        </div>
+
+        {/* LIVE LAUNCH WEEK CONTROLS: FLOATING ENGAGEMENT RAIL + SCROLL FEEDBACK BANNER */}
+        <div className="pt-4 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          {/* Toggle 1: Floating Like, Comment & Share Rail */}
+          <div className="rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50/70 via-white to-white p-4 flex items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-[#141416]">
+                <Heart className="h-4 w-4 fill-[#E11D2E] text-[#E11D2E]" />
+                <span>Floating Like, Comment &amp; Share Rail</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase ${
+                    config.engagementRailEnabled
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-slate-200 text-slate-600"
+                  }`}
+                >
+                  {config.engagementRailEnabled ? "ON — Live" : "OFF"}
+                </span>
+              </div>
+              <p className="text-[11px] text-[#52545a] leading-relaxed">
+                Keeps the floating Like, Comments &amp; WhatsApp Share rail active on the live
+                website until you turn this switch OFF.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={stageUpdating}
+              onClick={async () => {
+                const next = !config.engagementRailEnabled;
+                setStageUpdating(true);
+                await persistUpdate(
+                  { engagementRailEnabled: next },
+                  next
+                    ? "Floating Like, Comment & Share rail is now ON!"
+                    : "Floating Like, Comment & Share rail turned OFF."
+                );
+                setStageUpdating(false);
+              }}
+              className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                config.engagementRailEnabled
+                  ? "bg-emerald-600 hover:bg-rose-600 text-white shadow-sm"
+                  : "bg-slate-200 hover:bg-[#141416] text-slate-800 hover:text-white"
+              }`}
+            >
+              {config.engagementRailEnabled ? "Turn OFF" : "Turn ON"}
+            </button>
+          </div>
+
+          {/* Toggle 2: Launching Week!! Scroll Feedback & Share Banner */}
+          <div className="rounded-2xl border border-amber-300/80 bg-gradient-to-br from-amber-50/75 via-white to-white p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="inline-flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-[#141416]">
+                  <PartyPopper className="h-4 w-4 text-amber-600" />
+                  <span>&ldquo;Launching Week!!&rdquo; Scroll Feedback Banner</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase ${
+                      config.launchWeekBannerEnabled
+                        ? "bg-amber-200 text-amber-950"
+                        : "bg-slate-200 text-slate-600"
+                    }`}
+                  >
+                    {config.launchWeekBannerEnabled ? "ON — Live" : "OFF"}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#52545a] leading-relaxed">
+                  Appears cleanly as visitors scroll, asking them to like, share suggestions, and
+                  forward the website to a friend on WhatsApp.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={stageUpdating}
+                onClick={async () => {
+                  const next = !config.launchWeekBannerEnabled;
+                  setStageUpdating(true);
+                  await persistUpdate(
+                    { launchWeekBannerEnabled: next },
+                    next
+                      ? "Launching Week!! scroll banner enabled live!"
+                      : "Launching Week!! scroll banner turned OFF."
+                  );
+                  setStageUpdating(false);
+                }}
+                className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                  config.launchWeekBannerEnabled
+                    ? "bg-amber-500 hover:bg-rose-600 text-white shadow-sm"
+                    : "bg-slate-200 hover:bg-[#141416] text-slate-800 hover:text-white"
+                }`}
+              >
+                {config.launchWeekBannerEnabled ? "Turn OFF" : "Turn ON"}
+              </button>
+            </div>
+
+            {config.launchWeekBannerEnabled && (
+              <div className="space-y-2 pt-2 border-t border-amber-200/80">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={config.launchWeekBadge}
+                    onChange={(e) =>
+                      setConfig((c) => ({ ...c, launchWeekBadge: e.target.value }))
+                    }
+                    placeholder="LAUNCHING WEEK!!"
+                    className="rounded-lg border border-amber-300/70 bg-white px-2.5 py-1.5 text-xs font-extrabold text-[#141416]"
+                  />
+                  <input
+                    type="text"
+                    value={config.launchWeekTitle}
+                    onChange={(e) =>
+                      setConfig((c) => ({ ...c, launchWeekTitle: e.target.value }))
+                    }
+                    placeholder="We Need Your Help to Improve Our Website!"
+                    className="rounded-lg border border-amber-300/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#141416]"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={config.launchWeekMessage}
+                    onChange={(e) =>
+                      setConfig((c) => ({ ...c, launchWeekMessage: e.target.value }))
+                    }
+                    placeholder="Invite visitors to like, comment & share with a friend..."
+                    className="flex-1 rounded-lg border border-amber-300/70 bg-white px-2.5 py-1.5 text-xs text-[#141416]"
+                  />
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={async () => {
+                      setSaving(true);
+                      await persistUpdate(
+                        {
+                          launchWeekBadge: config.launchWeekBadge,
+                          launchWeekTitle: config.launchWeekTitle,
+                          launchWeekMessage: config.launchWeekMessage,
+                        },
+                        "Launching Week banner text updated live!"
+                      );
+                      setSaving(false);
+                    }}
+                    className="shrink-0 rounded-lg bg-[#141416] hover:bg-[#D91A1A] px-3 py-1.5 text-[11px] font-bold text-white transition cursor-pointer"
+                  >
+                    Save Copy
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

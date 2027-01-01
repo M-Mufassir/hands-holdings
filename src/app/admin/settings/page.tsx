@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
+import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 import { AdminRole } from "@/lib/types";
 import { HandsHoldingLogo } from "@/components/brand/HandsHoldingLogo";
 
@@ -94,6 +95,7 @@ function AdminSettingsInner() {
   const [section, setSection] = useState<SettingsSection>("identity");
   const [form, setForm] = useState(siteContent);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [logoLibraryOpen, setLogoLibraryOpen] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -359,6 +361,14 @@ function AdminSettingsInner() {
               </div>
               <div className="sm:col-span-7 space-y-2.5">
                 <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLogoLibraryOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-3.5 py-2 text-xs font-bold text-sky-800 transition cursor-pointer"
+                  >
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    <span>Pick from Gallery / Media</span>
+                  </button>
                   <label className="inline-flex items-center gap-2 rounded-xl bg-[#0d1324] hover:bg-[#d4181f] px-3.5 py-2 text-xs font-bold text-white cursor-pointer transition">
                     <Upload className="h-3.5 w-3.5" />
                     <span>
@@ -1317,6 +1327,17 @@ function AdminSettingsInner() {
           </form>
         </div>
       )}
+
+      <MediaLibraryModal
+        open={logoLibraryOpen}
+        onClose={() => setLogoLibraryOpen(false)}
+        onSelect={(url) => setForm((prev) => ({ ...prev, logoUrl: url }))}
+        currentUrl={form.logoUrl}
+        uploadFolder="logos"
+        defaultFilter="Brand"
+        title="Pick Storefront Brand Logo from Media Library"
+        registerUploadInGallery={false}
+      />
     </div>
   );
 }

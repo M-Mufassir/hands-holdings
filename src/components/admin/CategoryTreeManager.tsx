@@ -13,12 +13,14 @@ import {
   Tag,
   X,
   Upload,
+  Image as ImageIcon,
   Check,
   Layers,
   CornerDownRight,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
+import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 import { Category } from "@/lib/types";
 import { CATEGORY_ICON_OPTIONS, CategoryIcon } from "@/lib/category-icons";
 import {
@@ -65,6 +67,7 @@ export function CategoryTreeManager() {
   const [form, setForm] = useState(EMPTY_CAT_FORM);
   const [saving, setSaving] = useState(false);
   const [uploadingImg, setUploadingImg] = useState(false);
+  const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
   const [formError, setFormError] = useState("");
 
   const toggleExpand = (id: string) => {
@@ -112,7 +115,11 @@ export function CategoryTreeManager() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingImg(true);
-    const res = await uploadMedia(file, "categories");
+    const res = await uploadMedia(file, "categories", {
+      addToGallery: true,
+      galleryTitle: form.name.trim() || undefined,
+      galleryCategory: "Showroom & Arrivals",
+    });
     if (res?.url) {
       setForm((prev) => ({ ...prev, image: res.url }));
     }
@@ -571,13 +578,38 @@ export function CategoryTreeManager() {
                 />
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-[#303030]">Thumbnail Image</label>
-                <div className="mt-1 flex items-center gap-2">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-xs font-bold text-[#303030]">
+                    Category Image (Reuse Gallery / Product or Upload)
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setMediaPickerOpen(true)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1.5 text-[11px] font-bold text-sky-800 transition cursor-pointer"
+                    >
+                      <ImageIcon className="h-3.5 w-3.5" />
+                      <span>Pick from Gallery</span>
+                    </button>
+                    <label className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold cursor-pointer shrink-0">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>{uploadingImg ? "..." : "Upload WebP"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        disabled={uploadingImg}
+                        onChange={handleUploadImage}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
                   <img
                     src={form.image}
                     alt=""
-                    className="h-10 w-10 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1 shrink-0"
+                    className="h-14 w-20 rounded-lg border border-slate-200 bg-slate-50 object-cover shrink-0"
                   />
                   <input
                     type="text"
@@ -585,17 +617,6 @@ export function CategoryTreeManager() {
                     onChange={(e) => setForm({ ...form, image: e.target.value })}
                     className="flex-1 rounded-lg border border-[#d4d4d4] px-2.5 py-2 font-mono text-[11px]"
                   />
-                  <label className="inline-flex items-center gap-1 rounded-lg border border-[#d4d4d4] bg-slate-50 hover:bg-slate-100 px-2.5 py-2 text-xs font-bold cursor-pointer shrink-0">
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>{uploadingImg ? "..." : "Upload"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      disabled={uploadingImg}
-                      onChange={handleUploadImage}
-                      className="hidden"
-                    />
-                  </label>
                 </div>
               </div>
 
@@ -620,6 +641,17 @@ export function CategoryTreeManager() {
           </div>
         </div>
       )}
+
+      <MediaLibraryModal
+        open={mediaPickerOpen}
+        onClose={() => setMediaPickerOpen(false)}
+        onSelect={(url) => setForm((prev) => ({ ...prev, image: url }))}
+        currentUrl={form.image}
+        uploadFolder="categories"
+        defaultFilter="Category"
+        title="Pick Category Image from Single-Source Media Library"
+        registerUploadInGallery={true}
+      />
     </div>
   );
 }

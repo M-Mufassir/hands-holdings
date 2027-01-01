@@ -35,7 +35,10 @@ export function CookieConsentBanner() {
     } catch {
       // fall through
     }
-    const timer = setTimeout(() => setVisible(true), 850);
+    const timer = setTimeout(() => {
+      setVisible(true);
+      window.dispatchEvent(new CustomEvent("hh:cookie-banner-state", { detail: { visible: true } }));
+    }, 850);
     return () => clearTimeout(timer);
   }, []);
 
@@ -44,6 +47,7 @@ export function CookieConsentBanner() {
   const handleChoose = (choice: ConsentChoice) => {
     persistConsent(choice);
     setVisible(false);
+    window.dispatchEvent(new CustomEvent("hh:cookie-banner-state", { detail: { visible: false } }));
   };
 
   return (

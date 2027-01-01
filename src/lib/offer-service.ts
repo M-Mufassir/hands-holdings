@@ -1,5 +1,6 @@
 import { prisma } from "./db";
 import { deleteStoredMedia } from "./media-storage";
+import { isMediaUrlReferencedElsewhere } from "./media-library";
 import {
   serializeOfferCampaign,
   serializePopup,
@@ -367,13 +368,9 @@ export async function deleteOfferCampaignLive(
 
   await prisma.offerCampaign.delete({ where: { id } });
 
-  // Clean up Cloudinary / uploaded banner only if not referenced by other campaigns or banners
+  // Clean up Cloudinary / uploaded banner ONLY if not referenced anywhere else in the DB
   if (existing.bannerImage && !existing.bannerImage.startsWith("/images/")) {
-    const [otherCampCount, otherBannerCount] = await Promise.all([
-      prisma.offerCampaign.count({ where: { bannerImage: existing.bannerImage } }),
-      prisma.promoBanner.count({ where: { image: existing.bannerImage } }),
-    ]);
-    if (otherCampCount === 0 && otherBannerCount === 0) {
+    if (!(await isMediaUrlReferencedElsewhere(existing.bannerImage))) {
       await deleteStoredMedia(existing.bannerImage);
     }
   }

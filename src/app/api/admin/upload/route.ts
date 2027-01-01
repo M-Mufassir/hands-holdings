@@ -7,6 +7,8 @@ import { promisify } from "util";
 import { getLiveAdminSession } from "@/lib/auth";
 import { optimizeImageForWeb } from "@/lib/media-optimizer";
 import { storeOptimizedMedia } from "@/lib/media-storage";
+import { syncImageToGallery } from "@/lib/media-library";
+import { GalleryItem } from "@/lib/types";
 import { slugify } from "@/lib/utils";
 
 const execFileAsync = promisify(execFile);
@@ -25,6 +27,10 @@ export async function POST(req: NextRequest) {
     const file = formData.get("file");
     const folderRaw = String(formData.get("folder") || "general");
     const safeFolder = folderRaw.replace(/[^a-z0-9_-]/gi, "").toLowerCase() || "general";
+    const addToGallery = String(formData.get("addToGallery") || "") === "true";
+    const galleryTitle = String(formData.get("galleryTitle") || "").trim();
+    const galleryCategory = String(formData.get("galleryCategory") || "").trim();
+    const galleryCaption = String(formData.get("galleryCaption") || "").trim();
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "No file uploaded." }, { status: 400 });
@@ -62,11 +68,39 @@ export async function POST(req: NextRequest) {
         mimeType: "image/webp",
       });
 
+      let galleryItem: GalleryItem | null = null;
+      if (addToGallery) {
+        const defaultTitle =
+          galleryTitle ||
+          path
+            .parse(file.name)
+            .name.replace(/[-_]+/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+        const validCats: GalleryItem["category"][] = [
+          "Showroom & Arrivals",
+          "Lighting & Cooling",
+          "Tools & Robotics",
+          "Engineering & AC",
+        ];
+        const cat: GalleryItem["category"] = validCats.includes(
+          galleryCategory as GalleryItem["category"]
+        )
+          ? (galleryCategory as GalleryItem["category"])
+          : "Showroom & Arrivals";
+        galleryItem = await syncImageToGallery({
+          image: stored.url,
+          title: defaultTitle,
+          category: cat,
+          caption: galleryCaption || defaultTitle,
+        });
+      }
+
       return NextResponse.json({
         ok: true,
         kind: "image",
         storage: stored.storage,
         url: stored.url,
+        galleryItem,
         width: opt.width,
         height: opt.height,
         originalBytes: opt.originalBytes,

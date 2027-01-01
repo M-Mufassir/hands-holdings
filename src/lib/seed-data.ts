@@ -2061,7 +2061,7 @@ export const INITIAL_REVIEWS: CustomerReview[] = [
 ];
 
 export const INITIAL_LAUNCH_CONFIG: LaunchConfig = {
-  status: "locked",
+  status: "live",
   eventBadge: "NEW YEAR 2027 • OFFICIAL GRAND LAUNCH",
   invitationHeading: "Hands Holding Official Launch",
   invitationSubheading:
@@ -2078,4 +2078,10 @@ export const INITIAL_LAUNCH_CONFIG: LaunchConfig = {
   soundEnabled: true,
   stageOnlyMode: false,
   stageKey: "hh-newyear-2027",
+  engagementRailEnabled: true,
+  launchWeekBannerEnabled: true,
+  launchWeekBadge: "LAUNCHING WEEK!!",
+  launchWeekTitle: "We Need Your Help to Improve Our Website!",
+  launchWeekMessage:
+    "Take a look around, tap Like, share your thoughts & suggestions with us, and share this website with a useful friend of yours!",
 };

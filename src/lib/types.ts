@@ -556,6 +556,11 @@ export interface LaunchConfig {
   ceremonyCutCount?: number;
   launchedAt?: string;
   launchedBy?: string;
+  engagementRailEnabled: boolean;
+  launchWeekBannerEnabled: boolean;
+  launchWeekBadge: string;
+  launchWeekTitle: string;
+  launchWeekMessage: string;
 }
 
 export interface PublicLaunchConfig extends Omit<LaunchConfig, "stageKey"> {

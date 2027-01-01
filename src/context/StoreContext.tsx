@@ -57,9 +57,17 @@ export interface UploadResult {
   url: string;
   kind: "image" | "video";
   storage?: "cloudinary" | "local";
+  galleryItem?: GalleryItem | null;
   originalBytes: number;
   optimizedBytes: number;
   savingsPercent: number;
+}
+
+export interface UploadMediaOptions {
+  addToGallery?: boolean;
+  galleryTitle?: string;
+  galleryCategory?: GalleryItem["category"];
+  galleryCaption?: string;
 }
 
 interface CreateOrderInput {
@@ -163,7 +171,11 @@ interface StoreContextValue {
   // Sync & Media Upload
   refreshStorefront: () => Promise<void>;
   refreshAdminData: () => Promise<void>;
-  uploadMedia: (file: File, folder?: string) => Promise<UploadResult | null>;
+  uploadMedia: (
+    file: File,
+    folder?: string,
+    options?: UploadMediaOptions
+  ) => Promise<UploadResult | null>;
   uploadPaymentReceipt: (file: File) => Promise<{ url: string; kind: "image" | "pdf" } | null>;
 
   // Cart
@@ -287,7 +299,8 @@ interface StoreContextValue {
   addBanner: (banner: Omit<PromoBanner, "id">) => Promise<void>;
   updateBanner: (id: string, patch: Partial<PromoBanner>) => Promise<void>;
   deleteBanner: (id: string) => Promise<void>;
-  addGalleryItem: (item: Omit<GalleryItem, "id">) => void;
+  addGalleryItem: (item: Omit<GalleryItem, "id">) => Promise<void>;
+  updateGalleryItem: (id: string, patch: Partial<Omit<GalleryItem, "id">>) => Promise<void>;
   deleteGalleryItem: (id: string) => void;
 
   // Customer Reviews (Public submit -> Pending; Admin approve/reject/add/delete)
@@ -469,9 +482,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isAdminRoute, pathname, refreshAdminData, refreshStorefront]);
 
+  const mergeGalleryItems = useCallback((items: GalleryItem[]) => {
+    if (!items || items.length === 0) return;
+    setGallery((prev) => {
+      const next = [...prev];
+      for (const incoming of items) {
+        const idx = next.findIndex((g) => g.id === incoming.id || g.image === incoming.image);
+        if (idx >= 0) next[idx] = incoming;
+        else next.unshift(incoming);
+      }
+      return next;
+    });
+  }, []);
+
   // Optimized Media Upload (Browser pre-downscale + Backend Sharp WebP + Cloudinary)
   const uploadMedia = useCallback(
-    async (file: File, folder = "general"): Promise<UploadResult | null> => {
+    async (
+      file: File,
+      folder = "general",
+      options?: UploadMediaOptions
+    ): Promise<UploadResult | null> => {
       try {
         showToast(
           file.type.startsWith("video/")
@@ -483,6 +513,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const fd = new FormData();
         fd.append("file", preparedFile);
         fd.append("folder", folder);
+        if (options?.addToGallery) fd.append("addToGallery", "true");
+        if (options?.galleryTitle) fd.append("galleryTitle", options.galleryTitle);
+        if (options?.galleryCategory) fd.append("galleryCategory", options.galleryCategory);
+        if (options?.galleryCaption) fd.append("galleryCaption", options.galleryCaption);
 
         const res = await fetch("/api/admin/upload", {
           method: "POST",
@@ -492,6 +526,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (!res.ok) {
           showToast(data.error || "Upload failed.", "error");
           return null;
+        }
+        if (data.galleryItem) {
+          mergeGalleryItems([data.galleryItem as GalleryItem]);
         }
         const kb = Math.max(1, Math.round((data.optimizedBytes || 0) / 1024));
         const dest = data.storage === "cloudinary" ? "Cloudinary" : "Server";
@@ -506,7 +543,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         return null;
       }
     },
-    [showToast]
+    [showToast, mergeGalleryItems]
   );
 
   const uploadPaymentReceipt = useCallback(
@@ -1094,12 +1131,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         setProducts((prev) => [data.product, ...prev]);
-        showToast(`Product "${data.product.name}" saved to database`);
+        if (Array.isArray(data.syncedGalleryItems) && data.syncedGalleryItems.length > 0) {
+          mergeGalleryItems(data.syncedGalleryItems as GalleryItem[]);
+        }
+        showToast(`Product "${data.product.name}" saved & synced to Gallery`);
       } catch {
         showToast("Error creating product.", "error");
       }
     },
-    [showToast]
+    [showToast, mergeGalleryItems]
   );
 
   const updateProduct = useCallback(
@@ -1121,6 +1161,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }
         if (res.ok && data.product) {
           setProducts((prev) => prev.map((p) => (p.id === id ? data.product : p)));
+          if (Array.isArray(data.syncedGalleryItems) && data.syncedGalleryItems.length > 0) {
+            mergeGalleryItems(data.syncedGalleryItems as GalleryItem[]);
+          }
           showToast("Product saved to database");
         } else {
           showToast(data.error || "Failed to update product.", "error");
@@ -1129,7 +1172,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         showToast("Error saving product.", "error");
       }
     },
-    [showToast]
+    [showToast, mergeGalleryItems]
   );
 
   // Explicit Offer Product mutation (ADMIN -> Approval Queue, SUPER_ADMIN -> Live)
@@ -1873,11 +1916,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         });
         const data = await res.json();
         if (res.ok && data.item) {
-          setGallery((prev) => [data.item, ...prev]);
-          showToast("Added to Gallery!");
+          mergeGalleryItems([data.item as GalleryItem]);
+          showToast(
+            data.deduplicated
+              ? "Existing Gallery photo updated (single source preserved)!"
+              : "Added to Gallery!"
+          );
         }
       } catch {
         showToast("Error adding gallery photo.", "error");
+      }
+    },
+    [showToast, mergeGalleryItems]
+  );
+
+  const updateGalleryItem = useCallback(
+    async (id: string, patch: Partial<Omit<GalleryItem, "id">>) => {
+      try {
+        const res = await fetch(`/api/admin/gallery/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        const data = await res.json();
+        if (res.ok && data.item) {
+          setGallery((prev) => prev.map((g) => (g.id === id ? (data.item as GalleryItem) : g)));
+          showToast("Gallery item updated!");
+        } else {
+          showToast(data.error || "Failed to update gallery item.", "error");
+        }
+      } catch {
+        showToast("Error updating gallery photo.", "error");
       }
     },
     [showToast]
@@ -2146,6 +2215,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateBanner,
     deleteBanner,
     addGalleryItem,
+    updateGalleryItem,
     deleteGalleryItem,
     submitPublicReview,
     addAdminReview,

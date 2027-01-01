@@ -21,7 +21,7 @@ export default async function StorefrontLayout({
 
   return (
     <LaunchGate initialLaunch={publicLaunch} isSuperAdmin={isSuperAdmin}>
-      <StorefrontShell>{children}</StorefrontShell>
+      <StorefrontShell initialLaunch={publicLaunch}>{children}</StorefrontShell>
     </LaunchGate>
   );
 }

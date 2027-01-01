@@ -6,6 +6,8 @@ import { useSearchParams } from "next/navigation";
 import {
   Save,
   Plus,
+  Edit3,
+  X,
   Trash2,
   Eye,
   Image as ImageIcon,
@@ -37,8 +39,8 @@ import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { HorizontalScrollArea } from "@/components/ui/ScrollAffordances";
 import { BrandMarquee, BrandLogoMark } from "@/components/storefront/BrandMarquee";
+import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 import {
-  ADMIN_IMAGE_LIBRARY,
   INITIAL_HOMEPAGE_DEPARTMENTS,
   INITIAL_PAGE_COPY,
 } from "@/lib/seed-data";
@@ -153,6 +155,7 @@ function AdminContentStudioInner() {
     deleteBanner,
     gallery,
     addGalleryItem,
+    updateGalleryItem,
     deleteGalleryItem,
     uploadMedia,
   } = useStore();
@@ -211,6 +214,23 @@ function AdminContentStudioInner() {
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [uploadingBrandIcon, setUploadingBrandIcon] = useState(false);
   const [uploadingRowBrandId, setUploadingRowBrandId] = useState<string | null>(null);
+
+  // Full Edit states for Brands, Banners & Gallery items
+  const [editingBrandId, setEditingBrandId] = useState<string | null>(null);
+  const [editingBannerId, setEditingBannerId] = useState<string | null>(null);
+  const [editingGalleryId, setEditingGalleryId] = useState<string | null>(null);
+
+  // Single-source Gallery & Cloud Media Library modal state
+  const [mediaPicker, setMediaPicker] = useState<{
+    open: boolean;
+    title: string;
+    defaultFilter?: "All" | "Gallery" | "Product" | "Banner" | "Brand" | "Category";
+    uploadFolder?: string;
+    currentUrl?: string;
+    registerUploadInGallery?: boolean;
+    defaultGalleryCategory?: GalleryItem["category"];
+    onSelect: (url: string) => void;
+  } | null>(null);
 
   const [newBrand, setNewBrand] = useState<Omit<MarqueeBrand, "id">>({
     name: "",
@@ -383,16 +403,59 @@ function AdminContentStudioInner() {
   const handleAddBrand = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBrand.name.trim()) return;
-    const item: MarqueeBrand = {
-      id: `br-${Date.now()}`,
-      name: newBrand.name.trim(),
-      category: newBrand.category.trim() || "Electronics",
-      iconKey: newBrand.iconKey,
-      customIconUrl: newBrand.customIconUrl || undefined,
-      accentColor: newBrand.accentColor || "#d4181f",
+    if (editingBrandId) {
+      setBrandsDraft((prev) =>
+        prev.map((item) =>
+          item.id === editingBrandId
+            ? {
+                ...item,
+                name: newBrand.name.trim(),
+                category: newBrand.category.trim() || "Electronics",
+                iconKey: newBrand.iconKey,
+                customIconUrl: newBrand.customIconUrl || undefined,
+                accentColor: newBrand.accentColor || "#d4181f",
+                active: newBrand.active,
+              }
+            : item
+        )
+      );
+      setEditingBrandId(null);
+    } else {
+      const item: MarqueeBrand = {
+        id: `br-${Date.now()}`,
+        name: newBrand.name.trim(),
+        category: newBrand.category.trim() || "Electronics",
+        iconKey: newBrand.iconKey,
+        customIconUrl: newBrand.customIconUrl || undefined,
+        accentColor: newBrand.accentColor || "#d4181f",
+        active: true,
+      };
+      setBrandsDraft((prev) => [...prev, item]);
+    }
+    setNewBrand({
+      name: "",
+      category: "Electronics",
+      iconKey: "chip",
+      customIconUrl: "",
+      accentColor: "#00979D",
       active: true,
-    };
-    setBrandsDraft((prev) => [...prev, item]);
+    });
+  };
+
+  const startEditBrand = (br: MarqueeBrand) => {
+    setEditingBrandId(br.id);
+    setNewBrand({
+      name: br.name,
+      category: br.category,
+      iconKey: br.iconKey,
+      customIconUrl: br.customIconUrl || "",
+      accentColor: br.accentColor || "#d4181f",
+      active: br.active,
+    });
+  };
+
+  const cancelEditBrand = () => {
+    setEditingBrandId(null);
     setNewBrand({
       name: "",
       category: "Electronics",
@@ -459,7 +522,11 @@ function AdminContentStudioInner() {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingBanner(true);
-    const res = await uploadMedia(file, "banners");
+    const res = await uploadMedia(file, "banners", {
+      addToGallery: true,
+      galleryTitle: newBanner.title.trim() || undefined,
+      galleryCategory: "Showroom & Arrivals",
+    });
     if (res?.url) {
       setNewBanner((prev) => ({ ...prev, image: res.url }));
     }
@@ -479,14 +546,26 @@ function AdminContentStudioInner() {
     e.target.value = "";
   };
 
-  const handleAddBanner = (e: React.FormEvent) => {
+  const handleAddBanner = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBanner.title.trim()) return;
-    addBanner({
-      ...newBanner,
-      position: "mid_page",
-      active: true,
-    });
+    if (editingBannerId) {
+      await updateBanner(editingBannerId, {
+        tag: newBanner.tag,
+        title: newBanner.title.trim(),
+        subtitle: newBanner.subtitle,
+        ctaText: newBanner.ctaText,
+        ctaLink: newBanner.ctaLink,
+        image: newBanner.image,
+      });
+      setEditingBannerId(null);
+    } else {
+      await addBanner({
+        ...newBanner,
+        position: "mid_page",
+        active: true,
+      });
+    }
     setNewBanner({
       tag: "FEATURED PROMO",
       title: "",
@@ -498,10 +577,66 @@ function AdminContentStudioInner() {
     });
   };
 
-  const handleAddGallery = (e: React.FormEvent) => {
+  const startEditBanner = (ban: PromoBanner) => {
+    setEditingBannerId(ban.id);
+    setNewBanner({
+      tag: ban.tag,
+      title: ban.title,
+      subtitle: ban.subtitle,
+      ctaText: ban.ctaText,
+      ctaLink: ban.ctaLink,
+      image: ban.image,
+      position: ban.position,
+    });
+  };
+
+  const cancelEditBanner = () => {
+    setEditingBannerId(null);
+    setNewBanner({
+      tag: "FEATURED PROMO",
+      title: "",
+      subtitle: "",
+      ctaText: "Explore Now",
+      ctaLink: "/shop",
+      image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/electrical-new-arrivals.webp",
+      position: "mid_page",
+    });
+  };
+
+  const handleAddGallery = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newGallery.title.trim()) return;
-    addGalleryItem(newGallery);
+    if (editingGalleryId) {
+      await updateGalleryItem(editingGalleryId, {
+        title: newGallery.title.trim(),
+        category: newGallery.category,
+        caption: newGallery.caption,
+        image: newGallery.image,
+      });
+      setEditingGalleryId(null);
+    } else {
+      await addGalleryItem(newGallery);
+    }
+    setNewGallery({
+      title: "",
+      category: "Showroom & Arrivals",
+      caption: "",
+      image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
+    });
+  };
+
+  const startEditGallery = (item: GalleryItem) => {
+    setEditingGalleryId(item.id);
+    setNewGallery({
+      title: item.title,
+      category: item.category,
+      caption: item.caption,
+      image: item.image,
+    });
+  };
+
+  const cancelEditGallery = () => {
+    setEditingGalleryId(null);
     setNewGallery({
       title: "",
       category: "Showroom & Arrivals",
@@ -1654,13 +1789,50 @@ function AdminContentStudioInner() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => startEditBrand(br)}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[10px] font-bold transition cursor-pointer ${
+                        editingBrandId === br.id
+                          ? "border-[#D91A1A] bg-[#D91A1A] text-white"
+                          : "border-slate-200 bg-slate-50 hover:bg-[#1a1a1a] hover:text-white text-[#1a1a1a]"
+                      }`}
+                      title="Edit brand details, icon & logo"
+                    >
+                      <Edit3 className="h-3 w-3" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMediaPicker({
+                          open: true,
+                          title: `Pick Brand Logo for ${br.name}`,
+                          defaultFilter: "Brand",
+                          uploadFolder: "brands",
+                          currentUrl: br.customIconUrl,
+                          registerUploadInGallery: false,
+                          onSelect: (url) =>
+                            setBrandsDraft((prev) =>
+                              prev.map((item) =>
+                                item.id === br.id ? { ...item, customIconUrl: url } : item
+                              )
+                            ),
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2 py-1 text-[10px] font-bold text-sky-800 transition cursor-pointer"
+                      title="Pick logo from Gallery / Media Library"
+                    >
+                      <ImageIcon className="h-3 w-3" />
+                      <span>Library</span>
+                    </button>
                     <label
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-[#1a1a1a] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-[#1a1a1a] cursor-pointer"
                       title="Upload custom transparent cutout logo image"
                     >
                       <Upload className="h-3 w-3" />
-                      <span>{uploadingRowBrandId === br.id ? "Uploading..." : "Logo"}</span>
+                      <span>{uploadingRowBrandId === br.id ? "..." : "Upload"}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -1721,12 +1893,35 @@ function AdminContentStudioInner() {
 
           <form
             onSubmit={handleAddBrand}
-            className="lg:col-span-5 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit sticky top-20"
+            className={`lg:col-span-5 rounded-xl border bg-white p-5 space-y-3.5 h-fit sticky top-20 ${
+              editingBrandId ? "border-[#D91A1A] ring-2 ring-red-500/20" : "border-[#e3e3e3]"
+            }`}
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <Plus className="h-4 w-4 text-[#d4181f]" />
-              <span>Add Electronics Brand to Marquee</span>
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+                {editingBrandId ? (
+                  <>
+                    <Edit3 className="h-4 w-4 text-[#d4181f]" />
+                    <span>Edit Brand &amp; Logo</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-4 w-4 text-[#d4181f]" />
+                    <span>Add Electronics Brand to Marquee</span>
+                  </>
+                )}
+              </h2>
+              {editingBrandId && (
+                <button
+                  type="button"
+                  onClick={cancelEditBrand}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                  <span>Cancel</span>
+                </button>
+              )}
+            </div>
             <div>
               <label className="text-xs font-bold text-[#303030]">Brand Name *</label>
               <input
@@ -1785,21 +1980,41 @@ function AdminContentStudioInner() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="text-xs font-bold text-[#303030]">
-                  Or Upload Custom Brand Logo (Optional)
+                  Custom Brand Logo (Single-Source Library or Upload)
                 </label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
-                  <Upload className="h-3 w-3" />
-                  <span>{uploadingBrandIcon ? "Uploading..." : "Upload Icon"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    disabled={uploadingBrandIcon}
-                    onChange={handleBrandIconUpload}
-                    className="hidden"
-                  />
-                </label>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMediaPicker({
+                        open: true,
+                        title: "Choose Brand Logo from Media Library",
+                        defaultFilter: "Brand",
+                        uploadFolder: "brands",
+                        currentUrl: newBrand.customIconUrl,
+                        registerUploadInGallery: false,
+                        onSelect: (url) => setNewBrand((prev) => ({ ...prev, customIconUrl: url })),
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1 text-[11px] font-bold text-sky-800 transition cursor-pointer"
+                  >
+                    <ImageIcon className="h-3 w-3" />
+                    <span>Pick from Library</span>
+                  </button>
+                  <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                    <Upload className="h-3 w-3" />
+                    <span>{uploadingBrandIcon ? "Uploading..." : "Upload"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingBrandIcon}
+                      onChange={handleBrandIconUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
               {newBrand.customIconUrl && (
                 <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
@@ -1824,9 +2039,11 @@ function AdminContentStudioInner() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+              className="w-full rounded-xl bg-slate-900 hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
-              + Add to List (Click &ldquo;{isSuperAdmin ? "Publish Brands" : "Submit for Approval"}&rdquo; to Save)
+              {editingBrandId
+                ? `Update Brand in Draft (Then click "${isSuperAdmin ? "Publish Brands" : "Submit for Approval"}")`
+                : `+ Add to List (Click "${isSuperAdmin ? "Publish Brands" : "Submit for Approval"}" to Save)`}
             </button>
           </form>
           </div>
@@ -1855,6 +2072,19 @@ function AdminContentStudioInner() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
+                        onClick={() => startEditBanner(ban)}
+                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                          editingBannerId === ban.id
+                            ? "border-[#D91A1A] bg-[#D91A1A] text-white"
+                            : "border-slate-200 bg-slate-50 hover:bg-[#1a1a1a] hover:text-white text-[#1a1a1a]"
+                        }`}
+                        title="Edit banner text or swap image"
+                      >
+                        <Edit3 className="h-3 w-3" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => updateBanner(ban.id, { active: !ban.active })}
                         className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase cursor-pointer ${
                           ban.active
@@ -1870,12 +2100,15 @@ function AdminContentStudioInner() {
                           const ok = await confirm({
                             title: `Delete Banner "${ban.title}"?`,
                             description: isSuperAdmin
-                              ? "This removes the promotional banner immediately from the live storefront and cleans up its Cloudinary image."
+                              ? "This removes the promotional banner immediately from the live storefront (shared Gallery/Product images remain safely intact)."
                               : "This submits a banner removal request for Super Admin Approval.",
                             confirmLabel: isSuperAdmin ? "Delete Banner" : "Request Deletion",
                             variant: "danger",
                           });
-                          if (ok.confirmed) deleteBanner(ban.id);
+                          if (ok.confirmed) {
+                            if (editingBannerId === ban.id) cancelEditBanner();
+                            deleteBanner(ban.id);
+                          }
                         }}
                         className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 cursor-pointer"
                       >
@@ -1895,12 +2128,35 @@ function AdminContentStudioInner() {
 
           <form
             onSubmit={handleAddBanner}
-            className="lg:col-span-5 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit sticky top-20"
+            className={`lg:col-span-5 rounded-xl border bg-white p-5 space-y-3.5 h-fit sticky top-20 ${
+              editingBannerId ? "border-[#D91A1A] ring-2 ring-red-500/20" : "border-[#e3e3e3]"
+            }`}
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <Plus className="h-4 w-4 text-[#d4181f]" />
-              <span>Upload / Add Promotional Banner</span>
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+                {editingBannerId ? (
+                  <>
+                    <Edit3 className="h-4 w-4 text-[#d4181f]" />
+                    <span>Edit Promotional Banner</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-4 w-4 text-[#d4181f]" />
+                    <span>Upload / Add Promotional Banner</span>
+                  </>
+                )}
+              </h2>
+              {editingBannerId && (
+                <button
+                  type="button"
+                  onClick={cancelEditBanner}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                  <span>Cancel Edit</span>
+                </button>
+              )}
+            </div>
             <div>
               <label className="text-xs font-bold text-[#303030]">Tagline Label</label>
               <input
@@ -1955,31 +2211,50 @@ function AdminContentStudioInner() {
               </div>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#303030]">Banner Image</label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
-                  <Upload className="h-3 w-3" />
-                  <span>{uploadingBanner ? "Optimizing..." : "Upload WebP"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    disabled={uploadingBanner}
-                    onChange={handleBannerUpload}
-                    className="hidden"
-                  />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="text-xs font-bold text-[#303030]">
+                  Banner Image (Reuse Gallery or Upload)
                 </label>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMediaPicker({
+                        open: true,
+                        title: "Choose Banner Image from Gallery & Cloud Library",
+                        defaultFilter: "Gallery",
+                        uploadFolder: "banners",
+                        currentUrl: newBanner.image,
+                        registerUploadInGallery: true,
+                        defaultGalleryCategory: "Showroom & Arrivals",
+                        onSelect: (url) => setNewBanner((prev) => ({ ...prev, image: url })),
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1 text-[11px] font-bold text-sky-800 transition cursor-pointer"
+                  >
+                    <ImageIcon className="h-3 w-3" />
+                    <span>Pick from Gallery</span>
+                  </button>
+                  <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                    <Upload className="h-3 w-3" />
+                    <span>{uploadingBanner ? "Optimizing..." : "Upload WebP"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingBanner}
+                      onChange={handleBannerUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
-              <select
+              <input
+                type="text"
                 value={newBanner.image}
                 onChange={(e) => setNewBanner({ ...newBanner, image: e.target.value })}
-                className="w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
-              >
-                {ADMIN_IMAGE_LIBRARY.map((i) => (
-                  <option key={i.url} value={i.url}>
-                    {i.label}
-                  </option>
-                ))}
-              </select>
+                placeholder="Selected Gallery or Cloudinary URL..."
+                className="w-full rounded-lg border border-[#d4d4d4] bg-slate-50 px-2.5 py-1.5 font-mono text-[10.5px] text-slate-700"
+              />
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-900 h-28 flex items-center justify-center">
                 <img
                   src={newBanner.image}
@@ -1992,61 +2267,125 @@ function AdminContentStudioInner() {
               type="submit"
               className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
-              {isSuperAdmin ? "Publish Banner Live" : "Submit Banner for Approval"}
+              {editingBannerId
+                ? isSuperAdmin
+                  ? "Save Banner Changes Live"
+                  : "Submit Banner Changes for Approval"
+                : isSuperAdmin
+                  ? "Publish Banner Live"
+                  : "Submit Banner for Approval"}
             </button>
           </form>
         </div>
       )}
 
-      {/* TAB 4: GALLERY MANAGER */}
+      {/* TAB 4: GALLERY MANAGER (SINGLE SOURCE OF TRUTH + FULL EDITING) */}
       {selectedPage === "gallery" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {gallery.map((item) => (
-              <div
-                key={item.id}
-                className="overflow-hidden rounded-xl border border-[#e3e3e3] bg-white shadow-2xs"
-              >
-                <div className="relative aspect-[16/10] bg-slate-100">
-                  <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      const ok = await confirm({
-                        title: `Delete Gallery Photo "${item.title}"?`,
-                        description:
-                          "This permanently removes this photo from the storefront Gallery and cleans up its uploaded Cloudinary image if present.",
-                        confirmLabel: "Delete Photo",
-                        variant: "danger",
-                      });
-                      if (ok.confirmed) deleteGalleryItem(item.id);
-                    }}
-                    className="absolute right-2 top-2 rounded-lg bg-black/65 hover:bg-red-600 p-1.5 text-white cursor-pointer"
-                    title="Delete photo"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <div className="p-3">
-                  <div className="text-[10px] font-bold uppercase text-[#d4181f]">
-                    {item.category}
+          <div className="lg:col-span-8 space-y-3">
+            <div className="rounded-xl border border-sky-200 bg-sky-50/80 px-4 py-2.5 text-xs text-sky-950 flex items-center justify-between gap-2">
+              <span>
+                <strong>Single-Source Gallery:</strong> Photos uploaded here (and product images
+                added in Products) are automatically reusable across Banners, Categories, Offers
+                &amp; Brands with zero cloud duplication.
+              </span>
+              <span className="shrink-0 rounded-full bg-sky-900 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                {gallery.length} Items
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {gallery.map((item) => (
+                <div
+                  key={item.id}
+                  className={`overflow-hidden rounded-xl border bg-white shadow-2xs transition ${
+                    editingGalleryId === item.id
+                      ? "border-[#D91A1A] ring-2 ring-red-500/20"
+                      : "border-[#e3e3e3]"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] bg-slate-100">
+                    <img src={item.image} alt={item.title} className="h-full w-full object-contain p-1.5" />
+                    <div className="absolute right-2 top-2 flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => startEditGallery(item)}
+                        className="rounded-lg bg-black/75 hover:bg-sky-600 p-1.5 text-white cursor-pointer transition"
+                        title="Edit title, caption, category or swap image"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = await confirm({
+                            title: `Delete Gallery Photo "${item.title}"?`,
+                            description:
+                              "This removes this photo from the storefront Gallery. (If reused by a Product or Banner, the cloud file stays safely intact.)",
+                            confirmLabel: "Delete Photo",
+                            variant: "danger",
+                          });
+                          if (ok.confirmed) {
+                            if (editingGalleryId === item.id) cancelEditGallery();
+                            deleteGalleryItem(item.id);
+                          }
+                        }}
+                        className="rounded-lg bg-black/75 hover:bg-red-600 p-1.5 text-white cursor-pointer transition"
+                        title="Delete photo"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="text-xs font-bold text-[#1a1a1a] truncate mt-0.5">
-                    {item.title}
+                  <div className="p-3">
+                    <div className="text-[10px] font-bold uppercase text-[#d4181f]">
+                      {item.category}
+                    </div>
+                    <div className="text-xs font-bold text-[#1a1a1a] truncate mt-0.5">
+                      {item.title}
+                    </div>
+                    {item.caption && (
+                      <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                        {item.caption}
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           <form
             onSubmit={handleAddGallery}
-            className="lg:col-span-4 rounded-xl border border-[#e3e3e3] bg-white p-5 space-y-3.5 h-fit"
+            className={`lg:col-span-4 rounded-xl border bg-white p-5 space-y-3.5 h-fit sticky top-20 ${
+              editingGalleryId ? "border-[#D91A1A] ring-2 ring-red-500/20" : "border-[#e3e3e3]"
+            }`}
           >
-            <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
-              <ImageIcon className="h-4 w-4 text-[#d4181f]" />
-              <span>Add Gallery Showcase Item</span>
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-sm font-bold text-[#1a1a1a] flex items-center gap-2">
+                {editingGalleryId ? (
+                  <>
+                    <Edit3 className="h-4 w-4 text-[#d4181f]" />
+                    <span>Edit Gallery Item</span>
+                  </>
+                ) : (
+                  <>
+                    <ImageIcon className="h-4 w-4 text-[#d4181f]" />
+                    <span>Add Gallery Showcase Item</span>
+                  </>
+                )}
+              </h2>
+              {editingGalleryId && (
+                <button
+                  type="button"
+                  onClick={cancelEditGallery}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                  <span>Cancel</span>
+                </button>
+              )}
+            </div>
             <div>
               <label className="text-xs font-bold text-[#303030]">Photo Title *</label>
               <input
@@ -2086,37 +2425,53 @@ function AdminContentStudioInner() {
               />
             </div>
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#303030]">Select or Upload Image</label>
-                <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
-                  <Upload className="h-3 w-3" />
-                  <span>{uploadingGallery ? "Optimizing..." : "Upload WebP"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    disabled={uploadingGallery}
-                    onChange={handleGalleryUpload}
-                    className="hidden"
-                  />
-                </label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="text-xs font-bold text-[#303030]">Image</label>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMediaPicker({
+                        open: true,
+                        title: "Choose Image from Unified Cloud Library",
+                        defaultFilter: "All",
+                        uploadFolder: "gallery",
+                        currentUrl: newGallery.image,
+                        registerUploadInGallery: false,
+                        onSelect: (url) => setNewGallery((prev) => ({ ...prev, image: url })),
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1 text-[11px] font-bold text-sky-800 transition cursor-pointer"
+                  >
+                    <ImageIcon className="h-3 w-3" />
+                    <span>Pick Existing</span>
+                  </button>
+                  <label className="inline-flex items-center gap-1 rounded-md bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#1a1a1a] cursor-pointer">
+                    <Upload className="h-3 w-3" />
+                    <span>{uploadingGallery ? "Optimizing..." : "Upload WebP"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingGallery}
+                      onChange={handleGalleryUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
-              <select
-                value={newGallery.image}
-                onChange={(e) => setNewGallery({ ...newGallery, image: e.target.value })}
-                className="w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
-              >
-                {ADMIN_IMAGE_LIBRARY.map((i) => (
-                  <option key={i.url} value={i.url}>
-                    {i.label}
-                  </option>
-                ))}
-              </select>
+              <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100 h-28 flex items-center justify-center p-1.5">
+                <img
+                  src={newGallery.image}
+                  alt="Gallery preview"
+                  className="max-h-full max-w-full object-contain rounded"
+                />
+              </div>
             </div>
             <button
               type="submit"
               className="w-full rounded-xl bg-[#1a1a1a] hover:bg-[#d4181f] py-2.5 text-xs font-bold text-white transition cursor-pointer"
             >
-              Publish to Gallery
+              {editingGalleryId ? "Save Gallery Changes" : "Publish to Gallery"}
             </button>
           </form>
         </div>
@@ -2651,6 +3006,21 @@ function AdminContentStudioInner() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Unified Single-Source Media Library Modal */}
+      {mediaPicker && (
+        <MediaLibraryModal
+          open={mediaPicker.open}
+          onClose={() => setMediaPicker(null)}
+          onSelect={(url) => mediaPicker.onSelect(url)}
+          currentUrl={mediaPicker.currentUrl}
+          title={mediaPicker.title}
+          defaultFilter={mediaPicker.defaultFilter}
+          uploadFolder={mediaPicker.uploadFolder}
+          registerUploadInGallery={mediaPicker.registerUploadInGallery}
+          defaultGalleryCategory={mediaPicker.defaultGalleryCategory}
+        />
       )}
     </div>
   );

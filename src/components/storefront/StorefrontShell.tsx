@@ -37,8 +37,10 @@ import { QuickViewModal } from "./QuickViewModal";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { CustomerReviewsStrip } from "./CustomerReviewsStrip";
 import { EngagementRail } from "./EngagementRail";
+import { LaunchWeekBanner } from "./LaunchWeekBanner";
 import { NeonScrollProgressBar, WatermarkDisplay } from "@/components/ui/MotionPrimitives";
 import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
+import { PublicLaunchConfig } from "@/lib/types";
 
 const NAV_LINKS = [
   { label: "Home", subtitle: "Welcome Page", href: "/", icon: Home, accent: "text-[#ff5a63]" },
@@ -59,7 +61,13 @@ function formatLocalPhone(waIntl: string, fallback: string): string {
   return fallback;
 }
 
-export function StorefrontShell({ children }: { children: React.ReactNode }) {
+export function StorefrontShell({
+  children,
+  initialLaunch,
+}: {
+  children: React.ReactNode;
+  initialLaunch?: PublicLaunchConfig;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const {
@@ -1333,11 +1341,26 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </a>
       </div>
 
-      {/* Instagram / TikTok-Style Floating Likes, Comments & WhatsApp Share Rail */}
+      {/* Instagram / TikTok-Style Floating Likes, Comments & WhatsApp Share Rail (Admin Toggleable) */}
       <EngagementRail
         storeName={siteContent.storeName}
+        enabled={initialLaunch?.engagementRailEnabled ?? true}
         hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen}
         mobileElevated={showScrollTop}
+      />
+
+      {/* Scroll-Triggered "Launching Week!!" Feedback & Friend Share Banner (Admin Toggleable) */}
+      <LaunchWeekBanner
+        enabled={initialLaunch?.launchWeekBannerEnabled ?? true}
+        engagementEnabled={initialLaunch?.engagementRailEnabled ?? true}
+        badgeText={initialLaunch?.launchWeekBadge || "LAUNCHING WEEK!!"}
+        title={initialLaunch?.launchWeekTitle || "We Need Your Help to Improve Our Website!"}
+        message={
+          initialLaunch?.launchWeekMessage ||
+          "Take a look around, tap Like, share your thoughts & suggestions with us, and share this website with a useful friend of yours!"
+        }
+        storeName={siteContent.storeName}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen}
       />
 
       {/* Global Storefront Modals, Drawers & Cookie Consent */}

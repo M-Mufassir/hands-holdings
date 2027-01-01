@@ -11,9 +11,9 @@ import {
   Copy,
   X,
   Upload,
+  Image as ImageIcon,
   Sparkles,
   Star,
-  Check,
   ExternalLink,
   Package,
   FolderTree,
@@ -23,8 +23,8 @@ import { useStore } from "@/context/StoreContext";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { CategoryTreeManager } from "@/components/admin/CategoryTreeManager";
 import { ProductSettingsPanel } from "@/components/admin/ProductSettingsPanel";
+import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 import { Product, ProductStatus } from "@/lib/types";
-import { ADMIN_IMAGE_LIBRARY } from "@/lib/seed-data";
 import { formatLKR, getDiscountPercent } from "@/lib/utils";
 import {
   flattenCategoryTree,
@@ -937,16 +937,17 @@ function AdminProductsContent() {
               {/* Right: Media Picker + Live Card Preview */}
               <div className="lg:col-span-5 space-y-4">
                 <div className="rounded-xl border border-[#e3e3e3] bg-white p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#616161]">
                       Product Media
                     </span>
                     <button
                       type="button"
-                      onClick={() => setShowGalleryPicker((v) => !v)}
-                      className="text-xs font-bold text-[#005bd3] hover:underline cursor-pointer"
+                      onClick={() => setShowGalleryPicker(true)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-600 hover:text-white px-2.5 py-1 text-[11px] font-bold text-sky-800 transition cursor-pointer"
                     >
-                      {showGalleryPicker ? "Hide Library" : "Choose from Store Library"}
+                      <ImageIcon className="h-3.5 w-3.5" />
+                      <span>Choose from Gallery / Media</span>
                     </button>
                   </div>
 
@@ -970,36 +971,11 @@ function AdminProductsContent() {
                       />
                     </label>
                   </div>
-
-                  {showGalleryPicker && (
-                    <div className="grid grid-cols-4 gap-2 max-h-44 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-2">
-                      {ADMIN_IMAGE_LIBRARY.map((img) => (
-                        <button
-                          key={img.url}
-                          type="button"
-                          onClick={() => {
-                            setForm({ ...form, imageUrl: img.url });
-                            setShowGalleryPicker(false);
-                          }}
-                          className={`relative aspect-square overflow-hidden rounded-lg border-2 bg-white p-1 cursor-pointer ${
-                            form.imageUrl === img.url ? "border-[#d4181f]" : "border-slate-200"
-                          }`}
-                          title={img.label}
-                        >
-                          <img
-                            src={img.url}
-                            alt={img.label}
-                            className="h-full w-full object-contain"
-                          />
-                          {form.imageUrl === img.url && (
-                            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#d4181f] text-white">
-                              <Check className="h-2.5 w-2.5" />
-                            </span>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <p className="text-[11px] text-slate-500">
+                    Newly uploaded product photos automatically sync to the{" "}
+                    <strong>Gallery</strong> so they can be reused across Banners &amp; Offers with
+                    zero cloud duplicates.
+                  </p>
                 </div>
 
                 {/* Live Storefront Product Card Design Preview */}
@@ -1085,6 +1061,17 @@ function AdminProductsContent() {
           </div>
         </div>
       )}
+
+      <MediaLibraryModal
+        open={showGalleryPicker}
+        onClose={() => setShowGalleryPicker(false)}
+        onSelect={(url) => setForm((prev) => ({ ...prev, imageUrl: url }))}
+        currentUrl={form.imageUrl}
+        uploadFolder="products"
+        defaultFilter="Product"
+        title="Pick Product Image from Single-Source Media Library"
+        registerUploadInGallery={true}
+      />
     </div>
   );
 }

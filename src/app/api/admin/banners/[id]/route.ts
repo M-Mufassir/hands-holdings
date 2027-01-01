@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
 import { createApprovalRequest } from "@/lib/approvals";
 import { deleteStoredMedia } from "@/lib/media-storage";
+import { isMediaUrlReferencedElsewhere } from "@/lib/media-library";
 import { serializeBanner } from "@/lib/serializers";
 
 export async function PATCH(
@@ -75,7 +76,7 @@ export async function DELETE(
 
     const existing = await prisma.promoBanner.findUnique({ where: { id } });
     await prisma.promoBanner.delete({ where: { id } });
-    if (existing?.image) {
+    if (existing?.image && !(await isMediaUrlReferencedElsewhere(existing.image))) {
       await deleteStoredMedia(existing.image);
     }
     return NextResponse.json({ ok: true });

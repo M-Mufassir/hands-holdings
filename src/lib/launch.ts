@@ -97,6 +97,26 @@ export function parseLaunchConfig(rawJson?: string | null): LaunchConfig {
         typeof parsed.launchedBy === "string" && parsed.launchedBy.trim()
           ? parsed.launchedBy
           : undefined,
+      engagementRailEnabled:
+        typeof parsed.engagementRailEnabled === "boolean"
+          ? parsed.engagementRailEnabled
+          : INITIAL_LAUNCH_CONFIG.engagementRailEnabled,
+      launchWeekBannerEnabled:
+        typeof parsed.launchWeekBannerEnabled === "boolean"
+          ? parsed.launchWeekBannerEnabled
+          : INITIAL_LAUNCH_CONFIG.launchWeekBannerEnabled,
+      launchWeekBadge:
+        typeof parsed.launchWeekBadge === "string" && parsed.launchWeekBadge.trim()
+          ? parsed.launchWeekBadge.trim()
+          : INITIAL_LAUNCH_CONFIG.launchWeekBadge,
+      launchWeekTitle:
+        typeof parsed.launchWeekTitle === "string" && parsed.launchWeekTitle.trim()
+          ? parsed.launchWeekTitle.trim()
+          : INITIAL_LAUNCH_CONFIG.launchWeekTitle,
+      launchWeekMessage:
+        typeof parsed.launchWeekMessage === "string" && parsed.launchWeekMessage.trim()
+          ? parsed.launchWeekMessage.trim()
+          : INITIAL_LAUNCH_CONFIG.launchWeekMessage,
     };
   } catch {
     return { ...INITIAL_LAUNCH_CONFIG };

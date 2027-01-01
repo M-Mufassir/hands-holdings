@@ -20,6 +20,7 @@ import { PageCommentItem, PageCommentKind } from "@/lib/types";
 
 interface EngagementRailProps {
   storeName: string;
+  enabled?: boolean;
   hidden?: boolean;
   mobileElevated?: boolean;
 }
@@ -128,6 +129,7 @@ const KIND_META: Record<
 
 export function EngagementRail({
   storeName,
+  enabled = true,
   hidden = false,
   mobileElevated = false,
 }: EngagementRailProps) {
@@ -221,6 +223,35 @@ export function EngagementRail({
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
     };
   }, []);
+
+  // Broadcast live like state so LaunchWeekBanner stays in sync
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(
+      new CustomEvent("hh:engagement-state", {
+        detail: { pageKey, pageLikes, hasLiked, allCommentsCount },
+      })
+    );
+  }, [pageKey, pageLikes, hasLiked, allCommentsCount]);
+
+  // Allow external triggers (e.g. Launching Week banner) to trigger Like or open Comments directly
+  const likeClickRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    if (!enabled) return;
+    const onOpenComments = () => {
+      setShareOpen(false);
+      setDrawerOpen(true);
+    };
+    const onTriggerLike = () => {
+      likeClickRef.current();
+    };
+    window.addEventListener("hh:open-engagement-comments", onOpenComments);
+    window.addEventListener("hh:trigger-page-like", onTriggerLike);
+    return () => {
+      window.removeEventListener("hh:open-engagement-comments", onOpenComments);
+      window.removeEventListener("hh:trigger-page-like", onTriggerLike);
+    };
+  }, [enabled]);
 
   const flashNotice = (msg: string) => {
     setLikeNotice(msg);
@@ -379,6 +410,10 @@ export function EngagementRail({
       handleWhatsAppShare();
     }
   };
+
+  likeClickRef.current = handleLikeClick;
+
+  if (!enabled) return null;
 
   const visibleRail = !hidden && !drawerOpen;
 

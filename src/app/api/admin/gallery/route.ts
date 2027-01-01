@@ -12,13 +12,29 @@ export async function POST(req: NextRequest) {
     if (!body.title || !body.image) {
       return NextResponse.json({ error: "Title and image are required." }, { status: 400 });
     }
+
+    const cleanImage = String(body.image).trim();
+    const title = String(body.title).trim();
+    const category = String(body.category || "Showroom & Arrivals");
+    const caption = String(body.caption || "");
+
+    // Single source of truth: if this exact image URL already exists in Gallery, update it instead of duplicating
+    const existing = await prisma.galleryItem.findFirst({ where: { image: cleanImage } });
+    if (existing) {
+      const updated = await prisma.galleryItem.update({
+        where: { id: existing.id },
+        data: { title, category, caption },
+      });
+      return NextResponse.json({ item: serializeGallery(updated), deduplicated: true }, { status: 200 });
+    }
+
     const created = await prisma.galleryItem.create({
       data: {
         id: `gal-${Date.now()}`,
-        title: String(body.title).trim(),
-        category: String(body.category || "Showroom & Arrivals"),
-        caption: String(body.caption || ""),
-        image: String(body.image),
+        title,
+        category,
+        caption,
+        image: cleanImage,
       },
     });
     return NextResponse.json({ item: serializeGallery(created) }, { status: 201 });

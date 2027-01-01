@@ -3,6 +3,10 @@ import { prisma } from "@/lib/db";
 import { getLiveAdminSession, isSuperAdmin } from "@/lib/auth";
 import { createApprovalRequest } from "@/lib/approvals";
 import { deleteStoredMedia } from "@/lib/media-storage";
+import {
+  isMediaUrlReferencedElsewhere,
+  syncProductImagesToGallery,
+} from "@/lib/media-library";
 import { serializeProduct } from "@/lib/serializers";
 
 export async function PATCH(
@@ -107,7 +111,19 @@ export async function PATCH(
       data,
     });
 
-    return NextResponse.json({ product: serializeProduct(updated) });
+    const serialized = serializeProduct(updated);
+    const syncedGalleryItems = Array.isArray(body.images)
+      ? await syncProductImagesToGallery({
+          name: serialized.name,
+          itemCode: serialized.itemCode,
+          brand: serialized.brand,
+          categorySlug: serialized.categorySlug,
+          shortDescription: serialized.shortDescription,
+          images: serialized.images,
+        })
+      : [];
+
+    return NextResponse.json({ product: serialized, syncedGalleryItems });
   } catch (err) {
     console.error("PATCH /api/admin/products/[id] error:", err);
     return NextResponse.json({ error: "Failed to update product." }, { status: 400 });
@@ -129,7 +145,9 @@ export async function DELETE(
       try {
         const imgs = JSON.parse(existing.imagesJson) as string[];
         for (const url of imgs) {
-          await deleteStoredMedia(url);
+          if (!(await isMediaUrlReferencedElsewhere(url))) {
+            await deleteStoredMedia(url);
+          }
         }
       } catch {
         // ignore JSON parse issues
