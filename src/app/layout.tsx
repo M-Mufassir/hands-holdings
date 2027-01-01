@@ -8,6 +8,7 @@ import {
   DEFAULT_OG_IMAGE,
   SITE_URL,
   buildLocalBusinessJsonLd,
+  buildSiteNavigationJsonLd,
   buildWebsiteJsonLd,
 } from "@/lib/seo";
 
@@ -33,12 +34,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   title: {
-    default:
-      "Hands Holding | Your One-Stop Electronics & Technology Hub — Negombo, Sri Lanka",
-    template: "%s | Hands Holding Negombo",
+    default: "Hands Holding — Electronics, Robotics & IT Hub Negombo",
+    template: "%s | Hands Holding",
   },
   description:
-    "Discover a complete range of quality products at Hands Holding (156/1 Mirigama Road, Negombo) — electronic & electrical spare parts, modern lighting solutions, robotics, Arduino components, laptops & computer accessories, and certified AC & elevator services. Everything You Need, All in One Place!",
+    "Negombo's hub for Arduino, ESP32, robotics, electronic spares, LED lighting, Zee Computer Solutions, SHARP ACs & lift services. Island-wide delivery.",
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: "Hands Holding", url: SITE_URL }],
   creator: "Hands Holding",
@@ -92,6 +92,7 @@ export default function RootLayout({
 }>) {
   const localBusinessJsonLd = buildLocalBusinessJsonLd();
   const websiteJsonLd = buildWebsiteJsonLd();
+  const siteNavigationJsonLd = buildSiteNavigationJsonLd();
 
   return (
     <html lang="en">
@@ -117,6 +118,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationJsonLd) }}
         />
       </head>
       <body className="min-h-screen bg-[#f2f2f3] text-[#212224] antialiased selection:bg-[#d91a1a]/15 selection:text-[#d91a1a]">

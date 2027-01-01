@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Electronics & Robotics Shop — Arduino, ESP32, Sensors, LEDs & Tools",
+  title: "Shop Electronics, Arduino, Robotics & Lighting",
   description:
-    "Browse 100+ item-coded Arduino UNO, ESP32 boards, robotics sensors, solar controllers, LED bulbs, spot welding machines & SHARP ACs at Hands Holding Negombo. Island-wide Sri Lanka courier delivery & Negombo COD.",
+    "Browse 100+ item-coded Arduino, ESP32 boards, robotics sensors, LED & solar lighting, welding tools & SHARP ACs from Hands Holding Negombo. Island-wide delivery.",
   path: "/shop",
   keywords: [
-    "electronic shop",
-    "robotic shop",
-    "negombo electronic shop",
+    "electronic shop Negombo",
+    "robotic shop Sri Lanka",
     "Arduino Sri Lanka",
     "ESP32 Sri Lanka",
     "buy robotics parts Sri Lanka",

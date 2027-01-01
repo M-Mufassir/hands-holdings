@@ -1,11 +1,11 @@
 {
-  "name": "Hands Holding — Electronics & Robotics Shop Negombo",
+  "name": "Hands Holding",
   "short_name": "Hands Holding",
-  "description": "Negombo's flagship online & retail electronics shop for Arduino, ESP32, robotics modules, LED lighting, spot welders, SHARP ACs, and certified AC & elevator servicing.",
+  "description": "Negombo's flagship hub for Arduino, ESP32, robotics, electronic spares, LED lighting, Zee Computer Solutions, SHARP ACs & lift services.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#090d14",
+  "background_color": "#0d111a",
+  "theme_color": "#0d111a",
   "icons": [
     {
       "src": "/favicon-48x48.png",

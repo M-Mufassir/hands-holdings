@@ -59,6 +59,10 @@ export const CORE_SEO_KEYWORDS: string[] = [
   "AC repair Negombo",
   "AC service Negombo",
   "AC gas refill Negombo",
+  "Zee Computer Solutions Negombo",
+  "laptop shop Negombo",
+  "computer parts Negombo",
+  "custom desktop PC Sri Lanka",
   "elevator maintenance Sri Lanka",
   "lift service Negombo",
 ];
@@ -140,19 +144,12 @@ export function buildLocalBusinessJsonLd() {
       DEFAULT_OG_IMAGE,
     ],
     description:
-      "Hands Holding — Your One-Stop Electronics & Technology Hub at 156/1 Mirigama Road, Deen Junction, Negombo. Electronic & electrical spare parts, modern lighting solutions, robotics, Arduino components, laptops & computer accessories, SHARP air conditioners, and certified AC & elevator services across Sri Lanka.",
+      "Hands Holding — Negombo's hub for Arduino, ESP32, robotics, electronic & electrical spare parts, LED lighting, Zee Computer Solutions (laptops & PCs), SHARP air conditioners, and certified AC & elevator services across Sri Lanka.",
     email: site.salesEmail,
     telephone: "+94-72-204-2204",
     priceRange: "LKR",
     currenciesAccepted: "LKR",
     paymentAccepted: "Cash on Delivery (Negombo), Online Bank Transfer, Mobile Banking",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      bestRating: "5",
-      worstRating: "1",
-      reviewCount: "148",
-    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "156/1, Mirigama Road, Deen Junction",
@@ -178,15 +175,46 @@ export function buildLocalBusinessJsonLd() {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: "08:30",
-        closes: "19:30",
+        closes: "22:30",
       },
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Sunday"],
         opens: "09:30",
-        closes: "16:00",
+        closes: "18:00",
       },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Hands Holding Products & Services",
+      itemListElement: [
+        {
+          "@type": "OfferCatalog",
+          name: "Electronics, Arduino & Robotics Components",
+          url: `${SITE_URL}/shop?category=electronics-spares`,
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Zee Computer Solutions — Laptops, Desktops & Repairs",
+          url: `${SITE_URL}/services?mode=computers`,
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "LED & Solar Lighting Solutions",
+          url: `${SITE_URL}/shop?category=lighting-accessories`,
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Air Conditioners & Certified AC Servicing",
+          url: `${SITE_URL}/services?mode=ac`,
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Elevator, Escalator & Lift Engineering",
+          url: `${SITE_URL}/services?mode=elevators`,
+        },
+      ],
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -213,8 +241,13 @@ export function buildWebsiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: "Hands Holding — Electronics & Robotics Shop Negombo",
-    alternateName: ["Hands Holdings", "handsholding.lk", "www.handsholding.lk"],
+    name: "Hands Holding",
+    alternateName: [
+      "Hands Holdings",
+      "Hands Holding Negombo",
+      "handsholding.lk",
+      "www.handsholding.lk",
+    ],
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -226,6 +259,50 @@ export function buildWebsiteJsonLd() {
       },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function buildSiteNavigationJsonLd() {
+  const navItems = [
+    {
+      name: "Shop All Electronics & Robotics",
+      description: "Arduino, ESP32, sensors, LED lighting, electrical tools & spare parts.",
+      url: `${SITE_URL}/shop`,
+    },
+    {
+      name: "Zee Computer Solutions & Services",
+      description: "Laptops, custom PCs, AC repair & gas refill, and elevator engineering.",
+      url: `${SITE_URL}/services`,
+    },
+    {
+      name: "Showroom & Project Gallery",
+      description: "High-resolution views of our Negombo showroom, stock & completed work.",
+      url: `${SITE_URL}/gallery`,
+    },
+    {
+      name: "About Hands Holding",
+      description: "Negombo's trusted electronics, robotics, computing & technical services hub.",
+      url: `${SITE_URL}/about`,
+    },
+    {
+      name: "Contact & 3D Location Map",
+      description: "156/1 Mirigama Rd, Deen Junction, Negombo — Hotline 072 204 2204.",
+      url: `${SITE_URL}/contact`,
+    },
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/#navigation`,
+    name: "Hands Holding Main Navigation",
+    itemListElement: navItems.map((item, idx) => ({
+      "@type": "SiteNavigationElement",
+      position: idx + 1,
+      name: item.name,
+      description: item.description,
+      url: item.url,
+    })),
   };
 }
 
