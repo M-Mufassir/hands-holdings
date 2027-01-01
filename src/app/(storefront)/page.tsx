@@ -24,6 +24,9 @@ import {
   Building2,
   Search,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ShoppingCart,
   Info,
   ArrowUpRight,
   Lightbulb,
@@ -136,6 +139,7 @@ export default function HomePage() {
     setChristmasModalOpen,
     banners,
     gallery,
+    addToCart,
   } = useStore();
 
   const [videoPaused, setVideoPaused] = useState(false);
@@ -151,6 +155,9 @@ export default function HomePage() {
   const [productFilter, setProductFilter] = useState<string>("featured");
   const [mobileDrawerDeptId, setMobileDrawerDeptId] = useState<string | null>(null);
   const [activeSpotlightPreview, setActiveSpotlightPreview] = useState<number>(0);
+  const [spotlightPaused, setSpotlightPaused] = useState<boolean>(false);
+  const [spotlightHovered, setSpotlightHovered] = useState<boolean>(false);
+  const [activeShowroomPanel, setActiveShowroomPanel] = useState<number>(0);
 
   // Home Aligned Editorial Bento Gallery State
   const [galleryTab, setGalleryTab] = useState<string>("All");
@@ -368,10 +375,19 @@ export default function HomePage() {
     return list.slice(0, 7);
   }, [gallery, galleryTab]);
 
-  // Curated 5-item Hardware Visual Spotlight (distinct visual previewing stage above Top Electronics)
+  // Curated 5-item Hardware Visual Spotlight (distinct auto-animated showcase above Top Electronics)
   const hardwarePreviewItems = useMemo(() => {
     return activeProducts.slice(0, 5);
   }, [activeProducts]);
+
+  // Auto-cycle Trending Hardware Spotlight every 4.8s (pauses seamlessly on hover or manual pause)
+  useEffect(() => {
+    if (spotlightPaused || spotlightHovered || hardwarePreviewItems.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSpotlightPreview((prev) => (prev + 1) % hardwarePreviewItems.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [spotlightPaused, spotlightHovered, hardwarePreviewItems.length]);
 
   const safePreviewIdx =
     hardwarePreviewItems.length > 0 ? activeSpotlightPreview % hardwarePreviewItems.length : 0;
@@ -623,9 +639,9 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href="/services?mode=computers"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-[#0ea5e9]/20 via-[#0b1f3a]/70 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#ff4d5a]/55 bg-gradient-to-r from-[#E11D2E]/25 via-[#8F1D1E]/35 to-[#1b0b0f]/80 hover:from-[#E11D2E] hover:to-[#9e121b] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
                   >
-                    <Laptop className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                    <Laptop className="h-3.5 w-3.5 text-rose-200 shrink-0" />
                     <span>Zee Computer Solutions</span>
                     <ArrowUpRight className="h-3 w-3 opacity-80" />
                   </Link>
@@ -639,9 +655,9 @@ export default function HomePage() {
                   </Link>
                   <Link
                     href="/services?mode=elevators"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D91A1A]/50 bg-[#D91A1A]/15 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-[#ff9ca2] hover:text-white transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-gradient-to-r from-[#15803d]/25 via-[#14532d]/35 to-[#92400e]/30 hover:from-[#15803d] hover:to-[#92400e] hover:border-amber-300/60 px-3.5 py-2 text-xs font-extrabold text-emerald-100 hover:text-white transition"
                   >
-                    <Building2 className="h-3.5 w-3.5 shrink-0" />
+                    <Building2 className="h-3.5 w-3.5 text-amber-300 shrink-0" />
                     <span>Elevator &amp; Lift</span>
                     <ArrowUpRight className="h-3 w-3 opacity-80" />
                   </Link>
@@ -979,163 +995,397 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 4. TONE: DEEP MIDNIGHT CARBON — DARK-TITANIUM HARDWARE VISUAL STAGE      */}
-      {/*    Dark metallic studio pods wrapping tight backlit product showcases    */}
+      {/* 4. TONE: DEEP MIDNIGHT CARBON — AUTO-ANIMATED KINETIC HARDWARE SPOTLIGHT */}
+      {/*    Live auto-cycling centerpiece with faded studio aura & progress dock  */}
       {/* ======================================================================== */}
-      {hardwarePreviewItems.length >= 4 && activePreviewHardware && (
-        <section className="cv-auto relative overflow-hidden bg-techno-dark border-b border-slate-700/60 py-11 sm:py-14 text-white">
-          <WatermarkDisplay
-            text="SPOTLIGHT"
-            tone="dark"
-            className="absolute -top-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
-          />
+      {hardwarePreviewItems.length >= 4 && activePreviewHardware && (() => {
+        const spotlightPalettes = [
+          {
+            label: "Crimson Pulse",
+            glow: "rgba(225, 29, 46, 0.34)",
+            secondaryGlow: "rgba(251, 113, 133, 0.16)",
+            topBar: "from-[#FF2A3C] via-[#ff7a85] to-[#8F1D1E]",
+            pill: "border-[#ff4d5a]/50 bg-[#D91A1A]/20 text-rose-200",
+            dot: "bg-[#ff3b47]",
+            progress: "from-[#FF2A3C] to-[#ff858f]",
+            ring: "border-rose-400/25",
+          },
+          {
+            label: "Electric Cyan",
+            glow: "rgba(14, 165, 233, 0.34)",
+            secondaryGlow: "rgba(56, 189, 248, 0.16)",
+            topBar: "from-[#0ea5e9] via-[#67e8f9] to-[#2563eb]",
+            pill: "border-sky-400/50 bg-sky-500/20 text-sky-200",
+            dot: "bg-sky-400",
+            progress: "from-[#0ea5e9] to-[#67e8f9]",
+            ring: "border-sky-400/25",
+          },
+          {
+            label: "Emerald Volt",
+            glow: "rgba(16, 185, 129, 0.32)",
+            secondaryGlow: "rgba(52, 211, 153, 0.16)",
+            topBar: "from-[#10b981] via-[#6ee7b7] to-[#047857]",
+            pill: "border-emerald-400/50 bg-emerald-500/20 text-emerald-200",
+            dot: "bg-emerald-400",
+            progress: "from-[#10b981] to-[#6ee7b7]",
+            ring: "border-emerald-400/25",
+          },
+          {
+            label: "Solar Amber",
+            glow: "rgba(245, 158, 11, 0.32)",
+            secondaryGlow: "rgba(251, 191, 36, 0.16)",
+            topBar: "from-[#f59e0b] via-[#fde68a] to-[#b45309]",
+            pill: "border-amber-400/50 bg-amber-500/20 text-amber-200",
+            dot: "bg-amber-400",
+            progress: "from-[#f59e0b] to-[#fde68a]",
+            ring: "border-amber-400/25",
+          },
+          {
+            label: "Royal Indigo",
+            glow: "rgba(99, 102, 241, 0.34)",
+            secondaryGlow: "rgba(165, 180, 252, 0.16)",
+            topBar: "from-[#6366f1] via-[#a5b4fc] to-[#4338ca]",
+            pill: "border-indigo-400/50 bg-indigo-500/20 text-indigo-200",
+            dot: "bg-indigo-400",
+            progress: "from-[#6366f1] to-[#a5b4fc]",
+            ring: "border-indigo-400/25",
+          },
+        ];
+        const activePalette = spotlightPalettes[safePreviewIdx % spotlightPalettes.length];
+        const isTimerPaused = spotlightPaused || spotlightHovered;
 
-          <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff3b47]/50 bg-[#D91A1A]/18 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff939b]">
-                  <Sparkles className="h-3 w-3 text-[#ff3b47]" />
-                  <span>Hardware Visual Preview</span>
-                </span>
-                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
-                  Trending Hardware <span className="text-[#ff4d58]">Spotlight</span>
-                </h2>
-                <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                  Interactive studio image previews of our most-requested showroom stock — click any frame to inspect.
-                </p>
-              </div>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)] transition self-start sm:self-auto"
-              >
-                <span>Explore Full Catalog</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+        return (
+          <section
+            onMouseEnter={() => setSpotlightHovered(true)}
+            onMouseLeave={() => setSpotlightHovered(false)}
+            className="cv-auto relative overflow-hidden bg-[#090d16] border-b border-slate-700/60 py-11 sm:py-15 text-white"
+          >
+            {/* Dynamic Per-Slide Ambient Backdrop Aura */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-all duration-700"
+              style={{
+                background: `radial-gradient(circle at 74% 46%, ${activePalette.glow}, transparent 48%), radial-gradient(circle at 18% 24%, ${activePalette.secondaryGlow}, transparent 45%)`,
+              }}
+            />
 
-            {/* Aligned Asymmetric Dark-Titanium Studio Preview Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-              {/* LEFT 6 COLS: Dark-Titanium Featured Preview Stage */}
-              <div className="lg:col-span-6 relative overflow-hidden rounded-3xl border border-slate-600/45 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] text-white flex flex-col justify-between min-h-[320px] sm:min-h-[390px] group shadow-[0_22px_48px_-14px_rgba(0,0,0,0.75)]">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-[#10b981]"
-                />
-                <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-5 pt-4">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white shadow-sm">
-                      PREVIEW {String(safePreviewIdx + 1).padStart(2, "0")} /{" "}
-                      {String(hardwarePreviewItems.length).padStart(2, "0")}
-                    </span>
-                    <span className="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-sky-300">
-                      {activePreviewHardware.brand}
-                    </span>
-                  </div>
-                  {activePreviewHardware.itemCode && (
-                    <span className="rounded-lg bg-[#0a0f1a]/90 border border-slate-600/60 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-200">
-                      #{activePreviewHardware.itemCode}
-                    </span>
-                  )}
+            <WatermarkDisplay
+              text="SPOTLIGHT"
+              tone="dark"
+              className="absolute -top-3 right-6 text-[clamp(3.2rem,10vw,8rem)]"
+            />
+
+            <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
+              {/* Top Control Header */}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff3b47]/50 bg-[#D91A1A]/18 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff939b]">
+                    <span className={`h-1.5 w-1.5 rounded-full ${activePalette.dot} animate-pulse`} />
+                    <span>Live Hardware Visual Reel</span>
+                  </span>
+                  <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
+                    Trending Hardware <span className="text-[#ff4d58]">Spotlight</span>
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-slate-300">
+                    Auto-cycling showcase of our most-requested showroom hardware — hover to pause or pick any slot below.
+                  </p>
                 </div>
 
-                {/* Tight Backlit Studio Product Bay */}
-                <Link
-                  href={`/shop/${activePreviewHardware.slug}`}
-                  className="relative z-10 mx-4 sm:mx-5 my-3 flex-1 flex items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] p-3 sm:p-5 overflow-hidden shadow-inner"
-                >
-                  <img
-                    key={activePreviewHardware.id}
-                    src={activePreviewHardware.images[0]}
-                    alt={activePreviewHardware.name}
-                    decoding="async"
-                    className="max-h-[230px] sm:max-h-[270px] w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-106"
-                  />
-                </Link>
-
-                {/* Sleek Dark-Titanium Bottom Caption Bar */}
-                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0d1320]/90 px-4 sm:px-5 py-3.5">
-                  <div className="min-w-0">
-                    <h3 className="font-display text-sm sm:text-lg font-extrabold text-white truncate">
-                      {activePreviewHardware.name}
-                    </h3>
-                    <p className="text-[11px] text-slate-300 line-clamp-1">
-                      {activePreviewHardware.shortDescription}
-                    </p>
+                {/* Live Playback Controls + Catalog Jump */}
+                <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightPaused((p) => !p)}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-mono font-bold transition cursor-pointer ${
+                      spotlightPaused
+                        ? "border-amber-400/50 bg-amber-500/15 text-amber-200"
+                        : "border-emerald-400/45 bg-emerald-500/15 text-emerald-200"
+                    }`}
+                  >
+                    {spotlightPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                    <span>{spotlightPaused ? "Paused" : "Auto"}</span>
+                  </button>
+                  <div className="inline-flex items-center rounded-xl border border-white/15 bg-white/5 p-0.5">
+                    <button
+                      type="button"
+                      aria-label="Previous spotlight product"
+                      onClick={() =>
+                        setActiveSpotlightPreview(
+                          (prev) => (prev - 1 + hardwarePreviewItems.length) % hardwarePreviewItems.length
+                        )
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next spotlight product"
+                      onClick={() =>
+                        setActiveSpotlightPreview((prev) => (prev + 1) % hardwarePreviewItems.length)
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
                   </div>
                   <Link
-                    href={`/shop/${activePreviewHardware.slug}`}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.6)] transition"
+                    href="/shop"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)] transition"
                   >
-                    <span>Inspect</span>
+                    <span>Full Catalog</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
 
-              {/* RIGHT 6 COLS: 4 Dark-Titanium Neon-Trimmed Preview Pods */}
-              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-3.5">
-                {hardwarePreviewItems.slice(0, 4).map((prod, idx) => {
+              {/* MAIN KINETIC STAGE (Full-Width Architectural Stage with Faded Levitating Hardware) */}
+              <div className="relative overflow-hidden rounded-3xl border border-white/14 bg-gradient-to-br from-[#141c2c]/95 via-[#0e1522]/95 to-[#090d16]/95 shadow-[0_28px_64px_-18px_rgba(0,0,0,0.85)]">
+                {/* Animated Color-Synced Top Laser Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r transition-all duration-500 ${activePalette.topBar}`}
+                />
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 p-5 sm:p-8 lg:p-10 min-h-[340px] sm:min-h-[400px]">
+                  {/* LEFT 6 COLS: Keyframed Animated Telemetry & Direct Actions */}
+                  <div
+                    key={`copy-${activePreviewHardware.id}`}
+                    className="lg:col-span-6 space-y-4 sm:space-y-5 hh-spotlight-enter order-2 lg:order-1"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[10.5px] font-extrabold uppercase tracking-wider ${activePalette.pill}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${activePalette.dot}`} />
+                        <span>
+                          {String(safePreviewIdx + 1).padStart(2, "0")} /{" "}
+                          {String(hardwarePreviewItems.length).padStart(2, "0")}
+                        </span>
+                      </span>
+                      <span className="rounded-lg bg-white/8 border border-white/15 px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase text-slate-200">
+                        {activePreviewHardware.brand}
+                      </span>
+                      {activePreviewHardware.itemCode && (
+                        <span className="rounded-lg bg-black/55 border border-white/15 px-2.5 py-1 font-mono text-[10.5px] font-bold text-slate-300">
+                          #{activePreviewHardware.itemCode}
+                        </span>
+                      )}
+                      {activePreviewHardware.badge && (
+                        <span className="rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                          {activePreviewHardware.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-[1.12] tracking-tight">
+                        {activePreviewHardware.name}
+                      </h3>
+                      <p className="mt-2.5 text-xs sm:text-sm lg:text-[15px] text-slate-300 leading-relaxed line-clamp-3 max-w-xl">
+                        {activePreviewHardware.shortDescription}
+                      </p>
+                    </div>
+
+                    {/* Readiness & Price Chips */}
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/12 px-3 py-1.5 font-mono text-xs font-extrabold text-amber-200">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        <span>
+                          {activePreviewHardware.priceOnRequest
+                            ? "PRICE ON REQUEST"
+                            : formatLKR(activePreviewHardware.priceLKR)}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3 py-1.5 text-xs font-bold text-emerald-300">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span>Negombo Ready Stock</span>
+                      </span>
+                    </div>
+
+                    {/* Interactive Action Row */}
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <Link
+                        href={`/shop/${activePreviewHardware.slug}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_24px_-6px_rgba(225,29,46,0.65)] transition"
+                      >
+                        <span>Inspect Hardware</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => addToCart(activePreviewHardware.id, 1, true)}
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white hover:text-[#0b0d12] px-4 py-3 text-xs sm:text-sm font-extrabold text-white backdrop-blur-md transition cursor-pointer"
+                      >
+                        <ShoppingCart className="h-4 w-4" />
+                        <span>Add to Cart</span>
+                      </button>
+                      <a
+                        href={buildWhatsAppUrl(
+                          orderWaNum,
+                          `Hello Hands Holding! I'd like to inquire about: ${activePreviewHardware.name}${
+                            activePreviewHardware.itemCode
+                              ? ` (Code #${activePreviewHardware.itemCode})`
+                              : ""
+                          }.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Inquire on WhatsApp"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-[#16a34a] text-emerald-300 hover:text-white transition"
+                      >
+                        <MessageCircle className="h-4.5 w-4.5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* RIGHT 6 COLS: Faded Radial Halo Studio Stage (NO Harsh White Box!) */}
+                  <div className="lg:col-span-6 relative flex items-center justify-center min-h-[240px] sm:min-h-[310px] order-1 lg:order-2">
+                    {/* Concentric Subtle Orbital Rings */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute h-[250px] w-[250px] sm:h-[320px] sm:w-[320px] rounded-full border ${activePalette.ring} transition-colors duration-700`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-[195px] w-[195px] sm:h-[245px] sm:w-[245px] rounded-full border border-dashed border-white/12"
+                    />
+                    {/* Colored Backlight Glow + Soft Radially-Feathered Studio Mist */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] rounded-full blur-2xl transition-all duration-700"
+                      style={{
+                        background: `radial-gradient(circle at center, ${activePalette.glow} 0%, transparent 70%)`,
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-[220px] w-[240px] sm:h-[270px] sm:w-[310px] rounded-full"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse at center, rgba(255,255,255,0.94) 0%, rgba(241,245,251,0.78) 46%, rgba(203,213,225,0.18) 68%, transparent 82%)",
+                      }}
+                    />
+
+                    <Link
+                      key={`img-${activePreviewHardware.id}`}
+                      href={`/shop/${activePreviewHardware.slug}`}
+                      className="relative z-10 group/stage flex items-center justify-center p-4 hh-spotlight-img-enter"
+                    >
+                      <img
+                        src={activePreviewHardware.images[0]}
+                        alt={activePreviewHardware.name}
+                        decoding="async"
+                        className="max-h-[205px] sm:max-h-[260px] max-w-[270px] sm:max-w-[340px] w-auto object-contain animate-float-slow transition-transform duration-500 group-hover/stage:scale-108 drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+                        style={{
+                          WebkitMaskImage:
+                            "radial-gradient(ellipse 84% 84% at center, #000 60%, transparent 100%)",
+                          maskImage:
+                            "radial-gradient(ellipse 84% 84% at center, #000 60%, transparent 100%)",
+                        }}
+                      />
+                    </Link>
+
+                    {/* Floating Frosted Spec Pill */}
+                    <div className="pointer-events-none absolute bottom-1 right-1 sm:bottom-2 sm:right-2 z-20 rounded-xl border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+                      <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
+                        Verified Showroom Unit
+                      </div>
+                      <div className="font-mono text-[11px] font-extrabold text-white">
+                        {activePreviewHardware.itemCode
+                          ? `Code #${activePreviewHardware.itemCode}`
+                          : activePreviewHardware.sku}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* SYNCHRONIZED 5-SLOT ANIMATED FILMSTRIP DOCK WITH LIVE FILLING PROGRESS BAR */}
+              <div className="mt-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+                {hardwarePreviewItems.map((prod, idx) => {
                   const isSelected = idx === safePreviewIdx;
-                  const tileAccents = [
-                    "from-[#FF2636] to-rose-400",
-                    "from-[#0ea5e9] to-cyan-300",
-                    "from-[#10b981] to-teal-300",
-                    "from-[#f59e0b] to-amber-300",
-                  ];
+                  const slotPalette = spotlightPalettes[idx % spotlightPalettes.length];
                   return (
                     <button
                       key={prod.id}
                       type="button"
                       onClick={() => setActiveSpotlightPreview(idx)}
                       onDoubleClick={() => router.push(`/shop/${prod.slug}`)}
-                      className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[192px] ${
+                      className={`group/slot relative overflow-hidden rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3 ${
                         isSelected
-                          ? "border-[#ff3b47] bg-gradient-to-b from-[#231926] via-[#171c2c] to-[#111624] ring-2 ring-[#E11D2E]/50 shadow-[0_14px_30px_-10px_rgba(225,29,46,0.55)] -translate-y-0.5"
-                          : "border-slate-600/45 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] hover:border-sky-400/65 hover:-translate-y-0.5"
+                          ? "border-white/35 bg-gradient-to-br from-[#1f293d] via-[#151d2e] to-[#0e1420] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.8)] -translate-y-0.5"
+                          : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.08]"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${tileAccents[idx % tileAccents.length]}`}
-                      />
-                      <div className="relative m-2 mb-0 flex-1 rounded-xl bg-gradient-to-b from-[#f8fafd] to-[#e9eff8] flex items-center justify-center p-2 overflow-hidden">
+                      {/* Soft Faded Circular Thumbnail Halo (Zero Rectangular White Sticker!) */}
+                      <div className="relative h-12 w-12 sm:h-13 sm:w-13 shrink-0 flex items-center justify-center rounded-xl overflow-hidden">
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-xl"
+                          style={{
+                            background:
+                              "radial-gradient(circle at center, rgba(255,255,255,0.92) 0%, rgba(226,232,240,0.5) 56%, transparent 86%)",
+                          }}
+                        />
                         <img
                           src={prod.images[0]}
                           alt={prod.name}
                           loading="lazy"
                           decoding="async"
-                          className="h-24 sm:h-28 w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
+                          className="relative z-10 h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-300 group-hover/slot:scale-112"
+                          style={{
+                            WebkitMaskImage:
+                              "radial-gradient(circle at center, #000 56%, transparent 100%)",
+                            maskImage:
+                              "radial-gradient(circle at center, #000 56%, transparent 100%)",
+                          }}
                         />
-                        <span
-                          className={`absolute left-2 top-2 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-black shadow-xs ${
-                            isSelected
-                              ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white"
-                              : "bg-[#111724]/90 text-white"
-                          }`}
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        {prod.itemCode && (
-                          <span className="absolute right-2 top-2 rounded-md bg-slate-900/80 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-100">
-                            #{prod.itemCode}
-                          </span>
-                        )}
                       </div>
 
-                      <div className="px-3 py-2.5 flex items-center justify-between gap-2">
-                        <span className="font-display text-[11px] sm:text-xs font-extrabold text-white group-hover:text-sky-200 truncate transition">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span
+                            className={`font-mono text-[10px] font-black ${
+                              isSelected ? "text-white" : "text-slate-400"
+                            }`}
+                          >
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          {prod.itemCode && (
+                            <span className="font-mono text-[9.5px] font-bold text-slate-400 truncate">
+                              #{prod.itemCode}
+                            </span>
+                          )}
+                        </div>
+                        <div
+                          className={`mt-0.5 font-display text-[11px] sm:text-xs font-extrabold line-clamp-2 leading-snug transition ${
+                            isSelected ? "text-white" : "text-slate-300 group-hover/slot:text-white"
+                          }`}
+                        >
                           {prod.name}
-                        </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#ff5a67] transition" />
+                        </div>
+                      </div>
+
+                      {/* Live Auto-Cycle Progress Track */}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/8 overflow-hidden">
+                        {isSelected && (
+                          <span
+                            key={`prog-${safePreviewIdx}`}
+                            className={`block h-full w-full bg-gradient-to-r ${slotPalette.progress} hh-progress-bar ${
+                              isTimerPaused ? "hh-progress-bar-paused" : ""
+                            }`}
+                          />
+                        )}
                       </div>
                     </button>
                   );
                 })}
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* ======================================================================== */}
       {/* 5. TONE: ANODIZED COOL SILVER-SLATE (#D6DDE8) — 2-ROW DARK HARDWARE GRID */}
@@ -1415,43 +1665,106 @@ export default function HomePage() {
 
                   {previewProducts.length > 0 && (
                     <div
-                      className={`relative z-10 mt-3.5 grid gap-2 ${
-                        isWide ? "grid-cols-3" : "grid-cols-2"
+                      className={`relative z-10 mt-3.5 grid gap-2.5 ${
+                        previewProducts.length === 1
+                          ? "grid-cols-1"
+                          : previewProducts.length === 2
+                            ? "grid-cols-2"
+                            : "grid-cols-3"
                       }`}
                     >
-                      {previewProducts.map((mini) => (
-                        <Link
-                          key={mini.id}
-                          href={`/shop/${mini.slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          title={mini.name}
-                          className={`group/mini flex flex-col items-center rounded-2xl p-2 border shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${theme.miniCardClass} ${theme.miniHoverBorder}`}
-                        >
-                          <div
-                            className={`w-full flex items-center justify-center overflow-hidden ${
-                              isHero ? "h-16 sm:h-24 lg:h-28" : "h-12 sm:h-15"
+                      {previewProducts.map((mini) => {
+                        const isSingleSpotlight = previewProducts.length === 1;
+                        return (
+                          <Link
+                            key={mini.id}
+                            href={`/shop/${mini.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            title={mini.name}
+                            className={`hh-faded-pod group/mini relative overflow-hidden rounded-2xl border shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_18px_34px_-10px_rgba(0,0,0,0.75)] ${theme.miniCardClass} ${theme.miniHoverBorder} ${
+                              isSingleSpotlight
+                                ? "flex flex-row items-center gap-4 p-3 sm:p-4"
+                                : "flex flex-col items-center p-2 sm:p-2.5"
                             }`}
                           >
-                            <img
-                              src={mini.images[0]}
-                              alt={mini.name}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover/mini:scale-108"
-                            />
-                          </div>
-                          <div className="mt-1.5 w-full text-center">
-                            <div className="text-[9.5px] sm:text-[10.5px] font-bold truncate">
-                              {mini.name.split(" ").slice(0, 2).join(" ")}
-                            </div>
+                            {/* Soft Radially-Feathered Studio Glow Behind Hardware (Animated on Hover) */}
                             <div
-                              className={`font-mono text-[9px] sm:text-[10px] font-extrabold ${theme.miniPriceClass}`}
+                              className={`relative flex items-center justify-center overflow-hidden rounded-xl shrink-0 ${
+                                isSingleSpotlight
+                                  ? "h-24 w-28 sm:h-32 sm:w-36"
+                                  : isHero
+                                    ? "w-full h-18 sm:h-24 lg:h-28"
+                                    : "w-full h-14 sm:h-17"
+                              }`}
                             >
-                              {mini.priceOnRequest ? "Quote" : formatLKR(mini.priceLKR)}
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-full transition-all duration-500 opacity-80 group-hover/mini:opacity-100 group-hover/mini:scale-110"
+                                style={{
+                                  background:
+                                    "radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(241,245,251,0.56) 46%, transparent 78%)",
+                                }}
+                              />
+                              <img
+                                src={mini.images[0]}
+                                alt={mini.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="relative z-10 h-full w-full object-contain p-1 transition-all duration-500 ease-out group-hover/mini:scale-112 group-hover/mini:-translate-y-0.5 group-hover/mini:-rotate-2"
+                                style={{
+                                  WebkitMaskImage:
+                                    "radial-gradient(ellipse 88% 88% at center, #000 58%, transparent 100%)",
+                                  maskImage:
+                                    "radial-gradient(ellipse 88% 88% at center, #000 58%, transparent 100%)",
+                                }}
+                              />
                             </div>
-                          </div>
-                        </Link>
-                      ))}
+
+                            {isSingleSpotlight ? (
+                              <div className="min-w-0 flex-1 space-y-1.5 text-left">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded-md bg-white/12 border border-white/18 px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase text-white/90">
+                                    {mini.brand}
+                                  </span>
+                                  {mini.itemCode && (
+                                    <span className="font-mono text-[10px] font-bold text-white/70">
+                                      #{mini.itemCode}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="font-display text-sm sm:text-base font-extrabold text-white line-clamp-2 leading-snug">
+                                  {mini.name}
+                                </div>
+                                <div className="flex items-center justify-between gap-2 pt-0.5">
+                                  <span
+                                    className={`font-mono text-xs font-extrabold ${theme.miniPriceClass}`}
+                                  >
+                                    {mini.priceOnRequest ? "Price on Request" : formatLKR(mini.priceLKR)}
+                                  </span>
+                                  <span className="inline-flex items-center gap-1 rounded-lg bg-white/12 group-hover/mini:bg-white group-hover/mini:text-[#0b0d12] px-2.5 py-1 text-[10px] font-extrabold text-white transition">
+                                    <span>Inspect</span>
+                                    <ArrowUpRight className="h-3 w-3" />
+                                  </span>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="mt-1.5 w-full text-center">
+                                <div className="text-[9.5px] sm:text-[10.5px] font-bold text-white/95 truncate group-hover/mini:text-white transition">
+                                  {mini.name.split(" ").slice(0, 2).join(" ")}
+                                </div>
+                                <div className="mt-0.5 inline-flex items-center justify-center gap-1">
+                                  <span
+                                    className={`font-mono text-[9px] sm:text-[10px] font-extrabold ${theme.miniPriceClass}`}
+                                  >
+                                    {mini.priceOnRequest ? "Quote" : formatLKR(mini.priceLKR)}
+                                  </span>
+                                  <ArrowUpRight className="h-2.5 w-2.5 opacity-0 -translate-x-1 group-hover/mini:opacity-100 group-hover/mini:translate-x-0 text-white transition-all duration-300" />
+                                </div>
+                              </div>
+                            )}
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
 
@@ -1620,138 +1933,304 @@ export default function HomePage() {
       )}
 
       {/* ======================================================================== */}
-      {/* 7. TONE: CRISP STUDIO WHITE — INSIDE HANDS HOLDING SHOWROOM STORY        */}
+      {/* 7. TONE: COOL METALLIC SLATE — INNOVATIVE INTERACTIVE SHOWROOM HUB       */}
+      {/*    Expanding 3-Panel Showroom Curtain + 5-Column Kinetic Division Dock   */}
       {/* ======================================================================== */}
-      {/* 7. TONE: COOL METALLIC SLATE (#DCE3EE) — INSIDE HANDS HOLDING SHOWROOM   */}
-      {/* ======================================================================== */}
-      <section className="cv-auto bg-[#dce3ee] border-b border-slate-400/45 py-11 sm:py-16">
-        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-3.5 py-1 text-[10.5px] sm:text-xs font-mono font-extrabold uppercase tracking-wider text-white shadow-sm">
+      <section className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#d8e0ec] via-[#e2e8f2] to-[#cfd8e6] border-b border-slate-400/45 py-12 sm:py-16">
+        <WatermarkDisplay
+          text="SHOWROOM"
+          tone="light"
+          className="absolute -top-3 right-6 text-[clamp(3.2rem,9.5vw,7.5rem)]"
+        />
+
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 space-y-7 sm:space-y-8">
+          {/* Editorial Top Header + Live Showroom Visit CTA */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="max-w-3xl space-y-2.5">
+              <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-3.5 py-1 text-[10.5px] sm:text-xs font-mono font-extrabold uppercase tracking-wider text-white shadow-sm">
                 <Store className="h-3.5 w-3.5 text-amber-200" />
                 <span>Inside Hands Holding Showroom</span>
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1320] leading-tight">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0d1320] leading-[1.08] tracking-tight">
                 {siteContent.shopIntroTitle}
               </h2>
-              <p className="text-xs sm:text-[15px] text-slate-700 leading-relaxed">
+              <p className="text-xs sm:text-[15px] text-slate-700 leading-relaxed max-w-2xl">
                 {siteContent.shopIntroBody}
               </p>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
-                {[
-                  {
-                    icon: Cpu,
-                    title: "Electronic Spare Parts",
-                    desc: "Components, ICs, circuit boards and electronic accessories.",
-                    href: "/shop?category=electronics-spares",
-                    iconBg: "from-[#E11D2E] to-[#B01220]",
-                  },
-                  {
-                    icon: Zap,
-                    title: "Electrical Spare Parts",
-                    desc: "Electrical components, switches, cables and accessories.",
-                    href: "/shop?category=electrical-equipment",
-                    iconBg: "from-[#0284c7] to-[#2563eb]",
-                  },
-                  {
-                    icon: Lightbulb,
-                    title: "Lighting Accessories",
-                    desc: "LED lights, lighting components and lighting solutions.",
-                    href: "/shop?category=lighting-accessories",
-                    iconBg: "from-[#f59e0b] to-[#d97706]",
-                  },
-                  {
-                    icon: Wrench,
-                    title: "Robotics & Arduino",
-                    desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
-                    href: "/shop?category=arduino-robotic-parts",
-                    iconBg: "from-[#059669] to-[#10b981]",
-                  },
-                  {
-                    icon: Laptop,
-                    title: "Laptops & Computer Accessories",
-                    desc: "Laptops, computer parts, peripherals and accessories.",
-                    href: "/shop?category=laptops-accessories",
-                    iconBg: "from-[#0ea5e9] to-[#6366f1]",
-                  },
-                ].map((item, idx) => (
-                  <Link
-                    key={item.title}
-                    href={item.href}
-                    className={`techno-card-dark group rounded-2xl p-3.5 text-white transition hover:-translate-y-0.5 ${
-                      idx === 4 ? "sm:col-span-2" : ""
+            <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0d1320] hover:bg-[#E11D2E] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md transition"
+              >
+                <MapPin className="h-4 w-4 text-[#ff5a67]" />
+                <span>3D Showroom Map</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={`tel:${(siteContent.servicePhone || "0722042204").replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-400/70 bg-white/80 hover:bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#0d1320] shadow-xs transition"
+              >
+                <Phone className="h-4 w-4 text-[#D91A1A]" />
+                <span className="font-mono">{siteContent.servicePhone || "072 204 2204"}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* CENTERPIECE: INTERACTIVE EXPANDING 3-PANEL SHOWROOM CURTAIN GALLERY */}
+          <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 lg:h-[370px]">
+            {[
+              {
+                num: "01",
+                badge: "Flagship Showroom",
+                title: "Electronics, Robotics & Wholesale Counter",
+                caption:
+                  "Walk-in counter stocked with Arduino, ESP32, IC spares, precision soldering labs & wholesale supply.",
+                image: CLOUDINARY_FLAGSHIP_BANNER,
+                href: "/shop",
+                cta: "Explore Catalog",
+                rail: "from-[#FF2A3C] via-[#ff7a85] to-[#8F1D1E]",
+                pillBg: "bg-[#E11D2E]",
+              },
+              {
+                num: "02",
+                badge: "Electrical & Spares",
+                title: "Switches, LED Lighting & Workshop Tools",
+                caption:
+                  "Genuine AKRA & BIXTON lighting, copper cabling, relays, power modules & heavy-duty repair tools.",
+                image: CLOUDINARY_NEW_ARRIVALS_BANNER,
+                href: "/shop?category=electrical-equipment",
+                cta: "Browse Spares",
+                rail: "from-[#0ea5e9] via-[#67e8f9] to-[#2563eb]",
+                pillBg: "bg-[#0284c7]",
+              },
+              {
+                num: "03",
+                badge: "Technical Crew",
+                title: "Certified AC Servicing & Repair Lab",
+                caption:
+                  "Same-day Negombo dispatch for SHARP AC installs, deep chemical wash, R32/R410A gas & inverter PCBs.",
+                image: CLOUDINARY_AC_SERVICE,
+                href: "/services?mode=ac",
+                cta: "Book Service",
+                rail: "from-[#10b981] via-[#34d399] to-[#0284c7]",
+                pillBg: "bg-[#059669]",
+              },
+            ].map((panel, idx) => {
+              const isExpanded = activeShowroomPanel === idx;
+              return (
+                <div
+                  key={panel.num}
+                  onMouseEnter={() => setActiveShowroomPanel(idx)}
+                  onClick={() => setActiveShowroomPanel(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveShowroomPanel(idx);
+                    }
+                  }}
+                  className={`group/panel relative overflow-hidden rounded-3xl border bg-[#0c1220] text-white cursor-pointer transition-all duration-500 ease-out shadow-xl min-h-[210px] sm:min-h-[250px] lg:min-h-0 ${
+                    isExpanded
+                      ? "lg:flex-[2.25] border-white/30 shadow-[0_24px_52px_-14px_rgba(10,16,32,0.7)]"
+                      : "lg:flex-[1] border-slate-600/40 hover:border-white/25"
+                  }`}
+                >
+                  {/* Top Neon Accent Laser Bar */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r transition-opacity duration-300 ${
+                      panel.rail
+                    } ${isExpanded ? "opacity-100" : "opacity-55"}`}
+                  />
+
+                  <img
+                    src={panel.image}
+                    alt={panel.title}
+                    loading="lazy"
+                    decoding="async"
+                    className={`h-full w-full object-cover transition-all duration-700 ease-out ${
+                      isExpanded
+                        ? "scale-103 opacity-92"
+                        : "scale-100 opacity-68 group-hover/panel:scale-105 group-hover/panel:opacity-82"
                     }`}
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.iconBg} text-white shadow-md transition-transform group-hover:scale-108`}
-                      >
-                        <item.icon className="h-4 w-4" />
-                      </span>
+                  />
+
+                  {/* Atmospheric Faded Dark Editorial Curtain */}
+                  <div
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                      isExpanded
+                        ? "bg-gradient-to-t from-[#070b14]/95 via-[#070b14]/35 to-black/20"
+                        : "bg-gradient-to-t from-[#070b14]/95 via-[#070b14]/65 to-black/40"
+                    }`}
+                  />
+
+                  {/* Top Corner Index Badge */}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white shadow ${panel.pillBg}`}
+                    >
+                      <span>{panel.num}</span>
+                      <span className="opacity-70">·</span>
+                      <span>{panel.badge}</span>
+                    </span>
+                    <span className="hidden lg:inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/80 backdrop-blur-md">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+
+                  {/* Frosted Bottom Glass Overlay Caption */}
+                  <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 z-10 rounded-2xl border border-white/15 bg-[#080d18]/78 p-3.5 sm:p-4 backdrop-blur-md transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
                       <div className="min-w-0">
-                        <h4 className="font-display text-xs sm:text-sm font-bold text-white group-hover:text-sky-200 transition">
-                          {item.title}
-                        </h4>
-                        <p className="mt-0.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
-                          {item.desc}
+                        <h3 className="font-display text-sm sm:text-lg font-extrabold text-white leading-snug">
+                          {panel.title}
+                        </h3>
+                        <p
+                          className={`mt-1 text-[11px] sm:text-xs text-slate-200/90 leading-relaxed transition-all duration-300 ${
+                            isExpanded ? "line-clamp-2 opacity-100" : "line-clamp-1 lg:hidden"
+                          }`}
+                        >
+                          {panel.caption}
                         </p>
                       </div>
+                      <Link
+                        href={panel.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-extrabold text-white shadow transition ${
+                          isExpanded
+                            ? `${panel.pillBg} hover:brightness-110`
+                            : "bg-white/15 hover:bg-white/25"
+                        }`}
+                      >
+                        <span>{panel.cta}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-              <div className="rounded-xl border-l-4 border-[#E11D2E] bg-[#141c2c] px-4 py-2.5 text-xs font-extrabold text-white shadow-md">
-                {siteContent.pageCopy?.homeClosingLine ||
-                  "HANDS HOLDING — Everything You Need, All in One Place!"}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-800">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0d1320]">
-                  <MapPin className="h-4 w-4 text-[#D91A1A] shrink-0" />
-                  {siteContent.address}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0d1320]">
-                  <Phone className="h-4 w-4 text-[#D91A1A] shrink-0" />
-                  Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
-                  {siteContent.secondaryPhone}
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-              <div className="group overflow-hidden rounded-3xl border border-slate-600/40 bg-[#101624] shadow-xl">
-                <img
-                  src={CLOUDINARY_FLAGSHIP_BANNER}
-                  alt="Hands Holding Electronics & Robotics Official Banner"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-103"
+          {/* 5-COLUMN KINETIC SHOWROOM DIVISION DOCK */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
+            {[
+              {
+                icon: Cpu,
+                title: "Electronic Spare Parts",
+                desc: "Components, ICs, circuit boards & accessories.",
+                href: "/shop?category=electronics-spares",
+                iconBg: "from-[#E11D2E] to-[#B01220]",
+                topRail: "from-[#FF2A3C] to-rose-400",
+                hoverBorder: "hover:border-[#ff4d5a]/75",
+              },
+              {
+                icon: Zap,
+                title: "Electrical Spare Parts",
+                desc: "Switches, cables, relays & distribution gear.",
+                href: "/shop?category=electrical-equipment",
+                iconBg: "from-[#0284c7] to-[#2563eb]",
+                topRail: "from-[#0ea5e9] to-cyan-300",
+                hoverBorder: "hover:border-sky-400/75",
+              },
+              {
+                icon: Lightbulb,
+                title: "Lighting Accessories",
+                desc: "LED lights, solar floodlights & drivers.",
+                href: "/shop?category=lighting-accessories",
+                iconBg: "from-[#f59e0b] to-[#d97706]",
+                topRail: "from-[#fbbf24] to-amber-400",
+                hoverBorder: "hover:border-amber-400/75",
+              },
+              {
+                icon: Wrench,
+                title: "Robotics & Arduino",
+                desc: "Boards, sensors, modules & DIY STEM kits.",
+                href: "/shop?category=arduino-robotic-parts",
+                iconBg: "from-[#059669] to-[#10b981]",
+                topRail: "from-[#10b981] to-emerald-300",
+                hoverBorder: "hover:border-emerald-400/75",
+              },
+              {
+                icon: Laptop,
+                title: "Laptops & Computer Accessories",
+                desc: "Laptops, desktops, SSDs, RAM & peripherals.",
+                href: "/shop?category=laptops-accessories",
+                iconBg: "from-[#E11D2E] to-[#6366f1]",
+                topRail: "from-[#ff4d5a] via-indigo-400 to-sky-400",
+                hoverBorder: "hover:border-indigo-400/75",
+              },
+            ].map((item, idx) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className={`group/div relative overflow-hidden rounded-2xl border border-slate-600/35 bg-gradient-to-b from-[#172032] via-[#111827] to-[#0b101b] p-4 text-white shadow-lg transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between ${
+                  item.hoverBorder
+                } ${idx === 4 ? "col-span-2 sm:col-span-1" : ""}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${item.topRail}`}
                 />
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="group overflow-hidden rounded-2xl border border-slate-600/35 bg-[#101624] shadow-md">
-                  <img
-                    src={CLOUDINARY_NEW_ARRIVALS_BANNER}
-                    alt="Latest Electrical & Electronic Spare Parts"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-36 sm:h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${item.iconBg} text-white shadow-md transition-transform duration-300 group-hover/div:scale-110 group-hover/div:-rotate-3`}
+                    >
+                      <item.icon className="h-4.5 w-4.5" />
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover/div:text-white group-hover/div:translate-x-0.5 group-hover/div:-translate-y-0.5 transition" />
+                  </div>
+                  <h4 className="mt-3 font-display text-xs sm:text-sm font-extrabold text-white leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 text-[11px] text-slate-300/90 leading-relaxed line-clamp-2">
+                    {item.desc}
+                  </p>
                 </div>
-                <div className="group overflow-hidden rounded-2xl border border-slate-600/35 bg-[#101624] shadow-md">
-                  <img
-                    src={CLOUDINARY_AC_SERVICE}
-                    alt="Hands Holding Certified AC Service & Repair"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-36 sm:h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+
+                <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 group-hover/div:text-white transition">
+                  <span>Browse Stock</span>
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover/div:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* BOTTOM UNIFIED DARK-OBSIDIAN SHOWROOM STRIP */}
+          <div className="relative overflow-hidden rounded-2xl border border-slate-600/45 bg-gradient-to-r from-[#0c111d] via-[#151e30] to-[#1f0d14] px-4 sm:px-6 py-4 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="h-8 w-1 rounded-full bg-gradient-to-b from-[#FF2A3C] to-[#8F1D1E] shrink-0" />
+              <div>
+                <div className="font-display text-xs sm:text-sm font-extrabold text-white tracking-wide">
+                  {siteContent.pageCopy?.homeClosingLine ||
+                    "HANDS HOLDING — Everything You Need, All in One Place!"}
+                </div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 text-[#ff4d5a] shrink-0" />
+                    {siteContent.address}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono font-bold text-slate-200">
+                    <Phone className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
+                    {siteContent.secondaryPhone}
+                  </span>
                 </div>
               </div>
             </div>
+
+            <Link
+              href="/contact"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#E11D2E] border border-white/15 px-4 py-2 text-xs font-extrabold text-white transition"
+            >
+              <span>Visit Negombo Counter</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -1792,6 +2271,13 @@ export default function HomePage() {
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2">
                 <Link
+                  href="/services?mode=computers"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#ff4d5a]/60 bg-gradient-to-r from-[#E11D2E] to-[#9E121B] hover:brightness-110 px-4 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg transition"
+                >
+                  <Laptop className="h-4 w-4 text-rose-100" />
+                  <span>Zee Computer Solutions</span>
+                </Link>
+                <Link
                   href="/services?mode=ac"
                   className="inline-flex items-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 px-5 py-3 text-xs sm:text-sm font-extrabold text-[#04121f] shadow-lg transition"
                 >
@@ -1801,17 +2287,10 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/services?mode=elevators"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#D91A1A]/60 bg-[#D91A1A]/18 hover:bg-[#D91A1A] px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-gradient-to-r from-[#15803d]/30 to-[#92400e]/35 hover:from-[#15803d] hover:to-[#92400e] px-4 py-3 text-xs sm:text-sm font-bold text-emerald-100 hover:text-white transition"
                 >
-                  <Building2 className="h-4 w-4 text-[#ff7a82]" />
+                  <Building2 className="h-4 w-4 text-amber-300" />
                   <span>Elevator Services</span>
-                </Link>
-                <Link
-                  href="/services?mode=computers"
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-gradient-to-r from-[#0ea5e9]/20 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-4 py-3 text-xs sm:text-sm font-bold text-white transition"
-                >
-                  <Laptop className="h-4 w-4 text-cyan-300" />
-                  <span>Zee Computer Solutions</span>
                 </Link>
                 <a
                   href={buildWhatsAppUrl(
@@ -1854,9 +2333,9 @@ export default function HomePage() {
 
               <Link
                 href="/services?mode=elevators"
-                className="techno-card-dark group overflow-hidden rounded-2xl sm:hover:-translate-y-1"
+                className="techno-card-dark group overflow-hidden rounded-2xl hover:!border-emerald-400/70 sm:hover:-translate-y-1"
               >
-                <div className="aspect-square overflow-hidden border-b border-white/10 bg-[#0a0b0e]">
+                <div className="aspect-square overflow-hidden border-b border-emerald-400/20 bg-[#07130d]">
                   <img
                     src={CLOUDINARY_ELEVATOR_SERVICE}
                     alt="Elevator & Lift Services"
@@ -1866,7 +2345,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-3 sm:p-4">
-                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[#ff6b72]">
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-amber-300">
                     Toggle On Services
                   </span>
                   <h3 className="mt-0.5 font-display text-xs sm:text-base font-bold text-white">

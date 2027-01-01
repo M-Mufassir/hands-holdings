@@ -538,9 +538,17 @@ export function StorefrontShell({
               {/* Direct Service Division Shortcuts */}
               <div className="pt-2.5 border-t border-white/10 grid grid-cols-3 gap-1.5">
                 <Link
+                  href="/services?mode=computers"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[#ff4d5a]/45 bg-[#D91A1A]/18 py-2 px-2 text-[10.5px] font-bold text-rose-200"
+                >
+                  <Laptop className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Zee PC</span>
+                </Link>
+                <Link
                   href="/services?mode=ac"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-500/10 py-2 px-2 text-[10.5px] font-bold text-sky-300"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/12 py-2 px-2 text-[10.5px] font-bold text-sky-300"
                 >
                   <Wind className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">AC Service</span>
@@ -548,18 +556,10 @@ export function StorefrontShell({
                 <Link
                   href="/services?mode=elevators"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D91A1A]/35 bg-[#D91A1A]/12 py-2 px-2 text-[10.5px] font-bold text-[#ff8b92]"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/35 bg-gradient-to-r from-[#15803d]/25 to-[#92400e]/25 py-2 px-2 text-[10.5px] font-bold text-amber-200"
                 >
                   <Building2 className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">Elevators</span>
-                </Link>
-                <Link
-                  href="/services?mode=computers"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-cyan-400/35 bg-gradient-to-r from-sky-500/15 to-[#D91A1A]/15 py-2 px-2 text-[10.5px] font-bold text-cyan-200"
-                >
-                  <Laptop className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">Zee PC</span>
                 </Link>
               </div>
             </div>

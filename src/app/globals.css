@@ -31,7 +31,7 @@
   --color-admin-canvas: #ececed;
 }
 
-@layer base {Top Electronics, Robotics, Lighting & Tools
+@layer base {
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -1044,7 +1044,80 @@
   }
 
   .hh-neon-ribbon-flow,
-  .hh-aurora-drift {
+  .hh-aurora-drift,
+  .hh-spotlight-enter,
+  .hh-spotlight-img-enter,
+  .hh-progress-bar {
     animation: none !important;
   }
+}
+
+/* === KINETIC AUTO-ANIMATED HARDWARE SPOTLIGHT & FADED PREVIEW EFFECTS === */
+
+@keyframes hhSpotlightEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hhSpotlightImgEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hhProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hh-spotlight-enter {
+  animation: hhSpotlightEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hh-spotlight-img-enter {
+  animation: hhSpotlightImgEnter 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hh-progress-bar {
+  transform-origin: left center;
+  animation: hhProgressFill 4.8s linear forwards;
+}
+
+.hh-progress-bar-paused {
+  animation-play-state: paused !important;
+}
+
+/* Soft diagonal glass sheen on hovered faded preview pods */
+.hh-faded-pod::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hh-faded-pod:hover::after {
+  transform: translateX(130%);
 }
