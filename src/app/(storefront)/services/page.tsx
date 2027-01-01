@@ -325,14 +325,14 @@ function ServicesContent() {
   const searchParams = useSearchParams();
   const { createInquiry, siteContent } = useStore();
 
-  const resolveMode = (raw: string | null): "ac" | "elevators" | "computers" => {
+  const resolveMode = (raw: string | null): "computers" | "ac" | "elevators" => {
+    if (raw === "ac") return "ac";
     if (raw === "elevators") return "elevators";
-    if (raw === "computers" || raw === "zee") return "computers";
-    return "ac";
+    return "computers";
   };
 
   const initialMode = resolveMode(searchParams.get("mode"));
-  const [serviceMode, setServiceMode] = useState<"ac" | "elevators" | "computers">(initialMode);
+  const [serviceMode, setServiceMode] = useState<"computers" | "ac" | "elevators">(initialMode);
 
   // Zee Computer Solutions direct WhatsApp inquiry state (standalone, no admin DB coupling)
   const [zeeNeed, setZeeNeed] = useState<string>("Buy a Laptop");
@@ -520,6 +520,20 @@ function ServicesContent() {
               <button
                 type="button"
                 role="tab"
+                aria-selected={serviceMode === "computers"}
+                onClick={() => handleToggleMode("computers")}
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
+                  serviceMode === "computers"
+                    ? "bg-gradient-to-r from-[#00a8ff] via-[#0284c7] to-[#D91A1A] text-white shadow-lg shadow-sky-950/60 ring-1 ring-cyan-300/60"
+                    : "text-cyan-200/90 hover:bg-white/8 hover:text-white"
+                }`}
+              >
+                <Laptop className="h-4 w-4 shrink-0" />
+                <span>Zee Computer Solutions</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={serviceMode === "ac"}
                 onClick={() => handleToggleMode("ac")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
@@ -544,20 +558,6 @@ function ServicesContent() {
               >
                 <Building2 className="h-4 w-4 shrink-0" />
                 <span>Elevator &amp; Lift</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={serviceMode === "computers"}
-                onClick={() => handleToggleMode("computers")}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
-                  serviceMode === "computers"
-                    ? "bg-gradient-to-r from-[#00a8ff] via-[#0284c7] to-[#D91A1A] text-white shadow-lg shadow-sky-950/60 ring-1 ring-cyan-300/60"
-                    : "text-cyan-200/90 hover:bg-white/8 hover:text-white"
-                }`}
-              >
-                <Laptop className="h-4 w-4 shrink-0" />
-                <span>Zee Computer Solutions</span>
               </button>
             </div>
           </div>

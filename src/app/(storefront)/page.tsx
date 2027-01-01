@@ -622,11 +622,19 @@ export default function HomePage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
+                    href="/services?mode=computers"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-[#0ea5e9]/20 via-[#0b1f3a]/70 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
+                  >
+                    <Laptop className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
+                    <span>Zee Computer Solutions</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-80" />
+                  </Link>
+                  <Link
                     href="/services?mode=ac"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/12 hover:bg-sky-500 hover:border-sky-400 px-3.5 py-2 text-xs font-extrabold text-sky-200 hover:text-[#041424] transition"
                   >
                     <Wind className="h-3.5 w-3.5 shrink-0" />
-                    <span>AC Services</span>
+                    <span>AC &amp; Electrical</span>
                     <ArrowUpRight className="h-3 w-3 opacity-80" />
                   </Link>
                   <Link
@@ -635,14 +643,6 @@ export default function HomePage() {
                   >
                     <Building2 className="h-3.5 w-3.5 shrink-0" />
                     <span>Elevator &amp; Lift</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-80" />
-                  </Link>
-                  <Link
-                    href="/services?mode=computers"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-[#0ea5e9]/20 via-[#0b1f3a]/70 to-[#D91A1A]/25 hover:from-[#0ea5e9] hover:to-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
-                  >
-                    <Laptop className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
-                    <span>Zee Computer Solutions</span>
                     <ArrowUpRight className="h-3 w-3 opacity-80" />
                   </Link>
                 </div>
@@ -1792,7 +1792,7 @@ export default function HomePage() {
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2">
                 <Link
-                  href="/services"
+                  href="/services?mode=ac"
                   className="inline-flex items-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 px-5 py-3 text-xs sm:text-sm font-extrabold text-[#04121f] shadow-lg transition"
                 >
                   <Wind className="h-4 w-4" />
@@ -1830,7 +1830,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
               <Link
-                href="/services"
+                href="/services?mode=ac"
                 className="techno-card-dark group overflow-hidden rounded-2xl hover:!border-sky-400/75 sm:hover:-translate-y-1"
               >
                 <div className="aspect-square overflow-hidden border-b border-white/10 bg-[#050d18]">
