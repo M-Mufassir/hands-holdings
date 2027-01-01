@@ -53,7 +53,7 @@ const CLOUDINARY_AC_SERVICE =
 const CLOUDINARY_ELEVATOR_SERVICE =
   "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp";
 
-// High-contrast light-canvas styles for Admin Product Design Badge filter toggles
+// High-contrast vibrant metallic-gradient styles for Admin Product Design Badge filter toggles
 const BADGE_TOGGLE_STYLES: Record<
   BadgeColorTone,
   {
@@ -65,46 +65,58 @@ const BADGE_TOGGLE_STYLES: Record<
   }
 > = {
   crimson: {
-    active: "border-[#D91A1A] bg-[#D91A1A] text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-[#D91A1A] hover:text-[#D91A1A]",
-    dot: "bg-[#D91A1A]",
+    active:
+      "border-[#ff4757]/80 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.55)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-[#E11D2E] hover:bg-white hover:text-[#B41C1C]",
+    dot: "bg-[#E11D2E]",
     countActive: "bg-white/20 text-white",
-    countInactive: "bg-slate-100 text-slate-700",
+    countInactive: "bg-rose-100 text-[#B41C1C]",
   },
   obsidian: {
-    active: "border-[#0b0d12] bg-[#0b0d12] text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-[#0b0d12]",
-    dot: "bg-[#0b0d12]",
-    countActive: "bg-white/20 text-white",
-    countInactive: "bg-slate-100 text-slate-700",
-  },
-  amber: {
-    active: "border-amber-500 bg-amber-500 text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-amber-500",
-    dot: "bg-amber-500",
-    countActive: "bg-white/20 text-white",
-    countInactive: "bg-amber-50 text-amber-800",
-  },
-  indigo: {
-    active: "border-sky-600 bg-sky-600 text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-sky-600",
+    active:
+      "border-sky-400/70 bg-gradient-to-r from-[#1e293b] via-[#0f172a] to-[#0284c7] text-white shadow-[0_6px_18px_-4px_rgba(2,132,199,0.45)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-sky-600 hover:bg-white hover:text-sky-800",
     dot: "bg-sky-600",
     countActive: "bg-white/20 text-white",
-    countInactive: "bg-sky-50 text-sky-800",
+    countInactive: "bg-slate-200 text-slate-800",
+  },
+  amber: {
+    active:
+      "border-amber-300/80 bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-white shadow-[0_6px_18px_-4px_rgba(217,119,6,0.5)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-amber-500 hover:bg-white",
+    dot: "bg-amber-500",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-amber-100 text-amber-800",
+  },
+  indigo: {
+    active:
+      "border-sky-300/80 bg-gradient-to-r from-[#0284c7] to-[#2563eb] text-white shadow-[0_6px_18px_-4px_rgba(37,99,235,0.5)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-sky-500 hover:bg-white",
+    dot: "bg-sky-500",
+    countActive: "bg-white/20 text-white",
+    countInactive: "bg-sky-100 text-sky-800",
   },
   emerald: {
-    active: "border-emerald-600 bg-emerald-600 text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-emerald-600",
+    active:
+      "border-emerald-300/80 bg-gradient-to-r from-[#059669] to-[#10b981] text-white shadow-[0_6px_18px_-4px_rgba(16,185,129,0.5)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-emerald-600 hover:bg-white",
     dot: "bg-emerald-600",
     countActive: "bg-white/20 text-white",
-    countInactive: "bg-emerald-50 text-emerald-800",
+    countInactive: "bg-emerald-100 text-emerald-800",
   },
   violet: {
-    active: "border-[#B41C1C] bg-[#B41C1C] text-white shadow-sm",
-    inactive: "border-slate-300 bg-white text-slate-800 hover:border-[#B41C1C]",
-    dot: "bg-[#B41C1C]",
+    active:
+      "border-fuchsia-300/75 bg-gradient-to-r from-[#7c3aed] to-[#db2777] text-white shadow-[0_6px_18px_-4px_rgba(124,58,237,0.5)]",
+    inactive:
+      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-violet-600 hover:bg-white",
+    dot: "bg-violet-600",
     countActive: "bg-white/20 text-white",
-    countInactive: "bg-red-50 text-[#B41C1C]",
+    countInactive: "bg-violet-100 text-violet-800",
   },
 };
 
@@ -584,7 +596,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#090a0d] hover:text-white shadow-md transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] via-[#D91A2A] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_28px_-6px_rgba(225,29,46,0.65)] transition active:scale-[0.98]"
                 >
                   <span>Shop All {activeProducts.length} Items</span>
                   <ArrowRight className="h-4 w-4" />
@@ -596,7 +608,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#059669] hover:from-[#22c55e] hover:to-[#10b981] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_22px_-6px_rgba(22,163,74,0.55)] transition"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Order on WhatsApp</span>
@@ -720,7 +732,7 @@ export default function HomePage() {
 
                       <Link
                         href={`/shop/${currentSpotlight.slug}`}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-white hover:bg-[#D91A1A] px-3 py-2 text-[11px] font-extrabold text-[#090a0d] hover:text-white transition"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-3 py-2 text-[11px] font-extrabold text-white shadow-md transition"
                       >
                         <span>View</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -777,27 +789,27 @@ export default function HomePage() {
       <BrandMarquee brands={siteContent.brandMarquee} />
 
       {/* ======================================================================== */}
-      {/* 3. TONE: CRISP STUDIO WHITE — INNOVATIVE ASYMMETRIC EDITORIAL MANIFESTO  */}
-      {/*    Replaces the generic 4-card AI grid with a clean Swiss Hairline Split */}
+      {/* 3. TONE: COOL METALLIC SILVER-SLATE — ASYMMETRIC EDITORIAL MANIFESTO     */}
+      {/*    Replaces stark white with anodized slate + dark-titanium active row   */}
       {/* ======================================================================== */}
       <section
         id="home-why-section"
-        className="cv-auto border-b border-slate-200 bg-white text-[#0b0d12] py-12 sm:py-16 lg:py-20"
+        className="cv-auto border-b border-slate-400/45 bg-[#dce3ee] text-[#0b0d12] py-12 sm:py-16 lg:py-20"
       >
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             {/* LEFT 5 COLS: Editorial Anchor + Live Progress Line + Precision Tabular Specs */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#D91A1A]">
-                  <span className="h-[2px] w-6 bg-[#D91A1A]" />
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C81623]">
+                  <span className="h-[2px] w-6 bg-gradient-to-r from-[#E11D2E] to-[#0ea5e9]" />
                   <span>The Hands Holding Standard</span>
                 </div>
-                <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0b0d12] leading-[1.08]">
+                <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0d1320] leading-[1.08]">
                   Engineered for makers, technicians &amp;{" "}
                   <span className="text-[#D91A1A]">everyday spaces.</span>
                 </h2>
-                <p className="text-xs sm:text-[15px] text-slate-600 leading-relaxed max-w-md">
+                <p className="text-xs sm:text-[15px] text-slate-700 leading-relaxed max-w-md">
                   No confusing middlemen or blind guesswork. One Negombo hub connecting genuine
                   electronics, robotics components, lighting, and certified AC &amp; lift engineers.
                 </p>
@@ -805,9 +817,9 @@ export default function HomePage() {
 
               {/* Minimal Active Pillar Progress Track */}
               <div className="space-y-2 max-w-xs">
-                <div className="flex items-center justify-between font-mono text-[11px] font-bold text-slate-500">
+                <div className="flex items-center justify-between font-mono text-[11px] font-bold text-slate-600">
                   <span>PILLAR {String(activePillar + 1).padStart(2, "0")} / 04</span>
-                  <span className="text-[#D91A1A]">{editorialPillars[activePillar].tag}</span>
+                  <span className="text-[#C81623]">{editorialPillars[activePillar].tag}</span>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5">
                   {editorialPillars.map((p, idx) => (
@@ -816,49 +828,49 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setActivePillar(idx)}
                       aria-label={`Select pillar ${p.num}`}
-                      className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                         idx === activePillar
-                          ? "bg-[#D91A1A]"
+                          ? "bg-gradient-to-r from-[#E11D2E] to-[#0ea5e9]"
                           : idx < activePillar
-                            ? "bg-[#0b0d12]"
-                            : "bg-slate-200 hover:bg-slate-300"
+                            ? "bg-[#1a2335]"
+                            : "bg-slate-400/50 hover:bg-slate-500/60"
                       }`}
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Clean Architectural Hairline Stat Row (Zero Floating Cards) */}
-              <div className="grid grid-cols-3 border-t border-b border-slate-200 py-4 gap-4">
+              {/* Anodized Titanium Stat Band */}
+              <div className="grid grid-cols-3 rounded-2xl border border-slate-600/35 bg-gradient-to-r from-[#182133] via-[#131a29] to-[#192336] px-4 py-4 gap-4 text-white shadow-lg">
                 <div>
-                  <div className="font-mono text-xl sm:text-2xl font-black text-[#0b0d12]">
+                  <div className="font-mono text-xl sm:text-2xl font-black text-white">
                     5,000+
                   </div>
-                  <div className="mt-0.5 text-[11px] font-semibold text-slate-500">
+                  <div className="mt-0.5 text-[11px] font-semibold text-sky-300/90">
                     Stocked SKUs
                   </div>
                 </div>
-                <div className="border-l border-slate-200 pl-4">
-                  <div className="font-mono text-xl sm:text-2xl font-black text-[#D91A1A]">
+                <div className="border-l border-white/12 pl-4">
+                  <div className="font-mono text-xl sm:text-2xl font-black text-[#ff5a67]">
                     Negombo
                   </div>
-                  <div className="mt-0.5 text-[11px] font-semibold text-slate-500">
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-300">
                     Deen Junction
                   </div>
                 </div>
-                <div className="border-l border-slate-200 pl-4">
-                  <div className="font-mono text-xl sm:text-2xl font-black text-[#0b0d12]">
+                <div className="border-l border-white/12 pl-4">
+                  <div className="font-mono text-xl sm:text-2xl font-black text-emerald-400">
                     25
                   </div>
-                  <div className="mt-0.5 text-[11px] font-semibold text-slate-500">
+                  <div className="mt-0.5 text-[11px] font-semibold text-slate-300">
                     SL Districts
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT 7 COLS: Borderless Hairline Interactive Editorial Index (Zero Boxes!) */}
-            <div className="lg:col-span-7 divide-y divide-slate-200 border-t border-b border-slate-200">
+            {/* RIGHT 7 COLS: Interactive Metallic Index with Dark-Titanium Spotlight Active Row */}
+            <div className="lg:col-span-7 space-y-2.5">
               {editorialPillars.map((pillar, idx) => {
                 const isActive = idx === activePillar;
                 return (
@@ -866,15 +878,19 @@ export default function HomePage() {
                     key={pillar.num}
                     onMouseEnter={() => setActivePillar(idx)}
                     onClick={() => setActivePillar(idx)}
-                    className={`group relative py-5 sm:py-6 pl-4 sm:pl-6 pr-2 transition-colors duration-250 cursor-pointer ${
-                      isActive ? "bg-[#f8f9fb]" : "bg-white hover:bg-[#fafbfc]"
+                    className={`group relative overflow-hidden rounded-2xl border py-5 sm:py-6 pl-5 sm:pl-6 pr-4 transition-all duration-250 cursor-pointer ${
+                      isActive
+                        ? "border-[#ff3b47]/55 bg-gradient-to-r from-[#182133] via-[#131a29] to-[#172134] text-white shadow-[0_18px_36px_-14px_rgba(12,18,32,0.55)]"
+                        : "border-slate-400/45 bg-[#eef2f8]/85 hover:bg-[#f4f7fc] hover:border-sky-500/50 text-[#0d1320]"
                     }`}
                   >
-                    {/* Crisp Crimson Active Vertical Marker */}
+                    {/* Crisp Crimson-Cobalt Active Vertical Laser Marker */}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 left-0 w-[3px] transition-all duration-300 ${
-                        isActive ? "bg-[#D91A1A]" : "bg-transparent group-hover:bg-slate-300"
+                      className={`absolute inset-y-0 left-0 w-[4px] transition-all duration-300 ${
+                        isActive
+                          ? "bg-gradient-to-b from-[#FF2636] via-[#E11D2E] to-[#0ea5e9]"
+                          : "bg-slate-300 group-hover:bg-[#E11D2E]/60"
                       }`}
                     />
 
@@ -882,31 +898,39 @@ export default function HomePage() {
                       <div className="flex items-baseline gap-3.5 sm:gap-5 min-w-0">
                         <span
                           className={`font-mono text-sm sm:text-base font-black transition-colors shrink-0 ${
-                            isActive ? "text-[#D91A1A]" : "text-slate-300 group-hover:text-slate-500"
+                            isActive ? "text-[#ff5a67]" : "text-slate-400 group-hover:text-[#D91A1A]"
                           }`}
                         >
                           {pillar.num}
                         </span>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                            <span
+                              className={`font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] ${
+                                isActive ? "text-sky-300" : "text-slate-500"
+                              }`}
+                            >
                               {pillar.tag}
                             </span>
-                            <span className="text-slate-300">·</span>
-                            <span className="font-mono text-[10px] font-bold text-[#0b0d12]">
+                            <span className={isActive ? "text-slate-600" : "text-slate-400"}>·</span>
+                            <span
+                              className={`font-mono text-[10px] font-bold ${
+                                isActive ? "text-amber-300" : "text-[#0d1320]"
+                              }`}
+                            >
                               {pillar.metric}
                             </span>
                           </div>
                           <h3
                             className={`mt-1 font-display text-base sm:text-xl font-extrabold tracking-tight transition-colors ${
-                              isActive ? "text-[#0b0d12]" : "text-slate-800 group-hover:text-[#0b0d12]"
+                              isActive ? "text-white" : "text-[#0d1320] group-hover:text-[#C81623]"
                             }`}
                           >
                             {pillar.title}
                           </h3>
                           <p
                             className={`mt-2 text-xs sm:text-sm leading-relaxed max-w-2xl transition-colors ${
-                              isActive ? "text-slate-600" : "text-slate-500"
+                              isActive ? "text-slate-300" : "text-slate-600"
                             }`}
                           >
                             {pillar.desc}
@@ -921,10 +945,10 @@ export default function HomePage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition whitespace-nowrap ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition whitespace-nowrap ${
                               isActive
-                                ? "bg-[#16a34a] text-white shadow-sm"
-                                : "border border-slate-300 text-[#0b0d12] hover:bg-[#16a34a] hover:border-[#16a34a] hover:text-white"
+                                ? "bg-gradient-to-r from-[#16a34a] to-[#059669] hover:from-[#22c55e] hover:to-[#10b981] text-white shadow-md"
+                                : "border border-emerald-500/45 bg-emerald-600/10 text-emerald-800 hover:bg-[#16a34a] hover:border-[#16a34a] hover:text-white"
                             }`}
                           >
                             <span>{pillar.cta}</span>
@@ -934,10 +958,10 @@ export default function HomePage() {
                           <Link
                             href={pillar.href}
                             onClick={(e) => e.stopPropagation()}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition whitespace-nowrap ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold transition whitespace-nowrap ${
                               isActive
-                                ? "bg-[#0b0d12] hover:bg-[#D91A1A] text-white shadow-sm"
-                                : "border border-slate-300 text-[#0b0d12] hover:bg-[#0b0d12] hover:border-[#0b0d12] hover:text-white"
+                                ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.6)]"
+                                : "border border-sky-600/35 bg-sky-600/10 text-sky-900 hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#2563eb] hover:border-transparent hover:text-white"
                             }`}
                           >
                             <span>{pillar.cta}</span>
@@ -955,11 +979,11 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 4. TONE: DEEP OBSIDIAN — VISUAL HARDWARE IMAGE PREVIEW STAGE             */}
-      {/*    Pure editorial hardware photography preview ABOVE Top Electronics!    */}
+      {/* 4. TONE: DEEP MIDNIGHT CARBON — DARK-TITANIUM HARDWARE VISUAL STAGE      */}
+      {/*    Dark metallic studio pods wrapping tight backlit product showcases    */}
       {/* ======================================================================== */}
       {hardwarePreviewItems.length >= 4 && activePreviewHardware && (
-        <section className="cv-auto relative overflow-hidden bg-techno-dark border-b border-white/10 py-11 sm:py-14 text-white">
+        <section className="cv-auto relative overflow-hidden bg-techno-dark border-b border-slate-700/60 py-11 sm:py-14 text-white">
           <WatermarkDisplay
             text="SPOTLIGHT"
             tone="dark"
@@ -969,78 +993,78 @@ export default function HomePage() {
           <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/50 bg-[#D91A1A]/15 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff8b92]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff3b47]/50 bg-[#D91A1A]/18 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff939b]">
                   <Sparkles className="h-3 w-3 text-[#ff3b47]" />
                   <span>Hardware Visual Preview</span>
                 </span>
                 <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
                   Trending Hardware <span className="text-[#ff4d58]">Spotlight</span>
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                <p className="mt-1 text-xs sm:text-sm text-slate-300">
                   Interactive studio image previews of our most-requested showroom stock — click any frame to inspect.
                 </p>
               </div>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] hover:bg-[#D91A1A] hover:border-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white transition self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)] transition self-start sm:self-auto"
               >
                 <span>Explore Full Catalog</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            {/* Aligned Asymmetric Studio Visual Preview Grid (NOT repetitive product cards!) */}
+            {/* Aligned Asymmetric Dark-Titanium Studio Preview Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-              {/* LEFT 6 COLS: Featured High-Res Visual Preview Canvas */}
-              <div className="lg:col-span-6 relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#ffffff] via-[#f4f6fa] to-[#e6ebf2] text-[#0b0d12] flex flex-col justify-between min-h-[300px] sm:min-h-[380px] group shadow-2xl">
+              {/* LEFT 6 COLS: Dark-Titanium Featured Preview Stage */}
+              <div className="lg:col-span-6 relative overflow-hidden rounded-3xl border border-slate-600/45 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] text-white flex flex-col justify-between min-h-[320px] sm:min-h-[390px] group shadow-[0_22px_48px_-14px_rgba(0,0,0,0.75)]">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D91A1A] via-[#0ea5e9] to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-[#10b981]"
                 />
                 <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-5 pt-4">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-lg bg-[#0b0d12] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white">
+                    <span className="rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white shadow-sm">
                       PREVIEW {String(safePreviewIdx + 1).padStart(2, "0")} /{" "}
                       {String(hardwarePreviewItems.length).padStart(2, "0")}
                     </span>
-                    <span className="rounded-lg bg-red-50 border border-red-200 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#B41C1C]">
+                    <span className="rounded-lg bg-sky-500/15 border border-sky-400/35 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-sky-300">
                       {activePreviewHardware.brand}
                     </span>
                   </div>
                   {activePreviewHardware.itemCode && (
-                    <span className="rounded-lg bg-white/90 border border-slate-300 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-700">
+                    <span className="rounded-lg bg-[#0a0f1a]/90 border border-slate-600/60 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-200">
                       #{activePreviewHardware.itemCode}
                     </span>
                   )}
                 </div>
 
-                {/* Large Studio Image Stage */}
+                {/* Tight Backlit Studio Product Bay */}
                 <Link
                   href={`/shop/${activePreviewHardware.slug}`}
-                  className="relative z-10 flex-1 flex items-center justify-center p-5 sm:p-8"
+                  className="relative z-10 mx-4 sm:mx-5 my-3 flex-1 flex items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] p-3 sm:p-5 overflow-hidden shadow-inner"
                 >
                   <img
                     key={activePreviewHardware.id}
                     src={activePreviewHardware.images[0]}
                     alt={activePreviewHardware.name}
                     decoding="async"
-                    className="max-h-[210px] sm:max-h-[250px] w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-106"
+                    className="max-h-[230px] sm:max-h-[270px] w-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-106"
                   />
                 </Link>
 
-                {/* Sleek Translucent Bottom Caption Bar */}
-                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-slate-200/90 bg-white/85 backdrop-blur-md px-4 sm:px-5 py-3.5">
+                {/* Sleek Dark-Titanium Bottom Caption Bar */}
+                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0d1320]/90 px-4 sm:px-5 py-3.5">
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm sm:text-lg font-extrabold text-[#0b0d12] truncate">
+                    <h3 className="font-display text-sm sm:text-lg font-extrabold text-white truncate">
                       {activePreviewHardware.name}
                     </h3>
-                    <p className="text-[11px] text-slate-600 line-clamp-1">
+                    <p className="text-[11px] text-slate-300 line-clamp-1">
                       {activePreviewHardware.shortDescription}
                     </p>
                   </div>
                   <Link
                     href={`/shop/${activePreviewHardware.slug}`}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white transition"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.6)] transition"
                   >
                     <span>Inspect</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1048,15 +1072,15 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* RIGHT 6 COLS: 4 Aligned Visual Preview Tiles (Pure Photography + Hover Reveal) */}
+              {/* RIGHT 6 COLS: 4 Dark-Titanium Neon-Trimmed Preview Pods */}
               <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-3.5">
                 {hardwarePreviewItems.slice(0, 4).map((prod, idx) => {
                   const isSelected = idx === safePreviewIdx;
                   const tileAccents = [
-                    "from-[#D91A1A] to-rose-400",
-                    "from-[#0284c7] to-cyan-400",
-                    "from-[#059669] to-emerald-400",
-                    "from-[#d97706] to-amber-400",
+                    "from-[#FF2636] to-rose-400",
+                    "from-[#0ea5e9] to-cyan-300",
+                    "from-[#10b981] to-teal-300",
+                    "from-[#f59e0b] to-amber-300",
                   ];
                   return (
                     <button
@@ -1064,45 +1088,45 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setActiveSpotlightPreview(idx)}
                       onDoubleClick={() => router.push(`/shop/${prod.slug}`)}
-                      className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[155px] sm:min-h-[184px] ${
+                      className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[192px] ${
                         isSelected
-                          ? "border-[#D91A1A] bg-white ring-2 ring-[#D91A1A]/50 shadow-[0_14px_30px_-10px_rgba(217,26,26,0.5)] -translate-y-0.5"
-                          : "border-white/14 bg-[#f7f8fb] hover:border-white/40 hover:-translate-y-0.5"
+                          ? "border-[#ff3b47] bg-gradient-to-b from-[#231926] via-[#171c2c] to-[#111624] ring-2 ring-[#E11D2E]/50 shadow-[0_14px_30px_-10px_rgba(225,29,46,0.55)] -translate-y-0.5"
+                          : "border-slate-600/45 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] hover:border-sky-400/65 hover:-translate-y-0.5"
                       }`}
                     >
                       <span
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${tileAccents[idx % tileAccents.length]}`}
                       />
-                      <div className="relative flex-1 w-full flex items-center justify-center p-3 sm:p-4">
+                      <div className="relative m-2 mb-0 flex-1 rounded-xl bg-gradient-to-b from-[#f8fafd] to-[#e9eff8] flex items-center justify-center p-2 overflow-hidden">
                         <img
                           src={prod.images[0]}
                           alt={prod.name}
                           loading="lazy"
                           decoding="async"
-                          className="h-24 sm:h-28 w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
+                          className="h-24 sm:h-28 w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
                         />
                         <span
-                          className={`absolute left-2.5 top-2.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-black ${
+                          className={`absolute left-2 top-2 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-black shadow-xs ${
                             isSelected
-                              ? "bg-[#D91A1A] text-white"
-                              : "bg-[#0b0d12]/85 text-white"
+                              ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white"
+                              : "bg-[#111724]/90 text-white"
                           }`}
                         >
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         {prod.itemCode && (
-                          <span className="absolute right-2.5 top-2.5 rounded-md bg-slate-900/10 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-700">
+                          <span className="absolute right-2 top-2 rounded-md bg-slate-900/80 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-slate-100">
                             #{prod.itemCode}
                           </span>
                         )}
                       </div>
 
-                      <div className="border-t border-slate-200/90 bg-white/95 px-3 py-2 flex items-center justify-between gap-2">
-                        <span className="font-display text-[11px] sm:text-xs font-extrabold text-[#0b0d12] truncate">
+                      <div className="px-3 py-2.5 flex items-center justify-between gap-2">
+                        <span className="font-display text-[11px] sm:text-xs font-extrabold text-white group-hover:text-sky-200 truncate transition">
                           {prod.name}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#D91A1A] transition" />
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#ff5a67] transition" />
                       </div>
                     </button>
                   );
@@ -1114,28 +1138,28 @@ export default function HomePage() {
       )}
 
       {/* ======================================================================== */}
-      {/* 5. TONE: COOL LIGHT-GRAY (#EEF0F4) — COMPACT 2-ROW FEATURED PRODUCTS     */}
+      {/* 5. TONE: ANODIZED COOL SILVER-SLATE (#D6DDE8) — 2-ROW DARK HARDWARE GRID */}
       {/* ======================================================================== */}
       <section
         id="home-picked-section"
-        className="cv-auto bg-[#eef0f4] border-b border-slate-300/70 py-10 sm:py-13"
+        className="cv-auto bg-[#d6dde8] border-b border-slate-400/50 py-10 sm:py-13"
       >
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col gap-4 mb-5 sm:mb-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0d12] px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-white">
-                  <Sparkles className="h-3 w-3 text-[#ff4d58]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-3.5 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-white shadow-sm">
+                  <Sparkles className="h-3 w-3 text-amber-200" />
                   <span>Picked For You</span>
                 </span>
-                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0b0d12]">
+                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0d1320]">
                   Top Electronics, Robotics, Lighting &amp; Tools
                 </h2>
               </div>
 
               <Link
                 href="/shop"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition self-start sm:self-auto"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] transition self-start sm:self-auto"
               >
                 <span>View All {activeProducts.length} Products</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1153,13 +1177,13 @@ export default function HomePage() {
                 onClick={() => setProductFilter("featured")}
                 className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   effectiveProductFilter === "featured"
-                    ? "border-[#0b0d12] bg-[#0b0d12] text-white shadow-xs"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-[#0b0d12]"
+                    ? "border-[#ff4757]/75 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_16px_-4px_rgba(225,29,46,0.55)]"
+                    : "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-[#E11D2E] hover:bg-white"
                 }`}
               >
                 <Sparkles
                   className={`h-3 w-3 ${
-                    effectiveProductFilter === "featured" ? "text-[#ff4d58]" : "text-slate-500"
+                    effectiveProductFilter === "featured" ? "text-amber-200" : "text-[#D91A1A]"
                   }`}
                 />
                 <span>All Featured</span>
@@ -1171,8 +1195,8 @@ export default function HomePage() {
                   onClick={() => setProductFilter("offers")}
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                     effectiveProductFilter === "offers"
-                      ? "border-[#D91A1A] bg-[#D91A1A] text-white shadow-xs"
-                      : "border-red-200 bg-white text-[#B41C1C] hover:border-[#D91A1A]"
+                      ? "border-amber-400 bg-gradient-to-r from-amber-500 to-[#E11D2E] text-white shadow-sm"
+                      : "border-red-300 bg-[#eef2f8] text-[#B41C1C] hover:border-[#D91A1A] hover:bg-white"
                   }`}
                 >
                   <Gift className="h-3 w-3" />
@@ -1218,21 +1242,21 @@ export default function HomePage() {
           </div>
 
           {compactGridProducts.length === 0 ? (
-            <div className="techno-card rounded-2xl border-dashed px-6 py-10 text-center space-y-2.5">
-              <p className="font-display text-sm sm:text-base font-extrabold text-[#0b0d12]">
+            <div className="techno-card-dark rounded-2xl border-dashed px-6 py-10 text-center space-y-2.5 text-white">
+              <p className="font-display text-sm sm:text-base font-extrabold text-white">
                 No products currently tagged &ldquo;{effectiveProductFilter.replace(/^badge:/, "")}&rdquo;
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setProductFilter("featured")}
-                  className="rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+                  className="rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
                 >
                   Show All Featured
                 </button>
                 <Link
                   href="/shop"
-                  className="rounded-xl border border-slate-300 bg-white hover:border-[#0b0d12] px-4 py-2 text-xs font-bold text-[#0b0d12] transition"
+                  className="rounded-xl border border-sky-400/50 bg-sky-500/15 hover:bg-sky-500/30 px-4 py-2 text-xs font-bold text-sky-200 transition"
                 >
                   Browse Full Shop →
                 </Link>
@@ -1248,12 +1272,12 @@ export default function HomePage() {
           )}
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-slate-500">
+            <span className="text-xs font-medium text-slate-700">
               Showing {compactGridProducts.length} top featured items • Filters sync live with Admin Product Badges
             </span>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] via-[#D91A2A] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_10px_24px_-6px_rgba(225,29,46,0.55)] transition"
             >
               <span>Browse Complete Shop ({activeProducts.length} Products)</span>
               <ArrowRight className="h-4 w-4" />
@@ -1263,27 +1287,26 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 6. TONE: CRISP ASH / STUDIO LIGHT (#F5F6FA) — COLORFUL ASYMMETRIC BENTO  */}
-      {/*    Uneven architectural Bento heights, vibrant modern themes, zero black */}
+      {/* 6. TONE: MID-DARK ANODIZED TITANIUM SLATE — JEWEL-METALLIC DEPARTMENTS   */}
       {/* ======================================================================== */}
-      <section className="cv-auto bg-[#f5f6fa] border-b border-slate-200 py-12 sm:py-16">
+      <section className="cv-auto bg-techno-slate border-b border-slate-700/60 py-12 sm:py-16 text-white">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#D91A1A] shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-sky-300">
                 Shop by Department
               </span>
-              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0b0d12]">
-                Retail &amp; Wholesale Departments
+              <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-white">
+                Retail &amp; Wholesale <span className="text-[#ff5a67]">Departments</span>
               </h2>
-              <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-                Hover on desktop or tap <span className="font-bold text-[#0b0d12]">Details</span> on
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-300">
+                Hover on desktop or tap <span className="font-bold text-white">Details</span> on
                 mobile to inspect inside, or click straight into the catalog.
               </p>
             </div>
             <Link
               href="/shop"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-[#0b0d12] hover:border-[#0b0d12] hover:text-white px-4 py-2 text-xs font-extrabold text-[#0b0d12] shadow-xs transition self-start sm:self-auto"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(14,165,233,0.55)] transition self-start sm:self-auto"
             >
               <span>All Departments</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -1599,18 +1622,20 @@ export default function HomePage() {
       {/* ======================================================================== */}
       {/* 7. TONE: CRISP STUDIO WHITE — INSIDE HANDS HOLDING SHOWROOM STORY        */}
       {/* ======================================================================== */}
-      <section className="cv-auto bg-white border-b border-slate-200 py-11 sm:py-16">
+      {/* 7. TONE: COOL METALLIC SLATE (#DCE3EE) — INSIDE HANDS HOLDING SHOWROOM   */}
+      {/* ======================================================================== */}
+      <section className="cv-auto bg-[#dce3ee] border-b border-slate-400/45 py-11 sm:py-16">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3.5 py-1 text-[10.5px] sm:text-xs font-mono font-extrabold uppercase tracking-wider text-[#B41C1C]">
-                <Store className="h-3.5 w-3.5 text-[#D91A1A]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-3.5 py-1 text-[10.5px] sm:text-xs font-mono font-extrabold uppercase tracking-wider text-white shadow-sm">
+                <Store className="h-3.5 w-3.5 text-amber-200" />
                 <span>Inside Hands Holding Showroom</span>
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12] leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1320] leading-tight">
                 {siteContent.shopIntroTitle}
               </h2>
-              <p className="text-xs sm:text-[15px] text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-[15px] text-slate-700 leading-relaxed">
                 {siteContent.shopIntroBody}
               </p>
 
@@ -1621,48 +1646,55 @@ export default function HomePage() {
                     title: "Electronic Spare Parts",
                     desc: "Components, ICs, circuit boards and electronic accessories.",
                     href: "/shop?category=electronics-spares",
+                    iconBg: "from-[#E11D2E] to-[#B01220]",
                   },
                   {
                     icon: Zap,
                     title: "Electrical Spare Parts",
                     desc: "Electrical components, switches, cables and accessories.",
                     href: "/shop?category=electrical-equipment",
+                    iconBg: "from-[#0284c7] to-[#2563eb]",
                   },
                   {
                     icon: Lightbulb,
                     title: "Lighting Accessories",
                     desc: "LED lights, lighting components and lighting solutions.",
                     href: "/shop?category=lighting-accessories",
+                    iconBg: "from-[#f59e0b] to-[#d97706]",
                   },
                   {
                     icon: Wrench,
                     title: "Robotics & Arduino",
                     desc: "Arduino boards, sensors, modules, robotics kits and DIY components.",
                     href: "/shop?category=arduino-robotic-parts",
+                    iconBg: "from-[#059669] to-[#10b981]",
                   },
                   {
                     icon: Laptop,
                     title: "Laptops & Computer Accessories",
                     desc: "Laptops, computer parts, peripherals and accessories.",
                     href: "/shop?category=laptops-accessories",
+                    iconBg: "from-[#0ea5e9] to-[#6366f1]",
                   },
                 ].map((item, idx) => (
                   <Link
                     key={item.title}
                     href={item.href}
-                    className={`group rounded-2xl border border-slate-200 bg-[#f8f9fb] hover:border-[#D91A1A] hover:bg-white p-3.5 transition ${
+                    className={`techno-card-dark group rounded-2xl p-3.5 text-white transition hover:-translate-y-0.5 ${
                       idx === 4 ? "sm:col-span-2" : ""
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0b0d12] text-white group-hover:bg-[#D91A1A] transition">
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.iconBg} text-white shadow-md transition-transform group-hover:scale-108`}
+                      >
                         <item.icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
-                        <h4 className="font-display text-xs sm:text-sm font-bold text-[#0b0d12] group-hover:text-[#D91A1A] transition">
+                        <h4 className="font-display text-xs sm:text-sm font-bold text-white group-hover:text-sky-200 transition">
                           {item.title}
                         </h4>
-                        <p className="mt-0.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                        <p className="mt-0.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -1671,17 +1703,17 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <div className="rounded-xl border-l-4 border-[#D91A1A] bg-[#f4f5f8] px-4 py-2.5 text-xs font-extrabold text-[#0b0d12]">
+              <div className="rounded-xl border-l-4 border-[#E11D2E] bg-[#141c2c] px-4 py-2.5 text-xs font-extrabold text-white shadow-md">
                 {siteContent.pageCopy?.homeClosingLine ||
                   "HANDS HOLDING — Everything You Need, All in One Place!"}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-700">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0b0d12]">
+              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-800">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0d1320]">
                   <MapPin className="h-4 w-4 text-[#D91A1A] shrink-0" />
                   {siteContent.address}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0b0d12]">
+                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0d1320]">
                   <Phone className="h-4 w-4 text-[#D91A1A] shrink-0" />
                   Hotline: {siteContent.servicePhone || "072 204 2204"} · Contact:{" "}
                   {siteContent.secondaryPhone}
@@ -1690,7 +1722,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-              <div className="group overflow-hidden rounded-3xl border border-slate-200 bg-[#0b0d12] shadow-lg">
+              <div className="group overflow-hidden rounded-3xl border border-slate-600/40 bg-[#101624] shadow-xl">
                 <img
                   src={CLOUDINARY_FLAGSHIP_BANNER}
                   alt="Hands Holding Electronics & Robotics Official Banner"
@@ -1700,7 +1732,7 @@ export default function HomePage() {
                 />
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="group overflow-hidden rounded-2xl border border-slate-600/35 bg-[#101624] shadow-md">
                   <img
                     src={CLOUDINARY_NEW_ARRIVALS_BANNER}
                     alt="Latest Electrical & Electronic Spare Parts"
@@ -1709,7 +1741,7 @@ export default function HomePage() {
                     className="h-36 sm:h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="group overflow-hidden rounded-2xl border border-slate-600/35 bg-[#101624] shadow-md">
                   <img
                     src={CLOUDINARY_AC_SERVICE}
                     alt="Hands Holding Certified AC Service & Repair"
@@ -1847,35 +1879,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. ADMIN-MANAGED PROMOTIONAL BANNERS (COOL GRAY BAND) */}
+      {/* 9. ADMIN-MANAGED PROMOTIONAL BANNERS (COOL METALLIC SLATE BAND) */}
       {activeMidBanners.length > 0 && (
-        <section className="cv-auto bg-[#eceef2] border-b border-slate-300/80 py-9 sm:py-11">
+        <section className="cv-auto bg-[#cfd7e5] border-b border-slate-400/50 py-9 sm:py-11">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {activeMidBanners.map((banner) => (
               <div
                 key={banner.id}
-                className="techno-card group relative overflow-hidden rounded-2xl sm:rounded-3xl"
+                className="techno-card-dark group relative overflow-hidden rounded-2xl sm:rounded-3xl text-white"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 items-center">
                   <div className="sm:col-span-7 p-5 sm:p-7 space-y-2.5 sm:space-y-3">
-                    <span className="inline-block rounded-md bg-red-50 border border-red-200 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#B41C1C]">
+                    <span className="inline-block rounded-md bg-sky-500/15 border border-sky-400/35 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-sky-300">
                       {banner.tag}
                     </span>
-                    <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#0b0d12] leading-snug">
+                    <h3 className="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
                       {banner.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                       {banner.subtitle}
                     </p>
                     <Link
                       href={banner.ctaLink}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-4 py-2.5 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(225,29,46,0.6)] transition"
                     >
                       <span>{banner.ctaText}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
-                  <div className="sm:col-span-5 h-48 sm:h-full overflow-hidden bg-slate-100 border-t sm:border-t-0 sm:border-l border-slate-200">
+                  <div className="sm:col-span-5 h-48 sm:h-full overflow-hidden bg-[#0c1220] border-t sm:border-t-0 sm:border-l border-white/10">
                     <img
                       src={banner.image}
                       alt={banner.title}
@@ -1892,28 +1924,29 @@ export default function HomePage() {
       )}
 
       {/* ======================================================================== */}
-      {/* 10. TONE: ARCHITECTURAL ASH — MODERN ALIGNED MULTI-COLOR BENTO GALLERY   */}
-      {/*     Strict 12-column geometric alignment (zero ragged gaps or dark box!) */}
+      {/* 10. TONE: MID-DARK ANODIZED TITANIUM SLATE — NEON-TRIMMED GALLERY BENTO  */}
+      {/*     Tight proportional framing (5-col flagship + 7-col 2×2 grid) so      */}
+      {/*     every poster & hardware image fills its dark neon card cleanly!      */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-[#eef0f5] text-[#0b0d12] py-12 sm:py-16 border-b border-slate-300/75">
+      <section className="cv-auto relative overflow-hidden bg-techno-slate text-white py-12 sm:py-16 border-b border-slate-700/60">
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#D91A1A] shadow-2xs">
-                <Layers className="h-3 w-3 text-[#D91A1A]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#ff3b47]/45 bg-[#D91A1A]/18 px-3 py-0.5 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff939b]">
+                <Layers className="h-3 w-3 text-[#ff3b47]" />
                 <span>Projects · Visual Showcase</span>
               </span>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b0d12] tracking-tight">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                 Products, Arrivals &amp;{" "}
-                <span className="text-[#D91A1A]">Engineering Gallery</span>
+                <span className="text-[#ff5a67]">Engineering Gallery</span>
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Aligned architectural bento showcase — click any frame to inspect high-resolution details.
+              <p className="mt-1 text-xs sm:text-sm text-slate-300">
+                High-proportion dark-titanium showcase — click any frame to inspect high-resolution details.
               </p>
             </div>
 
             <HorizontalScrollArea
-              theme="light"
+              theme="dark"
               ariaLabel="Gallery categories"
               className="max-w-full lg:max-w-[590px]"
               trackClassName="flex items-center gap-1.5 pb-1"
@@ -1931,8 +1964,8 @@ export default function HomePage() {
                   onClick={() => setGalleryTab(tab)}
                   className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                     galleryTab === tab
-                      ? "border-[#0b0d12] bg-[#0b0d12] text-white shadow-xs"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-[#D91A1A] hover:text-[#D91A1A]"
+                      ? "border-[#ff4757]/80 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.55)]"
+                      : "border-slate-600/60 bg-[#131a29] text-slate-200 hover:border-sky-400/70 hover:text-white"
                   }`}
                 >
                   {tab}
@@ -1943,112 +1976,181 @@ export default function HomePage() {
 
           {filteredGallery.length > 0 && (
             <ScrollReveal variant="up">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-                {filteredGallery.slice(0, 5).map((item, idx) => {
-                  const isLead = idx === 0;
-                  const catAccent =
-                    item.category === "Lighting & Cooling"
-                      ? { bar: "from-[#0284c7] to-cyan-400", pill: "bg-sky-50 border-sky-200 text-sky-800", bg: "from-[#f0f9ff] to-[#e0f2fe]" }
-                      : item.category === "Tools & Robotics"
-                        ? { bar: "from-[#d97706] to-amber-400", pill: "bg-amber-50 border-amber-200 text-amber-800", bg: "from-[#fffbeb] to-[#fef3c7]" }
-                        : item.category === "Engineering & AC"
-                          ? { bar: "from-[#059669] to-emerald-400", pill: "bg-emerald-50 border-emerald-200 text-emerald-800", bg: "from-[#ecfdf5] to-[#d1fae5]" }
-                          : { bar: "from-[#D91A1A] to-rose-400", pill: "bg-red-50 border-red-200 text-[#B41C1C]", bg: "from-[#fff5f5] to-[#fee2e2]" };
+              {(() => {
+                const slice = filteredGallery.slice(0, 5);
+                const leadItem = slice[0];
+                const sideItems = slice.slice(1);
+                const getGalleryNeon = (cat: string) =>
+                  cat === "Lighting & Cooling"
+                    ? {
+                        bar: "from-[#0ea5e9] via-[#38bdf8] to-cyan-300",
+                        pill: "bg-sky-500/18 border-sky-400/45 text-sky-200",
+                        ring: "hover:border-sky-400/80 hover:shadow-[0_20px_42px_-14px_rgba(14,165,233,0.45)]",
+                      }
+                    : cat === "Tools & Robotics"
+                      ? {
+                          bar: "from-[#f59e0b] via-[#fbbf24] to-orange-300",
+                          pill: "bg-amber-500/18 border-amber-400/45 text-amber-200",
+                          ring: "hover:border-amber-400/80 hover:shadow-[0_20px_42px_-14px_rgba(245,158,11,0.45)]",
+                        }
+                      : cat === "Engineering & AC"
+                        ? {
+                            bar: "from-[#10b981] via-[#34d399] to-teal-300",
+                            pill: "bg-emerald-500/18 border-emerald-400/45 text-emerald-200",
+                            ring: "hover:border-emerald-400/80 hover:shadow-[0_20px_42px_-14px_rgba(16,185,129,0.45)]",
+                          }
+                        : {
+                            bar: "from-[#FF2636] via-[#fb7185] to-rose-300",
+                            pill: "bg-rose-500/18 border-rose-400/45 text-rose-200",
+                            ring: "hover:border-[#ff4757]/80 hover:shadow-[0_20px_42px_-14px_rgba(225,29,46,0.45)]",
+                          };
 
-                  return (
+                const leadNeon = getGalleryNeon(leadItem.category);
+
+                return (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    {/* LEFT 5 COLS: Nearly-Square Flagship Lead Frame (Fills 92%+ cleanly!) */}
                     <article
-                      key={item.id}
-                      onClick={() => setLightboxItem(item)}
+                      onClick={() => setLightboxItem(leadItem)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
-                          setLightboxItem(item);
+                          setLightboxItem(leadItem);
                         }
                       }}
-                      className={`group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white hover:border-[#D91A1A]/70 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${
-                        isLead
-                          ? "sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[320px] lg:min-h-[470px]"
-                          : "lg:col-span-3 min-h-[225px]"
-                      }`}
+                      className={`lg:col-span-5 group relative overflow-hidden rounded-3xl border border-slate-500/40 bg-gradient-to-b from-[#1c263a] via-[#131a29] to-[#0d1320] shadow-[0_20px_46px_-14px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${leadNeon.ring}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r ${catAccent.bar}`}
+                        className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r ${leadNeon.bar}`}
                       />
 
-                      {/* Clean Studio Framed Photography (Zero Awkward Empty Black Box!) */}
-                      <div
-                        className={`relative flex-1 w-full overflow-hidden bg-gradient-to-br ${catAccent.bg} flex items-center justify-center ${
-                          isLead ? "p-5 sm:p-8" : "p-3.5 sm:p-4"
-                        }`}
-                      >
+                      {/* Full-Scale Backlit Studio Frame — Zero Tiny-Box Void! */}
+                      <div className="relative m-2.5 sm:m-3 mb-0 flex-1 aspect-[4/3] lg:aspect-auto lg:min-h-[370px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] flex items-center justify-center p-2 sm:p-2.5">
                         <img
-                          src={item.image}
-                          alt={item.title}
+                          src={leadItem.image}
+                          alt={leadItem.title}
                           loading="lazy"
                           decoding="async"
-                          className={`w-full object-contain rounded-xl drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-105 ${
-                            isLead ? "max-h-[260px] sm:max-h-[330px]" : "h-36 sm:h-40"
-                          }`}
+                          className="h-full w-full object-contain rounded-xl transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
 
-                        <span className="absolute left-3 top-3 rounded-lg bg-[#0b0d12]/85 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
-                          {String(idx + 1).padStart(2, "0")}
+                        <span className="absolute left-2.5 top-2.5 rounded-lg bg-[#0d1320]/90 border border-white/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
+                          01
                         </span>
-                        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/95 border border-slate-200 text-[#0b0d12] shadow-xs group-hover:bg-[#D91A1A] group-hover:border-[#D91A1A] group-hover:text-white transition">
+                        <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-md transition-transform group-hover:scale-110">
                           <Maximize2 className="h-3.5 w-3.5" />
                         </span>
                       </div>
 
-                      {/* Crisp Architectural Info Strip */}
-                      <div className="p-3.5 sm:p-4 border-t border-slate-100 bg-white flex items-end justify-between gap-3">
+                      {/* Sleek Dark-Titanium Info Bar */}
+                      <div className="p-4 sm:p-5 flex items-end justify-between gap-3">
                         <div className="min-w-0">
                           <span
-                            className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${catAccent.pill}`}
+                            className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${leadNeon.pill}`}
                           >
-                            {item.category}
+                            {leadItem.category}
                           </span>
-                          <h3
-                            className={`mt-1.5 font-display font-extrabold text-[#0b0d12] group-hover:text-[#D91A1A] transition leading-snug ${
-                              isLead ? "text-base sm:text-xl" : "text-xs sm:text-sm line-clamp-1"
-                            }`}
-                          >
-                            {item.title}
+                          <h3 className="mt-1.5 font-display text-base sm:text-xl font-extrabold text-white group-hover:text-sky-200 transition leading-snug">
+                            {leadItem.title}
                           </h3>
-                          {isLead && item.caption && (
-                            <p className="mt-1 text-xs text-slate-600 line-clamp-2 max-w-lg">
-                              {item.caption}
+                          {leadItem.caption && (
+                            <p className="mt-1 text-xs text-slate-300 line-clamp-2">
+                              {leadItem.caption}
                             </p>
                           )}
                         </div>
 
-                        {isLead && (
-                          <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#0b0d12] group-hover:bg-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white transition">
-                            <span>Inspect</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </span>
-                        )}
+                        <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] group-hover:from-[#ff2a3c] group-hover:to-[#D91A1A] px-3.5 py-2 text-xs font-extrabold text-white shadow-md transition">
+                          <span>Inspect</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
                       </div>
                     </article>
-                  );
-                })}
-              </div>
+
+                    {/* RIGHT 7 COLS: Tight 2×2 Dark-Titanium Bento Grid (Bold Full-Width Visuals!) */}
+                    {sideItems.length > 0 && (
+                      <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                        {sideItems.map((item, sIdx) => {
+                          const neon = getGalleryNeon(item.category);
+                          return (
+                            <article
+                              key={item.id}
+                              onClick={() => setLightboxItem(item)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setLightboxItem(item);
+                                }
+                              }}
+                              className={`group relative overflow-hidden rounded-3xl border border-slate-500/40 bg-gradient-to-b from-[#1a2335] via-[#131a29] to-[#0e1420] shadow-[0_16px_36px_-12px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${neon.ring}`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r ${neon.bar}`}
+                              />
+
+                              {/* Tight Aspect-[16/10] Studio Stage — Image Scales Boldly Edge-to-Edge */}
+                              <div className="relative m-2 sm:m-2.5 mb-0 aspect-[16/10] rounded-2xl overflow-hidden bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] flex items-center justify-center p-1.5 sm:p-2">
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-full w-full object-contain rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
+                                />
+
+                                <span className="absolute left-2 top-2 rounded-lg bg-[#0d1320]/90 border border-white/15 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
+                                  {String(sIdx + 2).padStart(2, "0")}
+                                </span>
+                                <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d1320]/85 border border-white/15 text-white group-hover:bg-[#E11D2E] group-hover:border-[#E11D2E] transition">
+                                  <Maximize2 className="h-3.5 w-3.5" />
+                                </span>
+                              </div>
+
+                              <div className="p-3.5 sm:p-4 flex items-end justify-between gap-2">
+                                <div className="min-w-0">
+                                  <span
+                                    className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase tracking-wider ${neon.pill}`}
+                                  >
+                                    {item.category}
+                                  </span>
+                                  <h3 className="mt-1.5 font-display text-xs sm:text-[15px] font-extrabold text-white group-hover:text-sky-200 transition leading-snug line-clamp-1">
+                                    {item.title}
+                                  </h3>
+                                </div>
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#ff5a67] transition" />
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Clean Full-Width Gallery Explorer Action Bar */}
-              <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#0b0d12] px-5 py-4 text-white shadow-lg">
+              <div className="mt-5 relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-500/40 bg-gradient-to-r from-[#131a29] via-[#182235] to-[#111724] px-5 py-4 text-white shadow-xl">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-emerald-400"
+                />
                 <div>
-                  <div className="font-display text-sm sm:text-base font-extrabold">
+                  <div className="font-display text-sm sm:text-base font-extrabold text-white">
                     Explore All {gallery.length} Showroom, Product &amp; Engineering Frames
                   </div>
-                  <div className="text-xs text-zinc-400">
+                  <div className="text-xs text-slate-300">
                     Aligned portfolio bento view with category filters &amp; fullscreen inspector
                   </div>
                 </div>
                 <Link
                   href="/gallery"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#D91A1A] hover:bg-[#ff2636] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white transition"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(225,29,46,0.6)] transition"
                 >
                   <span>Open Projects Gallery</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -2060,9 +2162,9 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================================== */}
-      {/* 11. TONE: STUDIO WHITE — HIGH-CONTRAST OBSIDIAN & CRIMSON DISPATCH CTA   */}
+      {/* 11. TONE: COOL METALLIC SLATE — HIGH-CONTRAST CRIMSON DISPATCH CTA       */}
       {/* ======================================================================== */}
-      <section className="cv-auto bg-white py-10 sm:py-12">
+      <section className="cv-auto bg-[#d6dde8] py-10 sm:py-12">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-11 text-white shadow-2xl">
             <span

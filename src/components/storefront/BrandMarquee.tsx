@@ -13,12 +13,14 @@ export function BrandLogoMark({
   customUrl,
   name,
   compact = false,
+  neonDark = false,
 }: {
   iconKey: BrandIconKey;
   color: string;
   customUrl?: string;
   name: string;
   compact?: boolean;
+  neonDark?: boolean;
 }) {
   if (customUrl) {
     return (
@@ -30,13 +32,26 @@ export function BrandLogoMark({
             ? "h-7 max-w-[78px] w-auto object-contain"
             : "h-8 sm:h-9 lg:h-10 max-w-[92px] sm:max-w-[108px] lg:max-w-[120px] w-auto object-contain"
         }
+        style={
+          neonDark
+            ? {
+                // Transforms white-background logo scans into luminous transparent neon marks on dark glass!
+                filter: "invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.08) brightness(1.08)",
+                mixBlendMode: "screen",
+              }
+            : undefined
+        }
         loading="lazy"
+        decoding="async"
       />
     );
   }
 
   const iconCls = "h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7";
-  const iconStyle = { color };
+  const iconStyle = {
+    color,
+    filter: neonDark ? `drop-shadow(0 0 8px ${color}99)` : undefined,
+  };
 
   switch (iconKey) {
     case "arduino":
@@ -74,7 +89,6 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
 
   if (activeBrands.length === 0) return null;
 
-  // Seamless infinite GPU marquee loop
   const baseTrack =
     activeBrands.length < 6 ? [...activeBrands, ...activeBrands] : activeBrands;
   const loopList = [...baseTrack, ...baseTrack];
@@ -82,85 +96,112 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
   return (
     <section
       aria-label="Stocked Electronics and Hardware Brands"
-      className="relative overflow-hidden border-y border-white/10 bg-[#07080b] text-white"
+      className="relative overflow-hidden border-y border-sky-400/20 bg-[#0d121e] text-white"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 50% 0%, rgba(217, 26, 26, 0.14), transparent 58%), radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0)",
-        backgroundSize: "100% 100%, 24px 24px",
+          "radial-gradient(circle at 22% 0%, rgba(225, 29, 46, 0.2), transparent 46%), radial-gradient(circle at 78% 100%, rgba(14, 165, 233, 0.2), transparent 48%), linear-gradient(180deg, #101726 0%, #0b101b 100%)",
       }}
     >
-      {/* Top Crimson Laser Rail */}
+      {/* Top Dual-Tone Neon Crimson -> Electric Cobalt Laser Rail */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#D91A1A] to-transparent opacity-90"
+        className="h-[2.5px] w-full bg-gradient-to-r from-transparent via-[#FF2A3C] via-50% to-[#38BDF8] opacity-95"
       />
 
-      {/* Sleek Dark Strip Header */}
-      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pt-3 pb-1.5 flex items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/12 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-[0.18em] text-zinc-100">
+      {/* Illuminated Strip Header */}
+      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pt-3.5 pb-1.5 flex items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/12 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-[0.18em] text-sky-100">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b47] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D91A1A]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38bdf8] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff3b4c]" />
           </span>
           <span>Stocked &amp; Supported Brands</span>
         </div>
 
-        <span className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] font-medium text-zinc-400">
-          <strong className="font-mono font-extrabold text-white">
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] font-medium text-slate-300">
+          <strong className="font-mono font-extrabold text-sky-300">
             {activeBrands.length}+
           </strong>
           <span>Official Hardware Brands</span>
-          <span className="text-[#D91A1A]">•</span>
-          <span>Tap any brand to shop stock</span>
+          <span className="text-[#ff3b4c]">•</span>
+          <span>Tap any neon brand pod to shop stock</span>
         </span>
       </div>
 
-      {/* Optimized Dark Obsidian Infinite Brand Ribbon */}
-      <div className="relative py-3 sm:py-3.5 lg:py-4">
-        {/* Smooth Dark Edge Masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-r from-[#07080b] via-[#07080b]/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-l from-[#07080b] via-[#07080b]/90 to-transparent" />
+      {/* Neon Smoked-Glass Infinite Brand Ribbon (Zero Harsh White Boxes!) */}
+      <div className="relative py-3.5 sm:py-4 lg:py-4.5">
+        {/* Smooth Midnight-Slate Edge Masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-r from-[#0d121e] via-[#0d121e]/92 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-l from-[#0d121e] via-[#0d121e]/92 to-transparent" />
 
-        <div className="animate-marquee items-center gap-3 sm:gap-4 lg:gap-5 px-3 will-change-transform">
-          {loopList.map((brand, idx) => (
-            <Link
-              key={`${brand.id}-${idx}`}
-              href={`/shop?q=${encodeURIComponent(brand.name)}`}
-              className="group relative shrink-0 inline-flex items-center gap-3 sm:gap-3.5 rounded-xl border border-white/10 bg-gradient-to-br from-[#141720] via-[#0f1118] to-[#0a0b0f] pl-3 pr-4 py-2 sm:pl-3.5 sm:pr-4.5 sm:py-2.5 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D91A1A]/75 hover:shadow-[0_10px_28px_-8px_rgba(217,26,26,0.48)] overflow-hidden"
-            >
-              {/* Subtle Left Neon Crimson Indicator Bar */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#ff3b47] via-[#D91A1A] to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
-              />
-
-              {/* Crisp Pure-White Inner Logo Pod (keeps colorful hardware logos razor-sharp on dark cards) */}
-              <span className="flex h-10 sm:h-11 lg:h-12 min-w-[60px] sm:min-w-[74px] lg:min-w-[84px] items-center justify-center rounded-lg bg-white px-2.5 shadow-inner ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-[1.04] shrink-0">
-                <BrandLogoMark
-                  iconKey={brand.iconKey}
-                  color={brand.accentColor || "#D91A1A"}
-                  customUrl={brand.customIconUrl}
-                  name={brand.name}
+        <div className="animate-marquee items-center gap-3.5 sm:gap-4 lg:gap-5 px-3 will-change-transform">
+          {loopList.map((brand, idx) => {
+            const accent = brand.accentColor || "#E11D2E";
+            return (
+              <Link
+                key={`${brand.id}-${idx}`}
+                href={`/shop?q=${encodeURIComponent(brand.name)}`}
+                className="group relative shrink-0 inline-flex items-center gap-3 sm:gap-3.5 rounded-2xl border border-slate-500/30 bg-gradient-to-br from-[#192236] via-[#121929] to-[#0c111d] pl-3 pr-4 py-2 sm:pl-3.5 sm:pr-5 sm:py-2.5 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/75 overflow-hidden"
+                style={{
+                  boxShadow: `0 10px 26px -12px ${accent}55, inset 0 1px 0 rgba(255,255,255,0.08)`,
+                }}
+              >
+                {/* Brand-Matched Neon Top Accent Line */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-75 group-hover:opacity-100 transition-opacity"
+                  style={{
+                    background: `linear-gradient(90deg, ${accent}, #38bdf8, transparent)`,
+                  }}
                 />
-              </span>
 
-              {/* Brand Name + Technical Category */}
-              <div className="leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display text-xs sm:text-sm lg:text-[15px] font-extrabold tracking-tight text-white group-hover:text-[#ff7a82] transition-colors whitespace-nowrap">
-                    {brand.name}
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#ff3b47] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+                {/* Smoked Dark Neon Glass Logo Capsule (ZERO Harsh White Background!) */}
+                <span
+                  className="relative flex h-10 sm:h-11 lg:h-12 min-w-[64px] sm:min-w-[78px] lg:min-w-[88px] items-center justify-center rounded-xl bg-[#090d16] px-2.5 transition-transform duration-300 group-hover:scale-[1.05] shrink-0 overflow-hidden"
+                  style={{
+                    border: `1px solid ${accent}55`,
+                    boxShadow: `inset 0 0 18px -6px ${accent}66`,
+                  }}
+                >
+                  <BrandLogoMark
+                    iconKey={brand.iconKey}
+                    color={accent}
+                    customUrl={brand.customIconUrl}
+                    name={brand.name}
+                    neonDark
+                  />
+                </span>
+
+                {/* Brand Name + Glowing Category Tag */}
+                <div className="leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-display text-xs sm:text-sm lg:text-[15px] font-extrabold tracking-tight text-white group-hover:text-sky-200 transition-colors whitespace-nowrap">
+                      {brand.name}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#38bdf8] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+                  </div>
+                  <div className="mt-0.5 inline-flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 group-hover:text-white whitespace-nowrap">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{
+                        backgroundColor: accent,
+                        boxShadow: `0 0 8px ${accent}`,
+                      }}
+                    />
+                    <span>{brand.category}</span>
+                  </div>
                 </div>
-                <div className="mt-0.5 inline-flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 group-hover:text-zinc-300 whitespace-nowrap">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D91A1A] shrink-0" />
-                  <span>{brand.category}</span>
-                </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
+
+      {/* Bottom Subtle Neon Rail */}
+      <div
+        aria-hidden="true"
+        className="h-[1.5px] w-full bg-gradient-to-r from-[#38BDF8]/50 via-transparent to-[#FF2A3C]/60"
+      />
     </section>
   );
 }

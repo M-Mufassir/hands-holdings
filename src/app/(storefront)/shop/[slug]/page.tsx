@@ -69,7 +69,7 @@ export default function ProductDetailPage() {
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0d1117] px-6 py-3 text-sm font-bold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-6 py-3 text-sm font-extrabold text-white shadow-md transition"
         >
           Back to Shop Catalog
         </Link>
@@ -218,10 +218,10 @@ export default function ProductDetailPage() {
 
       {/* Product Top Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-        {/* High-Res Studio Gallery on Crisp White Card */}
+        {/* High-Res Studio Gallery inside Dark-Titanium Hardware Frame */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="techno-card rounded-3xl p-3 sm:p-4">
-            <div className="bg-[#f7f8fa] border border-slate-200/80 relative aspect-square overflow-hidden rounded-2xl p-6">
+          <div className="techno-card-dark rounded-3xl p-3 sm:p-4">
+            <div className="bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] border border-white/15 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
               <img
                 src={product.images[activeImage] || product.images[0]}
                 alt={product.name}
@@ -238,7 +238,7 @@ export default function ProductDetailPage() {
                 </span>
               )}
               {discountPct > 0 && (
-                <span className="absolute right-4 top-4 rounded-xl bg-[#D91A1A] px-3 py-1.5 font-mono text-xs font-extrabold text-white">
+                <span className="absolute right-4 top-4 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] px-3 py-1.5 font-mono text-xs font-extrabold text-white shadow">
                   SAVE {discountPct}%
                 </span>
               )}
@@ -506,7 +506,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => addToCart(product.id, qty, true)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#0b0d12] hover:bg-[#D91A1A] px-5 py-3.5 text-sm font-extrabold text-white transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] via-[#D91A2A] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_-6px_rgba(225,29,46,0.6)] transition active:scale-[0.98] cursor-pointer"
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>
@@ -518,7 +518,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowExpressForm((v) => !v)}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#D91A1A] bg-red-50 hover:bg-[#D91A1A] text-[#B41C1C] hover:text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] text-white px-5 py-3.5 text-sm font-extrabold shadow-[0_10px_24px_-6px_rgba(14,165,233,0.5)] transition active:scale-[0.98] cursor-pointer"
               >
                 <Zap className="h-4 w-4" />
                 <span>Request to Buy Now</span>
@@ -528,7 +528,7 @@ export default function ProductDetailPage() {
             <button
               type="button"
               onClick={handleWhatsAppOrder}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 py-3.5 text-sm font-bold text-white shadow-md transition cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#059669] hover:from-[#22c55e] hover:to-[#10b981] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_24px_-6px_rgba(22,163,74,0.5)] transition cursor-pointer"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Request Directly on WhatsApp (SKU Pre-Filled)</span>

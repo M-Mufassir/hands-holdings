@@ -133,34 +133,34 @@ export function CustomerReviewsStrip() {
   return (
     <section
       aria-label="Customer Google Reviews"
-      className="cv-auto relative mt-6 sm:mt-10 overflow-hidden border-t border-slate-300/80 bg-[#eaecf1] text-[#0b0d12]"
+      className="cv-auto relative mt-6 sm:mt-10 overflow-hidden border-t border-slate-400/45 bg-[#d6dde8] text-[#0d1320]"
     >
-      {/* Top Crimson Accent Line */}
+      {/* Top Crimson → Electric Cobalt Laser Line */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#D91A1A] to-transparent"
+        className="h-[2.5px] w-full bg-gradient-to-r from-transparent via-[#E11D2E] via-50% to-[#0ea5e9]"
       />
 
       <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          {/* LEFT 4 COLS: High-Contrast Obsidian Scoreboard Card Popping Off Cool Gray */}
-          <div className="lg:col-span-4 relative overflow-hidden rounded-3xl border border-[#1f232e] bg-[#0b0d12] p-5 sm:p-7 flex flex-col justify-between text-white shadow-xl">
+          {/* LEFT 4 COLS: Brushed Dark-Titanium Scoreboard Card */}
+          <div className="techno-card-dark lg:col-span-4 relative overflow-hidden rounded-3xl p-5 sm:p-7 flex flex-col justify-between text-white">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#D91A1A] via-[#ff4d58] to-white/60"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-emerald-400"
             />
 
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-zinc-200">
+              <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-sky-200">
                 <FcGoogle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Verified Google Reviews</span>
               </div>
 
               <h2 className="mt-3.5 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-                Trusted by Negombo <span className="text-[#ff4d58]">Makers &amp; Pros</span>
+                Trusted by Negombo <span className="text-[#ff5a67]">Makers &amp; Pros</span>
               </h2>
 
-              <div className="mt-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div className="mt-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-black/25 p-4">
                 <div className="text-center pr-4 border-r border-white/10">
                   <div className="font-mono text-4xl sm:text-5xl font-black text-white leading-none">
                     {avgRating}
@@ -170,33 +170,33 @@ export function CustomerReviewsStrip() {
                       <Star key={s} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <div className="mt-1 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+                  <div className="mt-1 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
                     {approvedReviews.length} Reviews
                   </div>
                 </div>
 
                 <div className="flex-1 space-y-2 text-[11px]">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-zinc-300 w-6">5★</span>
+                    <span className="font-mono font-bold text-slate-200 w-6">5★</span>
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#D91A1A] to-amber-400"
+                        className="h-full rounded-full bg-gradient-to-r from-[#FF2636] to-amber-400"
                         style={{ width: `${fiveStarPct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-[10px] text-zinc-400 w-8 text-right">
+                    <span className="font-mono text-[10px] text-slate-300 w-8 text-right">
                       {fiveStarPct}%
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-zinc-300 w-6">4★</span>
+                    <span className="font-mono font-bold text-slate-200 w-6">4★</span>
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full bg-amber-400/75"
+                        className="h-full rounded-full bg-sky-400/80"
                         style={{ width: `${fourStarPct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-[10px] text-zinc-400 w-8 text-right">
+                    <span className="font-mono text-[10px] text-slate-300 w-8 text-right">
                       {fourStarPct}%
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export function CustomerReviewsStrip() {
                   setSubmitError("");
                   setModalOpen(true);
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D91A1A] hover:bg-[#b5141a] px-4 py-3 text-xs font-extrabold text-white shadow-md transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:from-[#ff2a3c] hover:to-[#D91A1A] px-4 py-3 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(225,29,46,0.6)] transition cursor-pointer"
               >
                 <MessageSquarePlus className="h-4 w-4" />
                 <span>Write a Review</span>
@@ -226,20 +226,20 @@ export function CustomerReviewsStrip() {
                 href={googleReviewsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/16 bg-white/[0.07] hover:bg-white hover:text-[#08090c] px-4 py-3 text-xs font-extrabold text-white transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/45 bg-sky-500/15 hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#2563eb] hover:border-transparent px-4 py-3 text-xs font-extrabold text-white transition"
               >
                 <FcGoogle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Google Maps</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
               </a>
             </div>
           </div>
 
-          {/* RIGHT 8 COLS: Crisp Studio-White Review Cards on Cool Gray Stage */}
+          {/* RIGHT 8 COLS: Dark-Titanium Review Cards Popping Off Cool Metallic Slate */}
           <div className="lg:col-span-8 flex flex-col justify-between min-w-0">
             <div className="flex items-center justify-between gap-3 mb-3.5 px-1">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="h-2 w-2 rounded-full bg-[#D91A1A]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
                 <span>Tap any card to read full review · Swipe or use arrows</span>
               </div>
 
@@ -248,7 +248,7 @@ export function CustomerReviewsStrip() {
                   type="button"
                   onClick={() => stepCarousel(-1)}
                   aria-label="Previous reviews"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0b0d12] hover:bg-[#0b0d12] hover:text-white transition cursor-pointer shadow-xs"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/50 bg-[#141c2c] text-white hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#2563eb] hover:border-transparent transition cursor-pointer shadow-md"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -256,7 +256,7 @@ export function CustomerReviewsStrip() {
                   type="button"
                   onClick={() => stepCarousel(1)}
                   aria-label="Next reviews"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0b0d12] hover:bg-[#D91A1A] hover:border-[#D91A1A] hover:text-white transition cursor-pointer shadow-xs"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/50 bg-[#141c2c] text-white hover:bg-gradient-to-r hover:from-[#E11D2E] hover:to-[#B01220] hover:border-transparent transition cursor-pointer shadow-md"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -287,16 +287,16 @@ export function CustomerReviewsStrip() {
                       key={rev.id}
                       type="button"
                       onClick={() => setSelectedReview(rev)}
-                      className="techno-card snap-start group relative text-left w-[82vw] max-w-[325px] sm:w-[340px] sm:max-w-none lg:w-[360px] shrink-0 overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-250 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[245px]"
+                      className="techno-card-dark snap-start group relative text-left w-[82vw] max-w-[325px] sm:w-[340px] sm:max-w-none lg:w-[360px] shrink-0 overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-250 hover:-translate-y-1 cursor-pointer flex flex-col justify-between min-h-[245px] text-white"
                     >
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#D91A1A] transition-transform duration-250 group-hover:scale-x-100"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
                       />
 
                       <Quote
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-4 bottom-16 h-11 w-11 text-slate-900/[0.04] group-hover:text-[#D91A1A]/12 transition-colors"
+                        className="pointer-events-none absolute right-4 bottom-16 h-11 w-11 text-white/[0.04] group-hover:text-sky-400/15 transition-colors"
                       />
 
                       <div>
@@ -308,13 +308,13 @@ export function CustomerReviewsStrip() {
                                 className={`h-4 w-4 ${
                                   s <= rev.rating
                                     ? "fill-amber-400 text-amber-400"
-                                    : "text-slate-200"
+                                    : "text-slate-600"
                                 }`}
                               />
                             ))}
                           </div>
 
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
                             {rev.source === "google" ? (
                               <>
                                 <FcGoogle className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -326,21 +326,21 @@ export function CustomerReviewsStrip() {
                           </span>
                         </div>
 
-                        <p className="mt-4 text-[13.5px] sm:text-[14px] leading-[1.65] text-slate-700 line-clamp-4">
+                        <p className="mt-4 text-[13.5px] sm:text-[14px] leading-[1.65] text-slate-200 line-clamp-4">
                           &ldquo;{rev.comment}&rdquo;
                         </p>
                       </div>
 
-                      <div className="mt-5 pt-3.5 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                      <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0b0d12] font-display text-[11px] font-extrabold text-white group-hover:bg-[#D91A1A] transition-colors">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E11D2E] to-[#0284c7] font-display text-[11px] font-extrabold text-white shadow-sm">
                             {initials}
                           </div>
                           <div className="min-w-0">
-                            <div className="font-display text-sm font-extrabold text-[#0b0d12] truncate group-hover:text-[#D91A1A] transition-colors">
+                            <div className="font-display text-sm font-extrabold text-white truncate group-hover:text-sky-200 transition-colors">
                               {rev.authorName}
                             </div>
-                            <div className="text-[11px] text-slate-500 truncate">
+                            <div className="text-[11px] text-slate-400 truncate">
                               {rev.authorRole}
                             </div>
                           </div>
@@ -353,7 +353,7 @@ export function CustomerReviewsStrip() {
                               year: "numeric",
                             })}
                           </span>
-                          <span className="mt-0.5 text-[10px] font-extrabold text-[#D91A1A] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                          <span className="mt-0.5 text-[10px] font-extrabold text-sky-300 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                             Read →
                           </span>
                         </div>

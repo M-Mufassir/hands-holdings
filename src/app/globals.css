@@ -39,8 +39,8 @@
   }
 
   body {
-    background-color: #f2f3f6;
-    color: #111318;
+    background-color: #dde3ec;
+    color: #0f172a;
     font-family: var(--font-sans);
   }
 
@@ -53,38 +53,51 @@
   }
 }
 
-/* === HANDS HOLDING MULTI-TONE ARCHITECTURAL SURFACES (BLACK × COOL GRAY × WHITE × CRIMSON) === */
+/* === HANDS HOLDING MODERN ANODIZED METALLIC PALETTE (TITANIUM SLATE × MIDNIGHT × NEON CRIMSON × ELECTRIC COBALT) === */
 
-/* Tone 1: Crisp Studio Light-Gray Canvas (Clean, Fast, Effortless Readability) */
+/* Tone 1: Refined Cool Anodized Silver-Slate Canvas (Reduces stark white glare while keeping razor-sharp readability) */
 .bg-techno-canvas {
-  background-color: #f2f3f6;
-  color: #111318;
+  background-color: #dde3ec;
+  color: #0f172a;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(circle at 12% 0%, rgba(225, 29, 46, 0.055), transparent 36%),
+    radial-gradient(circle at 88% 0%, rgba(14, 165, 233, 0.065), transparent 36%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
-/* Tone 2: Architectural Cool Slate-Gray Band (Distinct Mid-Tone Contrast for Dark Bento Cards) */
+/* Tone 2: Brushed Metallic Ash-Slate Band (Rich mid-tone contrast for dark-titanium cards) */
 .bg-techno-stripes-light {
-  background-color: #e6e8ee;
-  color: #111318;
+  background-color: #cfd7e5;
+  color: #0f172a;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(15, 23, 42, 0.024) 0px,
-    rgba(15, 23, 42, 0.024) 1px,
+    rgba(15, 23, 42, 0.032) 0px,
+    rgba(15, 23, 42, 0.032) 1px,
     transparent 1px,
     transparent 18px
   );
 }
 
-/* Tone 3: Clean Pitch Obsidian Stage (Hero, Spotlights, Technical Stages & Footer — Zero Heavy Noise) */
-.bg-techno-dark {
-  background-color: #090a0d;
+/* Tone 3: Mid-Dark Anodized Titanium Slate (Modern colorful metallic dark — NOT pitch black!) */
+.bg-techno-slate {
+  background-color: #161d2c;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 14% 18%, rgba(217, 26, 26, 0.16), transparent 44%),
-    linear-gradient(180deg, #0b0c10 0%, #07080b 100%);
+    radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(225, 29, 46, 0.14), transparent 42%),
+    linear-gradient(180deg, #192233 0%, #111723 100%);
+}
+
+/* Tone 4: Deep Midnight Carbon Stage (Hero, Spotlights & Footer — Crimson × Electric Cobalt Depth) */
+.bg-techno-dark {
+  background-color: #0c1018;
+  color: #ffffff;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(225, 29, 46, 0.2), transparent 44%),
+    radial-gradient(circle at 86% 80%, rgba(14, 165, 233, 0.12), transparent 44%),
+    linear-gradient(180deg, #101522 0%, #090c14 100%);
 }
 
 /* GPU-friendly below-the-fold rendering optimization */
@@ -93,51 +106,50 @@
   contain-intrinsic-size: auto 520px;
 }
 
-/* === CLEAN HIGH-CONTRAST ARCHITECTURAL CARDS === */
+/* === MODERN METALLIC ARCHITECTURAL CARDS === */
 
-/* Crisp Studio-White Card on Light/Gray Sections with Precision Crimson Hover Edge */
+/* Soft Brushed Pearl-Slate Card (Eliminates glaring pure white while preserving 100% dark-text contrast) */
 .techno-card {
-  background-color: #ffffff;
-  border: 1px solid #d9dde5;
-  color: #111318;
-  box-shadow: 0 4px 16px -8px rgba(9, 10, 13, 0.1);
+  background: linear-gradient(165deg, #f8fafc 0%, #eef2f8 100%);
+  border: 1px solid #c3cedf;
+  color: #0f172a;
+  box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.14);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.22s ease,
     box-shadow 0.25s ease;
 }
 
 .techno-card:hover {
-  border-color: rgba(217, 26, 26, 0.55);
+  border-color: rgba(225, 29, 46, 0.6);
   box-shadow:
-    0 16px 34px -14px rgba(9, 10, 13, 0.18),
-    0 4px 16px -8px rgba(217, 26, 26, 0.22);
+    0 18px 36px -14px rgba(15, 23, 42, 0.22),
+    0 6px 20px -8px rgba(225, 29, 46, 0.22);
 }
 
-/* Sleek Dark Smoked-Carbon Card on Obsidian Dark Sections */
+/* Sleek Brushed Dark-Titanium Glass Card (Modern Neon Metallic Finish) */
 .techno-card-dark {
-  background-color: #12141b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(155deg, #1b2335 0%, #131926 58%, #0e131e 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   color: #ffffff;
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    0 14px 32px -12px rgba(4, 8, 18, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.22s ease,
     box-shadow 0.25s ease;
 }
 
 .techno-card-dark:hover {
-  border-color: rgba(255, 46, 56, 0.68);
+  border-color: rgba(255, 46, 66, 0.72);
   box-shadow:
-    0 22px 48px -12px rgba(0, 0, 0, 0.88),
-    0 0 32px -6px rgba(217, 26, 26, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 22px 46px -12px rgba(4, 8, 18, 0.85),
+    0 0 30px -6px rgba(225, 29, 46, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Seamless pure-white studio stage inside product cards (eliminates crop box edges) */
+/* Recessed Metallic-Pearl Studio Bay inside Dark Product Cards */
 .product-stage-bg {
-  background-color: #ffffff;
-  background-image: radial-gradient(circle at 50% 50%,
-      #ffffff 62%,
-      rgba(241, 245, 249, 0.55) 100%);
+  background: linear-gradient(145deg, #f3f6fb 0%, #e4eaf3 100%);
 }
 
 /* Horizontal techno ticker marquee */
