@@ -27,20 +27,20 @@ export function BrandLogoMark({
         alt={name}
         className={
           compact
-            ? "h-8 max-w-[84px] w-auto object-contain"
-            : "h-9 sm:h-11 lg:h-12 max-w-[104px] sm:max-w-[124px] lg:max-w-[138px] w-auto object-contain"
+            ? "h-7 max-w-[78px] w-auto object-contain"
+            : "h-8 sm:h-9 lg:h-10 max-w-[92px] sm:max-w-[108px] lg:max-w-[120px] w-auto object-contain"
         }
         loading="lazy"
       />
     );
   }
 
-  const iconCls = "h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8";
+  const iconCls = "h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7";
   const iconStyle = { color };
 
   switch (iconKey) {
     case "arduino":
-      return <SiArduino className="h-7 w-8 sm:h-8 sm:w-9" style={iconStyle} aria-hidden="true" />;
+      return <SiArduino className="h-6 w-7 sm:h-7 sm:w-8" style={iconStyle} aria-hidden="true" />;
     case "esp32":
       return <SiEspressif className={iconCls} style={iconStyle} aria-hidden="true" />;
     case "raspberry":
@@ -74,7 +74,7 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
 
   if (activeBrands.length === 0) return null;
 
-  // Ensure smooth seamless infinite scroll even when only a few brands are active
+  // Seamless infinite GPU marquee loop
   const baseTrack =
     activeBrands.length < 6 ? [...activeBrands, ...activeBrands] : activeBrands;
   const loopList = [...baseTrack, ...baseTrack];
@@ -82,31 +82,31 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
   return (
     <section
       aria-label="Stocked Electronics and Hardware Brands"
-      className="relative overflow-hidden border-y-[1.5px] border-[#0D0D0E] bg-white text-[#0D0D0E]"
+      className="relative overflow-hidden border-y border-white/10 bg-[#07080b] text-white"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 1px 1px, rgba(13, 13, 14, 0.055) 1px, transparent 0)",
-        backgroundSize: "20px 20px",
+          "radial-gradient(circle at 50% 0%, rgba(217, 26, 26, 0.14), transparent 58%), radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0)",
+        backgroundSize: "100% 100%, 24px 24px",
       }}
     >
-      {/* Signature Top Red-to-Black Precision Micro Rail */}
+      {/* Top Crimson Laser Rail */}
       <div
         aria-hidden="true"
-        className="h-[3px] w-full bg-gradient-to-r from-[#0D0D0E] via-[#D91A1A] to-[#0D0D0E]"
+        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#D91A1A] to-transparent opacity-90"
       />
 
-      {/* Compact Editorial Strip Header */}
-      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pt-3 sm:pt-3.5 pb-1.5 flex items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#0D0D0E]/20 bg-white px-2.5 sm:px-3 py-0.5 text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#0D0D0E] shadow-[2px_2px_0px_#D91A1A]">
+      {/* Sleek Dark Strip Header */}
+      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 pt-3 pb-1.5 flex items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/12 px-3 py-0.5 text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-[0.18em] text-zinc-100">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91A1A] opacity-75" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b47] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D91A1A]" />
           </span>
           <span>Stocked &amp; Supported Brands</span>
         </div>
 
-        <span className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[#52545a]">
-          <strong className="font-mono font-extrabold text-[#0D0D0E]">
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-[10.5px] font-medium text-zinc-400">
+          <strong className="font-mono font-extrabold text-white">
             {activeBrands.length}+
           </strong>
           <span>Official Hardware Brands</span>
@@ -115,34 +115,27 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
         </span>
       </div>
 
-      {/* Seamless Scrolling Light Brand Ribbon */}
-      <div className="relative py-2.5 sm:py-3.5 lg:py-4">
-        {/* Crisp light left & right edge fade masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 lg:w-28 bg-gradient-to-r from-white via-white/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 lg:w-28 bg-gradient-to-l from-white via-white/90 to-transparent" />
+      {/* Optimized Dark Obsidian Infinite Brand Ribbon */}
+      <div className="relative py-3 sm:py-3.5 lg:py-4">
+        {/* Smooth Dark Edge Masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-r from-[#07080b] via-[#07080b]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 lg:w-32 bg-gradient-to-l from-[#07080b] via-[#07080b]/90 to-transparent" />
 
-        <div className="animate-marquee items-center gap-3.5 sm:gap-5 lg:gap-6 px-3">
+        <div className="animate-marquee items-center gap-3 sm:gap-4 lg:gap-5 px-3 will-change-transform">
           {loopList.map((brand, idx) => (
             <Link
               key={`${brand.id}-${idx}`}
               href={`/shop?q=${encodeURIComponent(brand.name)}`}
-              className="group relative shrink-0 inline-flex items-center gap-3 sm:gap-4 rounded-xl border-[1.5px] border-[#0D0D0E] bg-white pl-3.5 pr-4 py-2 sm:pl-4 sm:pr-5 sm:py-2.5 lg:pl-4.5 lg:pr-5.5 lg:py-3 shadow-[3px_3px_0px_#0D0D0E] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#D91A1A] hover:shadow-[4px_4px_0px_#D91A1A] overflow-hidden"
+              className="group relative shrink-0 inline-flex items-center gap-3 sm:gap-3.5 rounded-xl border border-white/10 bg-gradient-to-br from-[#141720] via-[#0f1118] to-[#0a0b0f] pl-3 pr-4 py-2 sm:pl-3.5 sm:pr-4.5 sm:py-2.5 shadow-[0_8px_24px_-10px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D91A1A]/75 hover:shadow-[0_10px_28px_-8px_rgba(217,26,26,0.48)] overflow-hidden"
             >
-              {/* Dual-Tone Left Crimson-to-Black Signature Edge Bar */}
+              {/* Subtle Left Neon Crimson Indicator Bar */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-[4px] bg-gradient-to-b from-[#D91A1A] via-[#B41C1C] to-[#0D0D0E] transition-all duration-250 group-hover:w-[5px]"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#ff3b47] via-[#D91A1A] to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
               />
 
-              {/* Subtle Top-Right Red Precision Corner Accent */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-0 h-2.5 w-2.5 bg-gradient-to-bl from-[#D91A1A] via-[#D91A1A] to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
-                style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
-              />
-
-              {/* Pure White Framed Logo Stage */}
-              <span className="flex h-12 sm:h-13 lg:h-14 min-w-[66px] sm:min-w-[82px] lg:min-w-[94px] items-center justify-center rounded-lg border border-[#0D0D0E]/15 bg-white px-2.5 sm:px-3 transition-all duration-250 group-hover:border-[#D91A1A]/45 group-hover:scale-[1.03] shrink-0">
+              {/* Crisp Pure-White Inner Logo Pod (keeps colorful hardware logos razor-sharp on dark cards) */}
+              <span className="flex h-10 sm:h-11 lg:h-12 min-w-[60px] sm:min-w-[74px] lg:min-w-[84px] items-center justify-center rounded-lg bg-white px-2.5 shadow-inner ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-[1.04] shrink-0">
                 <BrandLogoMark
                   iconKey={brand.iconKey}
                   color={brand.accentColor || "#D91A1A"}
@@ -151,15 +144,15 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
                 />
               </span>
 
-              {/* Crisp Brand Name + Mono Category Tag */}
-              <div className="leading-tight pr-0.5">
+              {/* Brand Name + Technical Category */}
+              <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-display text-sm sm:text-[15px] lg:text-base font-extrabold tracking-tight text-[#0D0D0E] group-hover:text-[#D91A1A] transition-colors whitespace-nowrap">
+                  <span className="font-display text-xs sm:text-sm lg:text-[15px] font-extrabold tracking-tight text-white group-hover:text-[#ff7a82] transition-colors whitespace-nowrap">
                     {brand.name}
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#D91A1A] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#ff3b47] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0" />
                 </div>
-                <div className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#52545a] whitespace-nowrap">
+                <div className="mt-0.5 inline-flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 group-hover:text-zinc-300 whitespace-nowrap">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#D91A1A] shrink-0" />
                   <span>{brand.category}</span>
                 </div>
@@ -168,12 +161,6 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
           ))}
         </div>
       </div>
-
-      {/* Bottom Thin Crimson Accent Hairline */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-[#D91A1A]/80 via-[#0D0D0E] to-[#D91A1A]/80"
-      />
     </section>
   );
 }

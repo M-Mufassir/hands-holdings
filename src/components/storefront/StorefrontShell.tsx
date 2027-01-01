@@ -162,12 +162,12 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
 
       {/* Sticky Header Stack: Main Navbar + Scroll-Revealed Ultra-Compact Utility Bar */}
       <div className="sticky top-0 z-50">
-        {/* === SCROLL-REVEAL COMPACT TOP UTILITY BAR (Hidden at Page Top, Appears Smoothly on Scroll Down) === */}
+        {/* === SCROLL-REVEAL COMPACT TOP UTILITY BAR (Obsidian -> Crimson, Hidden at Top) === */}
         {siteContent.announcementEnabled && (
           <div
             aria-hidden={!showTopUtilityBar}
-            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#070913] via-[#3b0764] to-[#be123c] text-white ${showTopUtilityBar
-              ? "max-h-14 sm:max-h-12 opacity-100 border-b border-violet-400/45 shadow-md"
+            className={`overflow-hidden transition-all duration-300 ease-out bg-gradient-to-r from-[#07080b] via-[#260b0f] to-[#6e1218] text-white ${showTopUtilityBar
+              ? "max-h-14 sm:max-h-12 opacity-100 border-b border-[#D91A1A]/45 shadow-lg shadow-black/40"
               : "max-h-0 opacity-0 border-b-0 pointer-events-none"
               }`}
           >
@@ -246,15 +246,15 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Main Navbar — Crisp White Brand Surface */}
-        <header className="border-b border-[#BFBFBF]/65 bg-[#FFFFFF]/95 backdrop-blur-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)]">
+        {/* Main Navbar — Sleek Dark Obsidian Frosted Glass Header */}
+        <header className="border-b border-white/10 bg-[#08090c]/92 backdrop-blur-2xl shadow-[0_8px_30px_-10px_rgba(0,0,0,0.8)]">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
               <Link href="/" className="shrink-0">
-                <HandsHoldingLogo variant="light" />
+                <HandsHoldingLogo variant="dark" />
               </Link>
 
-              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1">
+              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1 rounded-2xl border border-white/8 bg-white/[0.03] p-1">
                 {visibleNavLinks.map((item) => {
                   const active =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -262,9 +262,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`rounded-xl px-2.5 desk:px-3 xl:px-3.5 py-2 text-[12.5px] xl:text-sm font-bold transition whitespace-nowrap ${active
-                        ? "bg-gradient-to-r from-[#ff2e54]/12 via-violet-500/12 to-cyan-500/12 text-[#d91a1a] ring-1 ring-violet-300/60"
-                        : "text-slate-700 hover:bg-violet-50/80 hover:text-violet-900"
+                      className={`relative rounded-xl px-3 xl:px-3.5 py-1.5 text-[12.5px] xl:text-[13.5px] font-bold transition whitespace-nowrap ${active
+                        ? "bg-gradient-to-r from-[#D91A1A] to-[#9F1216] text-white shadow-[0_0_20px_-4px_rgba(217,26,26,0.75)] ring-1 ring-white/20"
+                        : "text-zinc-300 hover:bg-white/[0.07] hover:text-white"
                         }`}
                     >
                       {item.label}
@@ -276,7 +276,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="relative hidden xl:block w-52 2xl:w-64">
                   <form onSubmit={handleSearchSubmit} className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                     <input
                       type="text"
                       value={searchQuery}
@@ -284,50 +284,50 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                       onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search Code (01209), Arduino..."
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 transition focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-white/[0.06] py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-400 transition focus:border-[#D91A1A]/75 focus:bg-[#12141b] focus:outline-none"
                     />
                   </form>
 
                   {searchFocused && searchQuery.trim().length > 0 && (
-                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl z-50">
+                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#101218] shadow-2xl z-50">
                       {searchResults.length > 0 ? (
-                        <div className="divide-y divide-slate-100">
+                        <div className="divide-y divide-white/8">
                           {searchResults.map((p) => (
                             <Link
                               key={p.id}
                               href={`/shop/${p.slug}`}
                               onClick={() => setSearchQuery("")}
-                              className="flex items-center gap-3 p-3 hover:bg-slate-50 transition"
+                              className="flex items-center gap-3 p-3 hover:bg-white/[0.06] transition"
                             >
                               <img
                                 src={p.images[0]}
                                 alt={p.name}
-                                className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                                className="h-10 w-10 rounded-lg bg-white object-contain p-1 shrink-0"
                               />
                               <div className="min-w-0 flex-1">
-                                <div className="text-xs font-semibold text-[#0d1117] truncate">
+                                <div className="text-xs font-semibold text-white truncate">
                                   {p.name}
                                 </div>
-                                <div className="text-[10px] font-mono text-slate-400">
+                                <div className="text-[10px] font-mono text-zinc-400">
                                   {p.itemCode ? `#${p.itemCode} • ` : ""}{p.sku} • {p.brand}
                                 </div>
                               </div>
-                              <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
-                                {formatLKR(p.priceLKR)}
+                              <div className="font-mono text-xs font-bold text-[#ff6b72] shrink-0">
+                                {p.priceOnRequest ? "Quote" : formatLKR(p.priceLKR)}
                               </div>
                             </Link>
                           ))}
                           <button
                             type="button"
                             onMouseDown={handleSearchSubmit}
-                            className="flex w-full items-center justify-center gap-1.5 bg-slate-50 py-2.5 text-xs font-bold text-[#0d1117] hover:bg-slate-100 cursor-pointer"
+                            className="flex w-full items-center justify-center gap-1.5 bg-white/[0.04] py-2.5 text-xs font-bold text-white hover:bg-[#D91A1A] transition cursor-pointer"
                           >
                             <span>All results for &ldquo;{searchQuery}&rdquo;</span>
                             <ChevronRight className="h-3.5 w-3.5" />
                           </button>
                         </div>
                       ) : (
-                        <div className="p-4 text-center text-xs text-slate-500">
+                        <div className="p-4 text-center text-xs text-zinc-400">
                           No matching products found.
                         </div>
                       )}
@@ -342,8 +342,8 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                   }}
                   className={`xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer ${searchOpen
-                    ? "border-[#0d1117] bg-[#0d1117] text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-[#D91A1A] bg-[#D91A1A] text-white"
+                    : "border-white/15 bg-white/[0.06] text-zinc-200 hover:bg-white/12 hover:text-white"
                     }`}
                   aria-label="Search catalog"
                 >
@@ -353,12 +353,12 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setCartOpen(true)}
-                  className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#0d1117] hover:bg-[#d4181f] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-[#08090c] hover:text-white shadow-md transition cursor-pointer"
                   aria-label="Open shopping cart"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   <span className="hidden sm:inline">Cart</span>
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white/20 px-1.5 font-mono text-[11px] font-bold">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#D91A1A] px-1.5 font-mono text-[11px] font-extrabold text-white">
                     {cartCount}
                   </span>
                 </button>
@@ -369,7 +369,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen((o) => !o);
                     setSearchOpen(false);
                   }}
-                  className="inline-flex desk:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex desk:hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white hover:bg-white/12 cursor-pointer"
                   aria-label="Toggle navigation menu"
                 >
                   {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -378,32 +378,32 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Expandable Clean Search Bar */}
+          {/* Expandable Dark Search Bar */}
           {searchOpen && (
-            <div className="xl:hidden border-t border-slate-200 bg-white px-3 sm:px-6 py-3 shadow-lg">
+            <div className="xl:hidden border-t border-white/10 bg-[#0c0e14] px-3 sm:px-6 py-3 shadow-2xl">
               <div className="mx-auto max-w-2xl relative">
                 <form onSubmit={handleSearchSubmit} className="flex gap-2">
                   <div className="relative flex-1">
-                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                     <input
                       autoFocus
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
-                      className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-[#0d1117] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#151822] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-400 focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#d4181f] px-4 py-2.5 text-xs font-bold text-white cursor-pointer"
+                    className="rounded-xl bg-[#D91A1A] hover:bg-[#ff2636] px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer"
                   >
                     Search
                   </button>
                 </form>
 
                 {searchQuery.trim().length > 0 && (
-                  <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+                  <div className="mt-2 overflow-hidden rounded-xl border border-white/12 bg-[#12141c] divide-y divide-white/8">
                     {searchResults.length > 0 ? (
                       searchResults.map((p) => (
                         <Link
@@ -413,24 +413,24 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                             setSearchQuery("");
                             setSearchOpen(false);
                           }}
-                          className="flex items-center gap-3 p-2.5 hover:bg-slate-50"
+                          className="flex items-center gap-3 p-2.5 hover:bg-white/[0.06]"
                         >
                           <img
                             src={p.images[0]}
                             alt={p.name}
-                            className="h-10 w-10 rounded-lg bg-slate-100 object-contain p-1 shrink-0"
+                            className="h-10 w-10 rounded-lg bg-white object-contain p-1 shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold text-[#0d1117] truncate">{p.name}</div>
-                            <div className="font-mono text-[10px] text-slate-400">{p.sku}</div>
+                            <div className="text-xs font-bold text-white truncate">{p.name}</div>
+                            <div className="font-mono text-[10px] text-zinc-400">{p.sku}</div>
                           </div>
-                          <div className="font-mono text-xs font-bold text-[#d4181f] shrink-0">
-                            {formatLKR(p.priceLKR)}
+                          <div className="font-mono text-xs font-bold text-[#ff6b72] shrink-0">
+                            {p.priceOnRequest ? "Quote" : formatLKR(p.priceLKR)}
                           </div>
                         </Link>
                       ))
                     ) : (
-                      <div className="p-3 text-center text-xs text-slate-500">
+                      <div className="p-3 text-center text-xs text-zinc-400">
                         No matching products found.
                       </div>
                     )}
@@ -440,9 +440,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {/* Mobile / Tablet Portrait Slide-down Nav */}
+          {/* Mobile / Tablet Portrait Slide-down Dark Nav */}
           {mobileMenuOpen && (
-            <div className="desk:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-xl">
+            <div className="desk:hidden border-t border-white/10 bg-[#0b0d12] px-4 py-4 shadow-2xl">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {visibleNavLinks.map((item) => {
                   const active =
@@ -452,9 +452,9 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold ${active
-                        ? "bg-red-50 text-[#d4181f]"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      className={`rounded-xl px-3.5 py-2.5 text-sm font-bold border transition ${active
+                        ? "border-[#D91A1A] bg-[#D91A1A] text-white"
+                        : "border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/10"
                         }`}
                     >
                       {item.label}
@@ -470,17 +470,17 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
-      {/* Crisp Light Google & Customer Reviews Showcase (White Cards + Black Outlines) */}
-      <CustomerReviewsStrip />
+      {/* Upgraded Dark Obsidian Google Reviews Showcase — ONLY on Home & Contact Pages */}
+      {(pathname === "/" || pathname === "/contact") && <CustomerReviewsStrip />}
 
-      {/* Modern Architectural Neon Cyber Footer with Oversized Brand Watermark */}
-      <footer className="bg-techno-dark relative overflow-hidden text-slate-300">
+      {/* Modern Architectural Dark Obsidian & Crimson Footer */}
+      <footer className="bg-techno-dark relative overflow-hidden text-slate-300 border-t border-white/10">
         <div
           aria-hidden="true"
-          className="h-[3px] w-full"
+          className="h-[2.5px] w-full"
           style={{
             background:
-              "linear-gradient(90deg, #ff2e54 0%, #a855f7 38%, #06b6d4 72%, #f59e0b 100%)",
+              "linear-gradient(90deg, transparent 0%, #8f1d1e 18%, #D91A1A 50%, #ff4d58 72%, transparent 100%)",
           }}
         />
         <WatermarkDisplay
@@ -1185,14 +1185,14 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         />
       </button>
 
-      {/* Mobile Bottom Navigation Bar */}
+      {/* Mobile Bottom Navigation Bar — Dark Frosted Obsidian */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 grid border-t border-slate-200 bg-white/96 backdrop-blur-lg md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)] ${offersLive ? "grid-cols-5" : "grid-cols-4"
+        className={`fixed bottom-0 left-0 right-0 z-40 grid border-t border-white/10 bg-[#090a0e]/95 backdrop-blur-xl md:hidden shadow-[0_-6px_24px_rgba(0,0,0,0.65)] ${offersLive ? "grid-cols-5" : "grid-cols-4"
           }`}
       >
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname === "/" ? "text-[#d4181f]" : "text-slate-500"
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-bold ${pathname === "/" ? "text-[#ff3b47]" : "text-zinc-400"
             }`}
         >
           <Home className="h-4 w-4 mb-0.5" />
@@ -1200,7 +1200,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         </Link>
         <Link
           href="/shop"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/shop") ? "text-[#d4181f]" : "text-slate-500"
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-bold ${pathname.startsWith("/shop") ? "text-[#ff3b47]" : "text-zinc-400"
             }`}
         >
           <Store className="h-4 w-4 mb-0.5" />
@@ -1209,7 +1209,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         {offersLive && (
           <Link
             href="/offers"
-            className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/offers") ? "text-[#d4181f]" : "text-slate-500"
+            className={`flex flex-col items-center justify-center py-2 text-[10px] font-bold ${pathname.startsWith("/offers") ? "text-[#ff3b47]" : "text-zinc-400"
               }`}
           >
             <Gift className="h-4 w-4 mb-0.5" />
@@ -1218,7 +1218,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
         )}
         <Link
           href="/services"
-          className={`flex flex-col items-center justify-center py-2 text-[10px] font-semibold ${pathname.startsWith("/services") ? "text-[#d4181f]" : "text-slate-500"
+          className={`flex flex-col items-center justify-center py-2 text-[10px] font-bold ${pathname.startsWith("/services") ? "text-[#ff3b47]" : "text-zinc-400"
             }`}
         >
           <Wrench className="h-4 w-4 mb-0.5" />
@@ -1231,7 +1231,7 @@ export function StorefrontShell({ children }: { children: React.ReactNode }) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-emerald-700"
+          className="flex flex-col items-center justify-center py-2 text-[10px] font-bold text-emerald-400"
         >
           <MessageCircle className="h-4 w-4 mb-0.5" />
           <span>Order WA</span>

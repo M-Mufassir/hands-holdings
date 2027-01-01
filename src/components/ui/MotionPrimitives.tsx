@@ -129,10 +129,10 @@ export function NeonParticleField({
     if (!ctx) return;
 
     const colorSets: Record<string, string[]> = {
-      cyber: ["#ff2e54", "#a855f7", "#22d3ee", "#f59e0b", "#34d399"],
-      ocean: ["#06b6d4", "#38bdf8", "#818cf8", "#22d3ee", "#a855f7"],
-      crimson: ["#ff2e54", "#d91a1a", "#f43f5e", "#f59e0b", "#a855f7"],
-      sunset: ["#f97316", "#ec4899", "#a855f7", "#22d3ee", "#facc15"],
+      cyber: ["#ff2636", "#d91a1a", "#ff6b72", "#ffffff", "#94a3b8"],
+      ocean: ["#0ea5e9", "#38bdf8", "#7dd3fc", "#ffffff", "#0284c7"],
+      crimson: ["#ff2636", "#d91a1a", "#b41c1c", "#ff7a82", "#ffffff"],
+      sunset: ["#ff2636", "#f59e0b", "#ffffff", "#d91a1a", "#fbbf24"],
     };
     const colors = colorSets[palette] || colorSets.cyber;
 
@@ -243,12 +243,12 @@ export function NeonRibbonBackdrop({
 
   const stops =
     variant === "ocean"
-      ? { a: "#06b6d4", b: "#3b82f6", c: "#a855f7", d: "#22d3ee" }
+      ? { a: "#0ea5e9", b: "#38bdf8", c: "#bae6fd", d: "#0284c7" }
       : variant === "crimson"
-        ? { a: "#ff2e54", b: "#d91a1a", c: "#a855f7", d: "#f59e0b" }
+        ? { a: "#ff2636", b: "#d91a1a", c: "#ffffff", d: "#8f1d1e" }
         : variant === "light"
-          ? { a: "#ec4899", b: "#8b5cf6", c: "#06b6d4", d: "#f59e0b" }
-          : { a: "#ff2e54", b: "#a855f7", c: "#06b6d4", d: "#f59e0b" };
+          ? { a: "#d91a1a", b: "#ff4d58", c: "#94a3b8", d: "#8f1d1e" }
+          : { a: "#ff2636", b: "#d91a1a", c: "#e2e8f0", d: "#6b1f20" };
 
   return (
     <div
@@ -376,8 +376,8 @@ export function NeonScrollProgressBar() {
         style={{
           width: `${progress}%`,
           background:
-            "linear-gradient(90deg, #ff2e54 0%, #a855f7 38%, #06b6d4 72%, #f59e0b 100%)",
-          boxShadow: "0 0 12px rgba(168, 85, 247, 0.85), 0 0 6px rgba(6, 182, 212, 0.7)",
+            "linear-gradient(90deg, #8f1d1e 0%, #d91a1a 48%, #ff3b47 82%, #ffffff 100%)",
+          boxShadow: "0 0 14px rgba(217, 26, 26, 0.9), 0 0 6px rgba(255, 77, 88, 0.75)",
         }}
       />
     </div>

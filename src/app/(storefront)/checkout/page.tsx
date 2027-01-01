@@ -158,21 +158,21 @@ export default function CheckoutPage() {
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 font-mono text-xs font-extrabold text-emerald-700">
+              <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-400/35 px-3.5 py-1 font-mono text-xs font-extrabold text-emerald-300">
                 REQUEST #{placedOrder.orderNumber}
               </span>
-              <span className="inline-block rounded-full bg-violet-50 border border-violet-200 px-3 py-1 text-xs font-bold text-violet-800">
+              <span className="inline-block rounded-full bg-[#D91A1A]/18 border border-[#D91A1A]/45 px-3 py-1 text-xs font-bold text-[#ff8b92]">
                 Received by Negombo Desk
               </span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0d1117] pt-1">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white pt-1">
               Thank You, {placedOrder.customerName}! We Will Contact You Soon.
             </h1>
-            <p className="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm text-zinc-300 max-w-xl mx-auto leading-relaxed">
               Your purchase request has been sent straight to our Hands Holding team. We will
-              contact you shortly via <strong>WhatsApp or Mobile Call</strong> on{" "}
-              <span className="font-mono font-bold text-[#0d1117]">{placedOrder.phone}</span> to
+              contact you shortly via <strong className="text-white">WhatsApp or Mobile Call</strong>{" "}
+              on <span className="font-mono font-bold text-white">{placedOrder.phone}</span> to
               confirm stock, pricing, payment &amp; delivery and share your official invoice.
             </p>
           </div>
@@ -185,63 +185,63 @@ export default function CheckoutPage() {
                 icon: Phone,
                 title: "We Contact You",
                 desc: "Our Negombo desk checks stock & calls or messages you on WhatsApp.",
-                cls: "from-rose-500 to-pink-600",
+                cls: "bg-[#D91A1A]/20 border-[#D91A1A]/45 text-[#ff6b72]",
               },
               {
                 step: "02",
                 icon: ShieldCheck,
                 title: "Confirm & Pay",
                 desc: "Agree on final pricing & settle conveniently by cash, pickup, or transfer.",
-                cls: "from-violet-500 to-indigo-600",
+                cls: "bg-white/10 border-white/20 text-white",
               },
               {
                 step: "03",
                 icon: FileText,
                 title: "Official Invoice & Dispatch",
                 desc: "Receive your official Hands Holding invoice with fast delivery or pickup.",
-                cls: "from-emerald-500 to-teal-600",
+                cls: "bg-emerald-500/18 border-emerald-400/35 text-emerald-400",
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 space-y-2"
+                className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br ${item.cls} text-white shadow-sm`}
+                    className={`flex h-8 w-8 items-center justify-center rounded-xl border ${item.cls}`}
                   >
                     <item.icon className="h-4 w-4" />
                   </span>
-                  <span className="font-mono text-xs font-extrabold text-slate-300">
+                  <span className="font-mono text-xs font-extrabold text-zinc-600">
                     {item.step}
                   </span>
                 </div>
-                <div className="font-display text-xs font-extrabold text-[#0d1117]">
+                <div className="font-display text-xs font-extrabold text-white">
                   {item.title}
                 </div>
-                <p className="text-[11px] text-slate-600 leading-relaxed">{item.desc}</p>
+                <p className="text-[11px] text-zinc-400 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Requested Items Summary */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left space-y-3 text-xs sm:text-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-200">
+          <div className="rounded-2xl border border-white/12 bg-black/45 p-5 text-left space-y-3 text-xs sm:text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-white/10">
               <div>
-                <div className="text-[11px] font-bold uppercase text-slate-400">
+                <div className="text-[11px] font-bold uppercase text-zinc-500">
                   Fulfillment Preference
                 </div>
-                <div className="font-semibold text-[#0d1117] mt-0.5">
+                <div className="font-semibold text-white mt-0.5">
                   {placedOrder.deliveryMethod === "pickup"
                     ? "Negombo Showroom Pickup (Free)"
                     : `${placedOrder.address}, ${placedOrder.city} (${placedOrder.district})`}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-bold uppercase text-slate-400">
+                <div className="text-[11px] font-bold uppercase text-zinc-500">
                   Contact Number
                 </div>
-                <div className="font-mono font-bold text-[#0d1117] mt-0.5">
+                <div className="font-mono font-bold text-white mt-0.5">
                   {placedOrder.phone}
                 </div>
               </div>
@@ -250,15 +250,15 @@ export default function CheckoutPage() {
             <div className="space-y-2">
               {placedOrder.items.map((item, idx) => (
                 <div key={`${item.productId}-${idx}`} className="flex justify-between gap-2">
-                  <span className="text-slate-700">
+                  <span className="text-zinc-200">
                     {item.itemCode && (
-                      <span className="mr-1.5 rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                      <span className="mr-1.5 rounded bg-white/12 border border-white/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
                         #{item.itemCode}
                       </span>
                     )}
-                    {item.name} × <strong className="font-mono">{item.quantity}</strong>
+                    {item.name} × <strong className="font-mono text-white">{item.quantity}</strong>
                   </span>
-                  <span className="font-mono font-semibold text-[#0d1117] shrink-0">
+                  <span className="font-mono font-semibold text-amber-300 shrink-0">
                     {item.priceOnRequest || item.priceLKR <= 0
                       ? "Confirmed on Call"
                       : formatLKR(item.priceLKR * item.quantity)}
@@ -268,9 +268,11 @@ export default function CheckoutPage() {
             </div>
 
             {!placedOrder.isPriceRequest && placedOrder.totalLKR > 0 && (
-              <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0d1117]">
+              <div className="border-t border-white/10 pt-3 flex justify-between font-bold text-base text-white">
                 <span>Estimated Total (incl. delivery)</span>
-                <span className="font-mono text-lg">{formatLKR(placedOrder.totalLKR)}</span>
+                <span className="font-mono text-lg text-[#ff7a82]">
+                  {formatLKR(placedOrder.totalLKR)}
+                </span>
               </div>
             )}
           </div>
@@ -287,7 +289,7 @@ export default function CheckoutPage() {
             </a>
             <Link
               href="/shop"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-6 py-3.5 text-sm font-bold text-[#0d1117] transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/16 bg-white/[0.06] hover:bg-white hover:text-[#08090c] px-6 py-3.5 text-sm font-extrabold text-white transition"
             >
               <span>Continue Browsing Catalog</span>
               <ArrowRight className="h-4 w-4" />
@@ -301,19 +303,19 @@ export default function CheckoutPage() {
   if (cartDetails.length === 0) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.06] border border-white/12 text-zinc-400">
           <ShoppingBag className="h-8 w-8" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold text-[#0d1117]">
+        <h1 className="font-display text-2xl font-extrabold text-white">
           Your Request Cart is Empty
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-zinc-400">
           Add the electronics, robotics components, lighting, or spare parts you need, then submit
           one quick request — no online payment or slip upload required.
         </p>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#d4181f] hover:bg-[#b51218] px-6 py-3 text-sm font-bold text-white shadow-md transition"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#D91A1A] hover:bg-[#ff2636] px-6 py-3 text-sm font-extrabold text-white shadow-md transition"
         >
           <span>Browse Products</span>
           <ArrowRight className="h-4 w-4" />
@@ -326,50 +328,49 @@ export default function CheckoutPage() {
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Link
         href="/shop"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#d4181f] mb-5 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 hover:text-white mb-5 transition"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Shop</span>
       </Link>
 
       <div className="mb-7 space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-300 bg-violet-50 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-violet-800">
-          <Sparkles className="h-3 w-3 text-[#d4181f]" />
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/15 px-3 py-1 text-[10.5px] font-mono font-extrabold uppercase tracking-wider text-[#ff8b92]">
+          <Sparkles className="h-3 w-3 text-[#ff3b47]" />
           <span>Fast Request to Buy • No Online Slip Upload Needed</span>
         </div>
-        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0d1117]">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white">
           Complete Your Purchase Request
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+        <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
           Fill in your contact &amp; delivery details below. Our Negombo team will reach out via
           WhatsApp or call to confirm pricing, arrange payment, and issue your official invoice.
         </p>
       </div>
 
       {errorMsg && (
-        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700">
+        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-500/15 px-4 py-3 text-xs sm:text-sm font-semibold text-red-200">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmitRequest} className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        {/* LEFT 7 COLS: Simple 2-Card Contact & Fulfillment Form */}
+        {/* LEFT 7 COLS: Dark Obsidian Contact & Fulfillment Form */}
         <div className="lg:col-span-7 space-y-5">
-          {/* Card 1: Contact Details */}
           <div className="techno-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d1117] font-mono text-xs font-extrabold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D91A1A] font-mono text-xs font-extrabold text-white">
                 1
               </span>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#0d1117]">
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
                 Your Contact Details
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                   Full Name / Shop Name *
                 </label>
                 <input
@@ -378,11 +379,11 @@ export default function CheckoutPage() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Kasun Perera"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                   Mobile / WhatsApp Number *
                 </label>
                 <input
@@ -391,13 +392,13 @@ export default function CheckoutPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="077 123 4567"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                 Email Address (Optional — for PDF invoice copy)
               </label>
               <input
@@ -405,18 +406,17 @@ export default function CheckoutPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
               />
             </div>
           </div>
 
-          {/* Card 2: Delivery or Showroom Pickup */}
           <div className="techno-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0d1117] font-mono text-xs font-extrabold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D91A1A] font-mono text-xs font-extrabold text-white">
                 2
               </span>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#0d1117]">
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
                 Delivery or Showroom Pickup
               </h2>
             </div>
@@ -427,20 +427,20 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("delivery")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "delivery"
-                    ? "border-[#d4181f] bg-red-50/40 shadow-sm"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-[#D91A1A] bg-[#D91A1A]/15 shadow-sm"
+                    : "border-white/12 bg-white/[0.04] hover:border-white/30"
                 }`}
               >
                 <Truck
                   className={`h-5 w-5 mt-0.5 shrink-0 ${
-                    deliveryMethod === "delivery" ? "text-[#d4181f]" : "text-slate-400"
+                    deliveryMethod === "delivery" ? "text-[#ff5a63]" : "text-zinc-400"
                   }`}
                 />
                 <div>
-                  <div className="font-display text-sm font-extrabold text-[#0d1117]">
+                  <div className="font-display text-sm font-extrabold text-white">
                     Island-Wide Delivery
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-zinc-400 mt-0.5">
                     Same-day Negombo dispatch • 1–3 day courier island-wide
                   </p>
                 </div>
@@ -451,20 +451,20 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("pickup")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "pickup"
-                    ? "border-[#d4181f] bg-red-50/40 shadow-sm"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-[#D91A1A] bg-[#D91A1A]/15 shadow-sm"
+                    : "border-white/12 bg-white/[0.04] hover:border-white/30"
                 }`}
               >
                 <Store
                   className={`h-5 w-5 mt-0.5 shrink-0 ${
-                    deliveryMethod === "pickup" ? "text-[#d4181f]" : "text-slate-400"
+                    deliveryMethod === "pickup" ? "text-[#ff5a63]" : "text-zinc-400"
                   }`}
                 />
                 <div>
-                  <div className="font-display text-sm font-extrabold text-[#0d1117]">
+                  <div className="font-display text-sm font-extrabold text-white">
                     Negombo Showroom Pickup
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-zinc-400 mt-0.5">
                     FREE pickup at 156/1 Mirigama Rd, Deen Junction
                   </p>
                 </div>
@@ -475,13 +475,13 @@ export default function CheckoutPage() {
               <div className="space-y-3.5 pt-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                       District *
                     </label>
                     <select
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:border-[#0d1117] focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-[#0b0d12] px-3.5 py-2.5 text-sm font-medium text-white focus:border-[#D91A1A] focus:outline-none"
                     >
                       {SRI_LANKA_DISTRICTS.map((d) => (
                         <option key={d} value={d}>
@@ -491,7 +491,7 @@ export default function CheckoutPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                       Town / City *
                     </label>
                     <input
@@ -500,13 +500,13 @@ export default function CheckoutPage() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="e.g. Negombo / Seeduwa / Colombo"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                      className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                     Delivery Street Address *
                   </label>
                   <input
@@ -515,11 +515,11 @@ export default function CheckoutPage() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="House / Building No, Road, Landmark"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                    className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
                   />
                 </div>
 
-                <p className="text-[11px] font-medium text-slate-500">
+                <p className="text-[11px] font-medium text-zinc-400">
                   {estimateDeliveryETA(district, deliveryMethod)}
                 </p>
               </div>
@@ -527,18 +527,18 @@ export default function CheckoutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                   Preferred Date (Optional)
                 </label>
                 <input
                   type="date"
                   value={deliveryDate}
                   onChange={(e) => setDeliveryDate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white focus:border-[#D91A1A] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                   Notes / Specifications (Optional)
                 </label>
                 <input
@@ -546,34 +546,31 @@ export default function CheckoutPage() {
                   value={deliveryNotes}
                   onChange={(e) => setDeliveryNotes(e.target.value)}
                   placeholder="Bulk qty, voltage, delivery time..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0d1117] focus:outline-none"
+                  className="w-full rounded-xl border border-white/14 bg-black/45 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#D91A1A] focus:outline-none"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        {/* RIGHT 5 COLS: Clean Request Summary & Single Submit Button */}
+        {/* RIGHT 5 COLS: Dark Request Summary & Single Submit Button */}
         <div className="lg:col-span-5">
           <div className="techno-card sticky top-24 rounded-2xl p-5 sm:p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#0d1117]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
                 Requested Items ({cartDetails.reduce((s, c) => s + c.quantity, 0)})
               </h2>
-              <Link
-                href="/shop"
-                className="text-xs font-bold text-[#d4181f] hover:underline"
-              >
+              <Link href="/shop" className="text-xs font-bold text-[#ff7a82] hover:text-white">
                 + Add More
               </Link>
             </div>
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 pr-1">
+            <div className="max-h-72 overflow-y-auto divide-y divide-white/8 pr-1">
               {cartDetails.map(({ product, quantity }) => {
                 const unpriced = Boolean(product.priceOnRequest) || product.priceLKR <= 0;
                 return (
                   <div key={product.id} className="flex items-center gap-3 py-3 first:pt-0">
-                    <div className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white p-1">
+                    <div className="h-14 w-14 shrink-0 rounded-xl bg-white p-1">
                       <img
                         src={product.images[0]}
                         alt={product.name}
@@ -581,12 +578,12 @@ export default function CheckoutPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-[#0d1117] line-clamp-2">
+                      <div className="text-xs font-bold text-white line-clamp-2">
                         {product.name}
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] font-mono text-slate-500">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] font-mono text-zinc-400">
                         {product.itemCode && (
-                          <span className="rounded bg-slate-900 px-1.5 py-0.2 text-[9.5px] font-bold text-white">
+                          <span className="rounded bg-white/10 border border-white/15 px-1.5 py-0.2 text-[9.5px] font-bold text-white">
                             #{product.itemCode}
                           </span>
                         )}
@@ -595,11 +592,11 @@ export default function CheckoutPage() {
                     </div>
                     <div className="text-right shrink-0">
                       {unpriced ? (
-                        <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                        <span className="rounded-md bg-amber-400/15 border border-amber-400/35 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
                           On Call
                         </span>
                       ) : (
-                        <span className="font-mono text-xs font-extrabold text-[#0d1117]">
+                        <span className="font-mono text-xs font-extrabold text-white">
                           {formatLKR(product.priceLKR * quantity)}
                         </span>
                       )}
@@ -609,48 +606,47 @@ export default function CheckoutPage() {
               })}
             </div>
 
-            {/* Pricing / Confirmation Info */}
             {hasUnpricedItems ? (
-              <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/70 via-white to-cyan-50/60 p-4 space-y-1.5 text-xs">
-                <div className="font-extrabold text-[#0d1117] flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-[#d4181f]" />
+              <div className="rounded-2xl border border-[#D91A1A]/35 bg-[#D91A1A]/10 p-4 space-y-1.5 text-xs">
+                <div className="font-extrabold text-white flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-[#ff6b72]" />
                   <span>Pricing Confirmed Directly by Our Team</span>
                 </div>
-                <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                <p className="text-[11.5px] text-zinc-300 leading-relaxed">
                   No upfront payment needed. Once you submit, our Negombo staff will contact you via{" "}
-                  <strong>WhatsApp or phone call</strong> with today&apos;s best prices and share
-                  your official invoice.
+                  <strong className="text-white">WhatsApp or phone call</strong> with today&apos;s
+                  best prices and share your official invoice.
                 </p>
               </div>
             ) : (
-              <div className="border-t border-slate-200 pt-3.5 space-y-2 text-xs sm:text-sm">
-                <div className="flex justify-between text-slate-600">
+              <div className="border-t border-white/10 pt-3.5 space-y-2 text-xs sm:text-sm">
+                <div className="flex justify-between text-zinc-400">
                   <span>Items Subtotal</span>
-                  <span className="font-mono font-semibold text-[#0d1117]">
+                  <span className="font-mono font-semibold text-white">
                     {formatLKR(cartSubtotal)}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-zinc-400">
                   <span>
                     {deliveryMethod === "pickup"
                       ? "Showroom Pickup"
                       : `Est. Delivery (${district.split(" / ")[0]})`}
                   </span>
-                  <span className="font-mono font-semibold text-[#0d1117]">
+                  <span className="font-mono font-semibold text-white">
                     {finalDeliveryFee === 0 ? (
-                      <span className="text-emerald-600 font-bold">FREE</span>
+                      <span className="text-emerald-400 font-bold">FREE</span>
                     ) : (
                       formatLKR(finalDeliveryFee)
                     )}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2.5 text-base font-extrabold text-[#0d1117]">
+                <div className="flex justify-between border-t border-white/10 pt-2.5 text-base font-extrabold text-white">
                   <span>Estimated Total</span>
-                  <span className="font-mono text-lg text-[#d4181f]">
+                  <span className="font-mono text-lg text-[#ff6b72]">
                     {formatLKR(grandTotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 pt-0.5">
+                <p className="text-[11px] text-zinc-400 pt-0.5">
                   No payment is charged online — our team will contact you to confirm &amp; issue
                   your official invoice.
                 </p>
@@ -660,7 +656,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff2e54] via-[#d91a1a] to-[#9333ea] hover:brightness-110 disabled:opacity-60 px-6 py-4 text-sm font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(217,26,26,0.55)] transition cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 disabled:opacity-60 px-6 py-4 text-sm font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(217,26,26,0.65)] transition cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -675,8 +671,8 @@ export default function CheckoutPage() {
               )}
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+            <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-zinc-400">
+              <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
               <span>Genuine Warranty • Negombo Showroom • Island-Wide Delivery</span>
             </div>
           </div>
