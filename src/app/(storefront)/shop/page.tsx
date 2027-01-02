@@ -52,52 +52,11 @@ const CATEGORY_COLLAGE_FALLBACKS: Record<string, string> = {
     "https://res.cloudinary.com/nvdnbtud/image/upload/v1798795654/hands-holding/images/categories/cat-elevator-escalator-collage.webp",
 };
 
-const CATEGORY_MOSAIC_ACCENTS: Record<
-  string,
-  { bar: string; badge: string; tint: string; ring: string }
-> = {
-  "electronics-spares": {
-    bar: "from-[#FF2636] via-[#D91A1A] to-rose-300",
-    badge: "bg-[#D91A1A] text-white",
-    tint: "from-[#1a070b]/92 via-[#12090c]/45 to-black/10",
-    ring: "ring-[#D91A1A]",
-  },
-  "lighting-accessories": {
-    bar: "from-amber-400 via-orange-400 to-yellow-200",
-    badge: "bg-amber-500 text-[#120b02]",
-    tint: "from-[#1c1306]/92 via-[#181006]/40 to-black/10",
-    ring: "ring-amber-500",
-  },
-  "electrical-equipment": {
-    bar: "from-[#2563eb] via-sky-400 to-[#D91A1A]",
-    badge: "bg-[#1d4ed8] text-white",
-    tint: "from-[#071326]/92 via-[#09182e]/42 to-black/10",
-    ring: "ring-blue-600",
-  },
-  "air-conditioner-units": {
-    bar: "from-[#0284c7] via-[#38bdf8] to-cyan-200",
-    badge: "bg-[#0284c7] text-white",
-    tint: "from-[#041a2b]/90 via-[#07263d]/35 to-black/5",
-    ring: "ring-sky-500",
-  },
-  "laptops-accessories": {
-    bar: "from-[#00a8ff] via-indigo-400 to-[#D91A1A]",
-    badge: "bg-gradient-to-r from-[#0284c7] to-[#D91A1A] text-white",
-    tint: "from-[#050d21]/92 via-[#0a1530]/42 to-black/10",
-    ring: "ring-cyan-500",
-  },
-  "vehicle-decoration-parts": {
-    bar: "from-[#ef4444] via-[#f97316] to-sky-400",
-    badge: "bg-[#dc2626] text-white",
-    tint: "from-[#17080a]/92 via-[#140a10]/40 to-black/10",
-    ring: "ring-red-500",
-  },
-  "elevator-escalator": {
-    bar: "from-emerald-400 via-slate-200 to-[#D91A1A]",
-    badge: "bg-[#0f172a] border border-white/25 text-white",
-    tint: "from-[#090d14]/92 via-[#0f151f]/42 to-black/10",
-    ring: "ring-emerald-500",
-  },
+const CATEGORY_MOSAIC_ACCENT = {
+  bar: "from-[#D91A1A] via-[#7B2028] to-cyan-300",
+  badge: "bg-[#0b0f1a]/85 text-white border border-white/20",
+  tint: "from-[#0b0f1a]/95 via-[#0b0f1a]/58 to-black/10",
+  ring: "ring-[#D91A1A]",
 };
 
 const EDITORIAL_MOSAIC_SLOTS = [
@@ -507,7 +466,7 @@ function ShopCatalogContent() {
           <span>In Stock Ready to Ship</span>
         </label>
         {offersLive && (
-          <label className="flex items-center gap-2.5 text-xs font-semibold text-amber-300 cursor-pointer">
+          <label className="flex items-center gap-2.5 text-xs font-semibold text-rose-200 cursor-pointer">
             <input
               type="checkbox"
               checked={onlyChristmas}
@@ -515,7 +474,7 @@ function ShopCatalogContent() {
               className="h-4 w-4 rounded accent-[#E11D2E]"
             />
             <span className="inline-flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <Sparkles className="h-3.5 w-3.5 text-[#ff5a67]" />
               Special Offers Only
             </span>
           </label>
@@ -687,8 +646,7 @@ function ShopCatalogContent() {
               const active = activeRootId === rootNode.id;
               const rootCount = getAggregatedProductCount(categories, activeProducts, rootNode.slug);
               const imgSrc = getCategoryVisualImage(rootNode);
-              const accent =
-                CATEGORY_MOSAIC_ACCENTS[rootNode.slug] || CATEGORY_MOSAIC_ACCENTS["electronics-spares"];
+              const accent = CATEGORY_MOSAIC_ACCENT;
               const slotCls =
                 EDITORIAL_MOSAIC_SLOTS[idx % EDITORIAL_MOSAIC_SLOTS.length] ||
                 "col-span-1 lg:col-span-4 min-h-[180px]";
@@ -703,7 +661,7 @@ function ShopCatalogContent() {
                   }
                   className={`group relative overflow-hidden rounded-3xl bg-[#0e1016] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
                     active
-                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#f2f3f6] shadow-2xl -translate-y-0.5`
+                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#e6ecf4] shadow-2xl -translate-y-0.5`
                       : "border border-slate-300/75 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md hover:shadow-xl"
                   }`}
                 >
@@ -1004,7 +962,7 @@ function ShopCatalogContent() {
 
           {filteredProducts.length === 0 ? (
             <div className="techno-card-dark rounded-3xl p-8 sm:p-12 text-center space-y-3 text-white">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/18 border border-amber-400/40 text-amber-300">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/18 border border-rose-400/40 text-rose-200">
                 <CategoryIcon
                   iconKey={activeBreadcrumb[activeBreadcrumb.length - 1]?.iconKey}
                   className="h-6 w-6"

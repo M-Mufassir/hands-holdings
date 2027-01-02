@@ -75,10 +75,6 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   if (layout === "list") {
     return (
       <div className="techno-card-dark group relative flex flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl p-3.5 sm:p-4 overflow-hidden">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#E11D2E] via-[#38bdf8] to-transparent opacity-75 group-hover:opacity-100 transition-opacity"
-        />
         <Link
           href={`/shop/${product.slug}`}
           className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/20"
@@ -102,7 +98,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <div className="flex flex-1 flex-col justify-between min-w-0">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-              <span className="rounded-md bg-sky-500/15 border border-sky-400/35 px-2 py-0.5 font-bold uppercase tracking-wider text-sky-200 text-[10px]">
+              <span className="rounded-md bg-cyan-500/12 border border-cyan-300/30 px-2 py-0.5 font-bold uppercase tracking-wider text-cyan-200 text-[10px]">
                 {product.brand}
               </span>
               {product.itemCode && (
@@ -134,8 +130,8 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
             <div className="flex items-baseline gap-2.5">
               {isPriceOnRequest ? (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  <span className="h-2 w-2 rounded-full bg-amber-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/40 bg-rose-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-rose-200">
+                  <span className="h-2 w-2 rounded-full bg-[#ff4d5a]" />
                   Price on Request
                 </span>
               ) : (
@@ -187,10 +183,6 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   if (layout === "showcase") {
     return (
       <div className="techno-card-dark group relative flex flex-col overflow-hidden rounded-2xl p-2.5 sm:p-3 sm:hover:-translate-y-1">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] bg-gradient-to-r from-[#E11D2E] via-[#38bdf8] to-transparent opacity-70 group-hover:opacity-100 transition-opacity"
-        />
         <div className="product-stage-bg relative aspect-square overflow-hidden rounded-xl ring-1 ring-white/15">
           <Link href={`/shop/${product.slug}`} className="block h-full w-full">
             <img
@@ -225,7 +217,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             onClick={() => setQuickViewProduct(product)}
             aria-label="Quick view product"
             title="Quick View"
-            className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f172a]/90 border border-sky-400/45 text-sky-200 shadow-md opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0284c7] hover:text-white cursor-pointer"
+            className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f172a]/90 border border-cyan-300/40 text-cyan-200 shadow-md opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-300 hover:text-[#0b0f1a] cursor-pointer"
           >
             <Eye className="h-3.5 w-3.5" />
           </button>
@@ -243,7 +235,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             <div className="min-w-0">
               {isPriceOnRequest ? (
                 <>
-                  <span className="inline-flex items-center gap-1 rounded-md border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amber-300">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-rose-300/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-200">
                     Price on Request
                   </span>
                   <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
@@ -285,13 +277,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
   return (
     <div className="techno-card-dark group relative flex flex-col overflow-hidden rounded-2xl p-2 sm:p-2.5 sm:hover:-translate-y-1.5">
-      {/* Dual-Tone Neon Crimson -> Electric Cobalt Top Accent Laser */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] bg-gradient-to-r from-[#FF2A3C] via-[#38bdf8] to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-      />
-
-      {/* Recessed Cool Metallic-Pearl Studio Bay (Product fills 88% of stage cleanly!) */}
+      {/* Recessed studio glow keeps product imagery distinct from the dark card. */}
       <div className="product-stage-bg relative aspect-[5/4] overflow-hidden rounded-xl ring-1 ring-white/20">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
@@ -320,7 +306,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <button
           type="button"
           onClick={() => setQuickViewProduct(product)}
-          className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0f172a]/90 border border-sky-400/45 text-sky-200 shadow-md opacity-95 sm:opacity-0 sm:translate-y-1.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#0284c7] hover:text-white hover:border-sky-300 cursor-pointer"
+          className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0f172a]/90 border border-cyan-300/40 text-cyan-200 shadow-md opacity-95 sm:opacity-0 sm:translate-y-1.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-300 hover:text-[#0b0f1a] hover:border-cyan-200 cursor-pointer"
           aria-label="Quick view product"
           title="Quick View & Request to Buy"
         >
@@ -332,7 +318,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       <div className="flex flex-1 flex-col px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5">
         <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
           <div className="flex items-center gap-1 min-w-0">
-            <span className="rounded-md bg-sky-500/15 border border-sky-400/35 px-1.5 py-0.5 font-bold uppercase tracking-wider text-sky-200 truncate max-w-[95px]">
+            <span className="rounded-md bg-cyan-400/10 border border-cyan-300/25 px-1.5 py-0.5 font-bold uppercase tracking-wider text-cyan-100 truncate max-w-[95px]">
               {product.brand}
             </span>
             {product.itemCode && (
@@ -362,8 +348,8 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <div className="mt-auto pt-2.5 sm:pt-3 flex flex-wrap items-end justify-between gap-1">
           <div className="min-w-0">
             {isPriceOnRequest ? (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-amber-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/40 bg-rose-500/15 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-rose-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d5a] shrink-0" />
                 <span>Price on Request</span>
               </div>
             ) : (

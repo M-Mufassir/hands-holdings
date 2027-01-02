@@ -91,7 +91,7 @@ export default function OffersPage() {
             <div className="relative z-10 w-full p-5 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
               <div className="max-w-2xl space-y-2.5 sm:space-y-3">
                 {christmasPopup.badgeText && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c56b]/40 bg-[#e8c56b]/15 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#f8df9b] backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff4d5a]/45 bg-[#E11D2E]/20 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-rose-100 backdrop-blur-md">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{christmasPopup.badgeText}</span>
                   </span>
@@ -99,7 +99,7 @@ export default function OffersPage() {
                 <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
                   {christmasPopup.title}{" "}
                   {christmasPopup.highlightText && (
-                    <span className="block sm:inline bg-gradient-to-r from-[#f8df9b] via-[#e4b952] to-[#f9e7b2] bg-clip-text text-transparent">
+                    <span className="block sm:inline bg-gradient-to-r from-[#ff6b78] via-[#ffb3ba] to-white bg-clip-text text-transparent">
                       {christmasPopup.highlightText}
                     </span>
                   )}

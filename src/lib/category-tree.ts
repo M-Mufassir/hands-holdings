@@ -213,10 +213,10 @@ export function getAggregatedProductCount(
 export const BADGE_TONE_CLASSES: Record<BadgeColorTone, string> = {
   crimson: "bg-[#d4181f] text-white",
   obsidian: "bg-[#0a0e16] text-white",
-  amber: "bg-gradient-to-r from-amber-500 to-orange-600 text-white",
-  indigo: "bg-gradient-to-r from-indigo-600 to-blue-700 text-white",
-  emerald: "bg-gradient-to-r from-emerald-700 to-teal-700 text-white",
-  violet: "bg-gradient-to-r from-violet-600 to-purple-700 text-white",
+  amber: "bg-gradient-to-r from-[#be123c] to-[#881337] text-white",
+  indigo: "bg-gradient-to-r from-cyan-600 to-sky-700 text-white",
+  emerald: "bg-gradient-to-r from-teal-700 to-cyan-800 text-white",
+  violet: "bg-gradient-to-r from-slate-600 to-slate-800 text-white",
 };
 
 export function resolveBadgeClass(
@@ -227,7 +227,7 @@ export function resolveBadgeClass(
   if (!lower) return BADGE_TONE_CLASSES.obsidian;
 
   if (lower.includes("christmas") || lower.includes("offer")) {
-    return "bg-gradient-to-r from-[#0c3b2e] to-[#15803d] border border-[#e8c56b]/50 text-white";
+    return "bg-gradient-to-r from-[#E11D2E] to-[#881337] border border-white/25 text-white";
   }
 
   const matched = configuredBadges?.find(

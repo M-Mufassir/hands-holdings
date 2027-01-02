@@ -221,7 +221,7 @@ export default function ProductDetailPage() {
         {/* High-Res Studio Gallery inside Dark-Titanium Hardware Frame */}
         <div className="lg:col-span-6 space-y-4">
           <div className="techno-card-dark rounded-3xl p-3 sm:p-4">
-            <div className="bg-gradient-to-b from-[#f8fafd] via-[#f1f5fb] to-[#e6edf7] border border-white/15 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
+            <div className="product-stage-bg border border-white/15 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
               <img
                 src={product.images[activeImage] || product.images[0]}
                 alt={product.name}
@@ -291,12 +291,12 @@ export default function ProductDetailPage() {
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {isPriceOnRequest ? (
-                <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 space-y-0.5">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">
-                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 space-y-0.5">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-rose-800">
+                    <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
                     <span>Price on Request</span>
                   </div>
-                  <p className="text-[11px] font-medium text-amber-900/80">
+                  <p className="text-[11px] font-medium text-rose-900/80">
                     Add to Cart or submit a quick Request to Buy — our Negombo team will contact you
                     shortly via WhatsApp or phone call with confirmed pricing &amp; delivery.
                   </p>
@@ -518,7 +518,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowExpressForm((v) => !v)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] text-white px-5 py-3.5 text-sm font-extrabold shadow-[0_10px_24px_-6px_rgba(14,165,233,0.5)] transition active:scale-[0.98] cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f1a2e] to-[#0a0f1a] hover:from-[#162540] hover:to-[#0f1a2e] text-white ring-1 ring-cyan-300/40 px-5 py-3.5 text-sm font-extrabold shadow-[0_10px_24px_-6px_rgba(10,15,26,0.6)] transition active:scale-[0.98] cursor-pointer"
               >
                 <Zap className="h-4 w-4" />
                 <span>Request to Buy Now</span>
