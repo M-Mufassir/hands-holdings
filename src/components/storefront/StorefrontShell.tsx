@@ -135,6 +135,7 @@ export function StorefrontShell({
   const anyBlockingOverlayOpen =
     cartOpen || christmasModalOpen || Boolean(quickViewProduct) || devModalOpen;
   const isShopFlow = pathname?.startsWith("/shop") ?? false;
+  const isContactPage = pathname === "/contact";
 
   const socialConfig = siteContent.socialLinks;
   const activeSocialCount = [
@@ -796,7 +797,10 @@ export function StorefrontShell({
         <div className="w-full max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 px-3 sm:px-5 lg:px-8 py-9 sm:py-11">
           {/* Column 1: Brand + Compact Theme-Matched Hotline & Contact Buttons */}
           <div className="group/col space-y-4">
-            <HandsHoldingLogo variant="dark" />
+            <HandsHoldingLogo
+              variant="light"
+              className="rounded-lg bg-[#e6ecf4] px-1.5 py-0.5 shadow-sm"
+            />
             <p className="text-xs leading-relaxed text-slate-400 transition-colors duration-300 group-hover/col:text-[#f8d7da]/90">
               {siteContent.footerAbout}
             </p>
@@ -1125,7 +1129,7 @@ export function StorefrontShell({
 
       {/* Floating Right-Edge Action Stack (Desktop/Tablet): Collision-Free Scroll-to-Top + WhatsApp Concierge */}
       <div
-        className={`${isShopFlow ? "hidden" : "hidden md:flex"} fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5`}
+        className={`${isShopFlow || isContactPage ? "hidden" : "hidden md:flex"} fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5`}
       >
         {/* Modern Faded-Logo Scroll-to-Top Orb — Clean Logo Visible at Rest, Illuminates & Glides Up on Hover */}
         <button
@@ -1279,7 +1283,7 @@ export function StorefrontShell({
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`${isShopFlow ? "hidden" : "md:hidden"} group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`${isShopFlow || isContactPage ? "hidden" : "md:hidden"} group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}
@@ -1389,7 +1393,7 @@ export function StorefrontShell({
       <EngagementRail
         storeName={siteContent.storeName}
         enabled={initialLaunch?.engagementRailEnabled ?? true}
-        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow || isContactPage}
         mobileElevated={showScrollTop}
       />
 
@@ -1404,7 +1408,7 @@ export function StorefrontShell({
           "Take a look around, tap Like, share your thoughts & suggestions with us, and share this website with a useful friend of yours!"
         }
         storeName={siteContent.storeName}
-        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow || isContactPage}
       />
 
       {/* Global Storefront Modals, Drawers & Cookie Consent */}

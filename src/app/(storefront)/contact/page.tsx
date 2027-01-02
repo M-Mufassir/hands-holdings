@@ -399,14 +399,14 @@ export default function ContactPage() {
               ].map((perk) => (
                 <div
                   key={perk.title}
-                  className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5"
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.07]"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-[#D91A1A]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-rose-300/25 bg-rose-500/15 text-rose-200">
                     <perk.icon className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-[#0b0d12]">{perk.title}</div>
-                    <p className="mt-0.5 text-[11px] text-slate-600 leading-relaxed">{perk.desc}</p>
+                    <div className="text-xs font-bold text-white">{perk.title}</div>
+                    <p className="mt-0.5 text-[11px] text-slate-300 leading-relaxed">{perk.desc}</p>
                   </div>
                 </div>
               ))}
