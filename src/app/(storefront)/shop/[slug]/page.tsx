@@ -220,8 +220,8 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* High-Res Studio Gallery inside Dark-Titanium Hardware Frame */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="techno-card-dark rounded-3xl p-3 sm:p-4">
-            <div className="product-stage-bg border border-white/15 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
+          <div className="techno-card rounded-3xl p-3 sm:p-4">
+            <div className="product-stage-bg border border-slate-200 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
               <img
                 src={product.images[activeImage] || product.images[0]}
                 alt={product.name}
