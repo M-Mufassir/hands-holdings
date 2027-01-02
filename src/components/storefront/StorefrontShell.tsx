@@ -189,7 +189,7 @@ export function StorefrontShell({
   };
 
   return (
-    <div className="bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
+    <div className="storefront-shell bg-techno-canvas min-h-screen flex flex-col pb-16 md:pb-0 overflow-x-clip">
       {/* Live Neon Spectrum Top Scroll Progress Ribbon */}
       <NeonScrollProgressBar />
 
@@ -435,7 +435,7 @@ export function StorefrontShell({
                 <button
                   type="button"
                   onClick={() => setCartOpen(true)}
-                  className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white hover:bg-[#D91A1A] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-[#08090c] hover:text-white shadow-md transition cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[#ff7a82]/30 bg-[#D91A1A] hover:bg-[#B01220] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md transition cursor-pointer"
                   aria-label="Open shopping cart"
                 >
                   <ShoppingBag className="h-4 w-4" />
@@ -1194,7 +1194,7 @@ export function StorefrontShell({
         </button>
 
         {waWidgetOpen && (
-          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-[#BFBFBF]/60 bg-white shadow-2xl">
+          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#111827] shadow-2xl">
             <div className="bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#462022] px-4 py-3.5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">
@@ -1212,7 +1212,7 @@ export function StorefrontShell({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="p-3 space-y-2 bg-[#F2F2F3]">
+            <div className="p-3 space-y-2 bg-[#111827]">
               <a
                 href={buildWhatsAppUrl(
                   orderWaNum,
@@ -1220,10 +1220,10 @@ export function StorefrontShell({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-[#D91A1A] px-3.5 py-2.5 transition"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1b2335] hover:border-[#D91A1A] hover:bg-[#202b41] px-3.5 py-2.5 transition"
               >
                 <div>
-                  <div className="text-xs font-extrabold text-[#212224]">
+                  <div className="text-xs font-extrabold text-white">
                     Shop Orders &amp; Delivery
                   </div>
                   <div className="text-[11px] font-semibold text-emerald-700">
@@ -1240,10 +1240,10 @@ export function StorefrontShell({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[#BFBFBF]/70 bg-white hover:border-[#D91A1A] px-3.5 py-2.5 transition"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1b2335] hover:border-[#D91A1A] hover:bg-[#202b41] px-3.5 py-2.5 transition"
               >
                 <div>
-                  <div className="text-xs font-extrabold text-[#212224]">
+                  <div className="text-xs font-extrabold text-white">
                     Hotline &amp; AC / Lift Support
                   </div>
                   <div className="font-mono text-[11px] font-bold text-[#8F1D1E]">

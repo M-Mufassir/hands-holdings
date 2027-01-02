@@ -28,7 +28,7 @@ export default function AboutPage() {
   const { siteContent } = useStore();
 
   return (
-    <div>
+    <div className="storefront-about">
       {/* Dark Obsidian × Hands Crimson Architectural Hero */}
       <section className="bg-techno-dark relative text-white overflow-hidden border-b border-white/10">
         <WatermarkDisplay
@@ -110,7 +110,7 @@ export default function AboutPage() {
       </section>
 
       {/* Architectural Cool-Gray Metrics Band */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-white/70 via-slate-100/80 to-white/70 border-b border-slate-300/75 py-8">
+      <section className="about-metrics relative overflow-hidden bg-gradient-to-r from-white/70 via-slate-100/80 to-white/70 border-y border-slate-300/75 py-8">
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
@@ -135,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       {/* Official 5-Category Overview + Dual Business Pillars */}
-      <section className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <section className="about-categories mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -156,7 +156,7 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4">
+          <div className="about-category-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4">
             {[
               {
                 num: "01",

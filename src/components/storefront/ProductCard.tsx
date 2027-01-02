@@ -77,7 +77,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       <div className="techno-card group relative flex h-full flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl p-3.5 sm:p-4 overflow-hidden">
         <Link
           href={`/shop/${product.slug}`}
-          className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl ring-1 ring-slate-200"
+          className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10"
         >
           <img
             src={product.images[0]}
@@ -98,11 +98,11 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <div className="flex flex-1 flex-col justify-between min-w-0">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-              <span className="rounded-md bg-rose-50 border border-rose-200 px-2 py-0.5 font-bold uppercase tracking-wider text-[#9f1724] text-[10px]">
+              <span className="rounded-md bg-rose-500/15 border border-rose-300/20 px-2 py-0.5 font-bold uppercase tracking-wider text-rose-200 text-[10px]">
                 {product.brand}
               </span>
               {product.itemCode && (
-                <span className="rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-700">
+                <span className="rounded-md bg-white/[0.06] border border-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200">
                   CODE: {product.itemCode}
                 </span>
               )}
@@ -114,29 +114,29 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             </div>
             <Link
               href={`/shop/${product.slug}`}
-              className="mt-1.5 block font-display text-base sm:text-lg font-extrabold text-slate-950 hover:text-[#B41C1C] transition"
+              className="mt-1.5 block font-display text-base sm:text-lg font-extrabold text-white hover:text-[#ff8b92] transition"
             >
               {product.name}
             </Link>
             <p className="mt-1 text-xs sm:text-sm text-slate-600 line-clamp-2">
               {product.shortDescription}
             </p>
-            <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+            <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-200">
+              <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
               <span>{product.warranty}</span>
             </div>
           </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
             <div className="flex items-baseline gap-2.5">
               {isPriceOnRequest ? (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#9f1724]">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/25 bg-rose-500/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-rose-200">
                   <span className="h-2 w-2 rounded-full bg-[#D91A1A]" />
                   Price on Request
                 </span>
               ) : (
                 <>
-                  <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-950">
+                  <span className="font-mono text-lg sm:text-xl font-extrabold text-white">
                     {formatLKR(product.priceLKR)}
                   </span>
                   {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
@@ -152,7 +152,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
               <button
                 type="button"
                 onClick={() => setQuickViewProduct(product)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.06] hover:bg-white/[0.12] px-3 py-2 text-xs font-bold text-slate-200 transition cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5" />
                 <span>Quick View</span>
@@ -278,7 +278,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   return (
     <div className="techno-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 sm:p-2.5 sm:hover:-translate-y-1.5">
       {/* Recessed studio glow keeps product imagery distinct from the dark card. */}
-      <div className="product-stage-bg relative aspect-[5/4] overflow-hidden rounded-xl ring-1 ring-slate-200">
+      <div className="product-stage-bg relative aspect-[5/4] overflow-hidden rounded-xl ring-1 ring-white/10">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]}
@@ -318,11 +318,11 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
       <div className="flex flex-1 flex-col px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5">
         <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
           <div className="flex items-center gap-1 min-w-0">
-            <span className="rounded-md bg-rose-50 border border-rose-100 px-1.5 py-0.5 font-bold uppercase tracking-wider text-[#9f1724] truncate max-w-[95px]">
+            <span className="rounded-md bg-rose-500/15 border border-rose-300/20 px-1.5 py-0.5 font-bold uppercase tracking-wider text-rose-200 truncate max-w-[95px]">
               {product.brand}
             </span>
             {product.itemCode && (
-              <span className="rounded-md bg-slate-100 border border-slate-200 px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-700 shrink-0">
+              <span className="rounded-md bg-white/[0.06] border border-white/10 px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-200 shrink-0">
                 #{product.itemCode}
               </span>
             )}
@@ -335,7 +335,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
         <Link
           href={`/shop/${product.slug}`}
-          className="mt-1.5 font-display text-[13px] sm:text-[15px] font-extrabold text-slate-950 leading-snug line-clamp-2 group-hover:text-[#B41C1C] transition"
+          className="mt-1.5 font-display text-[13px] sm:text-[15px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-[#ff8b92] transition"
         >
           {product.name}
         </Link>
@@ -348,13 +348,13 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <div className="mt-auto pt-2.5 sm:pt-3 flex flex-wrap items-end justify-between gap-1">
           <div className="min-w-0">
             {isPriceOnRequest ? (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-[#9f1724]">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/25 bg-rose-500/15 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-rose-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D91A1A] shrink-0" />
                 <span>Price on Request</span>
               </div>
             ) : (
               <>
-                <div className="font-mono text-sm sm:text-lg font-extrabold text-slate-950 leading-none">
+                <div className="font-mono text-sm sm:text-lg font-extrabold text-white leading-none">
                   {formatLKR(product.priceLKR)}
                 </div>
                 {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
@@ -368,10 +368,10 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           <span
             className={`hidden sm:inline-block rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
               product.stock > 5
-                ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                ? "bg-cyan-500/12 border-cyan-300/25 text-cyan-200"
                 : product.stock > 0
-                  ? "bg-amber-50 border-amber-200 text-amber-800"
-                  : "bg-slate-100 border-slate-200 text-slate-600"
+                  ? "bg-amber-500/12 border-amber-300/25 text-amber-200"
+                  : "bg-white/[0.06] border-white/10 text-slate-300"
             }`}
           >
             {product.stock > 5
@@ -382,7 +382,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           </span>
         </div>
 
-        <div className="mt-2.5 sm:mt-3.5 grid grid-cols-[1fr_auto] gap-1.5 sm:gap-2 pt-2.5 sm:pt-3 border-t border-slate-200">
+        <div className="mt-2.5 sm:mt-3.5 grid grid-cols-[1fr_auto] gap-1.5 sm:gap-2 pt-2.5 sm:pt-3 border-t border-white/10">
           <button
             type="button"
             onClick={() => addToCart(product.id, 1, true)}
@@ -397,7 +397,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
             onClick={handleWhatsAppClick}
             title="Instant WhatsApp Inquiry"
             aria-label="Inquire via WhatsApp"
-            className="flex items-center justify-center rounded-lg sm:rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 px-2.5 sm:px-3 py-2 sm:py-2.5 transition cursor-pointer"
+            className="flex items-center justify-center rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-[#16a34a] text-emerald-300 hover:text-white border border-white/10 hover:border-emerald-600 px-2.5 sm:px-3 py-2 sm:py-2.5 transition cursor-pointer"
           >
             <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>

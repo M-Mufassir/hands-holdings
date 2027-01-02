@@ -526,7 +526,7 @@ function ShopCatalogContent() {
           Brands ({allBrands.length})
         </label>
         <VerticalScrollCue
-          theme="light"
+          theme="dark"
           compact
           stepPx={120}
           className="mt-2.5 max-h-48"
@@ -558,7 +558,7 @@ function ShopCatalogContent() {
   );
 
   return (
-    <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-8">
+    <div className="storefront-shop w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-8">
       {/* Dark Obsidian × Hands Crimson Catalog Header */}
       <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-white/12 p-5 sm:p-7 text-white mb-6 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.4)]">
         <WatermarkDisplay
@@ -679,7 +679,7 @@ function ShopCatalogContent() {
                   }
                   className={`group relative overflow-hidden rounded-3xl bg-[#0e1016] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
                     active
-                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#e6ecf4] shadow-2xl -translate-y-0.5`
+                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#0a0f1a] shadow-2xl -translate-y-0.5`
                       : "border border-slate-300/75 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md hover:shadow-xl"
                   }`}
                 >

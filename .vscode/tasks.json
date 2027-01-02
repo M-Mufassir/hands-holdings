@@ -26,6 +26,17 @@
 			"problemMatcher": [
 				"$tsc"
 			]
+		},
+		{
+			"label": "Preview storefront redesign",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

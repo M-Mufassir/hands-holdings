@@ -150,7 +150,7 @@ export default function CheckoutPage() {
     );
 
     return (
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
+      <div className="storefront-checkout mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
         <div className="techno-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/25">
             <CheckCircle2 className="h-9 w-9" />
@@ -204,7 +204,7 @@ export default function CheckoutPage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 space-y-2"
+                className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span
@@ -225,8 +225,8 @@ export default function CheckoutPage() {
           </div>
 
           {/* Requested Items Summary */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left space-y-3 text-xs sm:text-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-200">
+          <div className="rounded-2xl border border-white/10 bg-[#111827] p-5 text-left space-y-3 text-xs sm:text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-white/10">
               <div>
                 <div className="text-[11px] font-bold uppercase text-slate-500">
                   Fulfillment Preference
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
                     )}
                     {item.name} × <strong className="font-mono text-[#0b0d12]">{item.quantity}</strong>
                   </span>
-                  <span className="font-mono font-semibold text-amber-700 shrink-0">
+                  <span className="font-mono font-semibold text-amber-200 shrink-0">
                     {item.priceOnRequest || item.priceLKR <= 0
                       ? "Confirmed on Call"
                       : formatLKR(item.priceLKR * item.quantity)}
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
             </div>
 
             {!placedOrder.isPriceRequest && placedOrder.totalLKR > 0 && (
-              <div className="border-t border-slate-200 pt-3 flex justify-between font-bold text-base text-[#0b0d12]">
+              <div className="border-t border-white/10 pt-3 flex justify-between font-bold text-base text-slate-100">
                 <span>Estimated Total (incl. delivery)</span>
                 <span className="font-mono text-lg text-[#D91A1A]">
                   {formatLKR(placedOrder.totalLKR)}
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
             </a>
             <Link
               href="/shop"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-[#0b0d12] hover:text-white px-6 py-3.5 text-sm font-extrabold text-[#0b0d12] transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/10 px-6 py-3.5 text-sm font-extrabold text-slate-100 transition"
             >
               <span>Continue Browsing Catalog</span>
               <ArrowRight className="h-4 w-4" />
@@ -303,7 +303,7 @@ export default function CheckoutPage() {
   if (cartDetails.length === 0) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white border border-slate-200 text-slate-400 shadow-xs">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.06] border border-white/10 text-slate-300 shadow-xs">
           <ShoppingBag className="h-8 w-8" />
         </div>
         <h1 className="font-display text-2xl font-extrabold text-[#0b0d12]">
@@ -325,10 +325,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="storefront-checkout mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Link
         href="/shop"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0b0d12] mb-5 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-[#ff8b92] mb-5 transition"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Shop</span>
@@ -349,14 +349,14 @@ export default function CheckoutPage() {
       </div>
 
       {errorMsg && (
-        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-[#B41C1C]">
+        <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-rose-300/25 bg-rose-500/10 px-4 py-3 text-xs sm:text-sm font-semibold text-rose-200">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmitRequest} className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        {/* LEFT 7 COLS: Crisp Studio White Contact & Fulfillment Form */}
+        {/* LEFT 7 COLS: Contact & Fulfillment Form */}
         <div className="lg:col-span-7 space-y-5">
           <div className="techno-card rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-2.5">
@@ -427,8 +427,8 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("delivery")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "delivery"
-                    ? "border-[#D91A1A] bg-red-50/70 shadow-xs"
-                    : "border-slate-200 bg-slate-50 hover:border-slate-400"
+                    ? "border-[#D91A1A] bg-rose-500/[0.09] shadow-xs"
+                    : "border-white/10 bg-white/[0.035] hover:border-white/25"
                 }`}
               >
                 <Truck
@@ -451,8 +451,8 @@ export default function CheckoutPage() {
                 onClick={() => setDeliveryMethod("pickup")}
                 className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                   deliveryMethod === "pickup"
-                    ? "border-[#D91A1A] bg-red-50/70 shadow-xs"
-                    : "border-slate-200 bg-slate-50 hover:border-slate-400"
+                    ? "border-[#D91A1A] bg-rose-500/[0.09] shadow-xs"
+                    : "border-white/10 bg-white/[0.035] hover:border-white/25"
                 }`}
               >
                 <Store
@@ -553,7 +553,7 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        {/* RIGHT 5 COLS: Crisp White Request Summary & Single Submit Button */}
+        {/* RIGHT 5 COLS: Request Summary & Single Submit Button */}
         <div className="lg:col-span-5">
           <div className="techno-card sticky top-24 rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
@@ -570,7 +570,7 @@ export default function CheckoutPage() {
                 const unpriced = Boolean(product.priceOnRequest) || product.priceLKR <= 0;
                 return (
                   <div key={product.id} className="flex items-center gap-3 py-3 first:pt-0">
-                    <div className="h-14 w-14 shrink-0 rounded-xl bg-[#f7f8fa] border border-slate-200 p-1">
+                    <div className="product-stage-bg h-14 w-14 shrink-0 rounded-xl border border-white/10 p-1">
                       <img
                         src={product.images[0]}
                         alt={product.name}
@@ -607,12 +607,12 @@ export default function CheckoutPage() {
             </div>
 
             {hasUnpricedItems ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4 space-y-1.5 text-xs">
+              <div className="rounded-2xl border border-rose-300/25 bg-rose-500/[0.08] p-4 space-y-1.5 text-xs">
                 <div className="font-extrabold text-[#0b0d12] flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-[#D91A1A]" />
                   <span>Pricing Confirmed Directly by Our Team</span>
                 </div>
-                <p className="text-[11.5px] text-slate-700 leading-relaxed">
+                <p className="text-[11.5px] text-slate-300 leading-relaxed">
                   No upfront payment needed. Once you submit, our Negombo staff will contact you via{" "}
                   <strong className="text-[#0b0d12]">WhatsApp or phone call</strong> with today&apos;s
                   best prices and share your official invoice.

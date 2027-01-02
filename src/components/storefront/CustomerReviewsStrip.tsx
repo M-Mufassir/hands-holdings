@@ -133,7 +133,7 @@ export function CustomerReviewsStrip() {
   return (
     <section
       aria-label="Customer Google Reviews"
-      className="cv-auto relative mt-6 sm:mt-10 overflow-hidden border-t border-slate-400/45 bg-[#d6dde8] text-[#0d1320]"
+      className="cv-auto relative mt-6 sm:mt-10 overflow-hidden border-t border-white/10 bg-gradient-to-r from-[#0a0f1a] via-[#121a2c] to-[#0a0f1a] text-slate-100"
     >
       {/* Top Crimson → Electric Cobalt Laser Line */}
       <div

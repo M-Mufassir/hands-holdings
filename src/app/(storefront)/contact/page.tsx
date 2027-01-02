@@ -59,7 +59,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+    <div className="storefront-contact mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
       {/* Dark Obsidian × Hands Crimson Contact Hero */}
       <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-white/14 p-6 sm:p-10 text-white shadow-[0_24px_64px_-16px_rgba(0,0,0,0.45)]">
         <WatermarkDisplay
@@ -120,7 +120,7 @@ export default function ContactPage() {
 
       {/* Contact details paired with the interactive showroom map */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 gap-3 sm:gap-4">
+        <div className="contact-info-list grid grid-cols-1 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 gap-3 sm:gap-4">
         <ScrollReveal variant="zoom" delay={0}>
           <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-[#D91A1A]">
