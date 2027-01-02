@@ -52,7 +52,9 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
-              <HandsHoldingLogo variant="dark" />
+              <div className="inline-flex rounded-xl bg-[#f8fafc] px-3 py-2 shadow-lg ring-1 ring-black/10">
+                <HandsHoldingLogo variant="light" />
+              </div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/50 bg-[#D91A1A]/15 px-3.5 py-1 text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#ff8b92] backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff3b47] animate-pulse" />
                 <span>{siteContent.pageCopy?.aboutBadge || "Your Safety, Our Priority"}</span>

@@ -1160,12 +1160,12 @@
 /* === CUSTOMER STOREFRONT: INK / GRAPHITE / CRIMSON / CYAN SYSTEM === */
 .storefront-shell {
   --storefront-ink: #152236;
-  --storefront-graphite: #202f44;
-  --storefront-panel: #2b3d55;
+  --storefront-graphite: #262d39;
+  --storefront-panel: #303947;
   --storefront-crimson: #e11d2e;
   --storefront-cyan: #22d3ee;
   --storefront-text: #f4f7fb;
-  --storefront-muted: #c4cfde;
+  --storefront-muted: #d4deeb;
   min-height: 100vh;
   color: var(--storefront-text);
   background:
@@ -1178,10 +1178,10 @@
 .storefront-shell .techno-card {
   color: var(--storefront-text);
   background:
-    radial-gradient(ellipse at 96% 4%, rgba(34, 211, 238, 0.09), transparent 40%),
-    radial-gradient(ellipse at 4% 96%, rgba(225, 29, 46, 0.07), transparent 42%),
-    linear-gradient(145deg, rgba(49, 68, 93, 0.99), rgba(35, 52, 75, 0.99));
-  border-color: rgba(185, 201, 222, 0.27);
+    radial-gradient(ellipse at 92% 4%, rgba(59, 130, 246, 0.12), transparent 42%),
+    radial-gradient(ellipse at 8% 94%, rgba(16, 185, 129, 0.08), transparent 44%),
+    linear-gradient(145deg, #343b47, #272f3b);
+  border-color: rgba(203, 213, 225, 0.3);
   border-radius: 1.25rem;
   box-shadow:
     0 16px 36px -24px rgba(0, 0, 0, 0.72),
@@ -1193,6 +1193,39 @@
   box-shadow:
     0 20px 42px -24px rgba(0, 0, 0, 0.76),
     0 8px 28px -20px rgba(225, 29, 46, 0.38);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n + 1) {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(225, 29, 46, 0.2), transparent 48%),
+    linear-gradient(145deg, #39343e, #282d38);
+  border-color: rgba(255, 107, 120, 0.34);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n + 2) {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(59, 130, 246, 0.22), transparent 48%),
+    linear-gradient(145deg, #303b4b, #252f3c);
+  border-color: rgba(96, 165, 250, 0.34);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n) {
+  background:
+    radial-gradient(ellipse at 90% 92%, rgba(16, 185, 129, 0.2), transparent 48%),
+    linear-gradient(145deg, #303c3a, #252f38);
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n + 1):hover {
+  border-color: rgba(255, 107, 120, 0.7);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n + 2):hover {
+  border-color: rgba(96, 165, 250, 0.7);
+}
+
+.storefront-shell .grid > .techno-card:not(.service-solution-tile):nth-child(3n):hover {
+  border-color: rgba(52, 211, 153, 0.68);
 }
 
 .storefront-shell .product-stage-bg {
@@ -1306,6 +1339,70 @@
   color: var(--storefront-muted);
 }
 
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-slate-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-slate-600"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-slate-500"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-emerald-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-emerald-600"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-amber-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-amber-800"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-sky-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-sky-800"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-slate-700"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-slate-600"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-slate-500"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-slate-900"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-slate-800"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-[#0b0d12]"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-[#0d1017]"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-[#0d1117]"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-[#0d1320]"],
+.storefront-shell .techno-card :where(:not(h1, h2, h3, h4))[class~="text-[#0b1710]"] {
+  color: var(--storefront-muted);
+}
+
+.storefront-shell .product-stage-bg [class~="text-slate-700"],
+.storefront-shell .product-stage-bg [class~="text-slate-600"],
+.storefront-shell .product-stage-bg [class~="text-slate-500"],
+.storefront-shell .product-stage-bg [class~="text-slate-900"],
+.storefront-shell .product-stage-bg [class~="text-slate-800"],
+.storefront-shell .product-stage-bg [class~="text-[#0b0d12]"] {
+  color: #263449;
+}
+
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-emerald-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-emerald-600"] {
+  color: #86efac;
+}
+
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-amber-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-amber-800"] {
+  color: #fde68a;
+}
+
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-sky-700"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-sky-800"] {
+  color: #bae6fd;
+}
+
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-[#D91A1A]"],
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"])[class~="text-[#B41C1C]"] {
+  color: #ff9aa2;
+}
+
+.storefront-shell a:not([class~="bg-white"]):not([class~="bg-slate-50"]):not([class~="bg-slate-100"]):hover[class~="hover:text-[#0b0d12]"] {
+  color: #fff;
+}
+
+.storefront-shell .techno-card a[class~="text-[#D91A1A]"],
+.storefront-shell .techno-card a[class~="text-[#B41C1C]"] {
+  color: #ff9aa2;
+}
+
+.storefront-shell .techno-card [class~="text-[#78350f]"] {
+  color: #fde68a;
+}
+
 .storefront-shell input[class~="bg-transparent"] {
   color: var(--storefront-text);
 }
@@ -1320,21 +1417,36 @@
   isolation: isolate;
 }
 
-.storefront-services .service-hero [class*="text-emerald"],
-.storefront-services .service-hero [class*="text-amber"],
+.storefront-services .service-hero [class*="text-emerald"] {
+  color: #86efac;
+}
+
+.storefront-services .service-hero [class*="text-amber"] {
+  color: #fde68a;
+}
+
 .storefront-services .service-hero [class*="text-sky"] {
-  color: #a5f3fc;
+  color: #bae6fd;
 }
 
-.storefront-services .service-hero [class*="border-emerald"],
-.storefront-services .service-hero [class*="border-amber"],
+.storefront-services .service-hero [class*="border-emerald"] {
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+.storefront-services .service-hero [class*="border-amber"] {
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
 .storefront-services .service-hero [class*="border-sky"] {
-  border-color: rgba(34, 211, 238, 0.3);
+  border-color: rgba(56, 189, 248, 0.34);
 }
 
-.storefront-services .service-hero [class*="bg-emerald-500/12"],
+.storefront-services .service-hero [class*="bg-emerald-500/12"] {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
 .storefront-services .service-hero [class*="bg-sky-500/12"] {
-  background-color: rgba(34, 211, 238, 0.12);
+  background-color: rgba(14, 165, 233, 0.14);
 }
 
 .storefront-services .service-division-switcher {
@@ -1364,44 +1476,39 @@
 }
 
 .storefront-services .service-solutions [class*="border-emerald"],
-.storefront-services .service-solutions [class*="border-amber"],
-.storefront-services .service-feature-panel [class*="border-emerald"],
-.storefront-services .service-feature-panel [class*="border-amber"] {
-  border-color: rgba(34, 211, 238, 0.28);
+.storefront-services .service-feature-panel [class*="border-emerald"] {
+  border-color: rgba(52, 211, 153, 0.3);
 }
 
-.storefront-services .service-solutions [class*="text-[#15803d]"],
+.storefront-services .service-solutions [class*="border-amber"],
+.storefront-services .service-feature-panel [class*="border-amber"] {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.storefront-services .service-solutions [class*="text-[#15803d]"] {
+  color: #86efac;
+}
+
 .storefront-services .service-solutions [class*="text-[#92400e]"] {
-  color: #a5f3fc;
+  color: #fcd34d;
 }
 
 .storefront-services .service-solutions [class*="border-[#15803d]"],
 .storefront-services .service-solutions [class*="ring-[#15803d]"] {
-  border-color: rgba(34, 211, 238, 0.75);
-  --tw-ring-color: rgba(34, 211, 238, 0.35);
+  border-color: rgba(52, 211, 153, 0.75);
+  --tw-ring-color: rgba(52, 211, 153, 0.35);
 }
 
 .storefront-services .service-solutions [class*="text-emerald"],
-.storefront-services .service-solutions [class*="text-amber"],
 .storefront-services .service-process [class*="text-emerald"],
+.storefront-services .service-feature-panel [class*="text-emerald"] {
+  color: #86efac;
+}
+
+.storefront-services .service-solutions [class*="text-amber"],
 .storefront-services .service-process [class*="text-amber"],
-.storefront-services .service-feature-panel [class*="text-emerald"],
 .storefront-services .service-feature-panel [class*="text-amber"] {
-  color: #a5f3fc;
-}
-
-.storefront-services .service-solutions button[class*="from-[#15803d]"],
-.storefront-services .service-solutions button[class*="from-[#166534]"],
-.storefront-services .service-feature-panel button[class*="from-[#15803d]"],
-.storefront-services .service-feature-panel button[class*="from-[#166534]"] {
-  background-image: linear-gradient(105deg, #e11d2e, #b01220);
-  color: #fff;
-}
-
-.storefront-services #solutions button[class~="bg-white"] {
-  border-color: rgba(148, 163, 184, 0.24);
-  background: rgba(20, 30, 48, 0.78);
-  color: #e2e8f0;
+  color: #fde68a;
 }
 
 .storefront-services .service-option {
@@ -1418,7 +1525,9 @@
 
 .storefront-services .service-solution-tile {
   border-radius: 0.9rem;
-  background: linear-gradient(145deg, #29384e, #1d2b40);
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(16, 185, 129, 0.12), transparent 48%),
+    linear-gradient(145deg, #303b37, #292f32);
 }
 
 .storefront-services .service-process {
@@ -1518,17 +1627,43 @@
 }
 
 .storefront-contact .contact-info-list .techno-card {
-  border: 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #303a46, #252f3a);
+  box-shadow:
+    0 14px 32px -24px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .storefront-contact .contact-info-list .techno-card:hover {
-  border-color: rgba(34, 211, 238, 0.45);
-  box-shadow: none;
-  transform: none;
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow:
+    0 18px 36px -24px rgba(0, 0, 0, 0.86),
+    0 0 24px -18px rgba(96, 165, 250, 0.55);
+}
+
+.storefront-contact .contact-info-list > :nth-child(4n + 1) .techno-card {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(225, 29, 46, 0.16), transparent 50%),
+    linear-gradient(145deg, #39343e, #282d38);
+}
+
+.storefront-contact .contact-info-list > :nth-child(4n + 2) .techno-card {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(59, 130, 246, 0.18), transparent 50%),
+    linear-gradient(145deg, #303b4b, #252f3c);
+}
+
+.storefront-contact .contact-info-list > :nth-child(4n + 3) .techno-card {
+  background:
+    radial-gradient(ellipse at 8% 92%, rgba(16, 185, 129, 0.16), transparent 50%),
+    linear-gradient(145deg, #303c3a, #252f38);
+}
+
+.storefront-contact .contact-info-list > :nth-child(4n) .techno-card {
+  background:
+    radial-gradient(ellipse at 92% 92%, rgba(251, 191, 36, 0.12), transparent 50%),
+    linear-gradient(145deg, #3b3832, #2d3036);
 }
 
 @media (max-width: 767px) {
