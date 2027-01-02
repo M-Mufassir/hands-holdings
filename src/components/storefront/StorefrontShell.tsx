@@ -134,6 +134,7 @@ export function StorefrontShell({
 
   const anyBlockingOverlayOpen =
     cartOpen || christmasModalOpen || Boolean(quickViewProduct) || devModalOpen;
+  const isShopFlow = pathname?.startsWith("/shop") ?? false;
 
   const socialConfig = siteContent.socialLinks;
   const activeSocialCount = [
@@ -318,7 +319,7 @@ export function StorefrontShell({
         )}
 
         {/* Main Navbar — Sleek Dark Obsidian Frosted Glass Header */}
-        <header className="border-b border-white/10 bg-[#08090c]/92 backdrop-blur-2xl shadow-[0_8px_30px_-10px_rgba(0,0,0,0.8)]">
+        <header className="border-b border-white/10 bg-[#172235]/94 backdrop-blur-2xl shadow-[0_8px_30px_-10px_rgba(0,0,0,0.55)]">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
               <Link href="/" className="shrink-0">
@@ -366,12 +367,12 @@ export function StorefrontShell({
                       onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search Code (01209), Arduino..."
-                      className="w-full rounded-xl border border-white/12 bg-white/[0.06] py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-400 transition focus:border-[#D91A1A]/75 focus:bg-[#12141b] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#25344a]/75 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-300 transition focus:border-[#D91A1A]/75 focus:bg-[#202d42] focus:outline-none"
                     />
                   </form>
 
                   {searchFocused && searchQuery.trim().length > 0 && (
-                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#101218] shadow-2xl z-50">
+                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#202d42] shadow-2xl z-50">
                       {searchResults.length > 0 ? (
                         <div className="divide-y divide-white/8">
                           {searchResults.map((p) => (
@@ -462,7 +463,7 @@ export function StorefrontShell({
 
           {/* Expandable Dark Search Bar */}
           {searchOpen && (
-            <div className="xl:hidden border-t border-white/10 bg-[#0c0e14] px-3 sm:px-6 py-3 shadow-2xl">
+            <div className="xl:hidden border-t border-white/10 bg-[#1a2638] px-3 sm:px-6 py-3 shadow-2xl">
               <div className="mx-auto max-w-2xl relative">
                 <form onSubmit={handleSearchSubmit} className="flex gap-2">
                   <div className="relative flex-1">
@@ -473,7 +474,7 @@ export function StorefrontShell({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
-                      className="w-full rounded-xl border border-white/15 bg-[#151822] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-400 focus:border-[#D91A1A] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#25344a] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-300 focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
                   <button
@@ -485,7 +486,7 @@ export function StorefrontShell({
                 </form>
 
                 {searchQuery.trim().length > 0 && (
-                  <div className="mt-2 overflow-hidden rounded-xl border border-white/12 bg-[#12141c] divide-y divide-white/8">
+                  <div className="mt-2 overflow-hidden rounded-xl border border-white/12 bg-[#202d42] divide-y divide-white/8">
                     {searchResults.length > 0 ? (
                       searchResults.map((p) => (
                         <Link
@@ -524,7 +525,7 @@ export function StorefrontShell({
 
           {/* Mobile / Tablet Portrait Modern Dual-Label Navigation Drawer */}
           {mobileMenuOpen && (
-            <div className="desk:hidden border-t border-white/10 bg-[#0b0d12] px-3.5 sm:px-5 py-4 shadow-2xl space-y-3.5">
+            <div className="desk:hidden border-t border-white/10 bg-[#1a2638] px-3.5 sm:px-5 py-4 shadow-2xl space-y-3.5">
               <div className="flex items-center justify-between px-1">
                 <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-zinc-400">
                   Explore Hands Holding
@@ -1120,7 +1121,9 @@ export function StorefrontShell({
       )}
 
       {/* Floating Right-Edge Action Stack (Desktop/Tablet): Collision-Free Scroll-to-Top + WhatsApp Concierge */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
+      <div
+        className={`${isShopFlow ? "hidden" : "hidden md:flex"} fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5`}
+      >
         {/* Modern Faded-Logo Scroll-to-Top Orb — Clean Logo Visible at Rest, Illuminates & Glides Up on Hover */}
         <button
           type="button"
@@ -1273,7 +1276,7 @@ export function StorefrontShell({
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`md:hidden group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`${isShopFlow ? "hidden" : "md:hidden"} group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}
@@ -1383,7 +1386,7 @@ export function StorefrontShell({
       <EngagementRail
         storeName={siteContent.storeName}
         enabled={initialLaunch?.engagementRailEnabled ?? true}
-        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow}
         mobileElevated={showScrollTop}
       />
 
@@ -1398,7 +1401,7 @@ export function StorefrontShell({
           "Take a look around, tap Like, share your thoughts & suggestions with us, and share this website with a useful friend of yours!"
         }
         storeName={siteContent.storeName}
-        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen}
+        hidden={anyBlockingOverlayOpen || waWidgetOpen || mobileMenuOpen || searchOpen || isShopFlow}
       />
 
       {/* Global Storefront Modals, Drawers & Cookie Consent */}

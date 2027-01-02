@@ -53,8 +53,8 @@ const CATEGORY_COLLAGE_FALLBACKS: Record<string, string> = {
 };
 
 const CATEGORY_MOSAIC_ACCENT = {
-  badge: "bg-[#0b0f1a]/85 text-white border border-white/20",
-  tint: "from-[#0b0f1a]/95 via-[#0b0f1a]/58 to-black/10",
+  badge: "bg-[#172235]/90 text-white border border-white/25",
+  tint: "from-[#111a28]/95 via-[#172235]/58 to-[#172235]/10",
   ring: "ring-[#D91A1A]",
 };
 
@@ -332,8 +332,8 @@ function ShopCatalogContent() {
             isExactSelected
               ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_16px_-4px_rgba(225,29,46,0.5)]"
               : isAncestorOfSelected
-                ? "bg-rose-50 text-[#9f1724] ring-1 ring-rose-200"
-                : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                ? "bg-rose-500/15 text-rose-200 ring-1 ring-rose-300/25"
+                : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
           }`}
         >
           {hasChildren ? (
@@ -348,8 +348,8 @@ function ShopCatalogContent() {
                 isExactSelected
                   ? "text-white/90 hover:bg-white/15"
                   : isAncestorOfSelected
-                    ? "text-[#9f1724] hover:bg-rose-100"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? "text-rose-200 hover:bg-rose-400/15"
+                    : "text-slate-400 hover:text-white"
               }`}
             >
               {isExpanded ? (
@@ -374,7 +374,7 @@ function ShopCatalogContent() {
                   isExactSelected
                     ? "text-white"
                     : isAncestorOfSelected
-                      ? "text-[#9f1724]"
+                      ? "text-rose-200"
                       : "text-slate-500 group-hover:text-[#D91A1A]"
                 }`}
               />
@@ -395,8 +395,8 @@ function ShopCatalogContent() {
                 isExactSelected
                   ? "text-white/90 font-bold"
                   : isAncestorOfSelected
-                    ? "text-[#9f1724] font-bold"
-                    : "text-slate-500"
+                    ? "text-rose-200 font-bold"
+                    : "text-slate-400"
               }`}
             >
               {count}
@@ -405,7 +405,7 @@ function ShopCatalogContent() {
         </div>
 
         {hasChildren && isExpanded && (
-          <div className="ml-3 pl-2 border-l border-slate-200 space-y-0.5 py-0.5">
+          <div className="ml-3 pl-2 border-l border-white/10 space-y-0.5 py-0.5">
             {node.children.map((child) => renderSidebarCategoryNode(child))}
           </div>
         )}
@@ -414,10 +414,10 @@ function ShopCatalogContent() {
   };
 
   const FilterPanel = (
-    <div className="space-y-6 text-slate-800">
+    <div className="space-y-6 text-slate-200">
       {/* Search inside shop */}
       <div>
-        <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9f1724]">
+        <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
           Search Catalog
         </label>
         <div className="relative mt-2">
@@ -435,7 +435,7 @@ function ShopCatalogContent() {
       {/* Expandable Multi-Level Categories Tree */}
       <div>
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9f1724]">
+          <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
             Categories
           </label>
           {categoryTree.some((r) => r.children.length > 0) && (
@@ -445,7 +445,7 @@ function ShopCatalogContent() {
                 if (expandedCatIds.size > 0) setExpandedCatIds(new Set());
                 else setExpandedCatIds(new Set(categories.map((c) => c.id)));
               }}
-              className="text-[10px] font-bold text-slate-500 hover:text-[#D91A1A] transition cursor-pointer"
+              className="text-[10px] font-bold text-slate-400 hover:text-rose-200 transition cursor-pointer"
             >
               {expandedCatIds.size > 0 ? "Collapse" : "Expand All"}
             </button>
@@ -459,7 +459,7 @@ function ShopCatalogContent() {
             className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-extrabold transition cursor-pointer ${
               selectedCategory === "all"
                 ? "bg-[#D91A1A] text-white shadow-sm"
-                : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
             }`}
           >
             <span>All Departments</span>
@@ -471,8 +471,8 @@ function ShopCatalogContent() {
       </div>
 
       {/* Special Toggles */}
-      <div className="space-y-2.5 border-t border-slate-200 pt-5">
-        <label className="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+      <div className="space-y-2.5 border-t border-white/10 pt-5">
+        <label className="flex items-center gap-2.5 text-xs font-semibold text-slate-200 cursor-pointer">
           <input
             type="checkbox"
             checked={onlyInStock}
@@ -482,7 +482,7 @@ function ShopCatalogContent() {
           <span>In Stock Ready to Ship</span>
         </label>
         {offersLive && (
-          <label className="flex items-center gap-2.5 text-xs font-semibold text-rose-800 cursor-pointer">
+          <label className="flex items-center gap-2.5 text-xs font-semibold text-rose-200 cursor-pointer">
             <input
               type="checkbox"
               checked={onlyChristmas}
@@ -498,12 +498,12 @@ function ShopCatalogContent() {
       </div>
 
       {/* Max Price */}
-      <div className="border-t border-slate-200 pt-5">
+      <div className="border-t border-white/10 pt-5">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-mono font-bold uppercase tracking-wider text-[#9f1724]">
+          <span className="font-mono font-bold uppercase tracking-wider text-rose-300">
             Max Price
           </span>
-          <span className="font-mono font-bold text-slate-900">{formatLKR(maxPrice)}</span>
+          <span className="font-mono font-bold text-slate-100">{formatLKR(maxPrice)}</span>
         </div>
         <input
           type="range"
@@ -514,15 +514,15 @@ function ShopCatalogContent() {
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="mt-3 w-full accent-[#E11D2E] cursor-pointer"
         />
-        <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-500">
+        <div         className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
           <span>Rs. 1,000</span>
           <span>Rs. 250,000</span>
         </div>
       </div>
 
       {/* Brands */}
-      <div className="border-t border-slate-200 pt-5">
-        <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9f1724]">
+      <div className="border-t border-white/10 pt-5">
+        <label className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">
           Brands ({allBrands.length})
         </label>
         <VerticalScrollCue
@@ -540,7 +540,7 @@ function ShopCatalogContent() {
                 onChange={() => toggleBrand(brand)}
                 className="h-4 w-4 rounded accent-[#E11D2E]"
               />
-              <span className="text-xs font-medium text-slate-700 hover:text-slate-950">{brand}</span>
+              <span className="text-xs font-medium text-slate-200 hover:text-white">{brand}</span>
             </label>
           ))}
         </VerticalScrollCue>
@@ -573,7 +573,7 @@ function ShopCatalogContent() {
             aria-hidden="true"
             className="absolute right-0 top-0 h-full w-full sm:w-2/3 object-cover opacity-22"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090a0d] via-[#090a0d]/88 to-[#090a0d]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#172235]/95 via-[#172235]/84 to-[#18273a]/35" />
         </div>
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div>
@@ -677,9 +677,9 @@ function ShopCatalogContent() {
                   onClick={() =>
                     handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0, true)
                   }
-                  className={`group relative overflow-hidden rounded-3xl bg-[#0e1016] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
+                  className={`group relative overflow-hidden rounded-3xl bg-[#172235] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
                     active
-                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#0a0f1a] shadow-2xl -translate-y-0.5`
+                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#172235] shadow-2xl -translate-y-0.5`
                       : "border border-slate-300/75 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md hover:shadow-xl"
                   }`}
                 >
@@ -824,7 +824,7 @@ function ShopCatalogContent() {
                         className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] font-bold ${
                           childSelected
                             ? "bg-white/20 text-white"
-                            : "bg-slate-100 text-slate-500"
+                            : "bg-white/[0.08] text-slate-300"
                         }`}
                       >
                         {childCount}
@@ -1063,17 +1063,17 @@ function ShopCatalogContent() {
           onClick={() => setMobileFilterOpen(false)}
         >
           <div
-            className="animate-slide-right h-full w-full max-w-xs overflow-y-auto border-l border-slate-200 bg-[#f8fafc] p-5 text-slate-900 shadow-2xl"
+            className="animate-slide-right h-full w-full max-w-xs overflow-y-auto border-l border-white/15 bg-[#202d42] p-5 text-slate-100 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-              <span className="font-display text-base font-extrabold text-slate-950">
+              <span className="font-display text-base font-extrabold text-white">
                 Filter &amp; Categories
               </span>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-950"
+                className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>

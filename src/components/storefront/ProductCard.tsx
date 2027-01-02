@@ -108,7 +108,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
               )}
               <span className="font-mono text-slate-500">{product.sku}</span>
               <span className="text-slate-300">•</span>
-              <span className="inline-flex items-center gap-1 text-amber-600 font-bold">
+              <span className="inline-flex items-center gap-1 text-amber-300 font-bold">
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {product.rating}
               </span>
             </div>
@@ -306,7 +306,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
         <button
           type="button"
           onClick={() => setQuickViewProduct(product)}
-          className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-cyan-200 bg-white/95 text-cyan-800 shadow-sm opacity-95 sm:opacity-0 sm:translate-y-1.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-500 hover:text-white hover:border-cyan-500 cursor-pointer"
+          className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-cyan-200/60 bg-[#17324a]/95 text-cyan-100 shadow-sm opacity-95 sm:opacity-0 sm:translate-y-1.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-400 hover:text-[#102035] hover:border-cyan-300 cursor-pointer"
           aria-label="Quick view product"
           title="Quick View & Request to Buy"
         >
@@ -327,7 +327,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
               </span>
             )}
           </div>
-          <span className="inline-flex items-center gap-0.5 font-bold text-amber-600 shrink-0">
+          <span className="inline-flex items-center gap-0.5 font-bold text-amber-300 shrink-0">
             <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
             {product.rating.toFixed(1)}
           </span>

@@ -72,22 +72,22 @@
 
 /* Tone 3: Graphite Slate Stage (Cohesive dark neutral — Ink → Graphite) */
 .bg-techno-slate {
-  background-color: #0f1626;
+  background-color: #1a2940;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.1), transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(225, 29, 46, 0.12), transparent 42%),
-    linear-gradient(180deg, #121a2c 0%, #0b101c 100%);
+    radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.13), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(225, 29, 46, 0.14), transparent 42%),
+    linear-gradient(180deg, #22334a 0%, #17263a 100%);
 }
 
-/* Tone 4: Deep Ink Stage (Hero, Spotlights & Footer — Logo Crimson × Electric Cyan Depth) */
+/* Tone 4: Layered Graphite Stage (Hero, Spotlights & Footer — Crimson × Cyan Depth) */
 .bg-techno-dark {
-  background-color: #0a0f1a;
+  background-color: #172438;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 14% 18%, rgba(225, 29, 46, 0.18), transparent 44%),
-    radial-gradient(circle at 86% 80%, rgba(34, 211, 238, 0.1), transparent 44%),
-    linear-gradient(180deg, #0d1322 0%, #080b13 100%);
+    radial-gradient(circle at 14% 18%, rgba(225, 29, 46, 0.19), transparent 44%),
+    radial-gradient(circle at 86% 80%, rgba(34, 211, 238, 0.13), transparent 44%),
+    linear-gradient(180deg, #223249 0%, #172438 100%);
 }
 
 /* GPU-friendly below-the-fold rendering optimization */
@@ -118,7 +118,9 @@
 
 /* Sleek Brushed Dark-Titanium Glass Card (Modern Neon Metallic Finish) */
 .techno-card-dark {
-  background: linear-gradient(155deg, #1b2335 0%, #131926 58%, #0e131e 100%);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(34, 211, 238, 0.1), transparent 42%),
+    linear-gradient(155deg, #34475f 0%, #283a52 58%, #223249 100%);
   border: 1px solid rgba(148, 163, 184, 0.22);
   color: #ffffff;
   box-shadow:
@@ -1157,45 +1159,48 @@
 
 /* === CUSTOMER STOREFRONT: INK / GRAPHITE / CRIMSON / CYAN SYSTEM === */
 .storefront-shell {
-  --storefront-ink: #0a0f1a;
-  --storefront-graphite: #121a2c;
-  --storefront-panel: #182235;
+  --storefront-ink: #152236;
+  --storefront-graphite: #202f44;
+  --storefront-panel: #2b3d55;
   --storefront-crimson: #e11d2e;
   --storefront-cyan: #22d3ee;
-  --storefront-text: #f1f5f9;
-  --storefront-muted: #b8c4d6;
+  --storefront-text: #f4f7fb;
+  --storefront-muted: #c4cfde;
   min-height: 100vh;
   color: var(--storefront-text);
   background:
     radial-gradient(ellipse at 4% 8%, rgba(225, 29, 46, 0.09), transparent 30rem),
     radial-gradient(ellipse at 96% 34%, rgba(34, 211, 238, 0.065), transparent 32rem),
-    linear-gradient(180deg, #0a0f1a 0%, #0d1322 52%, #090d16 100%);
+    linear-gradient(180deg, #202f44 0%, #1a293e 52%, #152236 100%);
   color-scheme: dark;
 }
 
 .storefront-shell .techno-card {
   color: var(--storefront-text);
-  background: linear-gradient(145deg, rgba(27, 37, 57, 0.96), rgba(16, 23, 36, 0.98));
-  border-color: rgba(148, 163, 184, 0.2);
+  background:
+    radial-gradient(ellipse at 96% 4%, rgba(34, 211, 238, 0.09), transparent 40%),
+    radial-gradient(ellipse at 4% 96%, rgba(225, 29, 46, 0.07), transparent 42%),
+    linear-gradient(145deg, rgba(49, 68, 93, 0.99), rgba(35, 52, 75, 0.99));
+  border-color: rgba(185, 201, 222, 0.27);
   border-radius: 1.25rem;
   box-shadow:
-    0 16px 36px -24px rgba(0, 0, 0, 0.88),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    0 16px 36px -24px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .storefront-shell .techno-card:hover {
-  border-color: rgba(34, 211, 238, 0.42);
+  border-color: rgba(71, 210, 231, 0.55);
   box-shadow:
-    0 20px 42px -24px rgba(0, 0, 0, 0.9),
-    0 8px 28px -20px rgba(225, 29, 46, 0.48);
+    0 20px 42px -24px rgba(0, 0, 0, 0.76),
+    0 8px 28px -20px rgba(225, 29, 46, 0.38);
 }
 
 .storefront-shell .product-stage-bg {
-  color: #e2e8f0;
+  color: #263449;
   background:
-    radial-gradient(ellipse at 50% 38%, rgba(34, 211, 238, 0.13), transparent 58%),
-    radial-gradient(ellipse at 84% 90%, rgba(225, 29, 46, 0.11), transparent 50%),
-    linear-gradient(145deg, #1e293b, #111827 74%);
+    radial-gradient(ellipse at 18% 12%, rgba(34, 211, 238, 0.2), transparent 50%),
+    radial-gradient(ellipse at 88% 92%, rgba(225, 29, 46, 0.13), transparent 48%),
+    linear-gradient(145deg, #edf2f7 0%, #dce6f0 100%);
 }
 
 .storefront-shell :is(h1, h2, h3, h4):is(
@@ -1220,8 +1225,8 @@
 .storefront-shell :is(div, section, article, form)[class~="bg-slate-100"],
 .storefront-shell :is(div, section, article, form)[class~="bg-slate-200"] {
   color: var(--storefront-text);
-  background-color: #151e30;
-  border-color: rgba(148, 163, 184, 0.2);
+  background-color: #26374f;
+  border-color: rgba(173, 190, 212, 0.22);
 }
 
 .storefront-shell :is(div, section, article, form)[class*="from-white"],
@@ -1230,8 +1235,8 @@
 .storefront-shell :is(div, section, article, form)[class*="from-[#f8fafc]"],
 .storefront-shell :is(div, section, article, form)[class*="from-[#dde2eb]"] {
   color: var(--storefront-text);
-  background-image: linear-gradient(145deg, #182235, #101725 78%);
-  border-color: rgba(148, 163, 184, 0.2);
+  background-image: linear-gradient(145deg, #34475f, #24364e 78%);
+  border-color: rgba(173, 190, 212, 0.22);
 }
 
 .storefront-shell :is(div, span, button)[class~="bg-rose-50"],
@@ -1337,7 +1342,7 @@
   padding: 0.4rem;
   border-radius: 0.9rem;
   border-color: rgba(148, 163, 184, 0.26);
-  background: rgba(7, 11, 20, 0.76);
+  background: rgba(25, 38, 56, 0.9);
 }
 
 .storefront-services .service-division-switcher [role="tab"] {
@@ -1400,20 +1405,20 @@
 }
 
 .storefront-services .service-option {
-  border-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(173, 190, 212, 0.24);
   border-radius: 0.75rem;
-  background: rgba(20, 30, 48, 0.78);
+  background: rgba(34, 49, 70, 0.88);
   color: #e2e8f0;
 }
 
 .storefront-services .service-option:hover {
   border-color: rgba(34, 211, 238, 0.6);
-  background: rgba(24, 34, 53, 0.96);
+  background: rgba(42, 59, 82, 0.98);
 }
 
 .storefront-services .service-solution-tile {
   border-radius: 0.9rem;
-  background: linear-gradient(145deg, #182235, #101725);
+  background: linear-gradient(145deg, #29384e, #1d2b40);
 }
 
 .storefront-services .service-process {
@@ -1457,7 +1462,7 @@
 .storefront-services .service-computer-section {
   background:
     radial-gradient(ellipse at 9% 20%, rgba(225, 29, 46, 0.13), transparent 28rem),
-    linear-gradient(180deg, #0b111d, #0a0f1a);
+    linear-gradient(180deg, #1b2a40, #152338);
 }
 
 .storefront-services .service-computer-card {
@@ -1466,7 +1471,7 @@
   overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 1.1rem;
-  background: linear-gradient(145deg, #182235, #101725);
+  background: linear-gradient(145deg, #30435c, #22334a);
   color: var(--storefront-text);
   box-shadow: 0 18px 42px -30px rgba(0, 0, 0, 0.95);
 }
@@ -1498,7 +1503,7 @@
 .storefront-services .service-need-form {
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 1.1rem;
-  background: linear-gradient(145deg, #1a2437, #111827);
+  background: linear-gradient(145deg, #34475f, #24364e);
   color: #f1f5f9;
 }
 

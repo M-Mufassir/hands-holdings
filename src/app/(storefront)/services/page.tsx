@@ -446,10 +446,10 @@ function ServicesContent() {
       <section
         className={`service-hero relative text-white overflow-hidden border-b border-white/10 transition-colors duration-500 ${
           serviceMode === "ac"
-            ? "bg-gradient-to-br from-[#091321] via-[#101a2d] to-[#082531]"
+            ? "bg-gradient-to-br from-[#14283a] via-[#18364c] to-[#1d4b5a]"
             : serviceMode === "computers"
-              ? "bg-gradient-to-br from-[#090a0d] via-[#1b0b0f] to-[#340c13]"
-              : "bg-gradient-to-br from-[#080c16] via-[#111a2b] to-[#21121a]"
+              ? "bg-gradient-to-br from-[#1a2231] via-[#321a26] to-[#522332]"
+              : "bg-gradient-to-br from-[#192b3b] via-[#303648] to-[#523b37]"
         }`}
       >
         <WatermarkDisplay
@@ -479,15 +479,15 @@ function ServicesContent() {
                   ? "Zee Computer Solutions — Laptops, Custom PCs & Parts"
                   : "Hands Holding Elevator & Lift Engineering"
             }
-            className="h-full w-full object-cover opacity-26 transition-all duration-500"
+            className="h-full w-full object-cover opacity-35 transition-all duration-500"
           />
           <div
             className={`absolute inset-0 transition-all duration-500 ${
               serviceMode === "ac"
-                ? "bg-gradient-to-r from-[#081321] via-[#102034]/90 to-[#0b1c2a]/65"
+                ? "bg-gradient-to-r from-[#12263a]/92 via-[#18354a]/78 to-[#1d5360]/48"
                 : serviceMode === "computers"
-                  ? "bg-gradient-to-r from-[#08090c]/96 via-[#1a0a0e]/88 to-[#3a0d15]/68"
-                  : "bg-gradient-to-r from-[#080c16]/96 via-[#111a2b]/88 to-[#241018]/72"
+                  ? "bg-gradient-to-r from-[#172131]/92 via-[#301a25]/80 to-[#582332]/50"
+                  : "bg-gradient-to-r from-[#172a3a]/92 via-[#2b3444]/80 to-[#594238]/52"
             }`}
           />
           {serviceMode === "computers" && (
@@ -544,8 +544,8 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("ac")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "ac"
-                    ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-lg shadow-red-950/50 ring-1 ring-rose-300/45"
-                    : "text-sky-200/90 hover:bg-white/8 hover:text-white"
+                    ? "bg-gradient-to-r from-[#0891b2] to-[#0e7490] text-white shadow-lg shadow-cyan-950/50 ring-1 ring-cyan-200/45"
+                    : "text-cyan-100/85 hover:bg-cyan-300/10 hover:text-white"
                 }`}
               >
                 <Wind className="h-4 w-4 shrink-0" />
@@ -558,7 +558,7 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("elevators")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "elevators"
-                    ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-lg shadow-red-950/50 ring-1 ring-rose-300/45"
+                    ? "bg-gradient-to-r from-[#15803d] to-[#a16207] text-white shadow-lg shadow-emerald-950/50 ring-1 ring-amber-200/45"
                     : "text-emerald-200/85 hover:bg-white/8 hover:text-white"
                 }`}
               >

@@ -493,11 +493,11 @@ export default function HomePage() {
       {/* 1. TONE: PITCH OBSIDIAN — CLEAN LEFT TEXT + RIGHT-SIDED BLENDED VIDEO    */}
       {/*    Zero wavy ribbons, zero particle canvas, zero video cluttering text!  */}
       {/* ======================================================================== */}
-      <section className="relative w-full bg-[#090a0d] text-white overflow-hidden">
+      <section className="relative w-full bg-gradient-to-br from-[#172438] via-[#1d2b40] to-[#2b2230] text-white overflow-hidden">
         {/* Right-Sided Live Video with Natural Smooth Left Feather Mask (Desktop & Tablet Landscape) */}
         {isDeskViewport && (
           <div
-            className="hidden desk:block absolute inset-y-0 right-0 z-[1] w-[58%] overflow-hidden bg-[#090a0d]"
+            className="hidden desk:block absolute inset-y-0 right-0 z-[1] w-[58%] overflow-hidden bg-[#172438]"
             style={{
               WebkitMaskImage:
                 "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 12%, rgba(0,0,0,0.78) 26%, #000 42%, #000 100%)",
@@ -511,8 +511,8 @@ export default function HomePage() {
               paused={videoPaused}
             />
             {/* Soft Top & Bottom Edge Melters Only — Keeps Right Video Bright & Crisp */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#090a0d]/70 to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090a0d] via-[#090a0d]/35 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#172438]/70 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#172438] via-[#172438]/35 to-transparent" />
           </div>
         )}
 
@@ -522,7 +522,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(circle at 8% 22%, rgba(217, 26, 26, 0.16), transparent 38%)",
+              "radial-gradient(circle at 8% 22%, rgba(225, 29, 46, 0.2), transparent 38%), radial-gradient(circle at 78% 72%, rgba(34, 211, 238, 0.11), transparent 42%)",
           }}
         />
 
@@ -532,7 +532,7 @@ export default function HomePage() {
             {/* LEFT COLUMN: Clean Left-Aligned Copy Over Solid Obsidian (Zero Video Overlap!) */}
             <div className="desk:col-span-6 space-y-4 sm:space-y-5 max-w-xl">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] pl-2 pr-3.5 py-1.5">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#090a0d] border border-[#D91A1A]/70 p-1">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#172438] border border-[#D91A1A]/70 p-1">
                   <img
                     src="/images/brand/hands-holding-icon-dark.webp"
                     alt="Hands Holding"
@@ -681,17 +681,17 @@ export default function HomePage() {
             <div className="desk:col-span-6 flex flex-col justify-between desk:h-full desk:min-h-[430px]">
               {/* Mobile / Tablet Portrait Single Video Mount */}
               {!isDeskViewport && (
-                <div className="desk:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#090a0d] shadow-2xl">
+                <div className="desk:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#172438] shadow-2xl">
                   <HeroVideoCanvas
                     customVideoUrl={siteContent.heroVideo}
                     posterUrl="/videos/hero-poster.webp"
                     paused={videoPaused}
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#172438]/80 to-transparent" />
                   <button
                     type="button"
                     onClick={() => setVideoPaused((v) => !v)}
-                    className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                    className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#22334a]/90 px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"
                   >
                     {videoPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
                     <span>{videoPaused ? "Play" : "Live"}</span>
@@ -705,7 +705,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setVideoPaused((v) => !v)}
                   aria-label={videoPaused ? "Play hero video" : "Pause hero video"}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#22334a]/90 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer"
                 >
                   {videoPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                   <span>{videoPaused ? "Play Video" : "Live Video"}</span>
@@ -715,7 +715,7 @@ export default function HomePage() {
               {/* Compact Bottom-Right Product Spotlight HUD */}
               {currentSpotlight && (
                 <div className="mt-3 desk:mt-auto desk:ml-auto w-full desk:max-w-[380px]">
-                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#090a0e]/88 backdrop-blur-md shadow-2xl">
+                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#25344a]/92 backdrop-blur-md shadow-2xl">
                     <div className="absolute inset-y-0 left-0 w-1 bg-[#D91A1A]" />
 
                     <div className="flex items-center justify-between gap-3 pl-3.5 pr-3 py-2.5">

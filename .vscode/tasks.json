@@ -37,6 +37,27 @@
 			],
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Inspect preview process",
+			"type": "shell",
+			"command": "ps",
+			"args": [
+				"-eo",
+				"pid,args"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop storefront preview",
+			"type": "shell",
+			"command": "kill",
+			"args": [
+				"74916"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
