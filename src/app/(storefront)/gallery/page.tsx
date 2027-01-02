@@ -27,10 +27,10 @@ const TABS = [
 ] as const;
 
 const TAB_DOT: Record<string, string> = {
-  "Showroom & Arrivals": "bg-[#ff4d5a]",
+  "Showroom & Arrivals": "bg-cyan-300",
   "Lighting & Cooling": "bg-cyan-300",
-  "Tools & Robotics": "bg-amber-300",
-  "Engineering & AC": "bg-emerald-300",
+  "Tools & Robotics": "bg-cyan-300",
+  "Engineering & AC": "bg-cyan-300",
 };
 
 export default function GalleryPage() {
@@ -145,28 +145,55 @@ export default function GalleryPage() {
           {/* Overlapping collage */}
           <div className="lg:col-span-5 relative hidden sm:block h-[300px] lg:h-[360px]">
             {collage[0] && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={collage[0].image}
-                alt={collage[0].title}
-                className="absolute left-[4%] top-[6%] h-[64%] w-[52%] rounded-2xl object-cover ring-1 ring-white/15 shadow-2xl -rotate-3"
-              />
+              <div className="absolute left-[4%] top-[6%] h-[64%] w-[52%] overflow-hidden rounded-2xl ring-1 ring-white/15 shadow-2xl -rotate-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[0].image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[0].image}
+                  alt={collage[0].title}
+                  className="relative h-full w-full object-contain p-2"
+                />
+              </div>
             )}
             {collage[1] && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={collage[1].image}
-                alt={collage[1].title}
-                className="absolute right-[2%] top-0 h-[46%] w-[40%] rounded-2xl object-cover ring-1 ring-white/15 shadow-2xl rotate-3 bg-[#e8edf5]"
-              />
+              <div className="absolute right-[2%] top-0 h-[46%] w-[40%] overflow-hidden rounded-2xl ring-1 ring-white/15 shadow-2xl rotate-3 bg-[#e8edf5]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[1].image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[1].image}
+                  alt={collage[1].title}
+                  className="relative h-full w-full object-contain p-2"
+                />
+              </div>
             )}
             {collage[2] && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={collage[2].image}
-                alt={collage[2].title}
-                className="absolute right-[10%] bottom-0 h-[48%] w-[58%] rounded-2xl object-cover ring-1 ring-[#ff4d5a]/50 shadow-[0_24px_50px_-14px_rgba(225,29,46,0.55)] rotate-1 bg-[#e8edf5]"
-              />
+              <div className="absolute right-[10%] bottom-0 h-[48%] w-[58%] overflow-hidden rounded-2xl ring-1 ring-[#ff4d5a]/50 shadow-[0_24px_50px_-14px_rgba(225,29,46,0.55)] rotate-1 bg-[#e8edf5]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[2].image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={collage[2].image}
+                  alt={collage[2].title}
+                  className="relative h-full w-full object-contain p-2"
+                />
+              </div>
             )}
           </div>
         </div>
@@ -175,7 +202,7 @@ export default function GalleryPage() {
       {/* ===== FILTER DOCK ===== */}
       <div className="sticky top-[60px] sm:top-[70px] z-30 border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md">
         <div className="mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex gap-2 overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible">
+          <div className="flex flex-wrap gap-2">
             {TABS.map((tab) => {
               const active = activeTab === tab;
               return (
@@ -186,7 +213,7 @@ export default function GalleryPage() {
                     setActiveTab(tab);
                     setLightboxIndex(null);
                   }}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer border ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer border ${
                     active
                       ? "bg-[#E11D2E] border-[#E11D2E] text-white shadow-[0_8px_22px_-8px_rgba(225,29,46,0.7)]"
                       : "bg-white/[0.04] border-white/12 text-slate-200 hover:border-white/35 hover:bg-white/[0.08]"

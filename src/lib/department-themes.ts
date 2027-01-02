@@ -23,10 +23,8 @@ export interface DepartmentThemeSpec {
 }
 
 /**
- * Modern Rich Saturated Jewel-Metallic Bento Department Themes
- * Neither flat pitch-black nor washed-out baby pastel — rich anodized
- * Ruby Crimson, Electric Cobalt, Royal Indigo, Deep Emerald-Teal, Warm Amber-Bronze,
- * Steel Cyan, Deep Garnet, and Brushed Gunmetal-Crimson.
+ * Department treatments resolve to three coordinated storefront accents:
+ * crimson, cyan, and graphite. Legacy theme keys remain valid for saved content.
  */
 export const DEPARTMENT_THEMES: Record<DepartmentColorTheme, DepartmentThemeSpec> = {
   "crimson-ember": {
@@ -217,17 +215,18 @@ export const DEPARTMENT_THEMES: Record<DepartmentColorTheme, DepartmentThemeSpec
 
 export const DEPARTMENT_THEME_LIST: DepartmentThemeSpec[] = Object.values(DEPARTMENT_THEMES);
 
+const DEPARTMENT_ACCENT_FAMILY: Partial<Record<DepartmentColorTheme, DepartmentColorTheme>> = {
+  "amber-solar": "crimson-ember",
+  "rose-plasma": "crimson-ember",
+  "emerald-volt": "cyber-cyan",
+  "cobalt-tech": "cyber-cyan",
+  "teal-matrix": "royal-violet",
+};
+
 export function resolveDepartmentTheme(theme?: string): DepartmentThemeSpec {
   if (theme && theme in DEPARTMENT_THEMES) {
     const selected = theme as DepartmentColorTheme;
-    const accentFamily: Partial<Record<DepartmentColorTheme, DepartmentColorTheme>> = {
-      "amber-solar": "crimson-ember",
-      "rose-plasma": "crimson-ember",
-      "emerald-volt": "cyber-cyan",
-      "cobalt-tech": "cyber-cyan",
-      "teal-matrix": "royal-violet",
-    };
-    return DEPARTMENT_THEMES[accentFamily[selected] || selected];
+    return DEPARTMENT_THEMES[DEPARTMENT_ACCENT_FAMILY[selected] || selected];
   }
   return DEPARTMENT_THEMES["crimson-ember"];
 }

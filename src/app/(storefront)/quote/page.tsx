@@ -20,7 +20,7 @@ export default function QuoteLookupPage() {
     <div className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
       <div className="techno-card overflow-hidden rounded-3xl">
         <div className="bg-techno-dark px-6 py-8 sm:px-8 text-white">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91A1A]/40 bg-[#D91A1A]/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-rose-200">
             <FileText className="h-3 w-3" />
             <span>Hands Holding Order Tracker</span>
           </span>

@@ -158,9 +158,9 @@ const BADGE_TOGGLE_STYLES: Record<
 };
 
 const HERO_INTENT_PILLS = [
-  { label: "Build a robot", href: "/shop?category=arduino-boards", tone: "crimson" as const },
-  { label: "Weld or repair", href: "/shop?category=soldering-welding-tools", tone: "dark" as const },
-  { label: "Cool my space", href: "/shop?category=air-conditioning-fans", tone: "cool" as const },
+  { label: "Build a robot", href: "/shop?category=arduino-boards" },
+  { label: "Weld or repair", href: "/shop?category=soldering-welding-tools" },
+  { label: "Cool my space", href: "/shop?category=air-conditioning-fans" },
 ];
 
 export default function HomePage() {
@@ -557,17 +557,14 @@ export default function HomePage() {
 
               {/* Clean Quick Intent Pills */}
               <div className="flex flex-wrap items-center gap-2">
+                <span className="mr-1 text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-slate-400">
+                  Explore popular
+                </span>
                 {HERO_INTENT_PILLS.map((pill) => (
                   <Link
                     key={pill.label}
                     href={pill.href}
-                    className={`rounded-full px-4 py-2 text-xs font-extrabold transition duration-200 hover:-translate-y-0.5 ${
-                      pill.tone === "crimson"
-                        ? "bg-[#D91A1A] hover:bg-[#ff2636] text-white shadow-md shadow-red-950/50"
-                        : pill.tone === "cool"
-                          ? "border border-sky-400/40 bg-sky-500/12 hover:bg-sky-500/24 text-sky-200"
-                          : "border border-white/18 bg-white/[0.06] hover:border-[#D91A1A] hover:bg-[#D91A1A]/15 text-zinc-100"
-                    }`}
+                    className="rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-300/45 hover:bg-white/[0.1] hover:text-white"
                   >
                     {pill.label}
                   </Link>
@@ -670,38 +667,14 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* Dedicated Individual Service Redirects (AC · Elevators · Zee Computer Solutions) */}
-              <div className="pt-1 space-y-1.5">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400">
-                  Specialized Service Divisions
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href="/services?mode=computers"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#ff4d5a]/55 bg-gradient-to-r from-[#E11D2E]/25 via-[#8F1D1E]/35 to-[#1b0b0f]/80 hover:from-[#E11D2E] hover:to-[#9e121b] px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition"
-                  >
-                    <Laptop className="h-3.5 w-3.5 text-rose-200 shrink-0" />
-                    <span>Zee Computer Solutions</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-80" />
-                  </Link>
-                  <Link
-                    href="/services?mode=ac"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/12 hover:bg-sky-500 hover:border-sky-400 px-3.5 py-2 text-xs font-extrabold text-sky-200 hover:text-[#041424] transition"
-                  >
-                    <Wind className="h-3.5 w-3.5 shrink-0" />
-                    <span>AC &amp; Electrical</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-80" />
-                  </Link>
-                  <Link
-                    href="/services?mode=elevators"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-gradient-to-r from-[#15803d]/25 via-[#14532d]/35 to-[#92400e]/30 hover:from-[#15803d] hover:to-[#92400e] hover:border-amber-300/60 px-3.5 py-2 text-xs font-extrabold text-emerald-100 hover:text-white transition"
-                  >
-                    <Building2 className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-                    <span>Elevator &amp; Lift</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-80" />
-                  </Link>
-                </div>
-              </div>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-300/40 hover:text-white"
+              >
+                <Building2 className="h-3.5 w-3.5 text-cyan-300" />
+                <span>Explore all service divisions</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             {/* RIGHT COLUMN: Mobile Video Container + Desktop Controls & Tucked HUD Spotlight */}
@@ -848,7 +821,7 @@ export default function HomePage() {
       {/* ======================================================================== */}
       <section
         id="home-why-section"
-        className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#0a0f1a] via-[#0e1524] to-[#0a0f1a] text-white py-14 sm:py-20 border-b border-white/10"
+        className="relative overflow-clip bg-gradient-to-b from-[#0a0f1a] via-[#0e1524] to-[#0a0f1a] py-14 text-white sm:py-20 border-b border-white/10"
       >
         <div
           aria-hidden="true"
@@ -858,10 +831,9 @@ export default function HomePage() {
               "radial-gradient(circle at 8% 10%, rgba(225,29,46,0.18), transparent 38%), radial-gradient(circle at 92% 90%, rgba(34,211,238,0.10), transparent 40%)",
           }}
         />
-        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
-          {/* Header + stat ribbon */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-8 sm:mb-12">
-            <div className="lg:col-span-7 space-y-3">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1800px] grid-cols-1 items-start gap-6 px-3 sm:px-5 lg:grid-cols-12 lg:gap-12 lg:px-8">
+            <div className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
+              <div className="space-y-3">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff6b78]">
                 <span className="h-[2px] w-7 bg-gradient-to-r from-[#E11D2E] to-cyan-300" />
                 <span>The Hands Holding Standard</span>
@@ -873,7 +845,7 @@ export default function HomePage() {
                 </span>
               </h2>
             </div>
-            <div className="lg:col-span-5">
+            <div>
               <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed mb-5 max-w-lg">
                 No confusing middlemen or blind guesswork. One Negombo hub connecting genuine
                 electronics, robotics components, lighting, and certified AC &amp; lift engineers.
@@ -893,8 +865,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Staggered bento: 7/5 then 5/7 so no two rows align */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4">
+          {/* Sticky editorial intro stays in view while the standards cards are explored. */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:col-span-8">
             {editorialPillars.map((pillar, idx) => {
               const wide = idx === 0 || idx === 3;
               const hero = idx === 0 || idx === 3;
@@ -903,7 +875,7 @@ export default function HomePage() {
                 <div
                   key={pillar.num}
                   onMouseEnter={() => setActivePillar(idx)}
-                  className={`${wide ? "md:col-span-7" : "md:col-span-5"} group relative overflow-hidden rounded-3xl p-6 sm:p-8 min-h-[250px] flex flex-col justify-between ring-1 transition duration-500 hover:-translate-y-1.5 ${
+                  className={`${wide ? "sm:col-span-2" : ""} group relative overflow-hidden rounded-3xl p-6 sm:p-8 min-h-[250px] flex flex-col justify-between ring-1 transition duration-500 hover:-translate-y-1.5 ${
                     hero
                       ? "bg-gradient-to-br from-[#2a0d14] via-[#1a1224] to-[#0f1626] ring-[#ff4d5a]/30 hover:ring-[#ff4d5a]/80"
                       : "bg-gradient-to-br from-[#161f33] via-[#121a2b] to-[#0e1524] ring-white/12 hover:ring-cyan-300/60"
@@ -970,7 +942,6 @@ export default function HomePage() {
             label: "Crimson Pulse",
             glow: "rgba(225, 29, 46, 0.34)",
             secondaryGlow: "rgba(251, 113, 133, 0.14)",
-            topBar: "from-[#FF2A3C] via-[#ff7a85] to-transparent",
             pill: "border-[#ff4d5a]/50 bg-[#D91A1A]/20 text-rose-200",
             dot: "bg-[#ff3b47]",
             progress: "from-[#FF2A3C] to-[#ff858f]",
@@ -980,7 +951,6 @@ export default function HomePage() {
             label: "Electric Cyan",
             glow: "rgba(34, 211, 238, 0.3)",
             secondaryGlow: "rgba(14, 165, 233, 0.14)",
-            topBar: "from-[#22d3ee] via-[#67e8f9] to-transparent",
             pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-200",
             dot: "bg-cyan-300",
             progress: "from-[#06b6d4] to-[#67e8f9]",
@@ -990,31 +960,10 @@ export default function HomePage() {
             label: "Graphite Steel",
             glow: "rgba(148, 163, 184, 0.28)",
             secondaryGlow: "rgba(225, 29, 46, 0.14)",
-            topBar: "from-slate-200 via-[#ff4d5a] to-transparent",
             pill: "border-slate-300/40 bg-white/10 text-slate-200",
             dot: "bg-white",
             progress: "from-white to-[#ff5a67]",
             ring: "border-slate-300/25",
-          },
-          {
-            label: "Garnet Ember",
-            glow: "rgba(190, 18, 60, 0.34)",
-            secondaryGlow: "rgba(251, 113, 133, 0.14)",
-            topBar: "from-[#fb7185] via-[#E11D2E] to-transparent",
-            pill: "border-rose-400/50 bg-rose-500/20 text-rose-200",
-            dot: "bg-rose-400",
-            progress: "from-[#e11d48] to-[#fda4af]",
-            ring: "border-rose-400/25",
-          },
-          {
-            label: "Deep Teal",
-            glow: "rgba(14, 116, 144, 0.34)",
-            secondaryGlow: "rgba(34, 211, 238, 0.14)",
-            topBar: "from-[#06b6d4] via-[#22d3ee] to-transparent",
-            pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-200",
-            dot: "bg-cyan-400",
-            progress: "from-[#0891b2] to-[#67e8f9]",
-            ring: "border-cyan-400/25",
           },
         ];
         const activePalette = spotlightPalettes[safePreviewIdx % spotlightPalettes.length];
@@ -1102,12 +1051,6 @@ export default function HomePage() {
 
               {/* MAIN KINETIC STAGE (Full-Width Architectural Stage with Faded Levitating Hardware) */}
               <div className="relative overflow-hidden rounded-3xl border border-white/14 bg-gradient-to-br from-[#141c2c]/95 via-[#0e1522]/95 to-[#090d16]/95 shadow-[0_28px_64px_-18px_rgba(0,0,0,0.85)]">
-                {/* Animated Color-Synced Top Laser Bar */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r transition-all duration-500 ${activePalette.topBar}`}
-                />
-
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 p-5 sm:p-8 lg:p-10 min-h-[340px] sm:min-h-[400px]">
                   {/* TELEMETRY & DIRECT ACTIONS (Alternates Left / Right per Slide on Desktop!) */}
                   <div
@@ -1590,11 +1533,6 @@ export default function HomePage() {
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/45 via-black/15 to-transparent"
-                  />
-
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r ${theme.topAccentBar}`}
                   />
 
                   <div className="relative z-10 space-y-2.5">
@@ -2387,7 +2325,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto no-scrollbar lg:flex-wrap lg:justify-end lg:max-w-[640px]">
+            <div className="flex flex-wrap gap-2 lg:justify-end lg:max-w-[640px]">
               {[
                 "All",
                 "Showroom & Arrivals",
@@ -2416,7 +2354,7 @@ export default function HomePage() {
               <MasonryGallery
                 items={filteredGallery}
                 onOpen={(i) => setLightboxItem(filteredGallery[i])}
-                columnsClass="columns-2 md:columns-3 xl:columns-4"
+                gridClass="grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
               />
 
               <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.04] px-5 py-4 md:mr-14">

@@ -97,9 +97,10 @@ export function WatermarkDisplay({
       aria-hidden="true"
       className={`pointer-events-none select-none overflow-hidden font-display font-black uppercase tracking-[-0.04em] leading-none whitespace-nowrap ${
         tone === "dark"
-          ? "bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-transparent bg-clip-text text-transparent"
-          : "bg-gradient-to-b from-slate-900/[0.055] via-slate-900/[0.02] to-transparent bg-clip-text text-transparent"
+          ? "bg-gradient-to-b from-white/[0.055] via-white/[0.02] to-transparent bg-clip-text text-transparent"
+          : "bg-gradient-to-b from-slate-900/[0.04] via-slate-900/[0.015] to-transparent bg-clip-text text-transparent"
       } ${className}`}
+      style={{ fontSize: "clamp(1rem, 4vw, 3.5rem)" }}
     >
       {text}
     </div>

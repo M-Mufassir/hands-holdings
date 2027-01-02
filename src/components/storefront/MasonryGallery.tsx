@@ -5,8 +5,9 @@ import { ArrowUpRight, Maximize2 } from "lucide-react";
 import type { GalleryItem } from "@/lib/types";
 
 /**
- * True masonry gallery — every frame keeps its own proportion, so tiles are never
- * the same size and nothing is cropped. Each image is analysed once in the browser:
+ * Editorial masonry gallery — explicit grid spans create different tile shapes,
+ * while image treatment avoids cropping posters and product cutouts.
+ * Each image is analysed once in the browser:
  *   - "product" (near-white studio background)  -> sits on a light mist tile, blended (multiply)
  *   - "photo"   (posters, banners, showroom)    -> shown whole, full-bleed
  * The admin can override the tile shape per image via `layout` (tall / wide / square).
@@ -61,16 +62,18 @@ function analyse(src: string): Promise<Meta> {
 }
 
 const CATEGORY_DOT: Record<string, string> = {
-  "Showroom & Arrivals": "bg-[#ff4d5a]",
+  "Showroom & Arrivals": "bg-cyan-300",
   "Lighting & Cooling": "bg-cyan-300",
-  "Tools & Robotics": "bg-amber-300",
-  "Engineering & AC": "bg-emerald-300",
+  "Tools & Robotics": "bg-cyan-300",
+  "Engineering & AC": "bg-cyan-300",
 };
 
-// Product tiles rotate through different proportions so rows never line up.
-const PRODUCT_RATIOS = [1, 0.8, 1.25, 0.92, 1.1, 0.74];
-
-const FORCED_RATIO: Record<string, number> = { tall: 0.72, wide: 1.6, square: 1 };
+const FORCED_RATIO: Record<NonNullable<GalleryItem["layout"]>, number> = {
+  auto: 1,
+  tall: 0.6,
+  wide: 1.9,
+  square: 1,
+};
 
 function Tile({
   item,
@@ -91,17 +94,41 @@ function Tile({
     };
   }, [item.image]);
 
-  const layout = (item as GalleryItem & { layout?: string }).layout || "auto";
-  const forced = FORCED_RATIO[layout];
+  const layout = item.layout ?? "auto";
   const treatment: Treatment = meta?.treatment ?? "photo";
   const natural = meta?.ratio ?? 1;
-
-  let ratio: number;
-  if (forced) ratio = forced;
-  else if (treatment === "product") ratio = PRODUCT_RATIOS[index % PRODUCT_RATIOS.length];
-  else ratio = Math.min(Math.max(natural, 0.55), 2.1);
-
-  const needsBackdrop = treatment === "photo" && forced && Math.abs(forced - natural) > 0.08;
+  const autoProductShape = index % 5;
+  const spanClass =
+    layout === "tall"
+      ? "row-span-4"
+      : layout === "wide"
+        ? "col-span-2 row-span-2"
+        : layout === "square"
+          ? "row-span-2"
+          : treatment === "product"
+            ? autoProductShape === 0
+              ? "col-span-2 row-span-2"
+              : autoProductShape === 1
+                ? "row-span-4"
+                : "row-span-2"
+            : natural > 1.5
+              ? "col-span-2 row-span-2"
+              : natural < 0.75
+                ? "row-span-4"
+                : "row-span-2";
+  const boxRatio =
+    layout !== "auto"
+      ? FORCED_RATIO[layout]
+      : treatment === "product" && autoProductShape === 0
+        ? FORCED_RATIO.wide
+        : treatment === "product" && autoProductShape === 1
+          ? FORCED_RATIO.tall
+          : treatment === "photo" && natural > 1.5
+            ? FORCED_RATIO.wide
+            : treatment === "photo" && natural < 0.75
+              ? FORCED_RATIO.tall
+              : FORCED_RATIO.square;
+  const needsBackdrop = treatment === "photo" && Math.abs(boxRatio - natural) > 0.25;
   const dot = CATEGORY_DOT[item.category] || "bg-[#ff4d5a]";
 
   return (
@@ -116,17 +143,16 @@ function Tile({
         }
       }}
       style={{ animationDelay: `${Math.min(index, 10) * 60}ms` }}
-      className="hh-gal-tile group relative mb-3 sm:mb-4 break-inside-avoid overflow-hidden rounded-2xl cursor-pointer isolate
+      className={`hh-gal-tile group relative overflow-hidden rounded-2xl cursor-pointer isolate ${spanClass}
         bg-[#0f1625] ring-1 ring-white/10 transition duration-500 ease-out
-        hover:-translate-y-1 hover:ring-2 hover:ring-[#ff4d5a]/80 hover:shadow-[0_22px_48px_-16px_rgba(225,29,46,0.55)]"
+        hover:-translate-y-1 hover:ring-2 hover:ring-[#ff4d5a]/80 hover:shadow-[0_22px_48px_-16px_rgba(225,29,46,0.55)]`}
     >
       <div
-        className={`relative w-full overflow-hidden ${
+        className={`relative h-full w-full overflow-hidden ${
           treatment === "product"
             ? "bg-gradient-to-br from-[#f1f4f9] via-[#e6ebf3] to-[#d5dce8]"
             : "bg-[#0b1020]"
         }`}
-        style={{ aspectRatio: String(ratio) }}
       >
         {needsBackdrop && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -187,14 +213,14 @@ function Tile({
 export function MasonryGallery({
   items,
   onOpen,
-  columnsClass = "columns-2 md:columns-3 xl:columns-4",
+  gridClass = "grid-cols-2 md:grid-cols-3 xl:grid-cols-4",
 }: {
   items: GalleryItem[];
   onOpen: (index: number) => void;
-  columnsClass?: string;
+  gridClass?: string;
 }) {
   return (
-    <div className={`${columnsClass} gap-3 sm:gap-4 [column-fill:_balance]`}>
+    <div className={`grid auto-rows-[76px] gap-3 sm:auto-rows-[96px] sm:gap-4 md:auto-rows-[126px] xl:auto-rows-[136px] ${gridClass}`}>
       {items.map((item, idx) => (
         <Tile key={item.id} item={item} index={idx} onOpen={onOpen} />
       ))}

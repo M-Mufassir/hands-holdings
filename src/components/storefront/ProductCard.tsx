@@ -74,7 +74,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
   if (layout === "list") {
     return (
-      <div className="techno-card-dark group relative flex flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl p-3.5 sm:p-4 overflow-hidden">
+      <div className="techno-card-dark group relative flex h-full flex-col sm:flex-row gap-4 sm:gap-5 rounded-2xl p-3.5 sm:p-4 overflow-hidden">
         <Link
           href={`/shop/${product.slug}`}
           className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/20"
@@ -182,7 +182,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
 
   if (layout === "showcase") {
     return (
-      <div className="techno-card-dark group relative flex flex-col overflow-hidden rounded-2xl p-2.5 sm:p-3 sm:hover:-translate-y-1">
+      <div className="techno-card-dark group relative flex h-full flex-col overflow-hidden rounded-2xl p-2.5 sm:p-3 sm:hover:-translate-y-1">
         <div className="product-stage-bg relative aspect-square overflow-hidden rounded-xl ring-1 ring-white/15">
           <Link href={`/shop/${product.slug}`} className="block h-full w-full">
             <img
@@ -276,7 +276,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
   }
 
   return (
-    <div className="techno-card-dark group relative flex flex-col overflow-hidden rounded-2xl p-2 sm:p-2.5 sm:hover:-translate-y-1.5">
+    <div className="techno-card-dark group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 sm:p-2.5 sm:hover:-translate-y-1.5">
       {/* Recessed studio glow keeps product imagery distinct from the dark card. */}
       <div className="product-stage-bg relative aspect-[5/4] overflow-hidden rounded-xl ring-1 ring-white/20">
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">

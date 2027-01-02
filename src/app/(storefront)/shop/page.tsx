@@ -53,7 +53,6 @@ const CATEGORY_COLLAGE_FALLBACKS: Record<string, string> = {
 };
 
 const CATEGORY_MOSAIC_ACCENT = {
-  bar: "from-[#D91A1A] via-[#7B2028] to-cyan-300",
   badge: "bg-[#0b0f1a]/85 text-white border border-white/20",
   tint: "from-[#0b0f1a]/95 via-[#0b0f1a]/58 to-black/10",
   ring: "ring-[#D91A1A]",
@@ -593,7 +592,7 @@ function ShopCatalogContent() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search Item Code (e.g. 01209), Arduino, ESP32, SHARP AC..."
-          className="w-full rounded-xl border border-slate-600/60 bg-[#141c2c] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-400 shadow-md focus:border-sky-400 focus:outline-none"
+          className="w-full rounded-xl border border-slate-600/60 bg-[#141b2b] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-400 shadow-md focus:border-cyan-300 focus:outline-none"
         />
         {searchQuery && (
           <button
@@ -631,7 +630,7 @@ function ShopCatalogContent() {
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   selectedCategory === "all"
                     ? "border-[#ff4757]/80 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.55)]"
-                    : "border-slate-500/60 bg-[#141c2c] text-white hover:border-sky-400 hover:bg-[#1a253b]"
+                    : "border-slate-500/60 bg-[#141b2b] text-white hover:border-cyan-300 hover:bg-[#1a253b]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -676,12 +675,6 @@ function ShopCatalogContent() {
 
                   {/* Clean Directional Editorial Gradient Overlay for Crisp Typography */}
                   <div className={`absolute inset-0 bg-gradient-to-t ${accent.tint}`} />
-
-                  {/* Signature Color Accent Rim */}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3.5px] bg-gradient-to-r ${accent.bar}`}
-                  />
 
                   {/* Top Row: Category Icon + SKU / Sub-Category Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">
@@ -1012,9 +1005,14 @@ function ShopCatalogContent() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
-              {filteredProducts.map((p) => (
-                <ProductCard key={p.id} product={p} layout="grid" />
-              ))}
+              {filteredProducts.map((p, index) => {
+                const featured = (index + 1) % 12 === 0;
+                return (
+                  <div key={p.id} className={`h-full ${featured ? "sm:col-span-2" : ""}`}>
+                    <ProductCard product={p} layout={featured ? "list" : "grid"} />
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>

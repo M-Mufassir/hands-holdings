@@ -43,13 +43,13 @@ import { buildWhatsAppUrl, formatLKR } from "@/lib/utils";
 import { PublicLaunchConfig } from "@/lib/types";
 
 const NAV_LINKS = [
-  { label: "Home", subtitle: "Welcome Page", href: "/", icon: Home, accent: "text-[#ff5a63]" },
-  { label: "Shop All", subtitle: "All Products", href: "/shop", icon: Store, accent: "text-sky-400" },
-  { label: "Services", subtitle: "Our Services", href: "/services", icon: Wrench, accent: "text-cyan-400" },
-  { label: "Offers", subtitle: "Special Deals", href: "/offers", icon: Gift, accent: "text-amber-400" },
-  { label: "Projects", subtitle: "Gallery & Work", href: "/gallery", icon: Camera, accent: "text-emerald-400" },
-  { label: "About Us", subtitle: "Our Company", href: "/about", icon: Building2, accent: "text-indigo-400" },
-  { label: "Contact Us", subtitle: "Get in Touch", href: "/contact", icon: PhoneCall, accent: "text-rose-400" },
+  { label: "Home", subtitle: "Welcome Page", href: "/", icon: Home, accent: "text-slate-300" },
+  { label: "Shop All", subtitle: "All Products", href: "/shop", icon: Store, accent: "text-slate-300" },
+  { label: "Services", subtitle: "Our Services", href: "/services", icon: Wrench, accent: "text-slate-300" },
+  { label: "Offers", subtitle: "Special Deals", href: "/offers", icon: Gift, accent: "text-slate-300" },
+  { label: "Projects", subtitle: "Gallery & Work", href: "/gallery", icon: Camera, accent: "text-slate-300" },
+  { label: "About Us", subtitle: "Our Company", href: "/about", icon: Building2, accent: "text-slate-300" },
+  { label: "Contact Us", subtitle: "Get in Touch", href: "/contact", icon: PhoneCall, accent: "text-slate-300" },
 ];
 
 function formatLocalPhone(waIntl: string, fallback: string): string {
@@ -231,48 +231,86 @@ export function StorefrontShell({
 
                 {/* Compact Single-Row Contact Pills: Order WA, Hotline (072 204 2204) & Contact (031 22 85288) */}
                 <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 ml-auto">
-                  <a
-                    href={buildWhatsAppUrl(
-                      orderWaNum,
-                      "Hello Hands Holding! I would like to place an electronics order."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9.5px] sm:text-[11px] font-extrabold text-white shadow-xs transition"
-                  >
-                    <MessageCircle className="h-3 w-3 shrink-0 text-[#ffd6d8]" />
-                    <span className="sm:hidden">Order WA</span>
-                    <span className="hidden sm:inline">Order on WhatsApp</span>
-                  </a>
+                  <details className="group relative xl:hidden">
+                    <summary className="list-none inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-extrabold text-white">
+                      <PhoneCall className="h-3 w-3 text-rose-200" />
+                      Contact
+                    </summary>
+                    <div className="absolute right-0 top-full z-30 mt-2 grid min-w-56 gap-1.5 rounded-xl border border-white/15 bg-[#111827] p-2 shadow-2xl">
+                      <a
+                        href={buildWhatsAppUrl(
+                          orderWaNum,
+                          "Hello Hands Holding! I would like to place an electronics order."
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg px-3 py-2 text-[11px] font-bold text-white transition hover:bg-white/10"
+                      >
+                        Order on WhatsApp
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          serviceWaNum,
+                          "Hello Hands Holding Hotline! I would like assistance."
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg px-3 py-2 text-[11px] font-bold text-white transition hover:bg-white/10"
+                      >
+                        Hotline · {servicePhoneDisplay}
+                      </a>
+                      <a
+                        href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                        className="rounded-lg px-3 py-2 text-[11px] font-bold text-white transition hover:bg-white/10"
+                      >
+                        Call · {siteContent.secondaryPhone}
+                      </a>
+                    </div>
+                  </details>
 
-                  <a
-                    href={buildWhatsAppUrl(
-                      serviceWaNum,
-                      "Hello Hands Holding Hotline! I would like assistance."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9.5px] sm:text-[11px] font-extrabold text-white transition"
-                  >
-                    <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#ff8b92]" />
-                    <span className="hidden xs:inline sm:inline uppercase tracking-wider text-[8.5px] sm:text-[9.5px] text-[#ffc4c8]">
-                      Hotline:
-                    </span>
-                    <span className="font-mono tracking-tight text-white">
-                      {servicePhoneDisplay}
-                    </span>
-                  </a>
+                  <div className="hidden items-center justify-end gap-1.5 xl:flex">
+                    <a
+                      href={buildWhatsAppUrl(
+                        orderWaNum,
+                        "Hello Hands Holding! I would like to place an electronics order."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-[#d4181f] to-[#b11218] hover:from-[#e4242b] hover:to-[#c4151c] border border-white/20 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-xs transition"
+                    >
+                      <MessageCircle className="h-3 w-3 shrink-0 text-[#ffd6d8]" />
+                      <span>Order on WhatsApp</span>
+                    </a>
 
-                  <a
-                    href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
-                    className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/25 px-2.5 py-1 text-[11px] font-extrabold text-white transition"
-                  >
-                    <Phone className="h-3 w-3 text-[#ffb4b8] shrink-0" />
-                    <span className="uppercase tracking-wider text-[9.5px] text-slate-200">
-                      Contact:
-                    </span>
-                    <span className="font-mono">{siteContent.secondaryPhone}</span>
-                  </a>
+                    <a
+                      href={buildWhatsAppUrl(
+                        serviceWaNum,
+                        "Hello Hands Holding Hotline! I would like assistance."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white/12 hover:bg-white/20 border border-[#ff7a82]/40 px-2.5 py-1 text-[11px] font-extrabold text-white transition"
+                    >
+                      <Phone className="h-3 w-3 shrink-0 text-[#ff8b92]" />
+                      <span className="uppercase tracking-wider text-[9.5px] text-[#ffc4c8]">
+                        Hotline:
+                      </span>
+                      <span className="font-mono tracking-tight text-white">
+                        {servicePhoneDisplay}
+                      </span>
+                    </a>
+
+                    <a
+                      href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/25 px-2.5 py-1 text-[11px] font-extrabold text-white transition"
+                    >
+                      <Phone className="h-3 w-3 text-[#ffb4b8] shrink-0" />
+                      <span className="uppercase tracking-wider text-[9.5px] text-slate-200">
+                        Contact:
+                      </span>
+                      <span className="font-mono">{siteContent.secondaryPhone}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

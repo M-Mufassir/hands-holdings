@@ -118,11 +118,11 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {/* 4 Crisp Studio-White Contact Info Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {/* Contact details paired with the interactive showroom map */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1 gap-3 sm:gap-4">
         <ScrollReveal variant="zoom" delay={0}>
           <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
-            <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#D91A1A] via-[#B41C1C] to-transparent" />
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-[#D91A1A]">
               <MapPin className="h-5 w-5" />
             </div>
@@ -142,7 +142,6 @@ export default function ContactPage() {
 
         <ScrollReveal variant="zoom" delay={70}>
           <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
-            <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0b0d12] via-[#D91A1A] to-transparent" />
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0b0d12] text-white">
               <Phone className="h-5 w-5" />
             </div>
@@ -175,7 +174,6 @@ export default function ContactPage() {
 
         <ScrollReveal variant="zoom" delay={140}>
           <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
-            <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#D91A1A] via-slate-400 to-transparent" />
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-[#D91A1A]">
               <Mail className="h-5 w-5" />
             </div>
@@ -193,7 +191,6 @@ export default function ContactPage() {
 
         <ScrollReveal variant="zoom" delay={210}>
           <div className="techno-card relative h-full overflow-hidden rounded-2xl p-5 space-y-2.5 hover:-translate-y-1">
-            <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-emerald-600 via-emerald-400 to-transparent" />
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
               <Clock className="h-5 w-5" />
             </div>
@@ -213,11 +210,11 @@ export default function ContactPage() {
             </a>
           </div>
         </ScrollReveal>
-      </div>
+        </div>
 
-      {/* === FULL-WIDTH 3D INTERACTIVE SHOWROOM MAP === */}
-      <ScrollReveal variant="zoom">
-        <section className="space-y-3.5">
+        <div className="lg:col-span-8">
+          <ScrollReveal variant="zoom">
+            <section className="space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#D91A1A]">
@@ -247,8 +244,10 @@ export default function ContactPage() {
             openingHours={siteContent.openingHours}
             coords={mapCoords}
           />
-        </section>
-      </ScrollReveal>
+            </section>
+          </ScrollReveal>
+        </div>
+      </div>
 
       {/* === DIRECT MESSAGE FORM + SHOWROOM PICKUP & BANNER === */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">

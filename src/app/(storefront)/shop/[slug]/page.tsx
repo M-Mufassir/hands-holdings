@@ -340,7 +340,7 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Delivery & Quantity Arrangement Box */}
-          <div className="techno-card rounded-2xl p-5 space-y-4">
+          <div className="techno-card rounded-2xl p-5 space-y-4 lg:sticky lg:top-24 self-start">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
                 Arrange Quantity &amp; Delivery

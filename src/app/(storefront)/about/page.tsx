@@ -86,10 +86,6 @@ export default function AboutPage() {
 
             <div className="lg:col-span-5">
               <div className="group relative overflow-hidden rounded-3xl border border-white/15 bg-[#0d0f15]/85 backdrop-blur-xl shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] hover:border-[#D91A1A]/75 transition">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#ff2636] via-[#D91A1A] to-white/70"
-                />
                 <div className="relative p-3.5 sm:p-4 pb-0 overflow-hidden">
                   <img
                     src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
@@ -114,7 +110,7 @@ export default function AboutPage() {
       </section>
 
       {/* Architectural Cool-Gray Metrics Band */}
-      <section className="relative overflow-hidden bg-techno-stripes-light border-b border-slate-300/75 py-8">
+      <section className="relative overflow-hidden bg-gradient-to-r from-white/70 via-slate-100/80 to-white/70 border-b border-slate-300/75 py-8">
         <div className="mx-auto grid max-w-[1800px] lg:px-8 grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 px-4 sm:px-6">
           {[
             { num: "5,000+", label: "Active Electronic & Electrical SKUs" },
@@ -123,8 +119,11 @@ export default function AboutPage() {
             { num: "Fast Support", label: "Dedicated Order & AC Service Hotlines" },
           ].map((m, idx) => (
             <ScrollReveal key={m.label} variant="zoom" delay={idx * 70}>
-              <div className="techno-card relative h-full overflow-hidden rounded-2xl p-4 sm:p-5 text-center lg:text-left hover:-translate-y-1">
-                <span className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#D91A1A] via-[#0b0d12]/40 to-transparent" />
+              <div
+                className={`relative h-full px-2 py-3 text-center lg:px-5 lg:text-left ${
+                  idx < 3 ? "lg:border-r lg:border-slate-300/80" : ""
+                }`}
+              >
                 <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0b0d12]">
                   {m.num}
                 </div>
@@ -157,7 +156,7 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 sm:gap-4">
             {[
               {
                 num: "01",
@@ -194,11 +193,13 @@ export default function AboutPage() {
                 desc: "Laptops, computer parts, peripherals and accessories.",
                 href: "/shop?category=laptops-accessories",
               },
-            ].map((cat) => (
+            ].map((cat, index) => (
               <Link
                 key={cat.num}
                 href={cat.href}
-                className="techno-card group flex flex-col justify-between rounded-2xl p-4 sm:p-5 transition hover:-translate-y-1"
+                className={`techno-card group flex flex-col justify-between rounded-2xl p-4 sm:p-5 transition hover:-translate-y-1 ${
+                  index < 2 ? "lg:col-span-3" : "lg:col-span-2"
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
