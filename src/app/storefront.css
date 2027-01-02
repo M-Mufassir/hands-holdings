@@ -166,6 +166,21 @@
 }
 .storefront-shell .hh-stage::before { --glow: color-mix(in srgb, var(--glow-a) 62%, transparent); top: -55%; right: -12%; }
 .storefront-shell .hh-stage::after { --glow: color-mix(in srgb, var(--glow-b) 52%, transparent); bottom: -75%; left: 8%; animation-delay: -7s; }
+
+/* Shop All page header uses the custom background image */
+.storefront-shell .hh-stage-shop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(260px, 30vw, 440px);
+  background:
+    linear-gradient(180deg, rgba(14, 8, 9, 0.3), rgba(14, 8, 9, 0.48)),
+    url("/images/hero-bg.webp") center center / cover no-repeat;
+}
+.storefront-shell .hh-stage-shop::before,
+.storefront-shell .hh-stage-shop::after {
+  content: none;
+}
 .storefront-shell .hh-mood-about { --glow-b: #0a7be0; }
 .storefront-shell .hh-mood-contact { --glow-a: #0a7be0; --glow-b: #0f9d63; }
 .storefront-shell .hh-mood-gallery { --glow-a: #7b46e0; --glow-b: #d9861a; }

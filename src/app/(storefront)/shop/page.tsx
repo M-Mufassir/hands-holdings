@@ -563,7 +563,7 @@ function ShopCatalogContent() {
 
   return (
     <div className="storefront-shop">
-      <header className="hh-stage">
+      <header className="hh-stage hh-stage-shop">
         <div className="hh-wrap hh-enter py-12 sm:py-16">
           <h1 className="hh-display max-w-4xl !text-[clamp(2rem,4.6vw,4rem)]">
             {siteContent.pageCopy?.shopTitle || "Electronics, lighting, AC and spare parts"}

@@ -446,7 +446,7 @@ function ServicesContent() {
     <div className="storefront-services">
       {/* === 1. MODERN TRI-DIVISION HERO (CRIMSON ZEE COMPUTERS · ARCTIC BLUE AC · FOREST-BRONZE ELEVATOR) === */}
       <section
-        className={`service-hero hh-stage hh-mood-${serviceMode}`}
+        className={`service-hero hh-stage hh-mood-${serviceMode} flex min-h-[560px] flex-col md:min-h-[600px]`}
       >
         <div className="absolute inset-0">
           <OptimizedImage
@@ -454,7 +454,7 @@ function ServicesContent() {
               serviceMode === "ac"
                 ? "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
                 : serviceMode === "computers"
-                  ? ZEE_CATEGORIES[0].image
+                  ? "/images/services-computers-bg.webp"
                   : "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530859/hands-holding/seed/services/commercial-elevators-escalators.webp"
             }
             alt={
@@ -464,14 +464,16 @@ function ServicesContent() {
                   ? "Zee Computer Solutions — Laptops, Custom PCs & Parts"
                   : "Hands Holding Elevator & Lift Engineering"
             }
-            className="h-full w-full object-cover opacity-20 transition-all duration-500"
+            className={`h-full w-full object-cover transition-all duration-500 ${
+              serviceMode === "computers" ? "opacity-45" : "opacity-20"
+            }`}
           />
           <div
             className={`absolute inset-0 transition-all duration-500 ${
               serviceMode === "ac"
                 ? "bg-gradient-to-r from-[#1c1113]/92 via-[#27181b]/78 to-[#27181b]/48"
                 : serviceMode === "computers"
-                  ? "bg-gradient-to-r from-[#1c1113]/92 via-[#301a25]/80 to-[#582332]/50"
+                  ? "bg-gradient-to-r from-[#2e1015]/68 via-[#5e1d29]/50 to-[#8b2535]/28"
                   : "bg-gradient-to-r from-[#1c1113]/92 via-[#27181b]/80 to-[#594238]/52"
             }`}
           />
@@ -489,7 +491,7 @@ function ServicesContent() {
           )}
         </div>
 
-        <div className="hh-wrap hh-enter relative z-10 pt-8 pb-12 sm:pt-14 sm:pb-20">
+        <div className="hh-wrap hh-enter relative z-10 flex flex-1 flex-col pt-8 pb-12 sm:pt-14 sm:pb-16">
           {/* Prominent 3-Division Interactive Switcher */}
           <div className="mb-7 sm:mb-9 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 pl-2 pr-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
@@ -553,8 +555,8 @@ function ServicesContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-            <div className="lg:col-span-7 xl:col-span-8 space-y-4">
+          <div className="grid flex-1 grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+            <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
               {serviceMode === "ac" ? (
                 <>
                   <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
@@ -608,15 +610,15 @@ function ServicesContent() {
                 </>
               )}
 
-              <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+              <div className="mt-auto flex flex-wrap gap-3 pt-6">
                 <a
                   href={serviceMode === "computers" ? "#zee-contact" : "#quote"}
-                  className={`inline-flex items-center gap-2 rounded-xl px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg transition ${
+                  className={`inline-flex h-12 min-w-[250px] sm:w-[272px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 text-xs sm:text-sm font-extrabold text-white shadow-lg transition ${
                     serviceMode === "ac"
-                      ? "bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:brightness-110 shadow-red-950/50"
+                      ? "bg-gradient-to-r from-[#0891b2] to-[#0e7490] hover:brightness-110 shadow-cyan-950/50"
                       : serviceMode === "computers"
                         ? "bg-gradient-to-r from-[#E11D2E] via-[#D91A1A] to-[#8F1D1E] hover:brightness-110 shadow-red-950/60"
-                        : "bg-gradient-to-r from-[#E11D2E] to-[#B01220] hover:brightness-110 shadow-red-950/50"
+                        : "bg-gradient-to-r from-[#15803d] to-[#a16207] hover:brightness-110 shadow-emerald-950/50"
                   }`}
                 >
                   <span>
@@ -626,7 +628,7 @@ function ServicesContent() {
                         ? "Tell Us What You Need"
                         : "Request Lift Quotation"}
                   </span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
                 <a
                   href={buildWhatsAppUrl(
@@ -639,10 +641,10 @@ function ServicesContent() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-white transition"
+                  className="inline-flex h-12 min-w-[250px] sm:w-[272px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#149e4f] hover:bg-[#0f7e3f] px-5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-950/40 transition"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>
+                  <MessageCircle className="h-4 w-4 shrink-0 text-white" />
+                  <span className="text-white">
                     {serviceMode === "computers"
                       ? "Direct WhatsApp: 072 204 2204"
                       : "Service WhatsApp: 072 204 2204"}
