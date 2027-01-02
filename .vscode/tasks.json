@@ -41,10 +41,10 @@
 		{
 			"label": "Inspect preview process",
 			"type": "shell",
-			"command": "ps",
+			"command": "git",
 			"args": [
-				"-eo",
-				"pid,args"
+				"status",
+				"--short"
 			],
 			"isBackground": false,
 			"problemMatcher": []
@@ -56,6 +56,46 @@
 			"args": [
 				"74916"
 			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect current worktree",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "List redesign archive",
+			"type": "shell",
+			"command": "unzip",
+			"args": [
+				"-l",
+				"/home/mohamed-mufassir/Downloads/hands-holding-redesign(1).zip"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect workspace and archive",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"git status --short && unzip -l '/home/mohamed-mufassir/Downloads/hands-holding-redesign(1).zip'"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check source changes",
+			"type": "shell",
+			"command": "git status --short",
 			"isBackground": false,
 			"problemMatcher": []
 		}
