@@ -26,6 +26,9 @@ export async function PATCH(
         ...(body.title !== undefined ? { title: String(body.title).trim() } : {}),
         ...(body.category !== undefined ? { category: String(body.category) } : {}),
         ...(body.caption !== undefined ? { caption: String(body.caption) } : {}),
+        ...(body.layout !== undefined
+          ? { layout: ["tall", "wide", "square"].includes(body.layout) ? String(body.layout) : "auto" }
+          : {}),
         ...(body.image !== undefined && String(body.image).trim()
           ? { image: String(body.image).trim() }
           : {}),

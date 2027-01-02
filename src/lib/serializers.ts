@@ -265,6 +265,7 @@ export function serializeGallery(g: PrismaGallery): GalleryItem {
     category: g.category as GalleryItem["category"],
     caption: g.caption,
     image: g.image,
+    layout: (["tall", "wide", "square"].includes(g.layout) ? g.layout : "auto") as GalleryItem["layout"],
   };
 }
 

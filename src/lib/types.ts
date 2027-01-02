@@ -285,6 +285,8 @@ export interface GalleryItem {
   category: "Showroom & Arrivals" | "Lighting & Cooling" | "Tools & Robotics" | "Engineering & AC";
   caption: string;
   image: string;
+  /** Tile shape in the masonry gallery. "auto" keeps the image's natural proportion. */
+  layout?: "auto" | "tall" | "wide" | "square";
 }
 
 export type BrandIconKey =

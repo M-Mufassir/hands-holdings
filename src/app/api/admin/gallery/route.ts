@@ -17,13 +17,14 @@ export async function POST(req: NextRequest) {
     const title = String(body.title).trim();
     const category = String(body.category || "Showroom & Arrivals");
     const caption = String(body.caption || "");
+    const layout = ["tall", "wide", "square"].includes(body.layout) ? String(body.layout) : "auto";
 
     // Single source of truth: if this exact image URL already exists in Gallery, update it instead of duplicating
     const existing = await prisma.galleryItem.findFirst({ where: { image: cleanImage } });
     if (existing) {
       const updated = await prisma.galleryItem.update({
         where: { id: existing.id },
-        data: { title, category, caption },
+        data: { title, category, caption, layout },
       });
       return NextResponse.json({ item: serializeGallery(updated), deduplicated: true }, { status: 200 });
     }
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
         category,
         caption,
         image: cleanImage,
+        layout,
       },
     });
     return NextResponse.json({ item: serializeGallery(created) }, { status: 201 });

@@ -113,6 +113,12 @@ async function main() {
     }
   }
 
+  const galleryCols = await client.execute('PRAGMA table_info("GalleryItem")');
+  if (!galleryCols.rows.some((r) => String(r.name) === "layout")) {
+    await client.execute(`ALTER TABLE "GalleryItem" ADD COLUMN "layout" TEXT NOT NULL DEFAULT 'auto'`);
+    console.log('✓ Added missing column GalleryItem.layout on Turso');
+  }
+
   // Verify live tables on Turso
   const tablesRes = await client.execute(
     "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"

@@ -335,10 +335,12 @@ function AdminContentStudioInner() {
     category: GalleryItem["category"];
     caption: string;
     image: string;
+    layout: NonNullable<GalleryItem["layout"]>;
   }>({
     title: "",
     category: "Showroom & Arrivals",
     caption: "",
+    layout: "auto",
     image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
   });
 
@@ -612,6 +614,7 @@ function AdminContentStudioInner() {
         category: newGallery.category,
         caption: newGallery.caption,
         image: newGallery.image,
+        layout: newGallery.layout,
       });
       setEditingGalleryId(null);
     } else {
@@ -621,6 +624,7 @@ function AdminContentStudioInner() {
       title: "",
       category: "Showroom & Arrivals",
       caption: "",
+      layout: "auto",
       image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
     });
   };
@@ -632,6 +636,7 @@ function AdminContentStudioInner() {
       category: item.category,
       caption: item.caption,
       image: item.image,
+      layout: item.layout || "auto",
     });
   };
 
@@ -641,6 +646,7 @@ function AdminContentStudioInner() {
       title: "",
       category: "Showroom & Arrivals",
       caption: "",
+      layout: "auto",
       image: "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp",
     });
   };
@@ -2413,6 +2419,24 @@ function AdminContentStudioInner() {
                 <option value="Lighting & Cooling">Lighting &amp; Cooling</option>
                 <option value="Tools & Robotics">Tools &amp; Robotics</option>
                 <option value="Engineering & AC">Engineering &amp; AC</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#303030]">Tile shape (Gallery page)</label>
+              <select
+                value={newGallery.layout}
+                onChange={(e) =>
+                  setNewGallery({
+                    ...newGallery,
+                    layout: e.target.value as NonNullable<GalleryItem["layout"]>,
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-[#d4d4d4] bg-white px-2.5 py-2 text-xs"
+              >
+                <option value="auto">Auto — keep the photo's own shape (recommended)</option>
+                <option value="tall">Tall portrait</option>
+                <option value="wide">Wide banner</option>
+                <option value="square">Square</option>
               </select>
             </div>
             <div>

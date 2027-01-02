@@ -39,8 +39,8 @@
   }
 
   body {
-    background-color: #dde3ec;
-    color: #0f172a;
+    background-color: #e6ecf4;
+    color: #0b101d;
     font-family: var(--font-sans);
   }
 
@@ -55,49 +55,39 @@
 
 /* === HANDS HOLDING MODERN ANODIZED METALLIC PALETTE (TITANIUM SLATE × MIDNIGHT × NEON CRIMSON × ELECTRIC COBALT) === */
 
-/* Tone 1: Refined Cool Anodized Silver-Slate Canvas (Reduces stark white glare while keeping razor-sharp readability) */
+/* Tone 1: Refined Cool Pearl-Slate Canvas (Crisp readability, zero glaring white, matches Ink × Crimson × Cyan) */
 .bg-techno-canvas {
-  background-color: #dde3ec;
-  color: #0f172a;
+  background-color: #e6ecf4;
+  color: #0b101d;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(225, 29, 46, 0.055), transparent 36%),
-    radial-gradient(circle at 88% 0%, rgba(14, 165, 233, 0.065), transparent 36%),
-    linear-gradient(to right, rgba(15, 23, 42, 0.036) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    radial-gradient(circle at 10% 0%, rgba(225, 29, 46, 0.05), transparent 38%),
+    radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.055), transparent 38%);
 }
 
-/* Tone 2: Brushed Metallic Ash-Slate Band (Rich mid-tone contrast for dark-titanium cards) */
+/* Tone 2: Brushed Cool Silver-Slate Band */
 .bg-techno-stripes-light {
-  background-color: #cfd7e5;
-  color: #0f172a;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(15, 23, 42, 0.032) 0px,
-    rgba(15, 23, 42, 0.032) 1px,
-    transparent 1px,
-    transparent 18px
-  );
+  background-color: #dbe3ee;
+  color: #0b101d;
 }
 
-/* Tone 3: Mid-Dark Anodized Titanium Slate (Modern colorful metallic dark — NOT pitch black!) */
+/* Tone 3: Graphite Slate Stage (Cohesive dark neutral — Ink → Graphite) */
 .bg-techno-slate {
-  background-color: #161d2c;
+  background-color: #0f1626;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.14), transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(225, 29, 46, 0.14), transparent 42%),
-    linear-gradient(180deg, #192233 0%, #111723 100%);
+    radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.1), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(225, 29, 46, 0.12), transparent 42%),
+    linear-gradient(180deg, #121a2c 0%, #0b101c 100%);
 }
 
-/* Tone 4: Deep Midnight Carbon Stage (Hero, Spotlights & Footer — Crimson × Electric Cobalt Depth) */
+/* Tone 4: Deep Ink Stage (Hero, Spotlights & Footer — Logo Crimson × Electric Cyan Depth) */
 .bg-techno-dark {
-  background-color: #0c1018;
+  background-color: #0a0f1a;
   color: #ffffff;
   background-image:
-    radial-gradient(circle at 14% 18%, rgba(225, 29, 46, 0.2), transparent 44%),
-    radial-gradient(circle at 86% 80%, rgba(14, 165, 233, 0.12), transparent 44%),
-    linear-gradient(180deg, #101522 0%, #090c14 100%);
+    radial-gradient(circle at 14% 18%, rgba(225, 29, 46, 0.18), transparent 44%),
+    radial-gradient(circle at 86% 80%, rgba(34, 211, 238, 0.1), transparent 44%),
+    linear-gradient(180deg, #0d1322 0%, #080b13 100%);
 }
 
 /* GPU-friendly below-the-fold rendering optimization */
@@ -163,13 +153,32 @@
   }
 }
 
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 34s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 40s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover,
+.marquee-group:hover .animate-marquee,
+.marquee-group:hover .animate-marquee-reverse {
   animation-play-state: paused;
 }
 
@@ -1059,6 +1068,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -1070,6 +1080,7 @@
     opacity: 0;
     transform: scale(0.9) translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -1080,6 +1091,7 @@
   0% {
     transform: scaleX(0);
   }
+
   100% {
     transform: scaleX(1);
   }
@@ -1102,18 +1114,39 @@
   animation-play-state: paused !important;
 }
 
+/* Masonry gallery tile entrance */
+@keyframes hhGalTileIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hh-gal-tile {
+  animation: hhGalTileIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-gal-tile {
+    animation: none;
+  }
+}
+
 /* Soft diagonal glass sheen on hovered faded preview pods */
 .hh-faded-pod::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.22) 48%,
-    transparent 74%
-  );
+  background: linear-gradient(115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.22) 48%,
+      transparent 74%);
   transform: translateX(-130%);
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }

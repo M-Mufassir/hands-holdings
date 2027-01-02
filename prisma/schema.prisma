@@ -208,6 +208,7 @@ model GalleryItem {
   category  String
   caption   String
   image     String
+  layout    String   @default("auto")
   createdAt DateTime @default(now())
 }
 
