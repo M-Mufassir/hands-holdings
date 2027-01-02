@@ -110,11 +110,11 @@ export function LaunchWeekBanner({
       aria-label="Launching Week Feedback Banner"
       className="animate-fade-scale fixed bottom-[72px] left-2.5 right-[64px] md:bottom-5 md:left-5 md:right-auto z-40 md:w-[405px] max-w-[440px]"
     >
-      <div className="relative overflow-hidden rounded-2xl border border-amber-400/45 bg-gradient-to-br from-[#161e30]/96 via-[#111726]/96 to-[#211119]/96 p-3.5 sm:p-4 text-white shadow-[0_22px_50px_-10px_rgba(0,0,0,0.78)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-amber-400/45 bg-gradient-to-br from-[#1c1113]/96 via-[#120c0d]/96 to-[#211119]/96 p-3.5 sm:p-4 text-white shadow-[0_22px_50px_-10px_rgba(0,0,0,0.78)] backdrop-blur-xl">
         {/* Neon Gold -> Crimson -> Electric Sky Top Shimmer Rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#FF2636] to-[#0ea5e9]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#FF2636] to-[#d71920]"
         />
 
         {/* Ambient Warm Glow */}
@@ -180,7 +180,7 @@ export function LaunchWeekBanner({
                 <button
                   type="button"
                   onClick={handleOpenFeedback}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(14,165,233,0.5)] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(215,25,32,0.5)] transition cursor-pointer"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Share Thoughts</span>

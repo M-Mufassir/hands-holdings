@@ -67,10 +67,10 @@ export default function OffersPage() {
   return (
     <div className="mx-auto max-w-[1800px] lg:px-8 px-3 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
       {/* FULL UPLOADED PROMOTIONAL OFFER BANNER (Cleanly Blended, Zero Coupons) */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800/80 bg-[#0d1117] text-white shadow-2xl">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-800/80 bg-[#0b0809] text-white shadow-2xl">
         {!christmasPopup.showOverlayText ? (
           // Pure Full Banner Mode (for custom uploaded designed flyer/poster)
-          <div className="relative bg-[#0a0d12]">
+          <div className="relative bg-[#0b0809]">
             <img
               src={christmasPopup.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
               alt={christmasPopup.title || "Special Offers Banner"}

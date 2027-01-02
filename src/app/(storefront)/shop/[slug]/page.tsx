@@ -60,8 +60,8 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-24 text-center">
-        <Package className="mx-auto h-12 w-12 text-slate-300" />
-        <h1 className="mt-4 font-display text-2xl font-bold text-[#0d1117]">
+        <Package className="mx-auto h-12 w-12 text-slate-500" />
+        <h1 className="mt-4 font-display text-2xl font-bold text-[#0b0809]">
           Product not found
         </h1>
         <p className="mt-2 text-sm text-slate-500">
@@ -213,7 +213,7 @@ export default function ProductDetailPage() {
           </React.Fragment>
         ))}
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="text-slate-200 font-semibold truncate max-w-xs">{product.name}</span>
+        <span className="text-[#140c0e] font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
 
       {/* Product Top Split */}
@@ -253,7 +253,7 @@ export default function ProductDetailPage() {
                   type="button"
                   onClick={() => setActiveImage(i)}
                   aria-label={`View product image ${i + 1}`}
-                  className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-[#131d30] p-1.5 transition cursor-pointer ${
+                  className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 bg-[#1c1113] p-1.5 transition cursor-pointer ${
                     activeImage === i
                       ? "border-[#E11D2E] shadow-[0_0_18px_-5px_rgba(225,29,46,0.75)]"
                       : "border-white/10 hover:border-cyan-300/50"
@@ -293,11 +293,11 @@ export default function ProductDetailPage() {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               {isPriceOnRequest ? (
                 <div className="rounded-2xl border border-rose-300/25 bg-rose-500/10 px-4 py-3 space-y-0.5">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-rose-200">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#9d1017]">
                     <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
                     <span>Price on Request</span>
                   </div>
-                  <p className="text-[11px] font-medium text-rose-100/80">
+                  <p className="text-[11px] font-medium text-[#554a4c]">
                     Add to Cart or submit a quick Request to Buy — our Negombo team will contact you
                     shortly via WhatsApp or phone call with confirmed pricing &amp; delivery.
                   </p>
@@ -333,7 +333,7 @@ export default function ProductDetailPage() {
                   ? `In Stock (${product.stock} units available)`
                   : "Pre-Order Available"}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-3 py-1.5 text-xs font-bold text-slate-200">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#e2dcdc] px-3 py-1.5 text-xs font-bold text-[#251b1d]">
                 <ShieldCheck className="h-4 w-4 text-[#D91A1A]" />
                 {product.warranty}
               </span>
@@ -350,7 +350,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setQty(Math.max(1, qty - 1))}
-                  className="p-2 text-slate-300 hover:text-white cursor-pointer"
+                  className="p-2 text-[#251b1d] hover:text-[#d71920] cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -360,7 +360,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setQty(qty + 1)}
-                  className="p-2 text-slate-300 hover:text-white cursor-pointer"
+                  className="p-2 text-[#251b1d] hover:text-[#d71920] cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -374,7 +374,7 @@ export default function ProductDetailPage() {
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "delivery"
                     ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                    : "border-white/10 bg-white/[0.04] text-slate-200 hover:text-white"
+                    : "border-[#e2dcdc] bg-white text-[#251b1d] hover:border-[#0e0809]"
                 }`}
               >
                 <Truck className="h-4 w-4" />
@@ -386,7 +386,7 @@ export default function ProductDetailPage() {
                 className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition cursor-pointer ${
                   deliveryMethod === "pickup"
                     ? "border-[#D91A1A] bg-[#D91A1A] text-white"
-                    : "border-white/10 bg-white/[0.04] text-slate-200 hover:text-white"
+                    : "border-[#e2dcdc] bg-white text-[#251b1d] hover:border-[#0e0809]"
                 }`}
               >
                 <Store className="h-4 w-4" />
@@ -449,10 +449,10 @@ export default function ProductDetailPage() {
                 onSubmit={handleExpressOrderSubmit}
                 className="rounded-2xl border border-rose-300/25 bg-rose-500/[0.08] p-4 space-y-3"
               >
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-rose-200">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#9d1017]">
                   Quick Request to Buy — We Will Contact You Soon
                 </div>
-                <p className="text-[11px] text-slate-300 bg-black/20 border border-white/10 rounded-lg px-2.5 py-1.5">
+                <p className="text-[11px] text-[#554a4c] bg-[#f4f2f2] border border-[#e2dcdc] rounded-lg px-2.5 py-1.5">
                   No upfront payment required. Leave your details and our Negombo team will call or
                   WhatsApp you to confirm pricing &amp; arrange delivery.
                 </p>
@@ -519,7 +519,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowExpressForm((v) => !v)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f1a2e] to-[#0a0f1a] hover:from-[#162540] hover:to-[#0f1a2e] text-white ring-1 ring-cyan-300/40 px-5 py-3.5 text-sm font-extrabold shadow-[0_10px_24px_-6px_rgba(10,15,26,0.6)] transition active:scale-[0.98] cursor-pointer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#120c0d] to-[#0b0809] hover:from-[#1c1113] hover:to-[#120c0d] text-white ring-1 ring-cyan-300/40 px-5 py-3.5 text-sm font-extrabold shadow-[0_10px_24px_-6px_rgba(11,8,9,0.6)] transition active:scale-[0.98] cursor-pointer"
               >
                 <Zap className="h-4 w-4" />
                 <span>Request to Buy Now</span>

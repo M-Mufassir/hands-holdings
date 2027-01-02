@@ -9,8 +9,8 @@ export function GlobalToast() {
   if (!toast) return null;
 
   const styles = {
-    success: "bg-[#0d1117] text-white border-emerald-500/40",
-    info: "bg-[#0d1117] text-white border-slate-600/40",
+    success: "bg-[#0b0809] text-white border-emerald-500/40",
+    info: "bg-[#0b0809] text-white border-slate-600/40",
     error: "bg-[#991b1b] text-white border-red-400/40",
   }[toast.type];
 

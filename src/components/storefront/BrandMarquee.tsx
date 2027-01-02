@@ -89,7 +89,7 @@ function BrandPill({ brand, idx }: { brand: MarqueeBrand; idx: number }) {
       href={`/shop?q=${encodeURIComponent(brand.name)}`}
       className="group/pill relative shrink-0 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] hover:bg-white/[0.08] hover:border-[#ff4d5a]/65 pl-2.5 pr-4 py-2 transition-all duration-300 hover:-translate-y-0.5"
     >
-      <span className="relative flex h-9 sm:h-10 min-w-[60px] sm:min-w-[74px] items-center justify-center rounded-xl bg-[#070a12] border border-white/10 group-hover/pill:border-white/25 px-2.5 opacity-80 saturate-50 group-hover/pill:opacity-100 group-hover/pill:saturate-125 transition-all duration-300 shrink-0 overflow-hidden">
+      <span className="relative flex h-9 sm:h-10 min-w-[60px] sm:min-w-[74px] items-center justify-center rounded-xl bg-[#0b0809] border border-white/10 group-hover/pill:border-white/25 px-2.5 opacity-80 saturate-50 group-hover/pill:opacity-100 group-hover/pill:saturate-125 transition-all duration-300 shrink-0 overflow-hidden">
         <BrandLogoMark
           iconKey={brand.iconKey}
           color={accent}
@@ -132,7 +132,7 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
   return (
     <section
       aria-label="Stocked Electronics and Hardware Brands"
-      className="marquee-group relative overflow-hidden border-y border-white/10 bg-[#0a0f1a] text-white py-5 sm:py-6"
+      className="marquee-group relative overflow-hidden border-y border-white/10 bg-[#0b0809] text-white py-5 sm:py-6"
     >
       <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 mb-3.5 flex items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.2em] text-slate-300">
@@ -148,8 +148,8 @@ export function BrandMarquee({ brands }: { brands?: MarqueeBrand[] }) {
 
       {/* Two-Row Counter-Direction Kinetic Streams */}
       <div className="relative space-y-2.5 sm:space-y-3">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28 bg-gradient-to-r from-[#0a0f1a] via-[#0a0f1a]/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-28 bg-gradient-to-l from-[#0a0f1a] via-[#0a0f1a]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28 bg-gradient-to-r from-[#0b0809] via-[#0b0809]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-28 bg-gradient-to-l from-[#0b0809] via-[#0b0809]/90 to-transparent" />
 
         <div className="animate-marquee items-center gap-2.5 sm:gap-3.5 px-3 will-change-transform">
           {rowOne.map((brand, idx) => (

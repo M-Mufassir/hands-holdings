@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
+import "./storefront.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { GlobalToast } from "@/components/ui/GlobalToast";
 import { ConfirmDialogProvider } from "@/components/ui/ConfirmDialog";

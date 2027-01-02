@@ -238,7 +238,7 @@ function createBranded3DMarkerElement(onClick: () => void): HTMLDivElement {
   root.setAttribute("aria-label", "Hands Holding Negombo Showroom — Deen Junction, Negombo");
 
   root.innerHTML = `
-    <div style="margin-bottom:8px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(9,13,20,0.92);border:1px solid rgba(255,122,130,0.55);box-shadow:0 8px 20px rgba(0,0,0,0.45);backdrop-filter:blur(10px);white-space:nowrap;">
+    <div style="margin-bottom:8px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(11,8,9,0.92);border:1px solid rgba(255,122,130,0.55);box-shadow:0 8px 20px rgba(0,0,0,0.45);backdrop-filter:blur(10px);white-space:nowrap;">
       <span style="width:7px;height:7px;border-radius:999px;background:#22c55e;box-shadow:0 0 8px #22c55e;display:inline-block;"></span>
       <span style="font-family:var(--font-display),sans-serif;font-size:11px;font-weight:800;letter-spacing:0.06em;color:#ffffff;">HANDS HOLDING</span>
       <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ff9ca0;padding-left:4px;border-left:1px solid rgba(255,255,255,0.2);">NEGOMBO</span>
@@ -374,9 +374,9 @@ export function ShowroomMap3D({
       };
       if (typeof mapAny.setSky === "function") {
         mapAny.setSky({
-          "sky-color": "#0f172a",
+          "sky-color": "#120c0d",
           "horizon-color": "#38141b",
-          "fog-color": "#0d1117",
+          "fog-color": "#0b0809",
           "sky-horizon-blend": 0.4,
           "horizon-fog-blend": 0.5,
           "fog-ground-blend": 0.85,
@@ -762,7 +762,7 @@ export function ShowroomMap3D({
   return (
     <div
       ref={wrapperRef}
-      className={`relative overflow-hidden rounded-3xl border border-slate-300/90 bg-[#090d14] shadow-[0_24px_60px_-18px_rgba(15,23,42,0.35)] ${
+      className={`relative overflow-hidden rounded-3xl border border-slate-300/90 bg-[#0b0809] shadow-[0_24px_60px_-18px_rgba(18,12,13,0.35)] ${
         isFullscreen ? "h-screen w-screen rounded-none" : "h-[500px] sm:h-[560px] lg:h-[620px]"
       }`}
     >
@@ -783,12 +783,12 @@ export function ShowroomMap3D({
           <div ref={mapContainerRef} className="h-full w-full" />
 
           {/* Subtle cinematic vignette framing for depth */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#090d14]/45 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090d14]/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b0809]/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b0809]/55 to-transparent" />
 
           {/* Non-blocking compact loading indicator so the 3D beacon & progressive tiles show immediately */}
           {!mapReady && (
-            <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#090d14]/88 px-3.5 py-1.5 text-white shadow-xl backdrop-blur-md">
+            <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0809]/88 px-3.5 py-1.5 text-white shadow-xl backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#d4181f] animate-ping" />
               <span className="text-[11px] font-bold tracking-wide text-slate-200">
                 Loading 3D Map…
@@ -800,11 +800,11 @@ export function ShowroomMap3D({
 
       {/* === TOP-LEFT FLOATING GOOGLE-MAPS-STYLE PLACE CARD === */}
       <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 w-[calc(100%-5rem)] sm:w-[360px] max-w-[360px]">
-        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b101b]/90 text-white shadow-2xl backdrop-blur-xl">
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0809]/90 text-white shadow-2xl backdrop-blur-xl">
           {/* Card Header Bar (Always Visible, Clickable to Collapse on Mobile) */}
           <div className="flex items-center justify-between gap-2.5 px-3.5 py-3 border-b border-white/10">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#230e13] via-[#131a29] to-[#0a0e16] border border-[#ff7a82]/45 shadow-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#230e13] via-[#120c0d] to-[#0b0809] border border-[#ff7a82]/45 shadow-md">
                 <img
                   src="/images/brand/hands-holding-icon-dark.webp"
                   alt="Hands Holding"
@@ -955,7 +955,7 @@ export function ShowroomMap3D({
         {mode !== "google" && webglSupported && (
           <>
             {/* Zoom Stack */}
-            <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0b101b]/88 shadow-xl backdrop-blur-xl">
+            <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0b0809]/88 shadow-xl backdrop-blur-xl">
               <button
                 type="button"
                 onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
@@ -977,7 +977,7 @@ export function ShowroomMap3D({
             </div>
 
             {/* 3D Camera Controls */}
-            <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0b101b]/88 shadow-xl backdrop-blur-xl">
+            <div className="flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0b0809]/88 shadow-xl backdrop-blur-xl">
               <button
                 type="button"
                 onClick={handleToggle3D}
@@ -1034,7 +1034,7 @@ export function ShowroomMap3D({
         <button
           type="button"
           onClick={handleToggleFullscreen}
-          className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/15 bg-[#0b101b]/88 text-slate-200 hover:bg-white/15 hover:text-white shadow-xl backdrop-blur-xl transition cursor-pointer"
+          className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/15 bg-[#0b0809]/88 text-slate-200 hover:bg-white/15 hover:text-white shadow-xl backdrop-blur-xl transition cursor-pointer"
           title={isFullscreen ? "Exit Fullscreen" : "Fullscreen Map"}
           aria-label="Toggle Fullscreen Map"
         >
@@ -1044,7 +1044,7 @@ export function ShowroomMap3D({
 
       {/* === BOTTOM-LEFT GOOGLE-MAPS-STYLE LAYER SWITCHER DOCK === */}
       <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 max-w-[calc(100%-1.5rem)] overflow-x-auto no-scrollbar">
-        <div className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-[#0b101b]/90 p-1.5 shadow-2xl backdrop-blur-xl">
+        <div className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-[#0b0809]/90 p-1.5 shadow-2xl backdrop-blur-xl">
           {styleOptions.map((opt) => {
             const Icon = opt.icon;
             const active = mode === opt.id;
@@ -1085,7 +1085,7 @@ export function ShowroomMap3D({
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold backdrop-blur-xl shadow-lg transition cursor-pointer ${
                   active
                     ? "border-[#ff7a82]/70 bg-[#1c0c12]/90 text-white"
-                    : "border-white/15 bg-[#0b101b]/82 text-slate-300 hover:border-white/30 hover:text-white"
+                    : "border-white/15 bg-[#0b0809]/82 text-slate-300 hover:border-white/30 hover:text-white"
                 }`}
               >
                 {lm.id === "hq" ? (

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShoppingCart, Eye, MessageCircle, Star, ShieldCheck, Plus } from "lucide-react";
+import { ShoppingCart, Eye, MessageCircle, Star, ShieldCheck } from "lucide-react";
 import { Product } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import {
@@ -180,226 +180,102 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
     );
   }
 
-  if (layout === "showcase") {
-    return (
-      <div className="techno-card-dark group relative flex h-full flex-col overflow-hidden rounded-2xl p-2.5 sm:p-3 sm:hover:-translate-y-1">
-        <div className="product-stage-bg relative aspect-square overflow-hidden rounded-xl ring-1 ring-white/15">
-          <Link href={`/shop/${product.slug}`} className="block h-full w-full">
-            <img
-              src={product.images[0]}
-              alt={product.name}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain p-2.5 sm:p-3.5 mix-blend-multiply transition-transform duration-300 group-hover:scale-106"
-            />
-          </Link>
+  const priceBlock = isPriceOnRequest ? (
+    <span className="text-[12px] sm:text-[13px] font-bold text-[#9d1017]">Price on request</span>
+  ) : (
+    <span className="flex flex-wrap items-baseline gap-x-2">
+      <span className="font-mono text-base sm:text-lg font-extrabold text-[#140c0e]">
+        {formatLKR(product.priceLKR)}
+      </span>
+      {product.compareAtLKR && product.compareAtLKR > product.priceLKR ? (
+        <span className="font-mono text-[11px] text-[#75696b] line-through">
+          {formatLKR(product.compareAtLKR)}
+        </span>
+      ) : null}
+    </span>
+  );
 
-          {discountPct > 0 ? (
-            <span className="absolute left-2 top-2 rounded-md bg-gradient-to-r from-[#E11D2E] to-[#B41422] px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow">
-              -{discountPct}%
-            </span>
-          ) : visibleBadge ? (
-            <span
-              className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow ${badgeColorClass}`}
-            >
-              {visibleBadge}
-            </span>
-          ) : null}
+  const stockLabel =
+    product.stock > 5 ? "In stock" : product.stock > 0 ? `Only ${product.stock} left` : "Pre-order";
 
-          {product.itemCode && (
-            <span className="absolute right-2 top-2 rounded-md bg-white/90 border border-slate-200 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-700">
-              #{product.itemCode}
-            </span>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setQuickViewProduct(product)}
-            aria-label="Quick view product"
-            title="Quick View"
-            className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f172a]/90 border border-cyan-300/40 text-cyan-200 shadow-md opacity-0 translate-y-1 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-300 hover:text-[#0b0f1a] cursor-pointer"
-          >
-            <Eye className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="flex flex-1 flex-col pt-3 px-1">
-          <Link
-            href={`/shop/${product.slug}`}
-            className="font-display text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2 hover:text-[#ff6b78] transition min-h-[36px]"
-          >
-            {product.name}
-          </Link>
-
-          <div className="mt-auto pt-2.5 flex items-end justify-between gap-2">
-            <div className="min-w-0">
-              {isPriceOnRequest ? (
-                <>
-                  <span className="inline-flex items-center gap-1 rounded-md border border-rose-300/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-rose-200">
-                    Price on Request
-                  </span>
-                  <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
-                    {product.brand}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="font-mono text-sm sm:text-[15px] font-extrabold text-white leading-none">
-                    {formatLKR(product.priceLKR)}
-                  </div>
-                  {product.compareAtLKR && product.compareAtLKR > product.priceLKR ? (
-                    <div className="mt-1 font-mono text-[10px] sm:text-[11px] text-slate-400 line-through leading-none">
-                      {formatLKR(product.compareAtLKR)}
-                    </div>
-                  ) : (
-                    <div className="mt-1 text-[10px] font-medium text-slate-400 leading-none truncate">
-                      {product.brand}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => addToCart(product.id, 1, true)}
-              title="Add to Cart"
-              aria-label={`Add ${product.name} to cart`}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#B41422] hover:brightness-115 text-white shadow-[0_6px_16px_-4px_rgba(225,29,46,0.75)] ring-1 ring-white/20 transition active:scale-95 cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const showcase = layout === "showcase";
 
   return (
-    <div className="techno-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 sm:p-2.5 sm:hover:-translate-y-1.5">
-      {/* Recessed studio glow keeps product imagery distinct from the dark card. */}
-      <div className="product-stage-bg relative aspect-[5/4] overflow-hidden rounded-xl ring-1 ring-white/10">
+    <div className="techno-card hh-tile group relative flex h-full flex-col">
+      <div className={`product-stage-bg hh-zoom relative ${showcase ? "aspect-square" : "aspect-[5/4]"}`}>
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain p-2 sm:p-2.5 mix-blend-multiply transition-transform duration-300 ease-out group-hover:scale-107"
+            className="h-full w-full object-contain p-3 mix-blend-multiply"
           />
         </Link>
 
-        {visibleBadge && (
-          <span
-            className={`absolute left-2 top-2 sm:left-2.5 sm:top-2.5 inline-flex items-center rounded-md sm:rounded-lg px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow-md max-w-[68%] truncate ${badgeColorClass}`}
-          >
-            {visibleBadge}
-          </span>
-        )}
-
-        {discountPct > 0 && (
-          <span className="absolute right-2 top-2 sm:right-2.5 sm:top-2.5 rounded-md sm:rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#B41422] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-extrabold text-white shadow-md">
+        {discountPct > 0 ? (
+          <span className="absolute left-0 top-3 bg-[#d71920] px-2.5 py-1 font-mono text-[11px] font-bold text-white">
             -{discountPct}%
           </span>
-        )}
+        ) : visibleBadge ? (
+          <span className="absolute left-0 top-3 max-w-[70%] truncate bg-[#0e0809] px-2.5 py-1 text-[10px] font-bold text-white">
+            {visibleBadge}
+          </span>
+        ) : null}
 
         <button
           type="button"
           onClick={() => setQuickViewProduct(product)}
-          className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-cyan-200/60 bg-[#17324a]/95 text-cyan-100 shadow-sm opacity-95 sm:opacity-0 sm:translate-y-1.5 transition-all group-hover:opacity-100 group-hover:translate-y-0 hover:bg-cyan-400 hover:text-[#102035] hover:border-cyan-300 cursor-pointer"
-          aria-label="Quick view product"
-          title="Quick View & Request to Buy"
+          aria-label={`Quick view ${product.name}`}
+          className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-center gap-2 bg-[#0e0809]/92 text-xs font-bold text-white transition-transform duration-300 translate-y-full group-hover:translate-y-0 focus-visible:translate-y-0 cursor-pointer max-sm:left-auto max-sm:w-9 max-sm:h-9 max-sm:translate-y-0"
         >
-          <Eye className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          <Eye className="h-4 w-4" />
+          <span className="hidden sm:inline">Quick view</span>
         </button>
       </div>
 
-      {/* Compact product details keep the catalog cards easy to scan. */}
-      <div className="flex flex-1 flex-col px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5">
-        <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
-          <div className="flex items-center gap-1 min-w-0">
-            <span className="rounded-md bg-rose-500/15 border border-rose-300/20 px-1.5 py-0.5 font-bold uppercase tracking-wider text-rose-200 truncate max-w-[95px]">
-              {product.brand}
-            </span>
-            {product.itemCode && (
-              <span className="rounded-md bg-white/[0.06] border border-white/10 px-1.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold text-slate-200 shrink-0">
-                #{product.itemCode}
-              </span>
-            )}
-          </div>
-          <span className="inline-flex items-center gap-0.5 font-bold text-amber-300 shrink-0">
-            <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-[#75696b]">
+          <span className="truncate">
+            {product.brand}
+            {product.itemCode ? <span className="font-mono"> / #{product.itemCode}</span> : null}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[#140c0e]">
+            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
             {product.rating.toFixed(1)}
           </span>
         </div>
 
         <Link
           href={`/shop/${product.slug}`}
-          className="mt-1.5 font-display text-[13px] sm:text-[15px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-[#ff8b92] transition"
+          className="mt-1.5 line-clamp-2 min-h-[2.6em] font-display text-[13px] sm:text-[15px] font-bold leading-snug text-[#140c0e] hover:text-[#d71920] transition-colors"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 hidden sm:line-clamp-2 text-xs text-slate-600 leading-relaxed flex-1">
-          {product.shortDescription}
-        </p>
-
-        {/* Price + Stock */}
-        <div className="mt-auto pt-2.5 sm:pt-3 flex flex-wrap items-end justify-between gap-1">
-          <div className="min-w-0">
-            {isPriceOnRequest ? (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300/25 bg-rose-500/15 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-rose-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D91A1A] shrink-0" />
-                <span>Price on Request</span>
-              </div>
-            ) : (
-              <>
-                <div className="font-mono text-sm sm:text-lg font-extrabold text-white leading-none">
-                  {formatLKR(product.priceLKR)}
-                </div>
-                {product.compareAtLKR && product.compareAtLKR > product.priceLKR && (
-                  <div className="mt-0.5 font-mono text-[10px] sm:text-xs text-slate-500 line-through">
-                    {formatLKR(product.compareAtLKR)}
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-          <span
-            className={`hidden sm:inline-block rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-              product.stock > 5
-                ? "bg-cyan-500/12 border-cyan-300/25 text-cyan-200"
-                : product.stock > 0
-                  ? "bg-amber-500/12 border-amber-300/25 text-amber-200"
-                  : "bg-white/[0.06] border-white/10 text-slate-300"
-            }`}
-          >
-            {product.stock > 5
-              ? "In Stock"
-              : product.stock > 0
-                ? `Only ${product.stock}`
-                : "Pre-Order"}
-          </span>
+        <div className="mt-auto pt-3">
+          {priceBlock}
+          <div className="mt-0.5 text-[11px] text-[#75696b]">{stockLabel}</div>
         </div>
 
-        <div className="mt-2.5 sm:mt-3.5 grid grid-cols-[1fr_auto] gap-1.5 sm:gap-2 pt-2.5 sm:pt-3 border-t border-white/10">
+        <div className="mt-3 flex gap-1.5">
           <button
             type="button"
             onClick={() => addToCart(product.id, 1, true)}
-            className="flex items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#D91A1A] to-[#B41C1C] hover:brightness-110 px-2 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-extrabold text-white shadow-sm transition active:scale-[0.98] cursor-pointer"
+            aria-label={`Add ${product.name} to cart`}
+            className="hh-btn !min-h-10 flex-1 !px-2 !text-xs"
           >
             <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
             <span className="sm:hidden">Add</span>
-            <span className="hidden sm:inline">Add to Cart</span>
+            <span className="hidden sm:inline">Add to cart</span>
           </button>
           <button
             type="button"
             onClick={handleWhatsAppClick}
-            title="Instant WhatsApp Inquiry"
-            aria-label="Inquire via WhatsApp"
-            className="flex items-center justify-center rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-[#16a34a] text-emerald-300 hover:text-white border border-white/10 hover:border-emerald-600 px-2.5 sm:px-3 py-2 sm:py-2.5 transition cursor-pointer"
+            aria-label={`Ask about ${product.name} on WhatsApp`}
+            className="flex w-10 items-center justify-center text-[#15803d] shadow-[inset_0_0_0_1.5px_#e6e1e1] hover:bg-[#16a34a] hover:text-white transition-colors cursor-pointer"
           >
-            <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <MessageCircle className="h-4 w-4" />
           </button>
         </div>
       </div>

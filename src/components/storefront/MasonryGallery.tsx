@@ -144,14 +144,14 @@ function Tile({
       }}
       style={{ animationDelay: `${Math.min(index, 10) * 60}ms` }}
       className={`hh-gal-tile group relative overflow-hidden rounded-2xl cursor-pointer isolate ${spanClass}
-        bg-[#0f1625] ring-1 ring-white/10 transition duration-500 ease-out
+        bg-[#120c0d] ring-1 ring-white/10 transition duration-500 ease-out
         hover:-translate-y-1 hover:ring-2 hover:ring-[#ff4d5a]/80 hover:shadow-[0_22px_48px_-16px_rgba(225,29,46,0.55)]`}
     >
       <div
         className={`relative h-full w-full overflow-hidden ${
           treatment === "product"
-            ? "bg-gradient-to-br from-[#f1f4f9] via-[#e6ebf3] to-[#d5dce8]"
-            : "bg-[#0b1020]"
+            ? "bg-gradient-to-br from-[#f6f4f4] via-[#eae6e6] to-[#eae6e6]"
+            : "bg-[#120c0d]"
         }`}
       >
         {needsBackdrop && (
@@ -179,14 +179,14 @@ function Tile({
         />
 
         {/* hover vignette + details */}
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#060910]/90 via-[#060910]/15 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#0b0809]/90 via-[#0b0809]/15 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
 
-        <span className="absolute left-2.5 top-2.5 z-[3] inline-flex items-center gap-1.5 rounded-full bg-[#060910]/70 px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-white backdrop-blur-md border border-white/10">
+        <span className="absolute left-2.5 top-2.5 z-[3] inline-flex items-center gap-1.5 rounded-full bg-[#0b0809]/70 px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-white backdrop-blur-md border border-white/10">
           <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
           <span className="max-w-[120px] truncate">{item.category}</span>
         </span>
 
-        <span className="absolute right-2.5 top-2.5 z-[3] flex h-8 w-8 items-center justify-center rounded-full bg-[#060910]/70 text-white border border-white/10 backdrop-blur-md opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300 group-hover:bg-[#E11D2E]">
+        <span className="absolute right-2.5 top-2.5 z-[3] flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0809]/70 text-white border border-white/10 backdrop-blur-md opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300 group-hover:bg-[#E11D2E]">
           <Maximize2 className="h-3.5 w-3.5" />
         </span>
 
@@ -220,7 +220,7 @@ export function MasonryGallery({
   gridClass?: string;
 }) {
   return (
-    <div className={`grid auto-rows-[76px] gap-3 sm:auto-rows-[96px] sm:gap-4 md:auto-rows-[126px] xl:auto-rows-[136px] ${gridClass}`}>
+    <div className={`grid grid-flow-dense auto-rows-[76px] gap-1.5 sm:auto-rows-[96px] sm:gap-2 md:auto-rows-[126px] xl:auto-rows-[136px] ${gridClass}`}>
       {items.map((item, idx) => (
         <Tile key={item.id} item={item} index={idx} onOpen={onOpen} />
       ))}

@@ -1,5 +1,7 @@
 "use client";
 
+import { RouteMotion } from "./RouteMotion";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -223,7 +225,7 @@ export function StorefrontShell({
                     <button
                       type="button"
                       onClick={() => setChristmasModalOpen(true)}
-                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400 hover:bg-amber-300 px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10.5px] font-extrabold text-[#0d1117] shadow-xs transition cursor-pointer"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-400 hover:bg-amber-300 px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10.5px] font-extrabold text-[#0b0809] shadow-xs transition cursor-pointer"
                     >
                       <Gift className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                       <span>{siteContent.announcementCta || "Offers"}</span>
@@ -238,7 +240,7 @@ export function StorefrontShell({
                       <PhoneCall className="h-3 w-3 text-rose-200" />
                       Contact
                     </summary>
-                    <div className="absolute right-0 top-full z-30 mt-2 grid min-w-56 gap-1.5 rounded-xl border border-white/15 bg-[#111827] p-2 shadow-2xl">
+                    <div className="absolute right-0 top-full z-30 mt-2 grid min-w-56 gap-1.5 rounded-xl border border-white/15 bg-[#120c0d] p-2 shadow-2xl">
                       <a
                         href={buildWhatsAppUrl(
                           orderWaNum,
@@ -320,17 +322,17 @@ export function StorefrontShell({
         )}
 
         {/* Main Navbar — Sleek Dark Obsidian Frosted Glass Header */}
-        <header className="border-b border-white/10 bg-[#172235]/94 backdrop-blur-2xl shadow-[0_8px_30px_-10px_rgba(0,0,0,0.55)]">
+        <header className="border-b border-white/10 bg-[#0e0809]/96 backdrop-blur-2xl shadow-[0_8px_30px_-10px_rgba(0,0,0,0.55)]">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
               <Link href="/" className="shrink-0">
                 <HandsHoldingLogo
                   variant="light"
-                  className="rounded-lg bg-[#e6ecf4] px-1.5 py-0.5 shadow-sm"
+                  className="rounded-lg bg-[#eae6e6] px-1.5 py-0.5 shadow-sm"
                 />
               </Link>
 
-              <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1 rounded-2xl border border-white/10 bg-white/[0.035] p-1">
+              <nav className="hidden desk:flex items-stretch gap-1 self-stretch">
                 {visibleNavLinks.map((item) => {
                   const active =
                     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -339,22 +341,12 @@ export function StorefrontShell({
                       key={item.href}
                       href={item.href}
                       title={`${item.label} — ${item.subtitle}`}
-                      className={`group relative flex flex-col items-center justify-center rounded-xl px-2.5 xl:px-3.5 py-1.5 transition whitespace-nowrap ${active
-                        ? "bg-gradient-to-r from-[#D91A1A] to-[#9F1216] text-white shadow-[0_0_20px_-4px_rgba(217,26,26,0.75)] ring-1 ring-white/20"
-                        : "text-zinc-200 hover:bg-white/[0.07] hover:text-white"
-                        }`}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative flex items-center whitespace-nowrap px-2.5 xl:px-4 text-[13px] xl:text-sm font-bold transition-colors after:absolute after:inset-x-2.5 xl:after:inset-x-4 after:bottom-0 after:h-[3px] after:origin-left after:bg-[#d71920] after:transition-transform after:duration-300 ${
+                        active ? "text-white after:scale-x-100" : "text-[#cfc7c8] hover:text-white after:scale-x-0 hover:after:scale-x-100"
+                      }`}
                     >
-                      <span className="text-[12px] xl:text-[13px] font-extrabold leading-none">
-                        {item.label}
-                      </span>
-                      <span
-                        className={`hidden 2xl:block mt-0.5 text-[9px] font-medium tracking-wide leading-none ${active
-                          ? "text-white/85"
-                          : "text-zinc-400 group-hover:text-zinc-200"
-                          }`}
-                      >
-                        {item.subtitle}
-                      </span>
+                      {item.label}
                     </Link>
                   );
                 })}
@@ -371,12 +363,12 @@ export function StorefrontShell({
                       onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search Code (01209), Arduino..."
-                      className="w-full rounded-xl border border-white/15 bg-[#25344a]/75 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-300 transition focus:border-[#D91A1A]/75 focus:bg-[#202d42] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#27181b]/75 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-300 transition focus:border-[#D91A1A]/75 focus:bg-[#27181b] focus:outline-none"
                     />
                   </form>
 
                   {searchFocused && searchQuery.trim().length > 0 && (
-                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#202d42] shadow-2xl z-50">
+                    <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#27181b] shadow-2xl z-50">
                       {searchResults.length > 0 ? (
                         <div className="divide-y divide-white/8">
                           {searchResults.map((p) => (
@@ -445,7 +437,7 @@ export function StorefrontShell({
                 >
                   <ShoppingBag className="h-4 w-4" />
                   <span className="hidden sm:inline">Cart</span>
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#D91A1A] px-1.5 font-mono text-[11px] font-extrabold text-white">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center bg-[#0e0809] px-1.5 font-mono text-[11px] font-extrabold text-white">
                     {cartCount}
                   </span>
                 </button>
@@ -467,7 +459,7 @@ export function StorefrontShell({
 
           {/* Expandable Dark Search Bar */}
           {searchOpen && (
-            <div className="xl:hidden border-t border-white/10 bg-[#1a2638] px-3 sm:px-6 py-3 shadow-2xl">
+            <div className="xl:hidden border-t border-white/10 bg-[#1c1113] px-3 sm:px-6 py-3 shadow-2xl">
               <div className="mx-auto max-w-2xl relative">
                 <form onSubmit={handleSearchSubmit} className="flex gap-2">
                   <div className="relative flex-1">
@@ -478,7 +470,7 @@ export function StorefrontShell({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search LED lights, SHARP AC, Arduino, ESP32, spot welder..."
-                      className="w-full rounded-xl border border-white/15 bg-[#25344a] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-300 focus:border-[#D91A1A] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#27181b] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-zinc-300 focus:border-[#D91A1A] focus:outline-none"
                     />
                   </div>
                   <button
@@ -490,7 +482,7 @@ export function StorefrontShell({
                 </form>
 
                 {searchQuery.trim().length > 0 && (
-                  <div className="mt-2 overflow-hidden rounded-xl border border-white/12 bg-[#202d42] divide-y divide-white/8">
+                  <div className="mt-2 overflow-hidden rounded-xl border border-white/12 bg-[#27181b] divide-y divide-white/8">
                     {searchResults.length > 0 ? (
                       searchResults.map((p) => (
                         <Link
@@ -529,7 +521,7 @@ export function StorefrontShell({
 
           {/* Mobile / Tablet Portrait Modern Dual-Label Navigation Drawer */}
           {mobileMenuOpen && (
-            <div className="desk:hidden border-t border-white/10 bg-[#1a2638] px-3.5 sm:px-5 py-4 shadow-2xl space-y-3.5">
+            <div className="desk:hidden border-t border-white/10 bg-[#1c1113] px-3.5 sm:px-5 py-4 shadow-2xl space-y-3.5">
               <div className="flex items-center justify-between px-1">
                 <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-zinc-400">
                   Explore Hands Holding
@@ -610,6 +602,8 @@ export function StorefrontShell({
         </header>
       </div>
 
+      <RouteMotion />
+
       {/* Page Body */}
       <main className="flex-1">{children}</main>
 
@@ -625,11 +619,6 @@ export function StorefrontShell({
             background:
               "linear-gradient(90deg, transparent 0%, #8f1d1e 18%, #D91A1A 50%, #ff4d58 72%, transparent 100%)",
           }}
-        />
-        <WatermarkDisplay
-          text={siteContent.storeName || "HANDS HOLDING"}
-          tone="dark"
-          className="pointer-events-none select-none w-full text-center pt-5 -mb-5 text-[clamp(2.8rem,10.5vw,9rem)]"
         />
 
         {/* Compact Animated Social Media Showcase Band (100% Editable in Admin Settings) */}
@@ -669,7 +658,7 @@ export function StorefrontShell({
                     rel="noopener noreferrer"
                     className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
-                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
+                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#d71920] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
                       <FaFacebookF className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -698,7 +687,7 @@ export function StorefrontShell({
                     className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
                     <div
-                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
+                      className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#5c4f51] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:rotate-6"
                       style={{ animationDelay: "0.45s" }}
                     >
                       <FaInstagram className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
@@ -799,7 +788,7 @@ export function StorefrontShell({
           <div className="group/col space-y-4">
             <HandsHoldingLogo
               variant="light"
-              className="rounded-lg bg-[#e6ecf4] px-1.5 py-0.5 shadow-sm"
+              className="rounded-lg bg-[#eae6e6] px-1.5 py-0.5 shadow-sm"
             />
             <p className="text-xs leading-relaxed text-slate-400 transition-colors duration-300 group-hover/col:text-[#f8d7da]/90">
               {siteContent.footerAbout}
@@ -812,7 +801,7 @@ export function StorefrontShell({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-lg border border-[#d4181f]/45 bg-gradient-to-r from-[#280e14] via-[#17121c] to-[#111927] hover:border-[#ff7a82] hover:from-[#3d1119] hover:to-[#1a131c] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.5)]"
+                className="group inline-flex items-center gap-2 rounded-lg border border-[#d4181f]/45 bg-gradient-to-r from-[#280e14] via-[#120c0d] to-[#120c0d] hover:border-[#ff7a82] hover:from-[#3d1119] hover:to-[#1a131c] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.5)]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#d4181f] to-[#ff6b72] text-white shadow-xs">
                   <MessageCircle className="h-3 w-3" />
@@ -829,7 +818,7 @@ export function StorefrontShell({
 
               <a
                 href={`tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`}
-                className="group inline-flex items-center gap-2 rounded-lg border border-white/15 bg-gradient-to-r from-[#19121a] via-[#131722] to-[#1e1015] hover:border-[#ff7a82]/80 hover:from-[#321017] hover:to-[#18141e] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.45)]"
+                className="group inline-flex items-center gap-2 rounded-lg border border-white/15 bg-gradient-to-r from-[#19121a] via-[#120c0d] to-[#1e1015] hover:border-[#ff7a82]/80 hover:from-[#321017] hover:to-[#120c0d] px-2.5 py-2 text-xs font-bold shadow-sm shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_rgba(212,24,31,0.45)]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/12 border border-[#ff7a82]/40 text-[#ffb4b8] group-hover:bg-[#d4181f] group-hover:text-white transition-colors">
                   <Phone className="h-3 w-3" />
@@ -1022,7 +1011,7 @@ export function StorefrontShell({
                   <img
                     src="/images/brand/techtitude-labs-logo.webp"
                     alt="TechTitude Labs"
-                    className="h-10 sm:h-11 w-auto object-contain drop-shadow-[0_0_12px_rgba(14,165,233,0.28)] transition-transform duration-300 group-hover:scale-105"
+                    className="h-10 sm:h-11 w-auto object-contain drop-shadow-[0_0_12px_rgba(215,25,32,0.28)] transition-transform duration-300 group-hover:scale-105"
                   />
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#ff8b92] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
                 </span>
@@ -1039,11 +1028,11 @@ export function StorefrontShell({
           onClick={() => setDevModalOpen(false)}
         >
           <div
-            className="animate-fade-scale relative w-full max-w-md overflow-hidden rounded-2xl border border-sky-500/30 bg-[#0b111d] text-white shadow-2xl"
+            className="animate-fade-scale relative w-full max-w-md overflow-hidden rounded-2xl border border-sky-500/30 bg-[#0b0809] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Accent Header with Full Blended TechTitude Labs Logo */}
-            <div className="relative bg-gradient-to-b from-[#040914] via-[#091529] to-[#0b111d] px-6 pt-6 pb-5 border-b border-white/10 text-center">
+            <div className="relative bg-gradient-to-b from-[#0b0809] via-[#120c0d] to-[#0b0809] px-6 pt-6 pb-5 border-b border-white/10 text-center">
               <button
                 type="button"
                 onClick={() => setDevModalOpen(false)}
@@ -1056,7 +1045,7 @@ export function StorefrontShell({
               <img
                 src="/images/brand/techtitude-labs-logo.webp"
                 alt="TechTitude Labs"
-                className="mx-auto h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(14,165,233,0.35)]"
+                className="mx-auto h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(215,25,32,0.35)]"
               />
               <span className="mt-3 inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Design &amp; Software Engineering Partner
@@ -1115,7 +1104,7 @@ export function StorefrontShell({
                   href="https://techtitudelabs.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] via-[#0284c7] to-[#0ea5e9] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-sky-950/50 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d71920] via-[#d71920] to-[#d71920] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-sky-950/50 transition"
                 >
                   <Globe className="h-4 w-4" />
                   <span>Visit Live Website — techtitudelabs.com</span>
@@ -1137,7 +1126,7 @@ export function StorefrontShell({
           onClick={handleScrollToTop}
           aria-label="Scroll back to top"
           title="Back to top"
-          className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.8)] ring-1 ring-white/20 hover:ring-[#ff7a82]/85 backdrop-blur-xl transition-all duration-300 cursor-pointer overflow-visible ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
+          className={`group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#120c0d]/95 via-[#0b0809]/95 to-[#1b0c10]/95 text-white shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] hover:shadow-[0_0_28px_-4px_rgba(212,24,31,0.8)] ring-1 ring-white/20 hover:ring-[#ff7a82]/85 backdrop-blur-xl transition-all duration-300 cursor-pointer overflow-visible ${showScrollTop && !waWidgetOpen && !anyBlockingOverlayOpen
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
             : "opacity-0 translate-y-3 scale-90 pointer-events-none"
             }`}
@@ -1204,7 +1193,7 @@ export function StorefrontShell({
         </button>
 
         {waWidgetOpen && (
-          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#111827] shadow-2xl">
+          <div className="animate-fade-scale w-80 overflow-hidden rounded-2xl border border-white/15 bg-[#120c0d] shadow-2xl">
             <div className="bg-gradient-to-r from-[#0D0D0E] via-[#212224] to-[#462022] px-4 py-3.5 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">
@@ -1222,7 +1211,7 @@ export function StorefrontShell({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="p-3 space-y-2 bg-[#111827]">
+            <div className="p-3 space-y-2 bg-[#120c0d]">
               <a
                 href={buildWhatsAppUrl(
                   orderWaNum,
@@ -1230,7 +1219,7 @@ export function StorefrontShell({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1b2335] hover:border-[#D91A1A] hover:bg-[#202b41] px-3.5 py-2.5 transition"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1c1113] hover:border-[#D91A1A] hover:bg-[#27181b] px-3.5 py-2.5 transition"
               >
                 <div>
                   <div className="text-xs font-extrabold text-white">
@@ -1250,7 +1239,7 @@ export function StorefrontShell({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1b2335] hover:border-[#D91A1A] hover:bg-[#202b41] px-3.5 py-2.5 transition"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#1c1113] hover:border-[#D91A1A] hover:bg-[#27181b] px-3.5 py-2.5 transition"
               >
                 <div>
                   <div className="text-xs font-extrabold text-white">
@@ -1283,7 +1272,7 @@ export function StorefrontShell({
         onClick={handleScrollToTop}
         aria-label="Scroll back to top"
         title="Back to top"
-        className={`${isShopFlow || isContactPage ? "hidden" : "md:hidden"} group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#141b2b]/95 via-[#0a0f1a]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
+        className={`${isShopFlow || isContactPage ? "hidden" : "md:hidden"} group fixed bottom-[74px] right-3.5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#120c0d]/95 via-[#0b0809]/95 to-[#1b0c10]/95 active:scale-95 text-white shadow-[0_10px_24px_-6px_rgba(0,0,0,0.55)] ring-1 ring-white/20 backdrop-blur-xl transition-all duration-300 cursor-pointer ${showScrollTop && !mobileMenuOpen && !searchOpen && !anyBlockingOverlayOpen
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-3 scale-90 pointer-events-none"
           }`}

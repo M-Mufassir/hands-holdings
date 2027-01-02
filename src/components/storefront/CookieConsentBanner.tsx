@@ -56,14 +56,14 @@ export function CookieConsentBanner() {
       aria-label="Cookie acceptance notice"
       className="animate-fade-scale fixed bottom-[68px] left-3 right-3 md:bottom-5 md:left-5 md:right-auto md:w-[395px] md:max-w-[calc(100vw-220px)] z-50"
     >
-      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b101b]/95 text-slate-200 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0809]/95 text-slate-200 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl">
         {/* Top Crimson Accent Hairline */}
         <div className="h-[2px] w-full bg-gradient-to-r from-[#d4181f] via-[#ff7a82] to-transparent" />
 
         <div className="p-4 space-y-3">
           <div className="flex items-start justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ff7a82]/40 bg-gradient-to-br from-[#230e13] via-[#131a29] to-[#0a0e16] shadow-sm">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ff7a82]/40 bg-gradient-to-br from-[#230e13] via-[#120c0d] to-[#0b0809] shadow-sm">
                 <img
                   src="/images/brand/hands-holding-icon-dark.webp"
                   alt="Hands Holding"

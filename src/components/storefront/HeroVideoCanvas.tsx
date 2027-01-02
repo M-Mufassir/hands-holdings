@@ -70,7 +70,7 @@ export function HeroVideoCanvas({
   }, [paused, inView, mode]);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 h-full w-full overflow-hidden bg-[#090c11]">
+    <div ref={containerRef} className="absolute inset-0 h-full w-full overflow-hidden bg-[#0b0809]">
       {/* Layer 1: Exact Frame-1 WebP Poster (36 KB) — Paints Instantly at 0ms */}
       <img
         src={posterUrl}

@@ -167,7 +167,7 @@ export function QuickViewModal() {
       onClick={resetAndClose}
     >
       <div
-        className="animate-fade-scale relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl bg-[#0e1017] text-white shadow-2xl border border-white/15"
+        className="animate-fade-scale relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl bg-[#0b0809] text-white shadow-2xl border border-white/15"
         onClick={(e) => e.stopPropagation()}
       >
         <button

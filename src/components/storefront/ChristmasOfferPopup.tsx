@@ -59,7 +59,7 @@ export function ChristmasOfferCard({
   if (!config.showOverlayText) {
     return (
       <div
-        className={`relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0d1117] shadow-2xl ${
+        className={`relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0b0809] shadow-2xl ${
           isPreview ? "max-w-xl" : "max-w-2xl animate-fade-scale"
         }`}
       >
@@ -73,7 +73,7 @@ export function ChristmasOfferCard({
           </button>
         )}
 
-        <div className="relative bg-[#0a0d12] flex items-center justify-center">
+        <div className="relative bg-[#0b0809] flex items-center justify-center">
           <img
             src={config.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
             alt={config.title || "Special Offer Banner"}
@@ -81,7 +81,7 @@ export function ChristmasOfferCard({
           />
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-t border-white/10 bg-[#0d1117] p-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-t border-white/10 bg-[#0b0809] p-4">
           {isPreview ? (
             <span className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#d4181f] px-5 py-3 text-sm font-bold text-white">
               <span>{config.ctaText || "Explore Special Offers"}</span>

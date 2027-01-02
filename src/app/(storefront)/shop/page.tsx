@@ -53,8 +53,8 @@ const CATEGORY_COLLAGE_FALLBACKS: Record<string, string> = {
 };
 
 const CATEGORY_MOSAIC_ACCENT = {
-  badge: "bg-[#172235]/90 text-white border border-white/25",
-  tint: "from-[#111a28]/95 via-[#172235]/58 to-[#172235]/10",
+  badge: "bg-[#1c1113]/90 text-white border border-white/25",
+  tint: "from-[#120c0d]/95 via-[#1c1113]/58 to-[#1c1113]/10",
   ring: "ring-[#D91A1A]",
 };
 
@@ -558,51 +558,22 @@ function ShopCatalogContent() {
   );
 
   return (
-    <div className="storefront-shop w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-8">
-      {/* Dark Obsidian × Hands Crimson Catalog Header */}
-      <div className="bg-techno-dark relative overflow-hidden rounded-3xl border border-white/12 p-5 sm:p-7 text-white mb-6 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.4)]">
-        <WatermarkDisplay
-          text="CATALOG"
-          tone="dark"
-          className="absolute -bottom-3 right-6 text-[clamp(3rem,9vw,7rem)]"
-        />
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
-            alt=""
-            aria-hidden="true"
-            className="absolute right-0 top-0 h-full w-full sm:w-2/3 object-cover opacity-22"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#172235]/95 via-[#172235]/84 to-[#18273a]/35" />
-        </div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D91A1A]/45 bg-[#D91A1A]/15 px-3 py-1 backdrop-blur-md">
-              <img
-                src="/images/brand/hands-holding-icon-dark.webp"
-                alt="Hands Holding"
-                className="h-4 w-4 sm:h-5 sm:w-5 object-contain"
-              />
-              <span className="text-[10px] sm:text-xs font-mono font-extrabold uppercase tracking-[0.18em] text-[#ff8b92]">
-                {siteContent.pageCopy?.shopBadge || "Hands Holding Retail & Wholesale Store"}
-              </span>
-            </div>
-            <h1 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold text-white">
-              {siteContent.pageCopy?.shopTitle || "Electronics, Lighting, AC & Spare Parts"}
-            </h1>
-            <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm text-zinc-300">
+    <div className="storefront-shop">
+      <header className="hh-stage">
+        <div className="hh-wrap hh-enter py-12 sm:py-16">
+          <h1 className="hh-display max-w-4xl !text-[clamp(2rem,4.6vw,4rem)]">
+            {siteContent.pageCopy?.shopTitle || "Electronics, lighting, AC and spare parts"}
+          </h1>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#d3cccd] sm:text-base">
               {siteContent.pageCopy?.shopSubtitle ||
-                "Select any visual department below to explore spare parts & sub-categories, add items to your cart, and submit a Request to Buy."}
+                "Pick a department, add items to your cart and send a request to buy."}
             </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 font-mono text-[11px] sm:text-xs font-extrabold text-white backdrop-blur-md">
-              {filteredProducts.length} Items Available
-            </span>
+            <span className="text-sm font-bold">{filteredProducts.length} items available</span>
           </div>
         </div>
-      </div>
-
+      </header>
+      <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-6 sm:py-10">
       {/* Inline Mobile / Tablet Portrait Dark-Titanium Search Bar */}
       <div className="desk:hidden relative mb-4">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#ff5a67]" />
@@ -611,7 +582,7 @@ function ShopCatalogContent() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search Item Code (e.g. 01209), Arduino, ESP32, SHARP AC..."
-          className="w-full rounded-xl border border-slate-600/60 bg-[#141b2b] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-400 shadow-md focus:border-cyan-300 focus:outline-none"
+          className="w-full rounded-xl border border-slate-600/60 bg-[#120c0d] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-slate-400 shadow-md focus:border-cyan-300 focus:outline-none"
         />
         {searchQuery && (
           <button
@@ -629,15 +600,7 @@ function ShopCatalogContent() {
       <ScrollReveal variant="zoom" className="mb-8">
         <div ref={mosaicTopRef} className="scroll-mt-24 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#C81623]">
-                <Sparkles className="h-3 w-3 text-[#E11D2E]" />
-                <span>Shop by Department · Editorial Visual Index</span>
-              </span>
-              <h2 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#0d1320]">
-                Choose a Category to Jump Straight to Products
-              </h2>
-            </div>
+            <h2 className="hh-title !text-[clamp(1.4rem,2.4vw,2rem)]">Shop by department</h2>
 
             <div className="flex items-center gap-2">
               <button
@@ -649,7 +612,7 @@ function ShopCatalogContent() {
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   selectedCategory === "all"
                     ? "border-[#ff4757]/80 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.55)]"
-                    : "border-slate-500/60 bg-[#141b2b] text-white hover:border-cyan-300 hover:bg-[#1a253b]"
+                    : "border-slate-500/60 bg-[#120c0d] text-white hover:border-cyan-300 hover:bg-[#1c1113]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -677,10 +640,10 @@ function ShopCatalogContent() {
                   onClick={() =>
                     handleSelectCategory(rootNode.slug, rootNode.id, rootNode.children.length > 0, true)
                   }
-                  className={`group relative overflow-hidden rounded-3xl bg-[#172235] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
+                  className={`hh-cut group relative overflow-hidden rounded-3xl bg-[#1c1113] text-left transition-all duration-300 ease-out cursor-pointer flex flex-col justify-between ${slotCls} ${
                     active
-                      ? `ring-2 ${accent.ring} ring-offset-2 ring-offset-[#172235] shadow-2xl -translate-y-0.5`
-                      : "border border-slate-300/75 hover:border-[#D91A1A] hover:-translate-y-1 shadow-md hover:shadow-xl"
+                      ? "shadow-[inset_0_0_0_3px_#d71920]"
+                      : ""
                   }`}
                 >
                   {/* Full-Bleed Multi-Product Group Studio Collage */}
@@ -693,7 +656,8 @@ function ShopCatalogContent() {
                   />
 
                   {/* Clean Directional Editorial Gradient Overlay for Crisp Typography */}
-                  <div className={`absolute inset-0 bg-gradient-to-t ${accent.tint}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e0809] via-[#0e0809]/45 to-transparent" />
+                  <span className={`absolute inset-x-0 bottom-0 z-20 h-1 origin-left bg-[#d71920] transition-transform duration-500 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
 
                   {/* Top Row: Category Icon + SKU / Sub-Category Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">
@@ -871,9 +835,9 @@ function ShopCatalogContent() {
       <div className="grid grid-cols-1 desk:grid-cols-12 gap-5 lg:gap-6">
         {/* Desktop & Tablet Landscape Dark-Titanium Filter Sidebar */}
         <aside className="hidden desk:block desk:col-span-3 xl:col-span-2">
-          <div className="techno-card sticky top-24 max-h-[calc(100vh-7rem)] flex flex-col overflow-hidden rounded-2xl">
+          <div className="techno-card-dark sticky top-24 max-h-[calc(100vh-7rem)] flex flex-col overflow-hidden rounded-2xl">
             <VerticalScrollCue
-              theme="light"
+              theme="dark"
               downLabel="More filters"
               stepPx={240}
               className="max-h-[calc(100vh-7rem)]"
@@ -1063,7 +1027,7 @@ function ShopCatalogContent() {
           onClick={() => setMobileFilterOpen(false)}
         >
           <div
-            className="animate-slide-right h-full w-full max-w-xs overflow-y-auto border-l border-white/15 bg-[#202d42] p-5 text-slate-100 shadow-2xl"
+            className="animate-slide-right h-full w-full max-w-xs overflow-y-auto border-l border-white/15 bg-[#27181b] p-5 text-slate-100 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
@@ -1082,6 +1046,7 @@ function ShopCatalogContent() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

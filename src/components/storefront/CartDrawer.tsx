@@ -121,7 +121,7 @@ export function CartDrawer() {
       onClick={() => setCartOpen(false)}
     >
       <div
-        className="animate-slide-right relative flex h-full w-full max-w-md flex-col bg-[#0d0f15] border-l border-white/12 text-white shadow-2xl"
+        className="animate-slide-right relative flex h-full w-full max-w-md flex-col bg-[#0b0809] border-l border-white/12 text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -214,7 +214,7 @@ export function CartDrawer() {
               {cartDetails.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="flex gap-3 rounded-2xl border border-white/10 bg-[#141720] p-3"
+                  className="flex gap-3 rounded-2xl border border-white/10 bg-[#120c0d] p-3"
                 >
                   <Link
                     href={`/shop/${product.slug}`}

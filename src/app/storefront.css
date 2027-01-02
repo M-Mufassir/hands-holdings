@@ -1,0 +1,283 @@
+/* ==========================================================================
+   HANDS HOLDING STOREFRONT: black, reddish black and white.
+   Shape language: one angle-cut corner pair taken from the facets of the HH mark.
+   Everything is scoped to .storefront-shell, so the admin studio is untouched.
+   ========================================================================== */
+
+.storefront-shell {
+  --hh-ink: #0e0809;
+  --hh-wine: #1f0d10;
+  --hh-blood: #3b0e13;
+  --hh-red: #d71920;
+  --hh-red-deep: #9d1017;
+  --hh-paper: #f4f2f2;
+  --hh-white: #ffffff;
+  --hh-ash: #e6e1e1;
+  --hh-smoke: #6d6163;
+  --hh-cut: 18px;
+  --hh-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Tailwind cool greys become warm neutrals */
+  --color-slate-50: #f8f6f6;
+  --color-slate-100: #f0ecec;
+  --color-slate-200: #e2dcdc;
+  --color-slate-300: #cfc7c8;
+  --color-slate-400: #a2979a;
+  --color-slate-500: #75696b;
+  --color-slate-600: #554a4c;
+  --color-slate-700: #3c3234;
+  --color-slate-800: #251b1d;
+  --color-slate-900: #160e10;
+  --color-slate-950: #0e0809;
+  --color-zinc-200: #e6e1e1;
+  --color-zinc-300: #d3cccd;
+  --color-zinc-400: #a2979a;
+  --color-zinc-500: #75696b;
+
+  /* Blue families become red tints */
+  --color-sky-50: #fdf1f1;     --color-cyan-50: #fdf1f1;     --color-blue-50: #fdf1f1;
+  --color-sky-100: #fbe2e3;    --color-cyan-100: #fbe2e3;    --color-blue-100: #fbe2e3;
+  --color-sky-200: #f6c9cb;    --color-cyan-200: #f6c9cb;    --color-blue-200: #f6c9cb;
+  --color-sky-300: #f3a6aa;    --color-cyan-300: #f3a6aa;    --color-blue-300: #f3a6aa;
+  --color-sky-400: #ee767c;    --color-cyan-400: #ee767c;    --color-blue-400: #ee767c;
+  --color-sky-500: #d71920;    --color-cyan-500: #d71920;    --color-blue-500: #d71920;
+  --color-sky-600: #b8141b;    --color-cyan-600: #b8141b;    --color-blue-600: #b8141b;
+  --color-sky-700: #9d1017;    --color-cyan-700: #9d1017;    --color-blue-700: #9d1017;
+  --color-sky-800: #7c0d13;    --color-cyan-800: #7c0d13;    --color-blue-800: #7c0d13;
+
+  /* Square geometry instead of rounded cards */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  background: var(--hh-paper);
+  color: #140c0e;
+}
+
+/* One family. Width does the work that a second and third face used to. */
+.storefront-shell,
+.storefront-shell :is(.font-sans, .font-mono, input, select, textarea, button) {
+  font-family: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+}
+.storefront-shell .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.storefront-shell :is(h1, h2, h3, .font-display) {
+  font-family: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  font-stretch: 114%;
+  letter-spacing: -0.015em;
+}
+.storefront-shell :is(h1, h2) { text-wrap: balance; }
+
+/* Quieter small labels: no wide tracking */
+.storefront-shell [class*="tracking-[0.1"],
+.storefront-shell .tracking-widest,
+.storefront-shell .tracking-wider { letter-spacing: 0.02em; }
+
+/* Pills become square tags; true circles (dots, icon buttons) stay round */
+.storefront-shell :is(a, button, span, div, input)[class*="rounded-full"][class*="px-"] { border-radius: 0; }
+
+/* --- Signature: facet cut --------------------------------------------- */
+.storefront-shell .hh-cut,
+.storefront-shell .techno-card,
+.storefront-shell .techno-card-dark {
+  clip-path: polygon(0 0, calc(100% - var(--hh-cut)) 0, 100% var(--hh-cut), 100% 100%, var(--hh-cut) 100%, 0 calc(100% - var(--hh-cut)));
+}
+.storefront-shell .hh-cut-sm,
+.storefront-shell :is(a, button)[class*="px-5"][class*="py-"],
+.storefront-shell :is(a, button)[class*="px-6"][class*="py-"] {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Cards: flat planes with a red edge that draws across on hover */
+.storefront-shell .techno-card,
+.storefront-shell .techno-card-dark {
+  position: relative;
+  border: 0;
+  box-shadow: none;
+  transition: transform 0.35s var(--hh-ease), background-color 0.35s var(--hh-ease);
+}
+.storefront-shell .techno-card { background: var(--hh-white); color: #140c0e; }
+.storefront-shell .techno-card-dark { background: #1b1012; color: #fff; }
+.storefront-shell :is(.techno-card, .techno-card-dark)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--hh-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--hh-ease);
+  z-index: 5;
+}
+.storefront-shell :is(.techno-card, .techno-card-dark):is(:hover, :focus-within)::before { transform: scaleX(1); }
+.storefront-shell .product-stage-bg { background: #f1eeee; }
+/* Product cards sit on paper as white tiles */
+.storefront-shell .hh-tile { box-shadow: inset 0 0 0 1px var(--hh-ash); }
+
+/* --- Buttons ----------------------------------------------------------- */
+.storefront-shell .hh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 750;
+  cursor: pointer;
+  background: linear-gradient(105deg, var(--hh-ink) 50%, var(--hh-red) 50.5%) 100% 0 / 220% 100%;
+  color: #fff;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: background-position 0.45s var(--hh-ease), color 0.3s;
+}
+.storefront-shell .hh-btn:hover { background-position: 0 0; }
+.storefront-shell .hh-btn-light {
+  background-image: linear-gradient(105deg, var(--hh-red) 50%, var(--hh-white) 50.5%);
+  color: var(--hh-ink);
+}
+.storefront-shell .hh-btn-light:hover { color: #fff; }
+.storefront-shell .hh-btn-line { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; clip-path: none; }
+.storefront-shell .hh-btn-line:hover { background: rgba(215, 25, 32, 0.12); }
+
+.storefront-shell :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--hh-red);
+  outline-offset: -3px;
+}
+
+/* --- Page headers ------------------------------------------------------ */
+.storefront-shell .hh-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--hh-wine);
+  color: #fff;
+}
+.storefront-shell .hh-stage::before,
+.storefront-shell .hh-stage::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  z-index: -1;
+  transform: skewX(-30deg);
+  animation: hhFacetIn 1.1s var(--hh-ease) both;
+}
+.storefront-shell .hh-stage::before { right: 14%; width: 20%; background: var(--hh-red); opacity: 0.16; }
+.storefront-shell .hh-stage::after { right: -12%; width: 24%; background: var(--hh-ink); animation-delay: 0.12s; }
+.storefront-shell .hh-display {
+  font-size: clamp(2.3rem, 6.2vw, 5.4rem);
+  font-weight: 850;
+  font-stretch: 122%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.storefront-shell .hh-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
+  font-weight: 820;
+  line-height: 1.05;
+}
+.storefront-shell .hh-wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(1rem, 3.5vw, 3rem); }
+
+/* --- Motion ------------------------------------------------------------ */
+@keyframes hhFacetIn { from { translate: 40% 0; opacity: 0; } }
+@keyframes hhRise { from { opacity: 0; translate: 0 26px; } }
+@keyframes hhWipe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.storefront-shell .hh-enter > * { animation: hhRise 0.7s var(--hh-ease) both; }
+.storefront-shell .hh-enter > :nth-child(2) { animation-delay: 0.08s; }
+.storefront-shell .hh-enter > :nth-child(3) { animation-delay: 0.16s; }
+.storefront-shell .hh-enter > :nth-child(4) { animation-delay: 0.24s; }
+
+/* Route change: a red facet sweeps off the new page */
+.hh-route-wipe {
+  position: fixed;
+  inset: 0 -30vw 0 0;
+  z-index: 55;
+  pointer-events: none;
+  background: linear-gradient(110deg, #0e0809 0 78%, #d71920 78% 86%, transparent 86%);
+  transform-origin: right;
+  animation: hhWipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+/* Sections below the fold settle in once as they are reached */
+.storefront-shell [data-reveal="wait"] { opacity: 0; translate: 0 34px; }
+.storefront-shell [data-reveal="in"] { opacity: 1; translate: 0 0; transition: opacity 0.7s var(--hh-ease), translate 0.7s var(--hh-ease); }
+
+.storefront-shell .hh-zoom { overflow: hidden; }
+.storefront-shell .hh-zoom img { transition: transform 0.8s var(--hh-ease); }
+.storefront-shell .hh-zoom:hover img { transform: scale(1.06); }
+
+/* Full-width expanding rows (About and Contact lists) */
+.storefront-shell .hh-row {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0.25rem;
+  border-top: 1px solid var(--hh-ash);
+  background: linear-gradient(var(--hh-red), var(--hh-red)) left / 0 100% no-repeat;
+  transition: background-size 0.45s var(--hh-ease), color 0.25s, padding 0.35s var(--hh-ease);
+}
+.storefront-shell .hh-row:last-child { border-bottom: 1px solid var(--hh-ash); }
+.storefront-shell a.hh-row:is(:hover, :focus-visible) { background-size: 100% 100%; color: #fff; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .storefront-shell .hh-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; } }
+
+/* Underlined form fields */
+.storefront-shell .hh-field {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--hh-paper);
+  border: 0;
+  border-bottom: 2px solid #cfc7c8;
+  color: #140c0e;
+  font-size: 0.9rem;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.storefront-shell .hh-field:focus { border-color: var(--hh-red); background: #fff; outline: none; }
+
+/* --- Services page ----------------------------------------------------- */
+.storefront-services { background: var(--hh-paper); }
+.storefront-services .service-hero { background: var(--hh-wine) !important; }
+.storefront-services .service-computer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.storefront-services .service-computer-card { display: grid; }
+.storefront-services .service-computer-media { min-height: 220px; }
+@media (min-width: 768px) {
+  .storefront-services .service-computer-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 400px; }
+  .storefront-services .service-computer-card:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .storefront-services .service-computer-card:nth-child(even) .service-computer-media { order: 2; }
+  .storefront-services .service-computer-card:nth-child(even) .service-computer-copy { order: 1; }
+}
+@media (min-width: 1024px) {
+  .storefront-services .service-process-step:nth-child(even) { translate: 0 2rem; }
+}
+
+@media (max-width: 767px) {
+  .storefront-shell { --hh-cut: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-shell *, .storefront-shell *::before, .storefront-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hh-route-wipe { display: none; }
+}
+
+/* Services divisions share the brand palette: no separate green or bronze themes */
+.storefront-services {
+  --color-emerald-50: #fdf1f1;  --color-amber-50: #f8f6f6;
+  --color-emerald-100: #fbe2e3; --color-amber-100: #f0ecec;
+  --color-emerald-200: #f6c9cb; --color-amber-200: #e2dcdc;
+  --color-emerald-300: #f3a6aa; --color-amber-300: #f3a6aa;
+  --color-emerald-400: #ee767c; --color-amber-400: #ee767c;
+  --color-emerald-500: #d71920; --color-amber-500: #d71920;
+  --color-emerald-600: #b8141b; --color-amber-600: #b8141b;
+  --color-emerald-700: #9d1017; --color-amber-700: #9d1017;
+  --color-emerald-800: #7c0d13; --color-amber-800: #3b0e13;
+  --color-emerald-900: #3b0e13; --color-amber-900: #1f0d10;
+  --color-emerald-950: #1f0d10; --color-amber-950: #0e0809;
+}

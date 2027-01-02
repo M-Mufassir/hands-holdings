@@ -428,7 +428,7 @@ export function EngagementRail({
 
       {/* Compact WhatsApp & Copy Share Popover */}
       {shareOpen && (
-        <div className="animate-fade-scale absolute bottom-0 right-[58px] w-60 overflow-hidden rounded-2xl border border-white/15 bg-[#0b0e16]/96 p-2.5 text-white shadow-2xl backdrop-blur-xl">
+        <div className="animate-fade-scale absolute bottom-0 right-[58px] w-60 overflow-hidden rounded-2xl border border-white/15 bg-[#0b0809]/96 p-2.5 text-white shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between px-1.5 pb-2 border-b border-white/10">
             <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-zinc-300">
               Share {pageLabel}
@@ -483,7 +483,7 @@ export function EngagementRail({
       )}
 
       {/* TikTok / Instagram Frosted Glass Vertical Capsule */}
-      <div className="flex flex-col items-center gap-2.5 rounded-full border border-white/15 bg-[#0b0e15]/88 p-1.5 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <div className="flex flex-col items-center gap-2.5 rounded-full border border-white/15 bg-[#0b0809]/88 p-1.5 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.65)] backdrop-blur-xl">
         {/* 1. LIKE BUTTON + COUNT */}
         <button
           type="button"
@@ -596,11 +596,11 @@ export function EngagementRail({
           onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="animate-fade-scale w-full md:w-[430px] max-h-[86vh] md:h-[calc(100vh-2rem)] md:mr-4 flex flex-col overflow-hidden rounded-t-3xl md:rounded-3xl border border-white/15 bg-[#0c0f17] text-white shadow-2xl"
+            className="animate-fade-scale w-full md:w-[430px] max-h-[86vh] md:h-[calc(100vh-2rem)] md:mr-4 flex flex-col overflow-hidden rounded-t-3xl md:rounded-3xl border border-white/15 bg-[#0b0809] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Grab Handle (Mobile) + Header */}
-            <div className="border-b border-white/10 bg-gradient-to-r from-[#131622] via-[#1b1015] to-[#0f1726] px-5 pt-3 pb-4">
+            <div className="border-b border-white/10 bg-gradient-to-r from-[#120c0d] via-[#1b1015] to-[#120c0d] px-5 pt-3 pb-4">
               <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-white/20 md:hidden" />
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -732,7 +732,7 @@ export function EngagementRail({
             {/* Bottom Instant Composer */}
             <form
               onSubmit={handlePostComment}
-              className="border-t border-white/12 bg-[#090b12] p-4 space-y-2.5"
+              className="border-t border-white/12 bg-[#0b0809] p-4 space-y-2.5"
             >
               {/* Tag Selector */}
               <div className="flex items-center gap-1.5">

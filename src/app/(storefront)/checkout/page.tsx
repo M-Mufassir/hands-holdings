@@ -225,7 +225,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Requested Items Summary */}
-          <div className="rounded-2xl border border-white/10 bg-[#111827] p-5 text-left space-y-3 text-xs sm:text-sm">
+          <div className="rounded-2xl border border-white/10 bg-[#120c0d] p-5 text-left space-y-3 text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-white/10">
               <div>
                 <div className="text-[11px] font-bold uppercase text-slate-500">
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
     <div className="storefront-checkout mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Link
         href="/shop"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-[#ff8b92] mb-5 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#554a4c] hover:text-[#d71920] mb-5 transition"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Shop</span>
@@ -612,7 +612,7 @@ export default function CheckoutPage() {
                   <Phone className="h-3.5 w-3.5 text-[#D91A1A]" />
                   <span>Pricing Confirmed Directly by Our Team</span>
                 </div>
-                <p className="text-[11.5px] text-slate-300 leading-relaxed">
+                <p className="text-[11.5px] text-[#554a4c] leading-relaxed">
                   No upfront payment needed. Once you submit, our Negombo staff will contact you via{" "}
                   <strong className="text-[#0b0d12]">WhatsApp or phone call</strong> with today&apos;s
                   best prices and share your official invoice.

@@ -105,16 +105,16 @@ const BADGE_TOGGLE_STYLES: Record<
     active:
       "border-[#ff4757]/80 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_18px_-4px_rgba(225,29,46,0.55)]",
     inactive:
-      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-[#E11D2E] hover:bg-white hover:text-[#B41C1C]",
+      "border-slate-400/60 bg-[#f6f4f4] text-slate-800 hover:border-[#E11D2E] hover:bg-white hover:text-[#B41C1C]",
     dot: "bg-[#E11D2E]",
     countActive: "bg-white/20 text-white",
     countInactive: "bg-rose-100 text-[#B41C1C]",
   },
   obsidian: {
     active:
-      "border-sky-400/70 bg-gradient-to-r from-[#1e293b] via-[#0f172a] to-[#0284c7] text-white shadow-[0_6px_18px_-4px_rgba(2,132,199,0.45)]",
+      "border-sky-400/70 bg-gradient-to-r from-[#1c1113] via-[#120c0d] to-[#d71920] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.45)]",
     inactive:
-      "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-sky-600 hover:bg-white hover:text-sky-800",
+      "border-slate-400/60 bg-[#f6f4f4] text-slate-800 hover:border-sky-600 hover:bg-white hover:text-sky-800",
     dot: "bg-sky-600",
     countActive: "bg-white/20 text-white",
     countInactive: "bg-slate-200 text-slate-800",
@@ -130,7 +130,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   indigo: {
     active:
-      "border-cyan-300/80 bg-gradient-to-r from-[#0284c7] to-[#0891b2] text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)]",
+      "border-cyan-300/80 bg-gradient-to-r from-[#d71920] to-[#d71920] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)]",
     inactive:
       "border-slate-400/60 bg-white/80 text-slate-800 hover:border-cyan-600 hover:bg-white",
     dot: "bg-cyan-600",
@@ -139,7 +139,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   emerald: {
     active:
-      "border-cyan-300/75 bg-gradient-to-r from-[#0e7490] to-[#155e75] text-white shadow-[0_6px_18px_-4px_rgba(14,116,144,0.5)]",
+      "border-cyan-300/75 bg-gradient-to-r from-[#d71920] to-[#38272a] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)]",
     inactive:
       "border-slate-400/60 bg-white/80 text-slate-800 hover:border-cyan-600 hover:bg-white",
     dot: "bg-teal-600",
@@ -148,7 +148,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   violet: {
     active:
-      "border-slate-400/75 bg-gradient-to-r from-[#1e293b] to-[#0f172a] text-white shadow-[0_6px_18px_-4px_rgba(15,23,42,0.5)]",
+      "border-slate-400/75 bg-gradient-to-r from-[#1c1113] to-[#120c0d] text-white shadow-[0_6px_18px_-4px_rgba(18,12,13,0.5)]",
     inactive:
       "border-slate-400/60 bg-white/80 text-slate-800 hover:border-slate-700 hover:bg-white",
     dot: "bg-slate-700",
@@ -406,7 +406,7 @@ export default function HomePage() {
   const filteredGallery = useMemo(() => {
     const list =
       galleryTab === "All" ? gallery : gallery.filter((g) => g.category === galleryTab);
-    return list.slice(0, 9);
+    return list.slice(0, 8);
   }, [gallery, galleryTab]);
 
   // Curated 5-item Hardware Visual Spotlight (uses transparent WebP cutouts for flagship MCUs, Welder, Motor Driver & RFID)
@@ -493,11 +493,11 @@ export default function HomePage() {
       {/* 1. TONE: PITCH OBSIDIAN — CLEAN LEFT TEXT + RIGHT-SIDED BLENDED VIDEO    */}
       {/*    Zero wavy ribbons, zero particle canvas, zero video cluttering text!  */}
       {/* ======================================================================== */}
-      <section className="relative w-full bg-gradient-to-br from-[#172438] via-[#1d2b40] to-[#2b2230] text-white overflow-hidden">
+      <section className="relative w-full bg-gradient-to-br from-[#1c1113] via-[#1c1113] to-[#1c1113] text-white overflow-hidden">
         {/* Right-Sided Live Video with Natural Smooth Left Feather Mask (Desktop & Tablet Landscape) */}
         {isDeskViewport && (
           <div
-            className="hidden desk:block absolute inset-y-0 right-0 z-[1] w-[58%] overflow-hidden bg-[#172438]"
+            className="hidden desk:block absolute inset-y-0 right-0 z-[1] w-[58%] overflow-hidden bg-[#1c1113]"
             style={{
               WebkitMaskImage:
                 "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 12%, rgba(0,0,0,0.78) 26%, #000 42%, #000 100%)",
@@ -511,8 +511,8 @@ export default function HomePage() {
               paused={videoPaused}
             />
             {/* Soft Top & Bottom Edge Melters Only — Keeps Right Video Bright & Crisp */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#172438]/70 to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#172438] via-[#172438]/35 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1c1113]/70 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1c1113] via-[#1c1113]/35 to-transparent" />
           </div>
         )}
 
@@ -522,7 +522,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(circle at 8% 22%, rgba(225, 29, 46, 0.2), transparent 38%), radial-gradient(circle at 78% 72%, rgba(34, 211, 238, 0.11), transparent 42%)",
+              "radial-gradient(circle at 8% 22%, rgba(225, 29, 46, 0.2), transparent 38%), radial-gradient(circle at 78% 72%, rgba(215, 25, 32, 0.11), transparent 42%)",
           }}
         />
 
@@ -532,7 +532,7 @@ export default function HomePage() {
             {/* LEFT COLUMN: Clean Left-Aligned Copy Over Solid Obsidian (Zero Video Overlap!) */}
             <div className="desk:col-span-6 space-y-4 sm:space-y-5 max-w-xl">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] pl-2 pr-3.5 py-1.5">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#172438] border border-[#D91A1A]/70 p-1">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1c1113] border border-[#D91A1A]/70 p-1">
                   <img
                     src="/images/brand/hands-holding-icon-dark.webp"
                     alt="Hands Holding"
@@ -660,7 +660,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#059669] hover:from-[#22c55e] hover:to-[#10b981] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_22px_-6px_rgba(22,163,74,0.55)] transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#9d1017] to-[#9d1017] hover:from-[#d71920] hover:to-[#9d1017] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_22px_-6px_rgba(22,163,74,0.55)] transition"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Order on WhatsApp</span>
@@ -681,17 +681,17 @@ export default function HomePage() {
             <div className="desk:col-span-6 flex flex-col justify-between desk:h-full desk:min-h-[430px]">
               {/* Mobile / Tablet Portrait Single Video Mount */}
               {!isDeskViewport && (
-                <div className="desk:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#172438] shadow-2xl">
+                <div className="desk:hidden relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#1c1113] shadow-2xl">
                   <HeroVideoCanvas
                     customVideoUrl={siteContent.heroVideo}
                     posterUrl="/videos/hero-poster.webp"
                     paused={videoPaused}
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#172438]/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1c1113]/80 to-transparent" />
                   <button
                     type="button"
                     onClick={() => setVideoPaused((v) => !v)}
-                    className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#22334a]/90 px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"
+                    className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#27181b]/90 px-3 py-1 text-[11px] font-semibold text-white cursor-pointer"
                   >
                     {videoPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
                     <span>{videoPaused ? "Play" : "Live"}</span>
@@ -705,7 +705,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setVideoPaused((v) => !v)}
                   aria-label={videoPaused ? "Play hero video" : "Pause hero video"}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#22334a]/90 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#27181b]/90 hover:bg-[#D91A1A] hover:border-[#D91A1A] px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer"
                 >
                   {videoPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                   <span>{videoPaused ? "Play Video" : "Live Video"}</span>
@@ -715,7 +715,7 @@ export default function HomePage() {
               {/* Compact Bottom-Right Product Spotlight HUD */}
               {currentSpotlight && (
                 <div className="mt-3 desk:mt-auto desk:ml-auto w-full desk:max-w-[380px]">
-                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#25344a]/92 backdrop-blur-md shadow-2xl">
+                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#27181b]/92 backdrop-blur-md shadow-2xl">
                     <div className="absolute inset-y-0 left-0 w-1 bg-[#D91A1A]" />
 
                     <div className="flex items-center justify-between gap-3 pl-3.5 pr-3 py-2.5">
@@ -760,7 +760,7 @@ export default function HomePage() {
 
                       <Link
                         href={`/shop/${currentSpotlight.slug}`}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-3 py-2 text-[11px] font-extrabold text-white shadow-md transition"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#E11D2E] hover:to-[#B01220] px-3 py-2 text-[11px] font-extrabold text-white shadow-md transition"
                       >
                         <span>View</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -816,115 +816,51 @@ export default function HomePage() {
       {/* ======================================================================== */}
       <BrandMarquee brands={siteContent.brandMarquee} />
 
-      {/* ======================================================================== */}
-      {/* 3. THE HANDS HOLDING STANDARD — staggered bento on ink, flows from brands */}
-      {/* ======================================================================== */}
-      <section
-        id="home-why-section"
-        className="relative overflow-clip bg-gradient-to-b from-[#0a0f1a] via-[#0e1524] to-[#0a0f1a] py-14 text-white sm:py-20 border-b border-white/10"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 8% 10%, rgba(225,29,46,0.18), transparent 38%), radial-gradient(circle at 92% 90%, rgba(34,211,238,0.10), transparent 40%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto grid w-full max-w-[1800px] grid-cols-1 items-start gap-6 px-3 sm:px-5 lg:grid-cols-12 lg:gap-12 lg:px-8">
-            <div className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
-              <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ff6b78]">
-                <span className="h-[2px] w-7 bg-gradient-to-r from-[#E11D2E] to-cyan-300" />
-                <span>The Hands Holding Standard</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.04]">
-                Engineered for makers, technicians &amp;{" "}
-                <span className="bg-gradient-to-r from-[#ff4d5a] via-[#ff8a94] to-white bg-clip-text text-transparent">
-                  everyday spaces.
-                </span>
-              </h2>
-            </div>
-            <div>
-              <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed mb-5 max-w-lg">
-                No confusing middlemen or blind guesswork. One Negombo hub connecting genuine
-                electronics, robotics components, lighting, and certified AC &amp; lift engineers.
-              </p>
-              <div className="grid grid-cols-3 divide-x divide-white/12 rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-sm">
-                {[
-                  { v: "5,000+", l: "Stocked SKUs", c: "text-white" },
-                  { v: "Negombo", l: "Deen Junction", c: "text-[#ff6b78]" },
-                  { v: "25", l: "SL Districts", c: "text-cyan-300" },
-                ].map((s) => (
-                  <div key={s.l} className="px-4 py-3.5">
-                    <div className={`font-mono text-lg sm:text-2xl font-black ${s.c}`}>{s.v}</div>
-                    <div className="mt-0.5 text-[11px] font-semibold text-slate-400">{s.l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Why Hands Holding: light section, one panel opens at a time */}
+      <section id="home-why-section" className="bg-[#f4f2f2] py-16 text-[#140c0e] sm:py-24">
+        <div className="hh-wrap">
+          <div className="grid items-end gap-6 lg:grid-cols-12">
+            <h2 className="hh-display !text-[clamp(2.1rem,4.4vw,3.9rem)] lg:col-span-7">
+              Engineered for makers, technicians and everyday spaces
+            </h2>
+            <p className="max-w-lg text-sm leading-relaxed text-[#554a4c] sm:text-base lg:col-span-5">
+              One Negombo hub for genuine electronics, robotics components, lighting, and certified AC
+              and lift engineers. Over 5,000 stocked items, delivered to 25 districts.
+            </p>
           </div>
 
-          {/* Sticky editorial intro stays in view while the standards cards are explored. */}
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:col-span-8">
+          <div className="mt-10 flex flex-col gap-1.5 lg:min-h-[440px] lg:flex-row">
             {editorialPillars.map((pillar, idx) => {
-              const wide = idx === 0 || idx === 3;
-              const hero = idx === 0 || idx === 3;
-              const isActive = idx === activePillar;
+              const open = idx === activePillar;
               return (
                 <div
                   key={pillar.num}
                   onMouseEnter={() => setActivePillar(idx)}
-                  className={`${wide ? "sm:col-span-2" : ""} group relative overflow-hidden rounded-3xl p-6 sm:p-8 min-h-[250px] flex flex-col justify-between ring-1 transition duration-500 hover:-translate-y-1.5 ${
-                    hero
-                      ? "bg-gradient-to-br from-[#2a0d14] via-[#1a1224] to-[#0f1626] ring-[#ff4d5a]/30 hover:ring-[#ff4d5a]/80"
-                      : "bg-gradient-to-br from-[#161f33] via-[#121a2b] to-[#0e1524] ring-white/12 hover:ring-cyan-300/60"
-                  } ${isActive ? "shadow-[0_26px_54px_-18px_rgba(225,29,46,0.45)]" : ""}`}
+                  onFocus={() => setActivePillar(idx)}
+                  className={`hh-cut relative flex min-w-0 flex-col justify-between gap-8 overflow-hidden p-6 transition-[flex-grow,background-color,color] duration-500 ease-out sm:p-8 lg:basis-0 ${
+                    open ? "bg-[#1f0d10] text-white lg:grow-[2.6]" : "bg-white lg:grow"
+                  }`}
                 >
-                  {/* ghost number */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-2 -top-6 font-display text-[120px] sm:text-[170px] font-black leading-none text-white/[0.05] group-hover:text-white/[0.09] transition"
-                  >
-                    {pillar.num}
-                  </span>
-                  <div className="relative">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-200">
-                        {pillar.tag}
-                      </span>
-                      <span className="rounded-full bg-[#E11D2E]/20 border border-[#ff4d5a]/40 px-3 py-1 font-mono text-[10px] font-bold text-[#ff9aa2]">
-                        {pillar.metric}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-xl sm:text-[28px] font-extrabold tracking-tight leading-snug max-w-xl">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                  <div>
+                    <span className={`block h-1 bg-[#d71920] transition-all duration-500 ${open ? "w-24" : "w-8"}`} />
+                    <h3 className="mt-5 text-xl font-bold leading-snug sm:text-2xl">{pillar.title}</h3>
+                    <p
+                      className={`mt-3 max-w-md text-sm leading-relaxed transition-opacity duration-500 ${
+                        open ? "text-[#d3cccd] opacity-100" : "text-[#554a4c] lg:opacity-0"
+                      }`}
+                    >
                       {pillar.desc}
                     </p>
                   </div>
-                  <div className="relative mt-6">
-                    {pillar.external ? (
-                      <a
-                        href={pillar.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#16a34a] hover:bg-[#15803d] px-5 py-2.5 text-xs font-extrabold text-white transition"
-                      >
-                        <span>{pillar.cta}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <Link
-                        href={pillar.href}
-                        className="inline-flex items-center gap-2 rounded-full bg-white text-[#0a0f1a] hover:bg-[#E11D2E] hover:text-white px-5 py-2.5 text-xs font-extrabold transition"
-                      >
-                        <span>{pillar.cta}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    )}
-                  </div>
+                  {pillar.external ? (
+                    <a href={pillar.href} target="_blank" rel="noopener noreferrer" className={`hh-btn self-start ${open ? "hh-btn-light" : ""}`}>
+                      {pillar.cta}
+                    </a>
+                  ) : (
+                    <Link href={pillar.href} className={`hh-btn self-start ${open ? "hh-btn-light" : ""}`}>
+                      {pillar.cta}
+                    </Link>
+                  )}
                 </div>
               );
             })}
@@ -949,16 +885,16 @@ export default function HomePage() {
           },
           {
             label: "Electric Cyan",
-            glow: "rgba(34, 211, 238, 0.3)",
-            secondaryGlow: "rgba(14, 165, 233, 0.14)",
+            glow: "rgba(215, 25, 32, 0.3)",
+            secondaryGlow: "rgba(215, 25, 32, 0.14)",
             pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-200",
             dot: "bg-cyan-300",
-            progress: "from-[#06b6d4] to-[#67e8f9]",
+            progress: "from-[#d71920] to-[#ff6b70]",
             ring: "border-cyan-400/25",
           },
           {
             label: "Graphite Steel",
-            glow: "rgba(148, 163, 184, 0.28)",
+            glow: "rgba(176, 167, 168, 0.28)",
             secondaryGlow: "rgba(225, 29, 46, 0.14)",
             pill: "border-slate-300/40 bg-white/10 text-slate-200",
             dot: "bg-white",
@@ -974,7 +910,7 @@ export default function HomePage() {
           <section
             onMouseEnter={() => setSpotlightHovered(true)}
             onMouseLeave={() => setSpotlightHovered(false)}
-            className="cv-auto relative overflow-hidden bg-[#090d16] border-b border-white/10 py-12 sm:py-16 text-white"
+            className="cv-auto relative overflow-hidden bg-[#0b0809] border-b border-white/10 py-12 sm:py-16 text-white"
           >
             {/* Dynamic Per-Slide Ambient Backdrop Aura */}
             <div
@@ -1041,7 +977,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)] transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)] transition"
                   >
                     <span>Full Catalog</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1050,7 +986,7 @@ export default function HomePage() {
               </div>
 
               {/* MAIN KINETIC STAGE (Full-Width Architectural Stage with Faded Levitating Hardware) */}
-              <div className="relative overflow-hidden rounded-3xl border border-white/14 bg-gradient-to-br from-[#141c2c]/95 via-[#0e1522]/95 to-[#090d16]/95 shadow-[0_28px_64px_-18px_rgba(0,0,0,0.85)]">
+              <div className="relative overflow-hidden rounded-3xl border border-white/14 bg-gradient-to-br from-[#120c0d]/95 via-[#120c0d]/95 to-[#0b0809]/95 shadow-[0_28px_64px_-18px_rgba(0,0,0,0.85)]">
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 p-5 sm:p-8 lg:p-10 min-h-[340px] sm:min-h-[400px]">
                   {/* TELEMETRY & DIRECT ACTIONS (Alternates Left / Right per Slide on Desktop!) */}
                   <div
@@ -1231,7 +1167,7 @@ export default function HomePage() {
                       onDoubleClick={() => router.push(`/shop/${prod.slug}`)}
                       className={`group/slot relative overflow-hidden rounded-2xl border p-2.5 sm:p-3 text-left transition-all duration-300 cursor-pointer flex items-center gap-2.5 sm:gap-3 ${
                         isSelected
-                          ? "border-white/35 bg-gradient-to-br from-[#1f293d] via-[#151d2e] to-[#0e1420] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.8)] -translate-y-0.5"
+                          ? "border-white/35 bg-gradient-to-br from-[#1c1113] via-[#1c1113] to-[#120c0d] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.8)] -translate-y-0.5"
                           : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.08]"
                       }`}
                     >
@@ -1298,11 +1234,11 @@ export default function HomePage() {
       })()}
 
       {/* ======================================================================== */}
-      {/* 5. TONE: ANODIZED COOL SILVER-SLATE (#D6DDE8) — 2-ROW DARK HARDWARE GRID */}
+      {/* 5. TONE: ANODIZED COOL SILVER-SLATE (#eae6e6) — 2-ROW DARK HARDWARE GRID */}
       {/* ======================================================================== */}
       <section
         id="home-picked-section"
-        className="cv-auto bg-[#d6dde8] border-b border-slate-400/50 py-10 sm:py-13"
+        className="cv-auto bg-[#eae6e6] border-b border-slate-400/50 py-10 sm:py-13"
       >
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
           <div className="flex flex-col gap-4 mb-5 sm:mb-6">
@@ -1312,14 +1248,14 @@ export default function HomePage() {
                   <Sparkles className="h-3 w-3 text-amber-200" />
                   <span>Picked For You</span>
                 </span>
-                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#0d1320]">
+                <h2 className="mt-2 font-display text-xl sm:text-3xl font-extrabold text-[#120c0d]">
                   Top Electronics, Robotics, Lighting &amp; Tools
                 </h2>
               </div>
 
               <Link
                 href="/shop"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] transition self-start sm:self-auto"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#E11D2E] hover:to-[#B01220] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(215,25,32,0.55)] transition self-start sm:self-auto"
               >
                 <span>View All {activeProducts.length} Products</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1338,7 +1274,7 @@ export default function HomePage() {
                 className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                   effectiveProductFilter === "featured"
                     ? "border-[#ff4757]/75 bg-gradient-to-r from-[#E11D2E] to-[#B01220] text-white shadow-[0_6px_16px_-4px_rgba(225,29,46,0.55)]"
-                    : "border-slate-400/60 bg-[#eef2f8] text-slate-800 hover:border-[#E11D2E] hover:bg-white"
+                    : "border-slate-400/60 bg-[#f6f4f4] text-slate-800 hover:border-[#E11D2E] hover:bg-white"
                 }`}
               >
                 <Sparkles
@@ -1356,7 +1292,7 @@ export default function HomePage() {
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
                     effectiveProductFilter === "offers"
                       ? "border-amber-400 bg-gradient-to-r from-amber-500 to-[#E11D2E] text-white shadow-sm"
-                      : "border-red-300 bg-[#eef2f8] text-[#B41C1C] hover:border-[#D91A1A] hover:bg-white"
+                      : "border-red-300 bg-[#f6f4f4] text-[#B41C1C] hover:border-[#D91A1A] hover:bg-white"
                   }`}
                 >
                   <Gift className="h-3 w-3" />
@@ -1466,7 +1402,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/shop"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(14,165,233,0.55)] transition self-start sm:self-auto"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(215,25,32,0.55)] transition self-start sm:self-auto"
             >
               <span>All Departments</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -1875,7 +1811,7 @@ export default function HomePage() {
       {/* ======================================================================== */}
       {/* 7. SHOWROOM HUB — EXPANDING 3-PANEL CURTAIN + INTEGRATED DIVISION STRIP  */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#e4eaf3] via-[#eaeff7] to-[#dce4f0] border-b border-slate-300/70 py-12 sm:py-16">
+      <section className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#eae6e6] via-[#f6f4f4] to-[#eae6e6] border-b border-slate-300/70 py-12 sm:py-16">
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 space-y-6 sm:space-y-7">
           {/* Editorial Top Header + Live Showroom Visit CTA */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -1885,7 +1821,7 @@ export default function HomePage() {
                 <span>Inside Hands Holding Showroom</span>
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0d1320] leading-[1.08] tracking-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#120c0d] leading-[1.08] tracking-tight">
                 {siteContent.shopIntroTitle}
               </h2>
               <p className="text-xs sm:text-[15px] text-slate-700 leading-relaxed max-w-2xl">
@@ -1896,7 +1832,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0d1320] hover:bg-[#E11D2E] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#120c0d] hover:bg-[#E11D2E] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-md transition"
               >
                 <MapPin className="h-4 w-4 text-[#ff5a67]" />
                 <span>3D Showroom Map</span>
@@ -1904,7 +1840,7 @@ export default function HomePage() {
               </Link>
               <a
                 href={`tel:${(siteContent.servicePhone || "0722042204").replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-400/70 bg-white/80 hover:bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#0d1320] shadow-xs transition"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-400/70 bg-white/80 hover:bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#120c0d] shadow-xs transition"
               >
                 <Phone className="h-4 w-4 text-[#D91A1A]" />
                 <span className="font-mono">{siteContent.servicePhone || "072 204 2204"}</span>
@@ -1936,8 +1872,8 @@ export default function HomePage() {
                 image: CLOUDINARY_NEW_ARRIVALS_BANNER,
                 href: "/shop?category=electrical-equipment",
                 cta: "Browse Spares",
-                rail: "from-[#0ea5e9] via-[#67e8f9] to-[#2563eb]",
-                pillBg: "bg-[#0284c7]",
+                rail: "from-[#d71920] via-[#ff6b70] to-[#d71920]",
+                pillBg: "bg-[#d71920]",
               },
               {
                 num: "03",
@@ -1948,8 +1884,8 @@ export default function HomePage() {
                 image: CLOUDINARY_AC_SERVICE,
                 href: "/services?mode=ac",
                 cta: "Book Service",
-                rail: "from-[#10b981] via-[#34d399] to-[#0284c7]",
-                pillBg: "bg-[#059669]",
+                rail: "from-[#9d1017] via-[#d71920] to-[#d71920]",
+                pillBg: "bg-[#9d1017]",
               },
             ].map((panel, idx) => {
               const isExpanded = activeShowroomPanel === idx;
@@ -1966,9 +1902,9 @@ export default function HomePage() {
                       setActiveShowroomPanel(idx);
                     }
                   }}
-                  className={`group/panel relative overflow-hidden rounded-3xl border bg-[#0c1220] text-white cursor-pointer transition-all duration-500 ease-out shadow-xl min-h-[210px] sm:min-h-[250px] lg:min-h-0 ${
+                  className={`group/panel relative overflow-hidden rounded-3xl border bg-[#120c0d] text-white cursor-pointer transition-all duration-500 ease-out shadow-xl min-h-[210px] sm:min-h-[250px] lg:min-h-0 ${
                     isExpanded
-                      ? "lg:flex-[2.25] border-white/30 shadow-[0_24px_52px_-14px_rgba(10,16,32,0.7)]"
+                      ? "lg:flex-[2.25] border-white/30 shadow-[0_24px_52px_-14px_rgba(18,12,13,0.7)]"
                       : "lg:flex-[1] border-slate-600/40 hover:border-white/25"
                   }`}
                 >
@@ -1996,8 +1932,8 @@ export default function HomePage() {
                   <div
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
                       isExpanded
-                        ? "bg-gradient-to-t from-[#070b14]/95 via-[#070b14]/35 to-black/20"
-                        : "bg-gradient-to-t from-[#070b14]/95 via-[#070b14]/65 to-black/40"
+                        ? "bg-gradient-to-t from-[#0b0809]/95 via-[#0b0809]/35 to-black/20"
+                        : "bg-gradient-to-t from-[#0b0809]/95 via-[#0b0809]/65 to-black/40"
                     }`}
                   />
 
@@ -2016,8 +1952,8 @@ export default function HomePage() {
                   </div>
 
                   {/* Frosted Bottom Glass Overlay Caption */}
-                  <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 z-10 rounded-2xl border border-white/15 bg-[#080d18]/78 p-3.5 sm:p-4 backdrop-blur-md transition-all duration-300">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+                  <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 z-10 rounded-2xl border border-white/15 bg-[#0b0809]/78 p-3.5 sm:p-4 backdrop-blur-md transition-all duration-300">
+                    <div className="flex flex-col items-start justify-between gap-2.5 2xl:flex-row 2xl:items-end">
                       <div className="min-w-0">
                         <h3 className="font-display text-sm sm:text-lg font-extrabold text-white leading-snug">
                           {panel.title}
@@ -2050,7 +1986,7 @@ export default function HomePage() {
           </div>
 
           {/* UNIFIED SHOWROOM DOCK: QUICK DIVISION CHIPS + NEGOMBO COUNTER INFO */}
-          <div className="relative overflow-hidden rounded-3xl border border-slate-700/50 bg-[#0b101c] p-4 sm:p-6 text-white shadow-xl space-y-4">
+          <div className="relative overflow-hidden rounded-3xl border border-slate-700/50 bg-[#0b0809] p-4 sm:p-6 text-white shadow-xl space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400 mr-1">
                 In-Store Counters:
@@ -2112,7 +2048,7 @@ export default function HomePage() {
       {/* 8. THREE SIGNATURE TECHNICAL DIVISIONS — MIRRORING /SERVICES IDENTITIES  */}
       {/*    01 Zee (Crimson) · 02 AC & Electrical (Sky) · 03 Elevator (Forest)    */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-[#090d16] border-b border-white/10 text-white py-13 sm:py-16">
+      <section className="cv-auto relative overflow-hidden bg-[#0b0809] border-b border-white/10 text-white py-13 sm:py-16">
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 space-y-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -2131,7 +2067,7 @@ export default function HomePage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] hover:bg-[#16a34a] hover:border-[#16a34a] px-4 py-2.5 text-xs font-extrabold text-white transition self-start md:self-auto"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] hover:bg-[#16a34a] hover:border-[#9d1017] px-4 py-2.5 text-xs font-extrabold text-white transition self-start md:self-auto"
             >
               <MessageCircle className="h-4 w-4 text-emerald-400" />
               <span>Service Hotline WA: 072 204 2204</span>
@@ -2142,7 +2078,7 @@ export default function HomePage() {
             {/* Tile 1: Zee Computer Solutions (Royal Crimson & Transparent Cutout Logo) */}
             <Link
               href="/services?mode=computers"
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2a0b12] via-[#190a10] to-[#0b0d14] ring-1 ring-[#ff4d5a]/35 hover:ring-2 hover:ring-[#ff4d5a] p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(225,29,46,0.45)]"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2a0b12] via-[#190a10] to-[#0b0809] ring-1 ring-[#ff4d5a]/35 hover:ring-2 hover:ring-[#ff4d5a] p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(225,29,46,0.45)]"
             >
               <div
                 aria-hidden="true"
@@ -2186,7 +2122,7 @@ export default function HomePage() {
             {/* Tile 2: AC & Electrical Servicing (Arctic Sky-Blue / Cyan) */}
             <Link
               href="/services?mode=ac"
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#08263e] via-[#071a2e] to-[#08101c] ring-1 ring-sky-400/35 hover:ring-2 hover:ring-sky-300 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(14,165,233,0.4)]"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1c1113] via-[#120c0d] to-[#0b0809] ring-1 ring-sky-400/35 hover:ring-2 hover:ring-sky-300 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(215,25,32,0.4)]"
             >
               <img
                 src={CLOUDINARY_AC_SERVICE}
@@ -2195,7 +2131,7 @@ export default function HomePage() {
                 decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28 group-hover:opacity-38 group-hover:scale-105 transition duration-700"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061220] via-[#071a2e]/70 to-[#061220]/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0809] via-[#120c0d]/70 to-[#0b0809]/40" />
 
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 border border-sky-300/45 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
@@ -2222,7 +2158,7 @@ export default function HomePage() {
             {/* Tile 3: Elevator & Lift Systems (Forest Dark-Green & Warm Bronze-Brown) */}
             <Link
               href="/services?mode=elevators"
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0d2418] via-[#132018] to-[#24180d] ring-1 ring-emerald-400/35 hover:ring-2 hover:ring-amber-300/80 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(21,128,61,0.4)]"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#120a0b] via-[#1f0d10] to-[#24180d] ring-1 ring-emerald-400/35 hover:ring-2 hover:ring-amber-300/80 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(21,128,61,0.4)]"
             >
               <img
                 src={CLOUDINARY_ELEVATOR_SERVICE}
@@ -2231,7 +2167,7 @@ export default function HomePage() {
                 decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28 group-hover:opacity-38 group-hover:scale-105 transition duration-700"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08150e] via-[#102016]/75 to-[#1f150c]/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120a0b] via-[#120a0b]/75 to-[#1f150c]/40" />
 
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-amber-300/40 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
@@ -2260,13 +2196,13 @@ export default function HomePage() {
 
       {/* 9. ADMIN-MANAGED PROMOTIONAL BANNERS (FULL-BLEED EDITORIAL OVERLAYS) */}
       {activeMidBanners.length > 0 && (
-        <section className="cv-auto bg-[#0c1220] border-b border-white/10 py-9 sm:py-11">
+        <section className="cv-auto bg-[#120c0d] border-b border-white/10 py-9 sm:py-11">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {activeMidBanners.map((banner) => (
               <Link
                 key={banner.id}
                 href={banner.ctaLink}
-                className="group relative overflow-hidden rounded-3xl ring-1 ring-white/12 hover:ring-[#ff4d5a]/75 bg-[#090d16] text-white min-h-[220px] sm:min-h-[250px] p-6 sm:p-8 flex flex-col justify-end transition duration-500 hover:-translate-y-1"
+                className="last:odd:col-span-full group relative overflow-hidden rounded-3xl ring-1 ring-white/12 hover:ring-[#ff4d5a]/75 bg-[#0b0809] text-white min-h-[220px] sm:min-h-[250px] p-6 sm:p-8 flex flex-col justify-end transition duration-500 hover:-translate-y-1"
               >
                 <img
                   src={banner.image}
@@ -2275,7 +2211,7 @@ export default function HomePage() {
                   decoding="async"
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-42 group-hover:opacity-55 group-hover:scale-105 transition duration-700"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14]/95 via-[#070b14]/75 to-[#070b14]/25" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0809]/95 via-[#0b0809]/75 to-[#0b0809]/25" />
                 <div className="relative z-10 max-w-md space-y-2.5">
                   <span className="inline-block rounded-full bg-white/10 border border-white/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-200">
                     {banner.tag}
@@ -2300,13 +2236,13 @@ export default function HomePage() {
       {/* ======================================================================== */}
       {/* 10. GALLERY — TRUE MASONRY (every frame keeps its own proportion)        */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#0c1220] via-[#0a0f1a] to-[#0c1220] text-white py-12 sm:py-16 border-b border-white/10">
+      <section className="cv-auto relative overflow-hidden bg-gradient-to-b from-[#120c0d] via-[#0b0809] to-[#120c0d] text-white py-12 sm:py-16 border-b border-white/10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 85% 8%, rgba(225,29,46,0.16), transparent 40%), radial-gradient(circle at 8% 92%, rgba(34,211,238,0.10), transparent 42%)",
+              "radial-gradient(circle at 85% 8%, rgba(225,29,46,0.16), transparent 40%), radial-gradient(circle at 8% 92%, rgba(215,25,32,0.10), transparent 42%)",
           }}
         />
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
@@ -2382,7 +2318,7 @@ export default function HomePage() {
       {/* ======================================================================== */}
       {/* 11. FULL-WIDTH ARCHITECTURAL DISPATCH RIBBON (NO REPEATED ROUNDED BOX!)  */}
       {/* ======================================================================== */}
-      <section className="cv-auto relative overflow-hidden bg-gradient-to-r from-[#090d16] via-[#151222] to-[#260b13] border-b border-white/10 py-9 sm:py-11 text-white">
+      <section className="cv-auto relative overflow-hidden bg-gradient-to-r from-[#0b0809] via-[#120c0d] to-[#260b13] border-b border-white/10 py-9 sm:py-11 text-white">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 md:pr-20 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#ff7a85]">
@@ -2412,7 +2348,7 @@ export default function HomePage() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.08] hover:bg-white hover:text-[#0a0f1a] px-5 py-3 text-xs sm:text-sm font-extrabold text-white transition"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.08] hover:bg-white hover:text-[#0b0809] px-5 py-3 text-xs sm:text-sm font-extrabold text-white transition"
             >
               <span>Visit Negombo Showroom</span>
               <ArrowRight className="h-4 w-4" />

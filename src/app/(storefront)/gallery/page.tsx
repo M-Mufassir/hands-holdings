@@ -11,7 +11,6 @@ import {
   Search,
   ArrowUpRight,
   MapPin,
-  Layers,
   ShoppingBag,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
@@ -101,106 +100,39 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-white">
-      {/* ===== HERO: editorial headline + overlapping uneven collage ===== */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#0a0f1a]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 12% 20%, rgba(225,29,46,0.22), transparent 42%), radial-gradient(circle at 88% 70%, rgba(34,211,238,0.14), transparent 44%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] pl-2 pr-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-slate-200">
-              <img
-                src="/images/brand/hands-holding-icon-dark.webp"
-                alt="Hands Holding"
-                className="h-4 w-4 object-contain"
-              />
-              {siteContent.pageCopy?.galleryBadge || "Projects & Work • Negombo"}
-            </span>
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.04] tracking-tight">
-              {siteContent.pageCopy?.galleryTitle || "Showroom, Products & Technical Gallery"}
+    <div className="min-h-screen bg-[#f4f2f2] text-[#140c0e]">
+      {/* ===== HERO ===== */}
+      <section className="hh-stage">
+        <div className="hh-wrap grid items-stretch gap-10 py-12 sm:py-16 lg:grid-cols-12">
+          <div className="hh-enter self-center lg:col-span-6">
+            <h1 className="hh-display !text-[clamp(2.2rem,5vw,4.4rem)]">
+              {siteContent.pageCopy?.galleryTitle || "Showroom, products and technical work"}
             </h1>
-            <p className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#d3cccd] sm:text-base">
               {siteContent.pageCopy?.gallerySubtitle ||
-                "A living wall of our Negombo showroom, new arrivals, robotics kits and certified technical work. Tap any frame to explore."}
+                "Our Negombo showroom, new arrivals, robotics kits and certified technical work. Tap any frame to explore."}
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <span className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2 text-xs font-bold">
-                <Layers className="h-4 w-4 text-[#ff5a67]" />
-                <span className="font-mono">{String(gallery.length).padStart(2, "0")}</span>
-                <span className="text-slate-400 font-medium">frames</span>
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2 text-xs font-bold">
-                <MapPin className="h-4 w-4 text-cyan-300" />
-                Deen Junction, Negombo
-              </span>
-            </div>
+            <p className="mt-6 text-sm font-bold">{gallery.length} photos from Deen Junction, Negombo</p>
           </div>
 
-          {/* Overlapping collage */}
-          <div className="lg:col-span-5 relative hidden sm:block h-[300px] lg:h-[360px]">
-            {collage[0] && (
-              <div className="absolute left-[4%] top-[6%] h-[64%] w-[52%] overflow-hidden rounded-2xl ring-1 ring-white/15 shadow-2xl -rotate-3">
+          {/* Three slanted strips, cut on the same angle as the logo facets */}
+          <div className="hidden h-[340px] gap-2 sm:flex lg:col-span-6">
+            {collage.slice(0, 3).map((item) => (
+              <div
+                key={item.id}
+                className="hh-zoom relative flex-1 bg-white transition-[flex-grow] duration-500 hover:flex-[2.2]"
+                style={{ clipPath: "polygon(18% 0, 100% 0, 82% 100%, 0 100%)" }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[0].image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[0].image}
-                  alt={collage[0].title}
-                  className="relative h-full w-full object-contain p-2"
-                />
+                <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
               </div>
-            )}
-            {collage[1] && (
-              <div className="absolute right-[2%] top-0 h-[46%] w-[40%] overflow-hidden rounded-2xl ring-1 ring-white/15 shadow-2xl rotate-3 bg-[#e8edf5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[1].image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[1].image}
-                  alt={collage[1].title}
-                  className="relative h-full w-full object-contain p-2"
-                />
-              </div>
-            )}
-            {collage[2] && (
-              <div className="absolute right-[10%] bottom-0 h-[48%] w-[58%] overflow-hidden rounded-2xl ring-1 ring-[#ff4d5a]/50 shadow-[0_24px_50px_-14px_rgba(225,29,46,0.55)] rotate-1 bg-[#e8edf5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[2].image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl opacity-60"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={collage[2].image}
-                  alt={collage[2].title}
-                  className="relative h-full w-full object-contain p-2"
-                />
-              </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
 
       {/* ===== FILTER DOCK ===== */}
-      <div className="sticky top-[60px] sm:top-[70px] z-30 border-b border-white/10 bg-[#0a0f1a]/90 backdrop-blur-md">
+      <div className="sticky top-[60px] sm:top-[70px] z-30 border-b border-[#e6e1e1] bg-white/95 backdrop-blur-md">
         <div className="mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {TABS.map((tab) => {
@@ -215,8 +147,8 @@ export default function GalleryPage() {
                   }}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer border ${
                     active
-                      ? "bg-[#E11D2E] border-[#E11D2E] text-white shadow-[0_8px_22px_-8px_rgba(225,29,46,0.7)]"
-                      : "bg-white/[0.04] border-white/12 text-slate-200 hover:border-white/35 hover:bg-white/[0.08]"
+                      ? "bg-[#0e0809] border-[#0e0809] text-white"
+                      : "bg-transparent border-[#e6e1e1] text-[#251b1d] hover:border-[#0e0809]"
                   }`}
                 >
                   {tab !== "All" && (
@@ -237,7 +169,7 @@ export default function GalleryPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search the gallery…"
-              className="w-full rounded-full border border-white/12 bg-white/[0.05] pl-9 pr-4 py-2 text-xs font-medium text-white placeholder:text-slate-400 focus:border-[#ff4d5a] focus:outline-none"
+              className="w-full rounded-full border border-[#e6e1e1] bg-white pl-9 pr-4 py-2 text-xs font-medium text-[#140c0e] placeholder:text-slate-500 focus:border-[#ff4d5a] focus:outline-none"
             />
           </div>
         </div>
@@ -246,7 +178,7 @@ export default function GalleryPage() {
       {/* ===== MASONRY ===== */}
       <section className="mx-auto max-w-[1800px] px-3.5 sm:px-6 lg:px-8 py-8 sm:py-12">
         {items.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-10 text-center">
+          <div className="rounded-3xl bg-white p-10 text-center">
             <Camera className="mx-auto h-10 w-10 text-slate-400" />
             <h3 className="mt-3 font-display text-lg font-extrabold">No frames found</h3>
             <p className="mt-1 text-sm text-slate-400">Try another category or clear the search.</p>
@@ -265,7 +197,7 @@ export default function GalleryPage() {
           <MasonryGallery items={items} onOpen={setLightboxIndex} />
         )}
 
-        <div className="mt-10 sm:mt-14 md:mr-16 relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-r from-[#141b2b] via-[#1a1524] to-[#2a0f16] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="mt-10 sm:mt-14 relative overflow-hidden text-white rounded-3xl border border-white/12 bg-gradient-to-r from-[#120c0d] via-[#120c0d] to-[#2a0f16] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold">
               Want to see it in person?
