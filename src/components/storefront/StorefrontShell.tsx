@@ -323,7 +323,10 @@ export function StorefrontShell({
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="flex h-15 sm:h-[70px] items-center justify-between gap-2 sm:gap-4">
               <Link href="/" className="shrink-0">
-                <HandsHoldingLogo variant="dark" />
+                <HandsHoldingLogo
+                  variant="light"
+                  className="rounded-lg bg-[#e6ecf4] px-1.5 py-0.5 shadow-sm"
+                />
               </Link>
 
               <nav className="hidden desk:flex items-center gap-0.5 xl:gap-1 rounded-2xl border border-white/10 bg-white/[0.035] p-1">
