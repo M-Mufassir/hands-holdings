@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React from "react";
 import Link from "next/link";
 import {
@@ -9,11 +11,11 @@ import { useStore } from "@/context/StoreContext";
 import { BrandLogoMark } from "@/components/storefront/BrandMarquee";
 
 const CATEGORIES = [
-  ["Electronic spare parts", "Components, ICs, circuit boards and electronic accessories.", "electronics-spares"],
-  ["Electrical spare parts", "Electrical components, switches, cables and accessories.", "electrical-equipment"],
-  ["Lighting accessories", "LED lights, lighting components and lighting solutions.", "lighting-accessories"],
-  ["Robotics and Arduino", "Arduino boards, sensors, modules, robotics kits and DIY components.", "arduino-robotic-parts"],
-  ["Laptops and computer accessories", "Laptops, computer parts, peripherals and accessories.", "laptops-accessories"],
+  ["Electronic spare parts", "Components, ICs, circuit boards and electronic accessories.", "electronics-spares", "#d71920"],
+  ["Electrical spare parts", "Electrical components, switches, cables and accessories.", "electrical-equipment", "#b86a08"],
+  ["Lighting accessories", "LED lights, lighting components and lighting solutions.", "lighting-accessories", "#6b39c6"],
+  ["Robotics and Arduino", "Arduino boards, sensors, modules, robotics kits and DIY components.", "arduino-robotic-parts", "#0d8a55"],
+  ["Laptops and computer accessories", "Laptops, computer parts, peripherals and accessories.", "laptops-accessories", "#0a6cc4"],
 ];
 
 const PROMISES = [
@@ -30,7 +32,7 @@ export default function AboutPage() {
 
   return (
     <div className="storefront-about">
-      <section className="hh-stage">
+      <section className="hh-stage hh-mood-about">
         <div className="hh-wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:py-28">
           <div className="hh-enter lg:col-span-7">
             <h1 className="hh-display">{copy?.aboutTitle || "Your one-stop electronics and technology hub."}</h1>
@@ -44,8 +46,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="hh-enter lg:col-span-5">
-            <div className="hh-cut hh-zoom bg-white p-2" style={{ ["--hh-cut" as string]: "40px" }}>
-              <img
+            <div className="hh-zoom rounded-3xl bg-white p-2">
+              <OptimizedImage
                 src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/hands-holding-flagship.webp"
                 alt="Hands Holding showroom banner"
                 className="h-auto w-full object-contain"
@@ -78,8 +80,8 @@ export default function AboutPage() {
           </h2>
         </div>
         <div className="lg:col-span-8">
-          {CATEGORIES.map(([title, desc, slug]) => (
-            <Link key={slug} href={`/shop?category=${slug}`} className="hh-row group">
+          {CATEGORIES.map(([title, desc, slug, color]) => (
+            <Link key={slug} href={`/shop?category=${slug}`} className="hh-row group" style={{ ["--row" as string]: color }}>
               <h3 className="text-lg font-bold sm:text-2xl">{title}</h3>
               <p className="text-sm opacity-75">{desc}</p>
               <ArrowUpRight className="hidden h-6 w-6 transition-transform duration-300 group-hover:rotate-45 md:block" />
@@ -106,9 +108,9 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
-        <div className="bg-[#3b0e13] px-[clamp(1rem,5vw,5rem)] py-16 text-white sm:py-24">
+        <div className="bg-[#0a3a6b] px-[clamp(1rem,5vw,5rem)] py-16 text-white sm:py-24">
           <h2 className="hh-title">AC and lift technical services</h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-[#eadfe0]">
+          <p className="mt-5 max-w-xl leading-relaxed text-[#d7e9fb]">
             {copy?.aboutTechPillarIntro ||
               "Our technical division services residential and commercial air conditioning, refills gas, repairs inverter boards and maintains elevators, dumbwaiters and car parking lifts."}
           </p>
@@ -127,7 +129,7 @@ export default function AboutPage() {
 
       <section className="hh-wrap grid gap-x-10 gap-y-8 py-16 sm:py-24 md:grid-cols-3">
         {PROMISES.map(([title, desc], i) => (
-          <div key={title} className="border-t-4 border-[#0e0809] pt-5" style={{ marginTop: `calc(${i} * 1.75rem)` }}>
+          <div key={title} className="border-t-4 pt-5" style={{ marginTop: `calc(${i} * 1.75rem)`, borderColor: ["#d71920", "#0a7be0", "#0f9d63"][i] }}>
             <h3 className="text-xl font-bold">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-[#554a4c]">{desc}</p>
           </div>

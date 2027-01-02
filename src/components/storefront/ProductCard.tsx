@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React from "react";
 import Link from "next/link";
 import { ShoppingCart, Eye, MessageCircle, Star, ShieldCheck } from "lucide-react";
@@ -79,7 +81,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           href={`/shop/${product.slug}`}
           className="product-stage-bg relative h-44 sm:h-40 sm:w-44 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10"
         >
-          <img
+          <OptimizedImage
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
@@ -204,7 +206,7 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
     <div className="techno-card hh-tile group relative flex h-full flex-col">
       <div className={`product-stage-bg hh-zoom relative ${showcase ? "aspect-square" : "aspect-[5/4]"}`}>
         <Link href={`/shop/${product.slug}`} className="block h-full w-full">
-          <img
+          <OptimizedImage
             src={product.images[0]}
             alt={product.name}
             loading="lazy"

@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useState } from "react";
 import { Cookie, ShieldCheck, X, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -64,7 +66,7 @@ export function CookieConsentBanner() {
           <div className="flex items-start justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ff7a82]/40 bg-gradient-to-br from-[#230e13] via-[#120c0d] to-[#0b0809] shadow-sm">
-                <img
+                <OptimizedImage
                   src="/images/brand/hands-holding-icon-dark.webp"
                   alt="Hands Holding"
                   className="h-5.5 w-5.5 object-contain"

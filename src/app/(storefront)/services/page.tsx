@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -275,7 +277,7 @@ const ZEE_CATEGORIES = [
     icon: Cpu,
     image:
       "https://res.cloudinary.com/nvdnbtud/image/upload/v1798794003/hands-holding/images/zee-computers/zee-computer-parts.webp",
-    accentBar: "from-[#B41C1C] via-[#FF3B47] to-[#d71920]",
+    accentBar: "from-[#B41C1C] via-[#FF3B47] to-[#f59e0b]",
     pillClass: "bg-rose-50 border-rose-200 text-[#B41C1C]",
     desc: "Make slow laptops & desktops feel brand new with genuine M.2 NVMe SSDs, DDR4/DDR5 RAM kits, motherboards, graphics cards, and certified power supplies.",
     highlights: [
@@ -444,10 +446,10 @@ function ServicesContent() {
     <div className="storefront-services">
       {/* === 1. MODERN TRI-DIVISION HERO (CRIMSON ZEE COMPUTERS · ARCTIC BLUE AC · FOREST-BRONZE ELEVATOR) === */}
       <section
-        className="service-hero hh-stage"
+        className={`service-hero hh-stage hh-mood-${serviceMode}`}
       >
         <div className="absolute inset-0">
-          <img
+          <OptimizedImage
             src={
               serviceMode === "ac"
                 ? "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
@@ -470,7 +472,7 @@ function ServicesContent() {
                 ? "bg-gradient-to-r from-[#1c1113]/92 via-[#27181b]/78 to-[#27181b]/48"
                 : serviceMode === "computers"
                   ? "bg-gradient-to-r from-[#1c1113]/92 via-[#301a25]/80 to-[#582332]/50"
-                  : "bg-gradient-to-r from-[#1c1113]/92 via-[#27181b]/80 to-[#3b0e13]/52"
+                  : "bg-gradient-to-r from-[#1c1113]/92 via-[#27181b]/80 to-[#594238]/52"
             }`}
           />
           {serviceMode === "computers" && (
@@ -491,7 +493,7 @@ function ServicesContent() {
           {/* Prominent 3-Division Interactive Switcher */}
           <div className="mb-7 sm:mb-9 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 pl-2 pr-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200 backdrop-blur-md self-start">
-              <img
+              <OptimizedImage
                 src="/images/brand/hands-holding-icon-dark.webp"
                 alt="Hands Holding"
                 className="h-4.5 w-4.5 object-contain shrink-0"
@@ -527,7 +529,7 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("ac")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "ac"
-                    ? "bg-gradient-to-r from-[#d71920] to-[#d71920] text-white shadow-lg shadow-cyan-950/50 ring-1 ring-cyan-200/45"
+                    ? "bg-gradient-to-r from-[#0891b2] to-[#0e7490] text-white shadow-lg shadow-cyan-950/50 ring-1 ring-cyan-200/45"
                     : "text-cyan-100/85 hover:bg-cyan-300/10 hover:text-white"
                 }`}
               >
@@ -541,7 +543,7 @@ function ServicesContent() {
                 onClick={() => handleToggleMode("elevators")}
                 className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-[13px] font-extrabold transition cursor-pointer ${
                   serviceMode === "elevators"
-                    ? "bg-gradient-to-r from-[#3b0e13] to-[#9d1017] text-white shadow-lg shadow-emerald-950/50 ring-1 ring-amber-200/45"
+                    ? "bg-gradient-to-r from-[#15803d] to-[#a16207] text-white shadow-lg shadow-emerald-950/50 ring-1 ring-amber-200/45"
                     : "text-emerald-200/85 hover:bg-white/8 hover:text-white"
                 }`}
               >
@@ -667,7 +669,7 @@ function ServicesContent() {
                     className="pointer-events-none absolute bottom-16 h-6 w-52 rounded-full bg-black/75 blur-xl"
                   />
 
-                  <img
+                  <OptimizedImage
                     src={ZEE_LOGO_URL}
                     alt="Zee Computer Solutions — Powered by Hands Holding"
                     className="relative z-10 w-full max-w-[295px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:scale-[1.04]"
@@ -727,8 +729,8 @@ function ServicesContent() {
                     key={stat.lbl}
                     className={`rounded-2xl p-3.5 sm:p-4 backdrop-blur-md border transition ${
                       serviceMode === "ac"
-                        ? "bg-[#120c0d]/85 border-sky-400/25 hover:border-sky-300/60"
-                        : "bg-gradient-to-br from-[#120a0b]/90 to-[#120a0b]/85 border-emerald-400/25 hover:border-amber-400/55 shadow-lg"
+                        ? "bg-[#0a1d32]/85 border-sky-400/25 hover:border-sky-300/60"
+                        : "bg-gradient-to-br from-[#0d1f16]/90 to-[#1f160d]/85 border-emerald-400/25 hover:border-amber-400/55 shadow-lg"
                     }`}
                   >
                     <div
@@ -756,7 +758,7 @@ function ServicesContent() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
               <div className="lg:col-span-5">
                 <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0b0809] border border-white/10 shadow-lg">
-                  <img
+                  <OptimizedImage
                     src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/services/ac-service-repair.webp"
                     alt="Hands Holding Certified AC Service & Repair"
                     className="block w-full h-auto"
@@ -818,7 +820,7 @@ function ServicesContent() {
                   <button
                     type="button"
                     onClick={() => handleToggleMode("elevators")}
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-700/35 bg-gradient-to-r from-emerald-50 to-amber-50 hover:from-[#3b0e13] hover:to-[#9d1017] px-4 py-3 text-xs font-bold text-[#3b0e13] hover:text-white transition cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-700/35 bg-gradient-to-r from-emerald-50 to-amber-50 hover:from-[#15803d] hover:to-[#92400e] px-4 py-3 text-xs font-bold text-[#14532d] hover:text-white transition cursor-pointer"
                   >
                     <Building2 className="h-4 w-4" />
                     <span>Switch to Elevator Services →</span>
@@ -838,11 +840,11 @@ function ServicesContent() {
           <section id="solutions" className="service-solutions mx-auto max-w-[1800px] lg:px-8 px-4 sm:px-6 py-10 sm:py-14">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-9">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#3b0e13]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#9d1017]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#15803d]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#b45309]" />
                   <span>Vertical Transport &amp; Automation — Negombo</span>
                 </span>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#120a0b]">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0b1710]">
                   Elevator, Escalator &amp; Lifting Divisions
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
@@ -859,8 +861,8 @@ function ServicesContent() {
                     onClick={() => setDivisionFilter(grp)}
                     className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       divisionFilter === grp
-                        ? "bg-gradient-to-r from-[#3b0e13] to-[#9d1017] text-white shadow-sm"
-                        : "bg-white border border-slate-300 text-slate-700 hover:border-[#3b0e13] hover:text-[#120a0b]"
+                        ? "bg-gradient-to-r from-[#15803d] to-[#92400e] text-white shadow-sm"
+                        : "bg-white border border-slate-300 text-slate-700 hover:border-[#15803d] hover:text-[#0b1710]"
                     }`}
                   >
                     {grp}
@@ -873,18 +875,18 @@ function ServicesContent() {
             <div className="service-feature-panel relative mb-7 sm:mb-9 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b0809] via-[#120c0d] to-[#21121a] border border-white/10 text-white shadow-2xl">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#9d1017] via-[#3b0e13] to-[#9d1017]"
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#10b981] via-[#15803d] to-[#d97706]"
               />
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 relative min-h-[210px] sm:min-h-[280px] overflow-hidden bg-[#120a0b]">
-                  <img
+                <div className="lg:col-span-5 relative min-h-[210px] sm:min-h-[280px] overflow-hidden bg-[#06110b]">
+                  <OptimizedImage
                     src={activeSolution.image}
                     alt={activeSolution.title}
                     className="h-full w-full object-cover opacity-85 transition duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#120a0b] via-[#120a0b]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#120a0b]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08150e] via-[#08150e]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0d1d14]" />
                   <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                    <span className="rounded-lg bg-gradient-to-r from-[#3b0e13] to-[#9d1017] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white shadow">
+                    <span className="rounded-lg bg-gradient-to-r from-[#15803d] to-[#92400e] px-2.5 py-1 font-mono text-[10px] font-extrabold text-white shadow">
                       {activeSolution.code}
                     </span>
                     <span className="rounded-lg bg-black/70 border border-amber-300/25 px-2.5 py-1 text-[10px] font-bold text-amber-100 backdrop-blur-md">
@@ -950,7 +952,7 @@ function ServicesContent() {
                     <button
                       type="button"
                       onClick={() => jumpToQuote(activeSolution.key, "NEW_INSTALL")}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3b0e13] via-[#3b0e13] to-[#9d1017] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#15803d] via-[#166534] to-[#92400e] hover:brightness-110 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition cursor-pointer"
                     >
                       <span>Request {activeSolution.shortTitle} Quote</span>
                       <ArrowRight className="h-4 w-4" />
@@ -990,8 +992,8 @@ function ServicesContent() {
                     }}
                     className={`service-solution-tile techno-card flex flex-col justify-between rounded-2xl p-3.5 sm:p-5 cursor-pointer transition ${
                       isSelected
-                        ? "!border-[#3b0e13] ring-2 ring-[#3b0e13]/35 shadow-lg"
-                        : "hover:!border-[#9d1017] sm:hover:-translate-y-1"
+                        ? "!border-[#15803d] ring-2 ring-[#15803d]/35 shadow-lg"
+                        : "hover:!border-[#92400e] sm:hover:-translate-y-1"
                     }`}
                   >
                     <div>
@@ -999,8 +1001,8 @@ function ServicesContent() {
                         <div
                           className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl transition ${
                             isSelected
-                              ? "bg-gradient-to-br from-[#3b0e13] to-[#9d1017] text-white shadow-md"
-                              : "bg-[#120a0b] text-amber-200"
+                              ? "bg-gradient-to-br from-[#15803d] to-[#92400e] text-white shadow-md"
+                              : "bg-[#112017] text-amber-200"
                           }`}
                         >
                           <sol.icon className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -1010,7 +1012,7 @@ function ServicesContent() {
                         </span>
                       </div>
 
-                      <h3 className="mt-3 sm:mt-4 font-display text-xs sm:text-base font-extrabold text-[#120a0b] leading-snug">
+                      <h3 className="mt-3 sm:mt-4 font-display text-xs sm:text-base font-extrabold text-[#0b1710] leading-snug">
                         {sol.title}
                       </h3>
                       <p className="mt-1 hidden sm:block text-xs text-slate-600 leading-relaxed line-clamp-2">
@@ -1018,10 +1020,10 @@ function ServicesContent() {
                       </p>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-md bg-amber-50 border border-amber-300/70 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#3b0e13]">
+                        <span className="rounded-md bg-amber-50 border border-amber-300/70 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-[#78350f]">
                           {sol.badge}
                         </span>
-                        <span className="hidden sm:inline-block rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-[#3b0e13]">
+                        <span className="hidden sm:inline-block rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-[#15803d]">
                           {sol.standardStat}
                         </span>
                       </div>
@@ -1038,7 +1040,7 @@ function ServicesContent() {
                           setSelectedSolutionKey(sol.key);
                           jumpToQuote(sol.key, "NEW_INSTALL");
                         }}
-                        className="rounded-lg bg-[#120a0b] hover:bg-gradient-to-r hover:from-[#3b0e13] hover:to-[#9d1017] px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold text-white transition cursor-pointer"
+                        className="rounded-lg bg-[#112017] hover:bg-gradient-to-r hover:from-[#15803d] hover:to-[#92400e] px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold text-white transition cursor-pointer"
                       >
                         Quote
                       </button>
@@ -1139,7 +1141,7 @@ function ServicesContent() {
                   >
                     {/* Crisp Cloud-Hosted Studio Photo Banner */}
                     <div className="service-computer-media hh-zoom relative w-full overflow-hidden bg-[#120b0e]">
-                      <img
+                      <OptimizedImage
                         src={cat.image}
                         alt={cat.title}
                         loading="lazy"
@@ -1235,7 +1237,7 @@ function ServicesContent() {
                           "radial-gradient(ellipse at center, rgba(225,29,46,0.32) 0%, transparent 72%)",
                       }}
                     />
-                    <img
+                    <OptimizedImage
                       src={ZEE_LOGO_URL}
                       alt="Zee Computer Solutions"
                       className="relative z-10 w-full h-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
@@ -1267,7 +1269,7 @@ function ServicesContent() {
                       className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-black/35 hover:bg-emerald-500/15 backdrop-blur-md p-4 transition"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d71920] text-white shrink-0">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366] text-white shrink-0">
                           <MessageCircle className="h-5 w-5" />
                         </span>
                         <div>
@@ -1402,7 +1404,7 @@ function ServicesContent() {
             <div>
               <span
                 className={`text-xs font-mono font-bold uppercase tracking-[0.16em] ${
-                  serviceMode === "ac" ? "text-sky-700" : "text-[#3b0e13]"
+                  serviceMode === "ac" ? "text-sky-700" : "text-[#15803d]"
                 }`}
               >
                 Negombo Service &amp; Maintenance Desk
@@ -1441,7 +1443,7 @@ function ServicesContent() {
                   className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 border ${
                     serviceMode === "ac"
                       ? "bg-sky-50 border-sky-200 text-sky-700"
-                      : "bg-amber-50 border-amber-200 text-[#9d1017]"
+                      : "bg-amber-50 border-amber-200 text-[#92400e]"
                   }`}
                 >
                   <ShieldCheck className="h-5 w-5" />
@@ -1526,7 +1528,7 @@ function ServicesContent() {
                             requestType === m.value
                               ? serviceMode === "ac"
                                 ? "bg-gradient-to-r from-sky-600 to-cyan-600 text-white border-transparent shadow-sm"
-                                : "bg-gradient-to-r from-[#3b0e13] to-[#9d1017] text-white border-transparent shadow-sm"
+                                : "bg-gradient-to-r from-[#15803d] to-[#92400e] text-white border-transparent shadow-sm"
                               : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 hover:text-[#0b0d12]"
                           }`}
                         >
@@ -1658,7 +1660,7 @@ function ServicesContent() {
                     className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-4 text-sm font-extrabold shadow-lg transition cursor-pointer ${
                       serviceMode === "ac"
                         ? "bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-110 text-white"
-                        : "bg-gradient-to-r from-[#3b0e13] via-[#3b0e13] to-[#9d1017] hover:brightness-110 text-white"
+                        : "bg-gradient-to-r from-[#15803d] via-[#166534] to-[#92400e] hover:brightness-110 text-white"
                     }`}
                   >
                     <span>Submit Request to Negombo Service Desk</span>

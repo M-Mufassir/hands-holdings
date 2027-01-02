@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -350,7 +352,7 @@ function AdminSettingsInner() {
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div className="sm:col-span-5 rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-center min-h-[92px]">
                 {form.logoUrl ? (
-                  <img
+                  <OptimizedImage
                     src={form.logoUrl}
                     alt="Custom Store Logo"
                     className="max-h-14 w-auto object-contain"

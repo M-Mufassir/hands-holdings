@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import { RouteMotion } from "./RouteMotion";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -378,7 +380,7 @@ export function StorefrontShell({
                               onClick={() => setSearchQuery("")}
                               className="flex items-center gap-3 p-3 hover:bg-white/[0.06] transition"
                             >
-                              <img
+                              <OptimizedImage
                                 src={p.images[0]}
                                 alt={p.name}
                                 className="h-10 w-10 rounded-lg bg-white object-contain p-1 shrink-0"
@@ -494,7 +496,7 @@ export function StorefrontShell({
                           }}
                           className="flex items-center gap-3 p-2.5 hover:bg-white/[0.06]"
                         >
-                          <img
+                          <OptimizedImage
                             src={p.images[0]}
                             alt={p.name}
                             className="h-10 w-10 rounded-lg bg-white object-contain p-1 shrink-0"
@@ -658,7 +660,7 @@ export function StorefrontShell({
                     rel="noopener noreferrer"
                     className="group shimmer-hover relative flex items-center gap-2.5 sm:gap-3 rounded-xl border border-white/12 bg-gradient-to-br from-[#212224] via-[#18181A] to-[#0D0D0E] px-2.5 py-2 sm:px-3 sm:py-2.5 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#D91A1A]/80 hover:from-[#462022] hover:to-[#212224] hover:shadow-[0_10px_24px_-8px_rgba(217,26,26,0.45)]"
                   >
-                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#d71920] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
+                    <div className="animate-social-float flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-md transition-transform duration-300 group-hover:scale-108 group-hover:-rotate-6">
                       <FaFacebookF className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -996,25 +998,20 @@ export function StorefrontShell({
               </span>
             </div>
 
-            {/* Right-Aligned Clickable Developer Credit (100% Clear of Floating WhatsApp Button) */}
+            {/* Compact TechTitude Labs mark links to its contact details. */}
             <div className="flex justify-center sm:justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setDevModalOpen(true)}
-                className="group inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 rounded-xl border border-white/8 hover:border-[#ff7a82]/45 hover:bg-white/[0.05] px-3.5 py-2 transition-all duration-300 cursor-pointer"
-                aria-label="Designed and Developed by TechTitude Labs — View contact details"
+                title="TechTitude Labs"
+                className="group inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-1.5 transition-all duration-300 hover:border-sky-400/60 hover:bg-white/[0.1] cursor-pointer"
+                aria-label="TechTitude Labs — View contact details"
               >
-                <span className="footer-hover-blend text-[11px] font-medium tracking-wide">
-                  Designed &amp; Developed by
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <img
-                    src="/images/brand/techtitude-labs-logo.webp"
-                    alt="TechTitude Labs"
-                    className="h-10 sm:h-11 w-auto object-contain drop-shadow-[0_0_12px_rgba(215,25,32,0.28)] transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#ff8b92] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-                </span>
+                <OptimizedImage
+                  src="/images/brand/techtitude-labs-mark.webp"
+                  alt=""
+                  className="h-full w-full object-contain drop-shadow-[0_0_12px_rgba(14,165,233,0.28)] transition-transform duration-300 group-hover:scale-110"
+                />
               </button>
             </div>
           </div>
@@ -1032,7 +1029,7 @@ export function StorefrontShell({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Accent Header with Full Blended TechTitude Labs Logo */}
-            <div className="relative bg-gradient-to-b from-[#0b0809] via-[#120c0d] to-[#0b0809] px-6 pt-6 pb-5 border-b border-white/10 text-center">
+            <div className="relative bg-gradient-to-b from-[#0b0809] via-[#091529] to-[#0b0809] px-6 pt-6 pb-5 border-b border-white/10 text-center">
               <button
                 type="button"
                 onClick={() => setDevModalOpen(false)}
@@ -1042,10 +1039,10 @@ export function StorefrontShell({
                 <X className="h-4 w-4" />
               </button>
 
-              <img
+              <OptimizedImage
                 src="/images/brand/techtitude-labs-logo.webp"
                 alt="TechTitude Labs"
-                className="mx-auto h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(215,25,32,0.35)]"
+                className="mx-auto h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(14,165,233,0.35)]"
               />
               <span className="mt-3 inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Design &amp; Software Engineering Partner
@@ -1104,7 +1101,7 @@ export function StorefrontShell({
                   href="https://techtitudelabs.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d71920] via-[#d71920] to-[#d71920] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-sky-950/50 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563eb] via-[#0284c7] to-[#0ea5e9] hover:brightness-110 px-5 py-3 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-sky-950/50 transition"
                 >
                   <Globe className="h-4 w-4" />
                   <span>Visit Live Website — techtitudelabs.com</span>
@@ -1185,7 +1182,7 @@ export function StorefrontShell({
           />
 
           {/* Faded Hands Holding Logo — Cleanly Visible at Rest, Full Vibrancy & Glides Upward on Hover */}
-          <img
+          <OptimizedImage
             src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
             alt="Back to top"
             className="pointer-events-none relative z-10 h-7 w-7 object-contain opacity-65 saturate-75 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:saturate-125 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:drop-shadow-[0_4px_10px_rgba(212,24,31,0.65)] select-none"
@@ -1318,7 +1315,7 @@ export function StorefrontShell({
           aria-hidden="true"
           className="pointer-events-none absolute top-0.5 z-10 h-2.5 w-2.5 text-[#D91A1A]"
         />
-        <img
+        <OptimizedImage
           src={siteContent.logoUrl || "/images/brand/hands-holding-icon-dark.webp"}
           alt="Back to top"
           className="pointer-events-none relative z-10 h-6.5 w-6.5 object-contain opacity-70 saturate-75 transition-all duration-200 group-active:opacity-100 group-active:saturate-125 group-active:-translate-y-1 select-none"

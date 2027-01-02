@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useRef, useState } from "react";
 
 interface HeroVideoCanvasProps {
@@ -72,7 +74,7 @@ export function HeroVideoCanvas({
   return (
     <div ref={containerRef} className="absolute inset-0 h-full w-full overflow-hidden bg-[#0b0809]">
       {/* Layer 1: Exact Frame-1 WebP Poster (36 KB) — Paints Instantly at 0ms */}
-      <img
+      <OptimizedImage
         src={posterUrl}
         alt=""
         aria-hidden="true"

@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -1059,7 +1061,7 @@ function AdminInvoicesContent() {
                               className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-red-50/40 cursor-pointer"
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <img
+                                <OptimizedImage
                                   src={p.images[0]}
                                   alt=""
                                   className="h-8 w-8 rounded border border-slate-200 object-contain bg-white p-0.5 shrink-0"

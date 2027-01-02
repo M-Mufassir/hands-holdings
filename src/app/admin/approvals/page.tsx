@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -371,7 +373,7 @@ function AdminApprovalsContent() {
                         Media Preview
                       </div>
                       <div className="h-24 w-40 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 flex items-center justify-center p-1">
-                        <img
+                        <OptimizedImage
                           src={previewImg}
                           alt="Proposed visual"
                           className="max-h-full max-w-full object-contain"

@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -2024,7 +2026,7 @@ function AdminContentStudioInner() {
               </div>
               {newBrand.customIconUrl && (
                 <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
-                  <img
+                  <OptimizedImage
                     src={newBrand.customIconUrl}
                     alt="Uploaded icon"
                     className="h-8 w-8 rounded object-contain bg-white p-0.5"
@@ -2065,7 +2067,7 @@ function AdminContentStudioInner() {
                 key={ban.id}
                 className="flex flex-col sm:flex-row gap-4 rounded-xl border border-[#e3e3e3] bg-white p-3.5 shadow-2xs"
               >
-                <img
+                <OptimizedImage
                   src={ban.image}
                   alt={ban.title}
                   className="h-24 w-full sm:w-36 rounded-lg object-cover bg-slate-100 shrink-0"
@@ -2262,7 +2264,7 @@ function AdminContentStudioInner() {
                 className="w-full rounded-lg border border-[#d4d4d4] bg-slate-50 px-2.5 py-1.5 font-mono text-[10.5px] text-slate-700"
               />
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-900 h-28 flex items-center justify-center">
-                <img
+                <OptimizedImage
                   src={newBanner.image}
                   alt="Selected banner"
                   className="max-h-full max-w-full object-contain"
@@ -2311,7 +2313,7 @@ function AdminContentStudioInner() {
                   }`}
                 >
                   <div className="relative aspect-[16/10] bg-slate-100">
-                    <img src={item.image} alt={item.title} className="h-full w-full object-contain p-1.5" />
+                    <OptimizedImage src={item.image} alt={item.title} className="h-full w-full object-contain p-1.5" />
                     <div className="absolute right-2 top-2 flex items-center gap-1">
                       <button
                         type="button"
@@ -2484,7 +2486,7 @@ function AdminContentStudioInner() {
                 </div>
               </div>
               <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100 h-28 flex items-center justify-center p-1.5">
-                <img
+                <OptimizedImage
                   src={newGallery.image}
                   alt="Gallery preview"
                   className="max-h-full max-w-full object-contain rounded"

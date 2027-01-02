@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { Sparkles, MessageCircle, ArrowRight, Gift } from "lucide-react";
@@ -71,7 +73,7 @@ export default function OffersPage() {
         {!christmasPopup.showOverlayText ? (
           // Pure Full Banner Mode (for custom uploaded designed flyer/poster)
           <div className="relative bg-[#0b0809]">
-            <img
+            <OptimizedImage
               src={christmasPopup.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
               alt={christmasPopup.title || "Special Offers Banner"}
               className="w-full max-h-[520px] object-contain mx-auto"
@@ -80,7 +82,7 @@ export default function OffersPage() {
         ) : (
           // Blended Full Banner with Heading, Discount Highlight & CTA
           <div className="relative min-h-[260px] sm:min-h-[340px] flex items-end">
-            <img
+            <OptimizedImage
               src={christmasPopup.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
               alt={christmasPopup.title || "Special Offers Banner"}
               className="absolute inset-0 h-full w-full object-cover"

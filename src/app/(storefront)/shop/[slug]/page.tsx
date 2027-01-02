@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -222,7 +224,7 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-4">
           <div className="techno-card rounded-3xl p-3 sm:p-4">
             <div className="product-stage-bg border border-white/10 relative aspect-square overflow-hidden rounded-2xl p-4 sm:p-6">
-              <img
+              <OptimizedImage
                 src={product.images[activeImage] || product.images[0]}
                 alt={product.name}
                 className="h-full w-full object-contain mix-blend-multiply"
@@ -259,7 +261,7 @@ export default function ProductDetailPage() {
                       : "border-white/10 hover:border-cyan-300/50"
                   }`}
                 >
-                  <img src={img} alt="" className="h-full w-full object-contain" />
+                  <OptimizedImage src={img} alt="" className="h-full w-full object-contain" />
                 </button>
               ))}
             </div>

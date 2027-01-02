@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -112,7 +114,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   obsidian: {
     active:
-      "border-sky-400/70 bg-gradient-to-r from-[#1c1113] via-[#120c0d] to-[#d71920] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.45)]",
+      "border-sky-400/70 bg-gradient-to-r from-[#1c1113] via-[#120c0d] to-[#0284c7] text-white shadow-[0_6px_18px_-4px_rgba(2,132,199,0.45)]",
     inactive:
       "border-slate-400/60 bg-[#f6f4f4] text-slate-800 hover:border-sky-600 hover:bg-white hover:text-sky-800",
     dot: "bg-sky-600",
@@ -130,7 +132,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   indigo: {
     active:
-      "border-cyan-300/80 bg-gradient-to-r from-[#d71920] to-[#d71920] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)]",
+      "border-cyan-300/80 bg-gradient-to-r from-[#0284c7] to-[#0891b2] text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)]",
     inactive:
       "border-slate-400/60 bg-white/80 text-slate-800 hover:border-cyan-600 hover:bg-white",
     dot: "bg-cyan-600",
@@ -139,7 +141,7 @@ const BADGE_TOGGLE_STYLES: Record<
   },
   emerald: {
     active:
-      "border-cyan-300/75 bg-gradient-to-r from-[#d71920] to-[#38272a] text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)]",
+      "border-cyan-300/75 bg-gradient-to-r from-[#0e7490] to-[#155e75] text-white shadow-[0_6px_18px_-4px_rgba(14,116,144,0.5)]",
     inactive:
       "border-slate-400/60 bg-white/80 text-slate-800 hover:border-cyan-600 hover:bg-white",
     dot: "bg-teal-600",
@@ -522,7 +524,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             background:
-              "radial-gradient(circle at 8% 22%, rgba(225, 29, 46, 0.2), transparent 38%), radial-gradient(circle at 78% 72%, rgba(215, 25, 32, 0.11), transparent 42%)",
+              "radial-gradient(circle at 8% 22%, rgba(225, 29, 46, 0.2), transparent 38%), radial-gradient(circle at 78% 72%, rgba(34, 211, 238, 0.11), transparent 42%)",
           }}
         />
 
@@ -533,7 +535,7 @@ export default function HomePage() {
             <div className="desk:col-span-6 space-y-4 sm:space-y-5 max-w-xl">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] pl-2 pr-3.5 py-1.5">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1c1113] border border-[#D91A1A]/70 p-1">
-                  <img
+                  <OptimizedImage
                     src="/images/brand/hands-holding-icon-dark.webp"
                     alt="Hands Holding"
                     className="h-full w-full object-contain"
@@ -615,7 +617,7 @@ export default function HomePage() {
                             href={`/shop/${p.slug}`}
                             className="flex items-center gap-3 p-2.5 hover:bg-slate-50 transition"
                           >
-                            <img
+                            <OptimizedImage
                               src={p.images[0]}
                               alt={p.name}
                               className="h-10 w-10 rounded-lg bg-slate-50 border border-slate-100 object-contain p-1 shrink-0"
@@ -660,7 +662,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#9d1017] to-[#9d1017] hover:from-[#d71920] hover:to-[#9d1017] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_22px_-6px_rgba(22,163,74,0.55)] transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#059669] hover:from-[#22c55e] hover:to-[#10b981] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_22px_-6px_rgba(22,163,74,0.55)] transition"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Order on WhatsApp</span>
@@ -724,7 +726,7 @@ export default function HomePage() {
                         className="flex items-center gap-3 min-w-0 flex-1 group"
                       >
                         <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white p-1.5">
-                          <img
+                          <OptimizedImage
                             src={currentSpotlight.images[0]}
                             alt={currentSpotlight.name}
                             className="h-full w-full object-contain mix-blend-multiply"
@@ -760,7 +762,7 @@ export default function HomePage() {
 
                       <Link
                         href={`/shop/${currentSpotlight.slug}`}
-                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#E11D2E] hover:to-[#B01220] px-3 py-2 text-[11px] font-extrabold text-white shadow-md transition"
+                        className="inline-flex items-center gap-1 shrink-0 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-3 py-2 text-[11px] font-extrabold text-white shadow-md transition"
                       >
                         <span>View</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -832,21 +834,26 @@ export default function HomePage() {
           <div className="mt-10 flex flex-col gap-1.5 lg:min-h-[440px] lg:flex-row">
             {editorialPillars.map((pillar, idx) => {
               const open = idx === activePillar;
+              const tone = ["#a5121f", "#5b34c9", "#0d7a4e", "#0a5fae"][idx % 4];
               return (
                 <div
                   key={pillar.num}
                   onMouseEnter={() => setActivePillar(idx)}
                   onFocus={() => setActivePillar(idx)}
                   className={`hh-cut relative flex min-w-0 flex-col justify-between gap-8 overflow-hidden p-6 transition-[flex-grow,background-color,color] duration-500 ease-out sm:p-8 lg:basis-0 ${
-                    open ? "bg-[#1f0d10] text-white lg:grow-[2.6]" : "bg-white lg:grow"
+                    open ? "text-white lg:grow-[2.6]" : "bg-white lg:grow"
                   }`}
+                  style={open ? { background: `linear-gradient(145deg, ${tone}, #140b12 115%)` } : undefined}
                 >
                   <div>
-                    <span className={`block h-1 bg-[#d71920] transition-all duration-500 ${open ? "w-24" : "w-8"}`} />
+                    <span
+                      className={`block h-1.5 rounded-full transition-all duration-500 ${open ? "w-24" : "w-8"}`}
+                      style={{ background: open ? "#fff" : tone }}
+                    />
                     <h3 className="mt-5 text-xl font-bold leading-snug sm:text-2xl">{pillar.title}</h3>
                     <p
                       className={`mt-3 max-w-md text-sm leading-relaxed transition-opacity duration-500 ${
-                        open ? "text-[#d3cccd] opacity-100" : "text-[#554a4c] lg:opacity-0"
+                        open ? "text-white/85 opacity-100" : "text-[#554a4c] lg:opacity-0"
                       }`}
                     >
                       {pillar.desc}
@@ -885,11 +892,11 @@ export default function HomePage() {
           },
           {
             label: "Electric Cyan",
-            glow: "rgba(215, 25, 32, 0.3)",
-            secondaryGlow: "rgba(215, 25, 32, 0.14)",
+            glow: "rgba(34, 211, 238, 0.3)",
+            secondaryGlow: "rgba(14, 165, 233, 0.14)",
             pill: "border-cyan-400/50 bg-cyan-500/20 text-cyan-200",
             dot: "bg-cyan-300",
-            progress: "from-[#d71920] to-[#ff6b70]",
+            progress: "from-[#06b6d4] to-[#67e8f9]",
             ring: "border-cyan-400/25",
           },
           {
@@ -977,7 +984,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(215,25,32,0.5)] transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-4px_rgba(14,165,233,0.5)] transition"
                   >
                     <span>Full Catalog</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1125,7 +1132,7 @@ export default function HomePage() {
                       href={`/shop/${activePreviewHardware.slug}`}
                       className="relative z-10 group/stage flex items-center justify-center p-2 hh-spotlight-img-enter"
                     >
-                      <img
+                      <OptimizedImage
                         src={
                           (activePreviewHardware.itemCode &&
                             SPOTLIGHT_CUTOUT_MAP[activePreviewHardware.itemCode]) ||
@@ -1180,7 +1187,7 @@ export default function HomePage() {
                             background: `radial-gradient(circle at center, ${slotPalette.glow} 0%, transparent 74%)`,
                           }}
                         />
-                        <img
+                        <OptimizedImage
                           src={thumbSrc}
                           alt={prod.name}
                           loading="lazy"
@@ -1255,7 +1262,7 @@ export default function HomePage() {
 
               <Link
                 href="/shop"
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#E11D2E] hover:to-[#B01220] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(215,25,32,0.55)] transition self-start sm:self-auto"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#E11D2E] hover:to-[#B01220] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.55)] transition self-start sm:self-auto"
               >
                 <span>View All {activeProducts.length} Products</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1402,7 +1409,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/shop"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(215,25,32,0.55)] transition self-start sm:self-auto"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-4 py-2 text-xs font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(14,165,233,0.55)] transition self-start sm:self-auto"
             >
               <span>All Departments</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -1457,7 +1464,7 @@ export default function HomePage() {
                         : "radial-gradient(ellipse 88% 85% at 76% 42%, #000 10%, rgba(0,0,0,0.35) 52%, transparent 88%)",
                     }}
                   >
-                    <img
+                    <OptimizedImage
                       src={collectionBackdrop}
                       alt=""
                       loading="lazy"
@@ -1581,7 +1588,7 @@ export default function HomePage() {
                                   background: `radial-gradient(ellipse at center, ${theme.orbColor} 0%, rgba(255,255,255,0.22) 38%, transparent 74%)`,
                                 }}
                               />
-                              <img
+                              <OptimizedImage
                                 src={miniImgSrc}
                                 alt={mini.name}
                                 loading="lazy"
@@ -1727,7 +1734,7 @@ export default function HomePage() {
         <section className="cv-auto bg-[#f2f3f6] py-8 sm:py-11">
           <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <div className="relative overflow-hidden rounded-3xl border border-[#D91A1A]/50 bg-[#0d0f14] text-white shadow-2xl">
-              <img
+              <OptimizedImage
                 src={christmasPopup.bannerImage || CLOUDINARY_OFFER_FALLBACK}
                 alt={christmasPopup.title || "Special Seasonal Offers"}
                 loading="lazy"
@@ -1778,7 +1785,7 @@ export default function HomePage() {
                       href={`/shop/${prod.slug}`}
                       className="flex items-center gap-3 rounded-2xl border border-white/15 bg-black/60 hover:border-[#D91A1A] p-3 transition"
                     >
-                      <img
+                      <OptimizedImage
                         src={prod.images[0]}
                         alt={prod.name}
                         loading="lazy"
@@ -1872,8 +1879,8 @@ export default function HomePage() {
                 image: CLOUDINARY_NEW_ARRIVALS_BANNER,
                 href: "/shop?category=electrical-equipment",
                 cta: "Browse Spares",
-                rail: "from-[#d71920] via-[#ff6b70] to-[#d71920]",
-                pillBg: "bg-[#d71920]",
+                rail: "from-[#0ea5e9] via-[#67e8f9] to-[#2563eb]",
+                pillBg: "bg-[#0284c7]",
               },
               {
                 num: "03",
@@ -1884,8 +1891,8 @@ export default function HomePage() {
                 image: CLOUDINARY_AC_SERVICE,
                 href: "/services?mode=ac",
                 cta: "Book Service",
-                rail: "from-[#9d1017] via-[#d71920] to-[#d71920]",
-                pillBg: "bg-[#9d1017]",
+                rail: "from-[#10b981] via-[#34d399] to-[#0284c7]",
+                pillBg: "bg-[#059669]",
               },
             ].map((panel, idx) => {
               const isExpanded = activeShowroomPanel === idx;
@@ -1916,7 +1923,7 @@ export default function HomePage() {
                     } ${isExpanded ? "opacity-100" : "opacity-55"}`}
                   />
 
-                  <img
+                  <OptimizedImage
                     src={panel.image}
                     alt={panel.title}
                     loading="lazy"
@@ -2067,7 +2074,7 @@ export default function HomePage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] hover:bg-[#16a34a] hover:border-[#9d1017] px-4 py-2.5 text-xs font-extrabold text-white transition self-start md:self-auto"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] hover:bg-[#16a34a] hover:border-[#16a34a] px-4 py-2.5 text-xs font-extrabold text-white transition self-start md:self-auto"
             >
               <MessageCircle className="h-4 w-4 text-emerald-400" />
               <span>Service Hotline WA: 072 204 2204</span>
@@ -2096,7 +2103,7 @@ export default function HomePage() {
               </div>
 
               <div className="relative z-10 my-4 flex items-center justify-center">
-                <img
+                <OptimizedImage
                   src="https://res.cloudinary.com/nvdnbtud/image/upload/v1798828197/hands-holding/images/zee-computers/zee-computer-solutions-cutout.webp"
                   alt="Zee Computer Solutions"
                   loading="lazy"
@@ -2122,16 +2129,16 @@ export default function HomePage() {
             {/* Tile 2: AC & Electrical Servicing (Arctic Sky-Blue / Cyan) */}
             <Link
               href="/services?mode=ac"
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1c1113] via-[#120c0d] to-[#0b0809] ring-1 ring-sky-400/35 hover:ring-2 hover:ring-sky-300 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(215,25,32,0.4)]"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#08263e] via-[#071a2e] to-[#0b0809] ring-1 ring-sky-400/35 hover:ring-2 hover:ring-sky-300 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(14,165,233,0.4)]"
             >
-              <img
+              <OptimizedImage
                 src={CLOUDINARY_AC_SERVICE}
                 alt="AC Servicing & Repair"
                 loading="lazy"
                 decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28 group-hover:opacity-38 group-hover:scale-105 transition duration-700"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0809] via-[#120c0d]/70 to-[#0b0809]/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0809] via-[#071a2e]/70 to-[#0b0809]/40" />
 
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 border border-sky-300/45 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
@@ -2158,16 +2165,16 @@ export default function HomePage() {
             {/* Tile 3: Elevator & Lift Systems (Forest Dark-Green & Warm Bronze-Brown) */}
             <Link
               href="/services?mode=elevators"
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#120a0b] via-[#1f0d10] to-[#24180d] ring-1 ring-emerald-400/35 hover:ring-2 hover:ring-amber-300/80 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(21,128,61,0.4)]"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0d2418] via-[#132018] to-[#24180d] ring-1 ring-emerald-400/35 hover:ring-2 hover:ring-amber-300/80 p-6 flex flex-col justify-between min-h-[300px] transition duration-500 hover:-translate-y-1.5 shadow-[0_22px_48px_-16px_rgba(21,128,61,0.4)]"
             >
-              <img
+              <OptimizedImage
                 src={CLOUDINARY_ELEVATOR_SERVICE}
                 alt="Elevator & Lift Engineering"
                 loading="lazy"
                 decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28 group-hover:opacity-38 group-hover:scale-105 transition duration-700"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120a0b] via-[#120a0b]/75 to-[#1f150c]/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08150e] via-[#102016]/75 to-[#1f150c]/40" />
 
               <div className="relative z-10 flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-amber-300/40 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
@@ -2204,7 +2211,7 @@ export default function HomePage() {
                 href={banner.ctaLink}
                 className="last:odd:col-span-full group relative overflow-hidden rounded-3xl ring-1 ring-white/12 hover:ring-[#ff4d5a]/75 bg-[#0b0809] text-white min-h-[220px] sm:min-h-[250px] p-6 sm:p-8 flex flex-col justify-end transition duration-500 hover:-translate-y-1"
               >
-                <img
+                <OptimizedImage
                   src={banner.image}
                   alt={banner.title}
                   loading="lazy"
@@ -2242,7 +2249,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 85% 8%, rgba(225,29,46,0.16), transparent 40%), radial-gradient(circle at 8% 92%, rgba(215,25,32,0.10), transparent 42%)",
+              "radial-gradient(circle at 85% 8%, rgba(225,29,46,0.16), transparent 40%), radial-gradient(circle at 8% 92%, rgba(34,211,238,0.10), transparent 42%)",
           }}
         />
         <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
@@ -2374,7 +2381,7 @@ export default function HomePage() {
               <X className="h-5 w-5" />
             </button>
             <div className="bg-[#050608] flex items-center justify-center max-h-[72vh] p-4">
-              <img
+              <OptimizedImage
                 src={lightboxItem.image}
                 alt={lightboxItem.title}
                 className="max-h-[68vh] w-auto object-contain rounded-xl"

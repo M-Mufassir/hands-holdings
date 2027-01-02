@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -463,7 +465,7 @@ function AdminProductsContent() {
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3 min-w-[240px]">
-                          <img
+                          <OptimizedImage
                             src={p.images[0]}
                             alt={p.name}
                             className="h-11 w-11 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1 shrink-0"
@@ -985,7 +987,7 @@ function AdminProductsContent() {
                   </div>
                   <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                     <div className="relative aspect-[4/3] bg-slate-50 border-b border-slate-100">
-                      <img
+                      <OptimizedImage
                         src={form.imageUrl || DEFAULT_IMG}
                         alt="Preview"
                         className="h-full w-full object-contain p-3"

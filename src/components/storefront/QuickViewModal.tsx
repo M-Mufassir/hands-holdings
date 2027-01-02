@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -182,7 +184,7 @@ export function QuickViewModal() {
           {/* Product Gallery — Pure White Studio Pod Inside Dark Frame */}
           <div className="bg-[#090b10] p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/10">
             <div className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-white/15">
-              <img
+              <OptimizedImage
                 src={product.images[activeImg] || product.images[0]}
                 alt={product.name}
                 className="h-full w-full object-contain p-3 mix-blend-multiply"
@@ -214,7 +216,7 @@ export function QuickViewModal() {
                       activeImg === i ? "border-[#D91A1A]" : "border-white/20"
                     }`}
                   >
-                    <img src={img} alt="" className="h-full w-full object-contain" />
+                    <OptimizedImage src={img} alt="" className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>

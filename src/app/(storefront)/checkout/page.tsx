@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -571,7 +573,7 @@ export default function CheckoutPage() {
                 return (
                   <div key={product.id} className="flex items-center gap-3 py-3 first:pt-0">
                     <div className="product-stage-bg h-14 w-14 shrink-0 rounded-xl border border-white/10 p-1">
-                      <img
+                      <OptimizedImage
                         src={product.images[0]}
                         alt={product.name}
                         className="h-full w-full object-contain mix-blend-multiply"

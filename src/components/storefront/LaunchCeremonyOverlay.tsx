@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -193,7 +195,7 @@ function HandsHoldingEmblem25D({
         >
           <div className={`hh-emblem-25d-body ${logoDim}`}>
             {/* Extrusion Slice 5 (Deep Carbon-Garnet Back Depth Slab) */}
-            <img
+            <OptimizedImage
               src={CUTOUT_LOGO_SRC}
               alt=""
               aria-hidden="true"
@@ -207,7 +209,7 @@ function HandsHoldingEmblem25D({
             />
 
             {/* Extrusion Slice 4 (Antique Brushed Gold Thickness) */}
-            <img
+            <OptimizedImage
               src={CUTOUT_LOGO_SRC}
               alt=""
               aria-hidden="true"
@@ -220,7 +222,7 @@ function HandsHoldingEmblem25D({
             />
 
             {/* Extrusion Slice 3 (Champagne Gold Rim) */}
-            <img
+            <OptimizedImage
               src={CUTOUT_LOGO_SRC}
               alt=""
               aria-hidden="true"
@@ -233,7 +235,7 @@ function HandsHoldingEmblem25D({
             />
 
             {/* Extrusion Slice 2 (Crimson Inner Bevel) */}
-            <img
+            <OptimizedImage
               src={CUTOUT_LOGO_SRC}
               alt=""
               aria-hidden="true"
@@ -246,7 +248,7 @@ function HandsHoldingEmblem25D({
             />
 
             {/* Front Crisp Cutout Brand Mark */}
-            <img
+            <OptimizedImage
               src={CUTOUT_LOGO_SRC}
               alt="Hands Holding"
               className="relative h-full w-full object-contain"

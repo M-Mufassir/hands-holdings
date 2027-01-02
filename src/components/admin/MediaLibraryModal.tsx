@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Check,
@@ -267,7 +269,7 @@ export function MediaLibraryModal({
                     }`}
                   >
                     <div className="relative aspect-[4/3] w-full bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-2 overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={asset.url}
                         alt={asset.title}
                         loading="lazy"

@@ -145,12 +145,12 @@ data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
-uploads/
 **/turso-backup.db
 **/turso-backup.db-journal
 **/turso-backup.db-wal
 **/turso-backup.db-shm
 **/turso-backup.db-info
+uploads/
 
 # Internal client proposals, documentation & signed agreements (never push to GitHub)
 docs/

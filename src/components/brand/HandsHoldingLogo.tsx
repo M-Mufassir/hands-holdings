@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React from "react";
 import { useStore } from "@/context/StoreContext";
 
@@ -21,7 +23,7 @@ export function HandsHoldingLogo({
   if (siteContent?.logoUrl) {
     return (
       <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-        <img
+        <OptimizedImage
           src={siteContent.logoUrl}
           alt={siteContent.storeName || "Hands Holding"}
           className={
@@ -38,7 +40,7 @@ export function HandsHoldingLogo({
   if (variant === "compact" || variant === "compact-dark") {
     return (
       <div className={`inline-flex items-center select-none ${className}`}>
-        <img
+        <OptimizedImage
           src={
             variant === "compact-dark"
               ? "/images/brand/hands-holding-icon-dark.webp"
@@ -57,7 +59,7 @@ export function HandsHoldingLogo({
 
   return (
     <div className={`inline-flex items-center gap-2 select-none ${className}`}>
-      <img
+      <OptimizedImage
         src={logoSrc}
         alt={`${siteContent?.storeName || "Hands Holding"} — ${
           siteContent?.tagline || "Your Safety Our Priority"

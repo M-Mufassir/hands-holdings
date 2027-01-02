@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Star,
@@ -138,7 +140,7 @@ export function CustomerReviewsStrip() {
       {/* Top Crimson → Electric Cobalt Laser Line */}
       <div
         aria-hidden="true"
-        className="h-[2.5px] w-full bg-gradient-to-r from-transparent via-[#E11D2E] via-50% to-[#d71920]"
+        className="h-[2.5px] w-full bg-gradient-to-r from-transparent via-[#E11D2E] via-50% to-[#0ea5e9]"
       />
 
       <div className="relative z-10 w-full max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8 py-10 sm:py-14">
@@ -147,7 +149,7 @@ export function CustomerReviewsStrip() {
           <div className="techno-card-dark lg:col-span-4 relative overflow-hidden rounded-3xl p-5 sm:p-7 flex flex-col justify-between text-white">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#d71920] to-emerald-400"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-emerald-400"
             />
 
             <div>
@@ -226,7 +228,7 @@ export function CustomerReviewsStrip() {
                 href={googleReviewsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/45 bg-sky-500/15 hover:bg-gradient-to-r hover:from-[#d71920] hover:to-[#d71920] hover:border-transparent px-4 py-3 text-xs font-extrabold text-white transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/45 bg-sky-500/15 hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#2563eb] hover:border-transparent px-4 py-3 text-xs font-extrabold text-white transition"
               >
                 <FcGoogle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Google Maps</span>
@@ -248,7 +250,7 @@ export function CustomerReviewsStrip() {
                   type="button"
                   onClick={() => stepCarousel(-1)}
                   aria-label="Previous reviews"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/50 bg-[#120c0d] text-white hover:bg-gradient-to-r hover:from-[#d71920] hover:to-[#d71920] hover:border-transparent transition cursor-pointer shadow-md"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-500/50 bg-[#120c0d] text-white hover:bg-gradient-to-r hover:from-[#0284c7] hover:to-[#2563eb] hover:border-transparent transition cursor-pointer shadow-md"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -291,7 +293,7 @@ export function CustomerReviewsStrip() {
                     >
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#d71920] to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#FF2636] via-[#0ea5e9] to-transparent opacity-80 group-hover:opacity-100 transition-opacity"
                       />
 
                       <Quote
@@ -333,7 +335,7 @@ export function CustomerReviewsStrip() {
 
                       <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E11D2E] to-[#d71920] font-display text-[11px] font-extrabold text-white shadow-sm">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E11D2E] to-[#0284c7] font-display text-[11px] font-extrabold text-white shadow-sm">
                             {initials}
                           </div>
                           <div className="min-w-0">
@@ -463,7 +465,7 @@ export function CustomerReviewsStrip() {
           >
             <div className="flex items-center justify-between border-b border-slate-800 bg-[#0b0d12] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
-                <img
+                <OptimizedImage
                   src="/images/brand/hands-holding-icon-dark.webp"
                   alt="Hands Holding"
                   className="h-7 w-7 object-contain"

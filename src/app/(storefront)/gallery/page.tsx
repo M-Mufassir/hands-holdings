@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -26,10 +28,10 @@ const TABS = [
 ] as const;
 
 const TAB_DOT: Record<string, string> = {
-  "Showroom & Arrivals": "bg-cyan-300",
-  "Lighting & Cooling": "bg-cyan-300",
-  "Tools & Robotics": "bg-cyan-300",
-  "Engineering & AC": "bg-cyan-300",
+  "Showroom & Arrivals": "bg-[#ff4d5a]",
+  "Lighting & Cooling": "bg-[#4cc2ff]",
+  "Tools & Robotics": "bg-[#b996ff]",
+  "Engineering & AC": "bg-[#4be3a0]",
 };
 
 export default function GalleryPage() {
@@ -102,7 +104,7 @@ export default function GalleryPage() {
   return (
     <div className="min-h-screen bg-[#f4f2f2] text-[#140c0e]">
       {/* ===== HERO ===== */}
-      <section className="hh-stage">
+      <section className="hh-stage hh-mood-gallery">
         <div className="hh-wrap grid items-stretch gap-10 py-12 sm:py-16 lg:grid-cols-12">
           <div className="hh-enter self-center lg:col-span-6">
             <h1 className="hh-display !text-[clamp(2.2rem,5vw,4.4rem)]">
@@ -115,16 +117,15 @@ export default function GalleryPage() {
             <p className="mt-6 text-sm font-bold">{gallery.length} photos from Deen Junction, Negombo</p>
           </div>
 
-          {/* Three slanted strips, cut on the same angle as the logo facets */}
+          {/* Three panels that widen on hover */}
           <div className="hidden h-[340px] gap-2 sm:flex lg:col-span-6">
             {collage.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="hh-zoom relative flex-1 bg-white transition-[flex-grow] duration-500 hover:flex-[2.2]"
-                style={{ clipPath: "polygon(18% 0, 100% 0, 82% 100%, 0 100%)" }}
+                className="hh-zoom relative flex-1 rounded-2xl bg-white transition-[flex-grow] duration-500 hover:flex-[2.2]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
+                <OptimizedImage src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
               </div>
             ))}
           </div>
@@ -235,7 +236,7 @@ export default function GalleryPage() {
         >
           {/* blurred ambient backdrop */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <OptimizedImage
             src={current.image}
             alt=""
             aria-hidden="true"
@@ -271,7 +272,7 @@ export default function GalleryPage() {
             onTouchEnd={onTouchEnd}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <OptimizedImage
               key={current.id}
               src={current.image}
               alt={current.title}
@@ -349,7 +350,7 @@ export default function GalleryPage() {
                     aria-label={thumb.title}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={thumb.image} alt="" className="h-full w-full object-cover" />
+                    <OptimizedImage src={thumb.image} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>

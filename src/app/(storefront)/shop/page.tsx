@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { Suspense, useMemo, useRef, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -67,6 +69,8 @@ const EDITORIAL_MOSAIC_SLOTS = [
   "col-span-1 lg:col-span-6 min-h-[175px] sm:min-h-[210px]",
   "col-span-1 lg:col-span-6 min-h-[175px] sm:min-h-[210px]",
 ];
+
+const DEPARTMENT_ACCENTS = ["#d71920", "#f0a020", "#3f5be8", "#0a8fe0", "#7b46e0", "#e0337f", "#0f9d63"];
 
 const PRODUCTS_PER_PAGE = 24;
 
@@ -647,7 +651,7 @@ function ShopCatalogContent() {
                   }`}
                 >
                   {/* Full-Bleed Multi-Product Group Studio Collage */}
-                  <img
+                  <OptimizedImage
                     src={imgSrc}
                     alt={rootNode.name}
                     loading={idx < 3 ? "eager" : "lazy"}
@@ -657,7 +661,15 @@ function ShopCatalogContent() {
 
                   {/* Clean Directional Editorial Gradient Overlay for Crisp Typography */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e0809] via-[#0e0809]/45 to-transparent" />
-                  <span className={`absolute inset-x-0 bottom-0 z-20 h-1 origin-left bg-[#d71920] transition-transform duration-500 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+                  <span
+                    className={`absolute inset-x-0 bottom-0 z-20 h-1.5 origin-left transition-transform duration-500 ${active ? "scale-x-100" : "scale-x-[0.18] group-hover:scale-x-100"}`}
+                    style={{ background: DEPARTMENT_ACCENTS[idx % DEPARTMENT_ACCENTS.length] }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-30 mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-70"
+                    style={{ background: `linear-gradient(35deg, ${DEPARTMENT_ACCENTS[idx % DEPARTMENT_ACCENTS.length]}, transparent 70%)` }}
+                  />
 
                   {/* Top Row: Category Icon + SKU / Sub-Category Pills */}
                   <div className="relative z-10 flex items-center justify-between gap-2 p-3 sm:p-4">

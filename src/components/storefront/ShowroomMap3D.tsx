@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MapLibreMap, Marker as MapLibreMarker, StyleSpecification } from "maplibre-gl";
@@ -249,7 +251,7 @@ function createBranded3DMarkerElement(onClick: () => void): HTMLDivElement {
         <div class="hh-3d-slab-mid"></div>
         <div class="hh-3d-slab-front">
           <div class="hh-3d-specular"></div>
-          <img
+          <OptimizedImage
             src="/images/brand/hands-holding-icon-dark.webp"
             alt="Hands Holding Logo"
             class="hh-3d-logo-img"
@@ -805,7 +807,7 @@ export function ShowroomMap3D({
           <div className="flex items-center justify-between gap-2.5 px-3.5 py-3 border-b border-white/10">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#230e13] via-[#120c0d] to-[#0b0809] border border-[#ff7a82]/45 shadow-md">
-                <img
+                <OptimizedImage
                   src="/images/brand/hands-holding-icon-dark.webp"
                   alt="Hands Holding"
                   className="h-6.5 w-6.5 object-contain"

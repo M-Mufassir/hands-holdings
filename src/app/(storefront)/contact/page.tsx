@@ -46,12 +46,14 @@ export default function ContactPage() {
       title: "Visit the showroom",
       value: siteContent.address,
       action: "Open in Google Maps",
+      color: "#d71920",
       href: livePinUrl,
     },
     {
       title: "Hotline WhatsApp",
       value: hotline,
       action: "Message us",
+      color: "#0d8a55",
       href: buildWhatsAppUrl(
         siteContent.serviceWhatsappNumber || "94722042204",
         "Hello Hands Holding Hotline! I would like assistance."
@@ -61,19 +63,21 @@ export default function ContactPage() {
       title: "Phone the counter",
       value: siteContent.secondaryPhone,
       action: "Call now",
+      color: "#0a6cc4",
       href: `tel:${siteContent.secondaryPhone.replace(/\s+/g, "")}`,
     },
     {
       title: "Email",
       value: primaryEmail,
       action: "Write to us",
+      color: "#6b39c6",
       href: `mailto:${primaryEmail}`,
     },
   ];
 
   return (
     <div className="storefront-contact">
-      <section className="hh-stage">
+      <section className="hh-stage hh-mood-contact">
         <div className="hh-wrap hh-enter py-14 sm:py-20 lg:py-24">
           <h1 className="hh-display max-w-5xl">
             {siteContent.pageCopy?.contactTitle || `Contact ${siteContent.storeName}`}
@@ -99,6 +103,7 @@ export default function ContactPage() {
             target={c.href.startsWith("http") ? "_blank" : undefined}
             rel="noopener noreferrer"
             className="hh-row group"
+            style={{ ["--row" as string]: c.color }}
           >
             <h2 className="text-base font-bold sm:text-lg">{c.title}</h2>
             <p className="break-words text-xl font-bold sm:text-3xl" style={c.title === "Visit the showroom" ? { fontSize: "1.15rem" } : undefined}>

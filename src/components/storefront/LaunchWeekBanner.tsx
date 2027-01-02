@@ -114,7 +114,7 @@ export function LaunchWeekBanner({
         {/* Neon Gold -> Crimson -> Electric Sky Top Shimmer Rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#FF2636] to-[#d71920]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#f59e0b] via-[#FF2636] to-[#0ea5e9]"
         />
 
         {/* Ambient Warm Glow */}
@@ -180,7 +180,7 @@ export function LaunchWeekBanner({
                 <button
                   type="button"
                   onClick={handleOpenFeedback}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d71920] to-[#d71920] hover:from-[#d71920] hover:to-[#ff6b70] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(215,25,32,0.5)] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#2563eb] hover:from-[#0ea5e9] hover:to-[#3b82f6] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-[0_6px_16px_-4px_rgba(14,165,233,0.5)] transition cursor-pointer"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Share Thoughts</span>

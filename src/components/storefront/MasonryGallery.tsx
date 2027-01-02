@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
 import type { GalleryItem } from "@/lib/types";
@@ -62,10 +64,10 @@ function analyse(src: string): Promise<Meta> {
 }
 
 const CATEGORY_DOT: Record<string, string> = {
-  "Showroom & Arrivals": "bg-cyan-300",
-  "Lighting & Cooling": "bg-cyan-300",
-  "Tools & Robotics": "bg-cyan-300",
-  "Engineering & AC": "bg-cyan-300",
+  "Showroom & Arrivals": "bg-[#ff4d5a]",
+  "Lighting & Cooling": "bg-[#4cc2ff]",
+  "Tools & Robotics": "bg-[#b996ff]",
+  "Engineering & AC": "bg-[#4be3a0]",
 };
 
 const FORCED_RATIO: Record<NonNullable<GalleryItem["layout"]>, number> = {
@@ -156,7 +158,7 @@ function Tile({
       >
         {needsBackdrop && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <OptimizedImage
             src={item.image}
             alt=""
             aria-hidden="true"
@@ -164,7 +166,7 @@ function Tile({
           />
         )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <OptimizedImage
           src={item.image}
           alt={item.title}
           loading="lazy"

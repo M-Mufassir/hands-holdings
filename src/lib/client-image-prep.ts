@@ -6,13 +6,11 @@
  * Why this matters on Vercel Hobby / Free Tier:
  * - Vercel Serverless Functions enforce a strict 4.5 MB request body cap (413 error).
  * - Modern smartphone photos (48MP JPEG/PNG) are often 6–15 MB.
- * - Pre-downscaling oversized images in-browser via HTML Canvas to <= 1600px WebP/JPEG
+ * - Pre-downscaling images in-browser via HTML Canvas to <= 1600px WebP
  *   shrinks uploads to ~200–450 KB BEFORE hitting Vercel, eliminating 413 failures and
  *   saving mobile data, while the backend Sharp pipeline applies final effort-6 WebP
  *   compression (~25–65 KB) before storing in Cloudinary.
  */
-
-const SKIP_BELOW_BYTES = 750 * 1024; // Files under 750 KB go straight to backend Sharp
 
 export async function prepareImageForUpload(
   file: File,
@@ -23,10 +21,6 @@ export async function prepareImageForUpload(
   if (!mime.startsWith("image/") || mime === "image/gif" || mime === "image/svg+xml") {
     return file;
   }
-  if (file.size <= SKIP_BELOW_BYTES) {
-    return file;
-  }
-
   const maxDim =
     folder === "logos" || folder === "brands"
       ? 800
@@ -50,10 +44,7 @@ export async function prepareImageForUpload(
 
     ctx.drawImage(bitmap, 0, 0, targetW, targetH);
 
-    const outType =
-      folder === "logos" || folder === "brands" || mime === "image/png"
-        ? "image/webp"
-        : "image/jpeg";
+    const outType = "image/webp";
 
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob((b) => resolve(b), outType, 0.86)
@@ -64,7 +55,7 @@ export async function prepareImageForUpload(
     }
 
     const baseName = file.name.replace(/\.[^.]+$/, "") || "upload";
-    const ext = outType === "image/webp" ? "webp" : "jpg";
+    const ext = "webp";
     return new File([blob], `${baseName}.${ext}`, {
       type: outType,
       lastModified: Date.now(),

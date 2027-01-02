@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -394,7 +396,7 @@ export default function AdminOffersPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-start gap-4 min-w-0">
               <div className="h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-black/40">
-                <img
+                <OptimizedImage
                   src={activeOfferCampaign.bannerImage}
                   alt={activeOfferCampaign.name}
                   className="h-full w-full object-cover"
@@ -553,7 +555,7 @@ export default function AdminOffersPage() {
                 >
                   {/* Thumbnail Header */}
                   <div className="relative h-36 bg-[#0d1117] overflow-hidden border-b border-slate-200">
-                    <img
+                    <OptimizedImage
                       src={c.bannerImage || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530858/hands-holding/seed/banners/christmas-holiday-offer.webp"}
                       alt={c.name}
                       className={`h-full w-full object-cover ${
@@ -1010,7 +1012,7 @@ export default function AdminOffersPage() {
                           </td>
                           <td className="py-2.5 px-4">
                             <div className="flex items-center gap-3 min-w-[220px]">
-                              <img
+                              <OptimizedImage
                                 src={p.images[0]}
                                 alt={p.name}
                                 className="h-10 w-10 rounded-lg border border-slate-200 bg-white object-contain p-1 shrink-0"

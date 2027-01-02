@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -960,7 +962,7 @@ export default function AdminOrdersPage() {
                 <div className="divide-y divide-[#f1f2f4]">
                   {selectedOrder.items.map((item, idx) => (
                     <div key={`${item.productId}-${idx}`} className="flex items-center gap-3 py-2.5">
-                      <img
+                      <OptimizedImage
                         src={item.image || "https://res.cloudinary.com/nvdnbtud/image/upload/v1798530842/hands-holding/seed/products/catalog/01209-arduino-uno-r3-dip.webp"}
                         alt={item.name}
                         className="h-11 w-11 rounded-lg border border-slate-200 object-contain p-1 bg-slate-50"

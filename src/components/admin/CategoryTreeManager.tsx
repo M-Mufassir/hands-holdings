@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useMemo, useState } from "react";
 import {
   Plus,
@@ -606,7 +608,7 @@ export function CategoryTreeManager() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <img
+                  <OptimizedImage
                     src={form.image}
                     alt=""
                     className="h-14 w-20 rounded-lg border border-slate-200 bg-slate-50 object-cover shrink-0"

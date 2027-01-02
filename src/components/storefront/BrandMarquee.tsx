@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React from "react";
 import Link from "next/link";
 import { SiArduino, SiEspressif, SiRaspberrypi, SiStmicroelectronics } from "react-icons/si";
@@ -24,7 +26,7 @@ export function BrandLogoMark({
 }) {
   if (customUrl) {
     return (
-      <img
+      <OptimizedImage
         src={customUrl}
         alt={name}
         className={

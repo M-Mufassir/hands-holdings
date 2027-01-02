@@ -1,5 +1,7 @@
 "use client";
 
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -221,7 +223,7 @@ export function CartDrawer() {
                     onClick={() => setCartOpen(false)}
                     className="product-stage-bg h-20 w-20 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10"
                   >
-                    <img
+                    <OptimizedImage
                       src={product.images[0]}
                       alt={product.name}
                       className="h-full w-full object-contain p-1"
